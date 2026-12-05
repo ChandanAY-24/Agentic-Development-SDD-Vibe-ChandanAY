@@ -328,10 +328,17 @@ export interface WorkspaceCheckResult {
 }
 
 export interface SkillResolutionResult {
+  track?: string;
+  domain_context?: {
+    domain_key?: string;
+    canonical?: string;
+    recommended_track?: string;
+  };
   context?: {
     phase?: string | null;
     command?: string | null;
     team?: string | null;
+    domain?: string | null;
     track: string;
     fde?: boolean;
   };
@@ -345,10 +352,14 @@ export interface SkillResolutionResult {
   }>;
   team_context?: {
     team_id?: string;
+    team_name?: string;
     name?: string;
     command?: string;
     step?: string;
+    steps?: string[];
     teams?: string[];
+    paired_commands?: string[];
+    playbook?: string;
     best_git_ref?: { repo: string; url: string; tier?: string; reason?: string };
   } | null;
   best_git_refs?: Array<{ repo: string; url: string; tier?: string; reason?: string }>;

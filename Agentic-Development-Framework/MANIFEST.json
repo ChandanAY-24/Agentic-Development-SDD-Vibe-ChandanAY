@@ -2120,7 +2120,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
-      "sha256": "bcee3e20466983b6c67ab7b3b27efbfa9a4ad3ddde8f4f67740c2a4949cad843"
+      "sha256": "360a4759e6dd4d9bd497aaaee63ceb6309387f1e051ee52e01e37f931da6bc3a"
     },
     {
       "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
@@ -2144,7 +2144,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/types/index.ts",
-      "sha256": "21080f6278dc63192655fab95d71d7170686702f0793cf94fb71d4d0baea7873"
+      "sha256": "d2bb56c078d7cbbe0e34cd4f8c216f9c07d221b07ccb681066c8e5ad955deecc"
     },
     {
       "path": "project-dashboard/frontend/tailwind.config.ts",

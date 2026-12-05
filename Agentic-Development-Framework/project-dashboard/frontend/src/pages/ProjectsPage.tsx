@@ -66,6 +66,20 @@ export const ProjectsPage: React.FC = () => {
   };
   const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
   const detectedDomain = useMemo(() => detectUniversalDomain(snapshot.workspaceContext), [snapshot.workspaceContext]);
+  const allCommands = snapshot.workspaceContext?.commands ?? [];
+  const workflowCount = useMemo(
+    () => allCommands.filter((c) => (c.category ?? 'workflow') === 'workflow').length,
+    [allCommands],
+  );
+  const teamCount = useMemo(
+    () => allCommands.filter((c) => (c.category ?? 'workflow') === 'team').length,
+    [allCommands],
+  );
+  const allSpecs = snapshot.workspaceContext?.features ?? [];
+  const approvedSpecsCount = useMemo(
+    () => allSpecs.filter((f) => f.status.toUpperCase().includes('APPROVED')).length,
+    [allSpecs],
+  );
   const [selectedCmd, setSelectedCmd] = useState<string | null>(null);
   const [resolvedSkills, setResolvedSkills] = useState<SkillResolutionResult | null>(null);
   const [resolvingSkills, setResolvingSkills] = useState(false);
@@ -451,32 +465,80 @@ export const ProjectsPage: React.FC = () => {
       {/* SDD SPECS & QUALITY GATE TAB */}
       {tab === 'sdd' && (
         <div className="space-y-4">
-          <div className="glass-panel p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-heading font-semibold text-base text-[var(--text-primary)]">
-                Agentic-Development Living Specs & Quality Gate
-              </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Live data parsed from docs/spec.md, docs/agents/, docs/adlc.md, docs/decision-log.md, git status, and logs/
-              </p>
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
-                  Track: ADLC
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-primary)]">
-                  Spec: {snapshot.projects[0]?.specStatus ?? 'PROTOTYPE'}
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
-                  Gate: check_docs + manifest + aeo + ai_security (Read-Only)
-                </span>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
-                  Skills: {snapshot.workspaceContext?.skillTriggersAvailable ? 'skill-triggers.json' : 'fallback'}
-                </span>
+          <div className="glass-panel p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                  Agentic-Development Living Specs &amp; Quality Gate
+                </h2>
+                <p className="text-xs text-[var(--text-muted)]">
+                  Live data parsed from docs/spec.md, docs/agents/, docs/adlc.md, docs/decision-log.md, git status, and logs/
+                </p>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                    Track: ADLC
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-primary)]">
+                    Spec: {snapshot.projects[0]?.specStatus ?? 'PROTOTYPE'}
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
+                    Gate: check_docs + manifest + aeo + ai_security (Read-Only)
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
+                    Skills: {snapshot.workspaceContext?.skillTriggersAvailable ? 'skill-triggers.json' : 'fallback'}
+                  </span>
+                </div>
+              </div>
+              <span className="px-3 py-1.5 rounded-full glass-panel-subtle text-[11px] font-medium text-[var(--text-muted)]">
+                Read-Only Tracker
+              </span>
+            </div>
+
+            {/* Instant Read-Only Quality Gate Readiness Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">Spec Gate</div>
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  {approvedSpecsCount}/{allSpecs.length} approved
+                </div>
+              </div>
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">Error Gate</div>
+                <div className={`text-xs font-semibold ${(snapshot.workspaceContext?.trackers?.errorsOpen ?? 0) === 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-500'}`}>
+                  {(snapshot.workspaceContext?.trackers?.errorsOpen ?? 0) === 0
+                    ? 'PASS (0 open)'
+                    : `${snapshot.workspaceContext?.trackers?.errorsOpen} open`}
+                </div>
+              </div>
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">Risk Gate</div>
+                <div className={`text-xs font-semibold ${(snapshot.workspaceContext?.trackers?.risksOpen ?? 0) === 0 ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-500'}`}>
+                  {(snapshot.workspaceContext?.trackers?.risksOpen ?? 0) === 0
+                    ? 'PASS (0 open)'
+                    : `${snapshot.workspaceContext?.trackers?.risksOpen} open`}
+                </div>
+              </div>
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">Git Tree</div>
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  {(snapshot.workspaceContext?.gitDirtyCount ?? 0) === 0
+                    ? 'Clean'
+                    : `${snapshot.workspaceContext?.gitDirtyCount} modified`}
+                </div>
+              </div>
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">Skill Triggers</div>
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  {snapshot.workspaceContext?.skillTriggersAvailable ? 'Active' : 'Fallback'}
+                </div>
+              </div>
+              <div className="p-3 rounded-xl glass-panel-subtle space-y-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-muted)]">AEO &amp; Security</div>
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  {snapshot.workspaceContext?.aeoReady ? 'Ready' : 'Pending'}
+                </div>
               </div>
             </div>
-            <span className="px-3 py-1.5 rounded-full glass-panel-subtle text-[11px] font-medium text-[var(--text-muted)]">
-              Read-Only Tracker
-            </span>
           </div>
 
           {/* Tracked Workspace Inbox (Read-Only) */}
@@ -529,18 +591,24 @@ export const ProjectsPage: React.FC = () => {
                   Auto-detected: {detectedDomain}
                 </span>
                 <div className="inline-flex items-center gap-1 p-1 rounded-full glass-panel-subtle text-[11px]">
-                {(['all', 'workflow', 'team'] as const).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    onClick={() => setCmdFilter(f)}
-                    className={`px-2.5 py-1 rounded-full font-semibold capitalize transition ${
-                      cmdFilter === f ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
-                    }`}
-                  >
-                    {f}
-                  </button>
-                ))}
+                  {(
+                    [
+                      ['all', `All (${allCommands.length})`],
+                      ['workflow', `Workflow (${workflowCount})`],
+                      ...(teamCount > 0 ? [['team', `Team (${teamCount})`] as const] : []),
+                    ] as const
+                  ).map(([f, label]) => (
+                    <button
+                      key={f}
+                      type="button"
+                      onClick={() => setCmdFilter(f)}
+                      className={`px-2.5 py-1 rounded-full font-semibold transition ${
+                        cmdFilter === f ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
@@ -587,13 +655,18 @@ export const ProjectsPage: React.FC = () => {
                   <>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono font-semibold text-[var(--text-primary)]">
-                        {selectedCmd} · Track {resolvedSkills.context?.track ?? 'ADLC'}
+                        {selectedCmd} · Track {resolvedSkills.context?.track ?? resolvedSkills.track ?? 'ADLC'}
+                        {resolvedSkills.domain_context?.canonical ? ` · ${resolvedSkills.domain_context.canonical}` : ''}
                       </span>
                       {resolvedSkills.team_context && (
                         <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold text-[11px]">
                           {resolvedSkills.team_context.teams?.join(', ') ?? resolvedSkills.team_context.team_id}
-                          {resolvedSkills.team_context.step ? ` (${resolvedSkills.team_context.step})` : ''}
-                          {resolvedSkills.team_context.name ? `: ${resolvedSkills.team_context.name}` : ''}
+                          {(resolvedSkills.team_context.steps?.join(', ') || resolvedSkills.team_context.step)
+                            ? ` (${resolvedSkills.team_context.steps?.join(', ') ?? resolvedSkills.team_context.step})`
+                            : ''}
+                          {(resolvedSkills.team_context.team_name ?? resolvedSkills.team_context.name)
+                            ? `: ${resolvedSkills.team_context.team_name ?? resolvedSkills.team_context.name}`
+                            : ''}
                         </span>
                       )}
                     </div>
