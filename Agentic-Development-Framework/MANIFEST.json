@@ -1868,7 +1868,7 @@
     },
     {
       "path": "project-dashboard/README.md",
-      "sha256": "35bc1940ba851554243936a681fd4fd2191e87f2c8efff19b1f0964ca5131910"
+      "sha256": "8da64ebe934e61492e0a84ff48abeb11e8b5be14ec42abc6c3470e89ce398b4d"
     },
     {
       "path": "project-dashboard/RUN_GUIDE.md",
@@ -1944,7 +1944,7 @@
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
-      "sha256": "9741b74aaf7fd5d76c6f504ea9f08ebaf7ffb46869b097b5571c07caafda8f61"
+      "sha256": "d0304c0c1a151b06024eaf3007f2d97898d27b640dab1a8be564f0765995de8f"
     },
     {
       "path": "project-dashboard/backend/src/services/agentBridge.ts",
@@ -2164,7 +2164,7 @@
     },
     {
       "path": "project-dashboard/frontend/vite.config.ts",
-      "sha256": "7a7f71d7470e7c00ee306c24627fa2f531c492e363b80660b685ba3c7aa23c4b"
+      "sha256": "fd3af8bf3b2eb045e6ba6df978fbaf2b2df06ac0a8cb5bc3c0f0dbe204c9ec7b"
     },
     {
       "path": "project-dashboard/logs/.gitkeep",
@@ -2228,7 +2228,7 @@
     },
     {
       "path": "scripts/run_dashboard.js",
-      "sha256": "2944ab4a2bff09b5e149a35aca4d5ae55e3bda8b7a15ef9c68f4ad8e20e498b7"
+      "sha256": "dbb89da5f72fe66c7877ed704e026c82e5c048d3572833570b853898bec2a285"
     },
     {
       "path": "scripts/sync_ide_adapters.py",

@@ -24,8 +24,8 @@ A local-first, full-stack **Pure Read-Only Live Project Tracker & Dual-Budget To
 
 ```text
 project-dashboard/
-├── frontend/          # React + Vite + TypeScript + Tailwind CSS (default :4200)
-├── backend/           # Node.js + Fastify + Pluggable DB (SQLite | PostgreSQL, default :4000)
+├── frontend/          # React + Vite + TypeScript + Tailwind CSS (SDLC :4200, ADLC :4300)
+├── backend/           # Node.js + Fastify + Pluggable DB (SQLite | PostgreSQL; SDLC :4000, ADLC :4100)
 ├── docs/
 │   ├── architecture/  # HLD, LLD, DFD, Use Cases, Workflow, UML, Control Flow, Coupling & Cohesion
 │   └── features/      # Living SDD feature specifications
@@ -37,7 +37,7 @@ project-dashboard/
 
 ## Quick Start (Local Machine)
 
-Both `SDD-Vibe-Framework` and `Agentic-Development-Framework` use the same default ports (`:4200` frontend / `:4000` backend) since one framework is run at a time, keeping `:3000` free for your application demo. See **[RUN_GUIDE.md](RUN_GUIDE.md)** for full details.
+`SDD-Vibe-Framework` runs on `:4200` (frontend) / `:4000` (backend) and `Agentic-Development-Framework` runs on `:4300` (frontend) / `:4100` (backend), so both can run side-by-side without colliding with `:3000`. See **[RUN_GUIDE.md](RUN_GUIDE.md)** for full details.
 
 ### 1. One-Command Launch (Recommended)
 ```bash
@@ -45,7 +45,7 @@ Both `SDD-Vibe-Framework` and `Agentic-Development-Framework` use the same defau
 node scripts/run_dashboard.js --install
 ```
 
-### 2. Manual Backend (`http://localhost:4000`) & Frontend (`http://localhost:4200`)
+### 2. Manual Backend (`:4000` SDLC / `:4100` ADLC) & Frontend (`:4200` SDLC / `:4300` ADLC)
 ```bash
 cd backend
 cp .env.example .env   # Optional: set DB_PROVIDER=sqlite (default) or postgres + DATABASE_URL

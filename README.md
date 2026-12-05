@@ -35,7 +35,7 @@
 | **Lifecycle** | **1-in-2 SDLC:** Stage A (`:3000` UI demo) → Stage B (TDD) | **4-Phase ADLC:** Autonomy & Budgets → Sandbox → Evals → AgentOps |
 | **Contracts** | `docs/features/` (`FEAT-###` · `AC-*` → `TEST-*`) | `docs/agents/` (`AGENT-###` · `EVAL-AGENT###-##` → `TEST-*`) |
 | **Assets** | `17` canonical `*-ca-agent` commands · `18` skills | `32` `*-ca-agent` commands (17 + 15 team) · `22` skills |
-| **Dashboard Ports** | Frontend **`:4200`** · Backend **`:4000`** *(read-only tracker; keeps `:3000` free)* | Frontend **`:4200`** · Backend **`:4000`** *(read-only tracker; keeps `:3000` free)* |
+| **Dashboard Ports** | Frontend **`:4200`** · Backend **`:4000`** *(read-only tracker; keeps `:3000` free)* | Frontend **`:4300`** · Backend **`:4100`** *(read-only tracker; keeps `:3000` free)* |
 | **Security & Evals** | SAST, secret scan, `check_docs.py`, `manifest.py` | OWASP LLM/Agentic Top-10 (`ai_security_check.py`) + Red-Team Evals |
 
 ![SDD-Vibe 1-in-2 Executive Overview](docs/diagrams/workflow-executive-overview.svg)
@@ -74,7 +74,7 @@ Review • Verify • SAST • Release Gate`"]:::sdd
         AgentEngine["`**🤖 .agents/ Asset Repository**
 17 SDLC Commands (SDD-Vibe) • 32 ADLC Commands`"]:::core
         DashboardEngine["`**🖥️ In-IDE Mission Control**
-SDLC & ADLC (:4200/:4000)`"]:::core
+SDLC (:4200/:4000) • ADLC (:4300/:4100)`"]:::core
         DocGovernance["`**📑 docs/ Governance Engine**
 Plan, Prompts, Constitution, Spec & ADRs`"]:::core
     end
@@ -366,7 +366,7 @@ Inside your renamed project folder:
    # SDD-Vibe-Framework (SDLC) -> Frontend :4200, Backend :4000
    node scripts/run_dashboard.js --install
 
-   # Agentic-Development-Framework (ADLC) -> Frontend :4200, Backend :4000
+   # Agentic-Development-Framework (ADLC) -> Frontend :4300, Backend :4100
    node scripts/run_dashboard.js --install --topic "ADLC Multi-Agent"
    # Additional ADLC AI Security gate:
    python scripts/ai_security_check.py
