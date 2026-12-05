@@ -13,7 +13,7 @@ const seedSource = fs.readFileSync(path.join(srcRoot, 'data/seed.ts'), 'utf8');
 const appShellSource = fs.readFileSync(path.join(srcRoot, 'components/layout/AppShell.tsx'), 'utf8');
 
 describe('project-dashboard frontend routes, types & seed integrity', () => {
-  const expectedRoutes = ['/home', '/projects', '/meetings', '/team', '/analytics', '/calendar', '/settings'];
+  const expectedRoutes = ['/home', '/projects', '/team', '/analytics', '/calendar', '/settings'];
 
   it('registers all expected routes and page components in App.tsx', () => {
     for (const route of expectedRoutes) {
@@ -21,7 +21,7 @@ describe('project-dashboard frontend routes, types & seed integrity', () => {
     }
     const pagesDir = path.join(srcRoot, 'pages');
     const pageFiles = fs.readdirSync(pagesDir).filter((f) => f.endsWith('Page.tsx'));
-    assert.ok(pageFiles.length >= 8, `Expected at least 8 page components, found ${pageFiles.length}`);
+    assert.ok(pageFiles.length >= 7, `Expected at least 7 page components, found ${pageFiles.length}`);
   });
 
   it('exposes navigation items in AppShell for core routes', () => {

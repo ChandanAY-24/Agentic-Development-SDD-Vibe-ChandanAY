@@ -1556,7 +1556,7 @@
     },
     {
       "path": "project-dashboard/frontend/tests/app.test.mjs",
-      "sha256": "3eb967f2234c40c7ea8960f7c75974a71a40030c3c8298cace0dca5067db14df"
+      "sha256": "7d752021cb14143d28ff5add157e09161bbab36bc5abf01a69bf50b3f8d55f8f"
     },
     {
       "path": "project-dashboard/frontend/tsconfig.json",
