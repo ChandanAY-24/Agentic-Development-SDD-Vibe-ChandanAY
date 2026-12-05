@@ -20,6 +20,7 @@ Checklist:
 5. [ ] Full test suite and `/security-audit-ca-agent` pass with real recorded output.
 6. [ ] `docs/CHANGELOG.md` updated for product changes; `docs/memory.md` and `docs/handoff.md` synced via `/handoff-ca-agent`.
 7. [ ] Rollback plan verified in `docs/deployment.md` and `docs/runbook.md`.
+8. [ ] Optional pre-launch cross-check against `docs/developer-resources.md` (*103 Things Before Shipping to Production* & *Vibe Coding Performance Checklist*).
 
 Required output:
 - Completed `/release-check-ca-agent` + `/handoff-ca-agent` evidence and human ship approval.

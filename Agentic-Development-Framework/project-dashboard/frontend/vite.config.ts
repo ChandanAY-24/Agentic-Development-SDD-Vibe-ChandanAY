@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-const frontendPort = Number(process.env.FRONTEND_PORT || 4300);
-const backendPort = Number(process.env.BACKEND_PORT || process.env.PORT || 4100);
+const frontendPort = Number(process.env.FRONTEND_PORT || 4200);
+const backendPort = Number(process.env.BACKEND_PORT || process.env.PORT || 4000);
 
 export default defineConfig({
   plugins: [react()],

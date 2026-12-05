@@ -7,7 +7,7 @@ import { writeLog } from './services/logger.js';
 
 export async function buildServer(db: DbAdapter): Promise<FastifyInstance> {
   const app = Fastify({ logger: false });
-  const allowedOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173')
+  const allowedOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:4200,http://127.0.0.1:4200,http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);

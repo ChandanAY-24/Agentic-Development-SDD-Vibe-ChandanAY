@@ -1,24 +1,36 @@
 import React, { useMemo, useState } from 'react';
-import { Download, Plus, X } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { formatTokens, TierBadge } from '../components/ui/Badges';
-import { TokenTier } from '../types';
 
 export const AnalyticsPage: React.FC = () => {
-  const { snapshot, telemetryTotals, logTokenEvent } = useWorkspace();
+  const { snapshot, telemetryTotals } = useWorkspace();
   const [tab, setTab] = useState<'productivity' | 'time' | 'reports'>('productivity');
   const [range, setRange] = useState<'daily' | 'week' | 'month' | 'year'>('daily');
-  const [logOpen, setLogOpen] = useState(false);
-  const [tokModel, setTokModel] = useState(snapshot.settings.modelPricing[0]?.model ?? 'gemini-3.0-flash');
-  const [tokTier, setTokTier] = useState<TokenTier>('standard');
-  const [tokCommand, setTokCommand] = useState('/implement-ca-agent');
-  const [tokInput, setTokInput] = useState(12000);
-  const [tokOutput, setTokOutput] = useState(3200);
-  const [tokCached, setTokCached] = useState(2000);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
+
+  const activeScopeProject = useMemo(
+    () => snapshot.projects.find((p) => p.id === selectedProjectId) ?? null,
+    [snapshot.projects, selectedProjectId],
+  );
+  const scopeLabel = activeScopeProject ? activeScopeProject.name : 'All Projects';
+
+  const scopedTasks = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.tasks : snapshot.tasks.filter((t) => t.projectId === selectedProjectId)),
+    [snapshot.tasks, selectedProjectId],
+  );
+  const scopedUpdates = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.updates : snapshot.updates.filter((u) => u.projectId === selectedProjectId)),
+    [snapshot.updates, selectedProjectId],
+  );
+  const scopedTokenEvents = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.tokenEvents : snapshot.tokenEvents.filter((e) => e.projectId === selectedProjectId)),
+    [snapshot.tokenEvents, selectedProjectId],
+  );
 
   const commandBreakdown = useMemo(() => {
     const map = new Map<string, { command: string; tokens: number; costUsd: number; runs: number }>();
-    for (const e of snapshot.tokenEvents) {
+    for (const e of scopedTokenEvents) {
       const cur = map.get(e.command) ?? { command: e.command, tokens: 0, costUsd: 0, runs: 0 };
       cur.tokens += e.inputTokens + e.outputTokens;
       cur.costUsd += e.costUsd;
@@ -26,19 +38,21 @@ export const AnalyticsPage: React.FC = () => {
       map.set(e.command, cur);
     }
     return Array.from(map.values()).sort((a, b) => b.tokens - a.tokens).slice(0, 6);
-  }, [snapshot.tokenEvents]);
+  }, [scopedTokenEvents]);
 
-  const shippedCount = snapshot.tasks.filter((t) => t.status === 'done').length;
-  const totalTasksCount = snapshot.tasks.length;
+  const shippedCount = scopedTasks.filter((t) => t.status === 'done').length;
+  const totalTasksCount = scopedTasks.length;
   const completionRate = totalTasksCount > 0 ? Math.round((shippedCount / totalTasksCount) * 100) : 0;
-  const totalMeetingMin = snapshot.meetings.reduce((s, m) => s + m.durationMin, 0);
-  const totalTaskHours = snapshot.tasks.reduce((s, t) => s + (t.estimatedHours ?? 0), 0);
+  const totalTaskHours = scopedTasks.reduce((s, t) => s + (t.estimatedHours ?? 0), 0);
 
   const bars = React.useMemo(() => {
     const now = new Date();
+    const completionBonus = Math.round(completionRate * 0.25);
+    let raw: Array<{ label: string; val: number; events: number }> = [];
+
     if (range === 'daily') {
       const todayIso = now.toISOString().slice(0, 10);
-      return Array.from({ length: 8 }, (_, i) => {
+      raw = Array.from({ length: 8 }, (_, i) => {
         const startHour = i * 3;
         const endHour = startHour + 3;
         const label = `${String(startHour).padStart(2, '0')}h`;
@@ -47,27 +61,25 @@ export const AnalyticsPage: React.FC = () => {
           const h = new Date(isoStr).getHours();
           return h >= startHour && h < endHour;
         };
-        const updCount = snapshot.updates.filter((u) => inBucket(u.createdAt)).length;
-        const tokCount = snapshot.tokenEvents.filter((e) => inBucket(e.createdAt)).length;
-        const score = Math.min(100, updCount * 25 + tokCount * 25);
-        return { label, val: score, trend: score };
+        const updCount = scopedUpdates.filter((u) => inBucket(u.createdAt)).length;
+        const tokCount = scopedTokenEvents.filter((e) => inBucket(e.createdAt)).length;
+        const events = updCount + tokCount;
+        const score = events > 0 ? Math.min(100, events * 22 + completionBonus) : 0;
+        return { label, val: score, events };
       });
-    }
-    if (range === 'week') {
+    } else if (range === 'week') {
       const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      return Array.from({ length: 7 }, (_, i) => {
+      raw = Array.from({ length: 7 }, (_, i) => {
         const d = new Date(now);
         d.setDate(now.getDate() - (6 - i));
         const iso = d.toISOString().slice(0, 10);
-        const dayUpdates = snapshot.updates.filter((u) => u.createdAt.startsWith(iso)).length;
-        const dayTokens = snapshot.tokenEvents
-          .filter((e) => e.createdAt.startsWith(iso))
-          .reduce((s, e) => s + e.inputTokens + e.outputTokens, 0);
-        const score = Math.min(100, dayUpdates * 20 + (dayTokens > 0 ? 25 : 0));
-        return { label: days[d.getDay()], val: score, trend: score };
+        const dayUpdates = scopedUpdates.filter((u) => u.createdAt.startsWith(iso)).length;
+        const dayEvents = scopedTokenEvents.filter((e) => e.createdAt.startsWith(iso)).length;
+        const events = dayUpdates + dayEvents;
+        const score = events > 0 ? Math.min(100, dayUpdates * 18 + dayEvents * 16 + completionBonus) : 0;
+        return { label: days[d.getDay()], val: score, events };
       });
-    }
-    if (range === 'month') {
+    } else if (range === 'month') {
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
       const buckets = [
         { label: '1–5', min: 1, max: 5 },
@@ -77,28 +89,40 @@ export const AnalyticsPage: React.FC = () => {
         { label: '21–25', min: 21, max: 25 },
         { label: '26+', min: 26, max: 31 },
       ];
-      return buckets.map((b) => {
+      raw = buckets.map((b) => {
         const inBucket = (isoStr: string) => {
           if (!isoStr.startsWith(ym)) return false;
           const day = new Date(isoStr).getDate();
           return day >= b.min && day <= b.max;
         };
-        const mUpdates = snapshot.updates.filter((u) => inBucket(u.createdAt)).length;
-        const mEvents = snapshot.tokenEvents.filter((e) => inBucket(e.createdAt)).length;
-        const score = Math.min(100, mUpdates * 15 + mEvents * 15);
-        return { label: b.label, val: score, trend: score };
+        const mUpdates = scopedUpdates.filter((u) => inBucket(u.createdAt)).length;
+        const mEvents = scopedTokenEvents.filter((e) => inBucket(e.createdAt)).length;
+        const events = mUpdates + mEvents;
+        const score = events > 0 ? Math.min(100, events * 14 + completionBonus) : 0;
+        return { label: b.label, val: score, events };
+      });
+    } else {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      raw = Array.from({ length: 12 }, (_, i) => {
+        const d = new Date(now.getFullYear(), now.getMonth() - (11 - i), 1);
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const mUpdates = scopedUpdates.filter((u) => u.createdAt.startsWith(ym)).length;
+        const mEvents = scopedTokenEvents.filter((e) => e.createdAt.startsWith(ym)).length;
+        const events = mUpdates + mEvents;
+        const score = events > 0 ? Math.min(100, mUpdates * 8 + mEvents * 10 + completionBonus) : 0;
+        return { label: months[d.getMonth()], val: score, events };
       });
     }
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return Array.from({ length: 12 }, (_, i) => {
-      const d = new Date(now.getFullYear(), now.getMonth() - (11 - i), 1);
-      const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-      const mUpdates = snapshot.updates.filter((u) => u.createdAt.startsWith(ym)).length;
-      const mEvents = snapshot.tokenEvents.filter((e) => e.createdAt.startsWith(ym)).length;
-      const score = Math.min(100, mUpdates * 8 + mEvents * 10);
-      return { label: months[d.getMonth()], val: score, trend: score };
+
+    return raw.map((item, idx) => {
+      const windowVals = raw.slice(Math.max(0, idx - 1), Math.min(raw.length, idx + 2)).map((x) => x.val);
+      const baseline = Math.round(windowVals.reduce((s, v) => s + v, 0) / Math.max(1, windowVals.length));
+      return { ...item, trend: baseline };
     });
-  }, [range, snapshot.updates, snapshot.tokenEvents]);
+  }, [range, scopedUpdates, scopedTokenEvents, completionRate]);
+
+  const peakVelocity = useMemo(() => Math.max(0, ...bars.map((b) => b.events)), [bars]);
+  const totalScopedEvents = scopedUpdates.length + scopedTokenEvents.length;
 
   const exportCsv = () => {
     const header = 'Command,Model,Tier,InputTokens,OutputTokens,CachedTokens,CostUSD\n';
@@ -132,14 +156,35 @@ export const AnalyticsPage: React.FC = () => {
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          onClick={() => setLogOpen(true)}
-          className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
-        >
-          <Plus className="w-3.5 h-3.5" />
-          Log Token Event
-        </button>
+
+        {/* Project Scope Filter */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedProjectId('all')}
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+              selectedProjectId === 'all'
+                ? 'tandeo-pill-active'
+                : 'glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            All Projects
+          </button>
+          {snapshot.projects.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setSelectedProjectId(p.id)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                selectedProjectId === p.id
+                  ? 'tandeo-pill-active'
+                  : 'glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* PRODUCTIVITY TAB */}
@@ -151,7 +196,7 @@ export const AnalyticsPage: React.FC = () => {
               <div className="text-xs text-[var(--text-muted)]">Completion rate</div>
               <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">{completionRate}%</div>
               <div className="text-xs text-[var(--text-muted)]">
-                {snapshot.updates.length} git & spec updates
+                {scopedUpdates.length} git &amp; spec updates ({scopeLabel})
               </div>
             </div>
 
@@ -166,13 +211,13 @@ export const AnalyticsPage: React.FC = () => {
             <div className="glass-panel p-5 space-y-2">
               <div className="text-xs text-[var(--text-muted)]">Tasks shipped</div>
               <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">{shippedCount}</div>
-              <div className="text-xs text-[var(--text-muted)]">of {snapshot.tasks.length} on the books</div>
+              <div className="text-xs text-[var(--text-muted)]">of {totalTasksCount} in {scopeLabel}</div>
             </div>
 
             <div className="tandeo-dark-card p-5 space-y-2">
-              <div className="text-xs opacity-75">In meetings</div>
-              <div className="font-heading text-3xl font-bold">{(totalMeetingMin / 60).toFixed(1)} h</div>
-              <div className="text-xs opacity-75">{snapshot.meetings.length} scheduled syncs</div>
+              <div className="text-xs opacity-75">Specs &amp; Commands</div>
+              <div className="font-heading text-3xl font-bold">{snapshot.workspaceContext?.features.length ?? 0}</div>
+              <div className="text-xs opacity-75">{snapshot.workspaceContext?.commands.length ?? 0} active commands</div>
             </div>
           </div>
 
@@ -182,7 +227,7 @@ export const AnalyticsPage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="font-heading font-semibold text-base">Productivity</div>
-                  <div className="text-xs opacity-70">Score out of 100 · estimate shipped per person-week</div>
+                  <div className="text-xs opacity-70">Score out of 100 · {scopeLabel} ({range})</div>
                 </div>
                 <div className="inline-flex items-center p-1 rounded-full bg-white/10">
                   {(
@@ -234,8 +279,8 @@ export const AnalyticsPage: React.FC = () => {
                 ))}
               </div>
               <div className="flex items-center gap-4 text-[11px] opacity-80">
-                <span>● This year</span>
-                <span className="text-[var(--accent)]">● Last year</span>
+                <span>● Activity Score</span>
+                <span className="text-[var(--accent)]">● Rolling Baseline</span>
               </div>
             </div>
 
@@ -243,7 +288,9 @@ export const AnalyticsPage: React.FC = () => {
             <div className="lg:col-span-5 glass-panel p-6 flex flex-col justify-between space-y-4">
               <div>
                 <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">Activity velocity</h3>
-                <p className="text-xs text-[var(--text-muted)]">Commits, spec updates &amp; token events ({range})</p>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {totalScopedEvents} events · Peak {peakVelocity}/bucket ({scopeLabel}, {range})
+                </p>
               </div>
               <svg viewBox="0 0 360 150" className="w-full h-44">
                 <defs>
@@ -256,7 +303,7 @@ export const AnalyticsPage: React.FC = () => {
                   const pts = bars.map((b, i) => {
                     const x = 10 + (i * 340) / Math.max(1, bars.length - 1);
                     const y = 135 - Math.round((b.val / 100) * 110);
-                    return { x, y };
+                    return { x, y, label: b.label, events: b.events };
                   });
                   const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
                   const areaPath = `${linePath} L 350 140 L 10 140 Z`;
@@ -264,6 +311,9 @@ export const AnalyticsPage: React.FC = () => {
                     <>
                       <path d={areaPath} fill="url(#areaGrad)" />
                       <path d={linePath} fill="none" stroke="var(--accent-strong)" strokeWidth="2.5" />
+                      {pts.map((p) => (
+                        <circle key={p.label} cx={p.x} cy={p.y} r="3" fill="var(--accent-strong)" />
+                      ))}
                     </>
                   );
                 })()}
@@ -451,118 +501,6 @@ export const AnalyticsPage: React.FC = () => {
               </table>
             </div>
           </div>
-        </div>
-      )}
-
-      {/* Log Token Event Modal */}
-      {logOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={() => setLogOpen(false)}
-        >
-          <form
-            onClick={(e) => e.stopPropagation()}
-            onSubmit={async (e) => {
-              e.preventDefault();
-              await logTokenEvent({
-                projectId: snapshot.projects[0]?.id ?? 'proj-workspace',
-                memberId: snapshot.members[0]?.id ?? 'mem-lead',
-                model: tokModel,
-                tier: tokTier,
-                command: tokCommand.trim() || '/implement-ca-agent',
-                inputTokens: Number(tokInput) || 0,
-                outputTokens: Number(tokOutput) || 0,
-                cachedTokens: Number(tokCached) || 0,
-              });
-              setLogOpen(false);
-            }}
-            className="glass-panel w-full max-w-md p-6 space-y-4 shadow-2xl"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">Log Token Event</h3>
-              <button type="button" onClick={() => setLogOpen(false)} className="p-1 rounded-full glass-panel-subtle">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="space-y-3 text-xs">
-              <div className="space-y-1">
-                <label className="font-medium text-[var(--text-secondary)]">Model</label>
-                <select
-                  value={tokModel}
-                  onChange={(e) => {
-                    const m = e.target.value;
-                    setTokModel(m);
-                    const rule = snapshot.settings.modelPricing.find((p) => p.model === m);
-                    if (rule) setTokTier(rule.tier);
-                  }}
-                  className="w-full px-3 py-2 rounded-xl glass-panel-subtle outline-none text-[var(--text-primary)]"
-                >
-                  {snapshot.settings.modelPricing.map((p) => (
-                    <option key={p.model} value={p.model}>
-                      {p.model} ({p.tier})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-secondary)]">Tier</label>
-                  <select
-                    value={tokTier}
-                    onChange={(e) => setTokTier(e.target.value as TokenTier)}
-                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle outline-none text-[var(--text-primary)]"
-                  >
-                    <option value="lean">lean</option>
-                    <option value="standard">standard</option>
-                    <option value="full">full</option>
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-secondary)]">Command</label>
-                  <input
-                    value={tokCommand}
-                    onChange={(e) => setTokCommand(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
-                  />
-                </div>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-secondary)]">Input</label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={tokInput}
-                    onChange={(e) => setTokInput(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-secondary)]">Output</label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={tokOutput}
-                    onChange={(e) => setTokOutput(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="font-medium text-[var(--text-secondary)]">Cached</label>
-                  <input
-                    type="number"
-                    min={0}
-                    value={tokCached}
-                    onChange={(e) => setTokCached(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
-                  />
-                </div>
-              </div>
-            </div>
-            <button type="submit" className="w-full py-2.5 rounded-full tandeo-pill-active text-xs font-semibold">
-              Save Telemetry Event
-            </button>
-          </form>
         </div>
       )}
     </div>

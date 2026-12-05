@@ -8,28 +8,28 @@ import {
   Cloud,
   FolderKanban,
   Home,
-  LogOut,
   Menu,
   MessageSquare,
   Moon,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelTopClose,
+  PanelTopOpen,
   Search,
   Settings,
   Sun,
   Undo2,
   Users,
-  Video,
   X,
 } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import { useAppearance } from '../../context/AppearanceContext';
-import { QuickActionModal } from '../modals/QuickActionModal';
 import { CommandFinderModal } from '../modals/CommandFinderModal';
 import { ProjectChatPanel } from '../chat/ProjectChatPanel';
 
 const NAV_ITEMS = [
   { to: '/home', label: 'Home', icon: Home },
   { to: '/projects', label: 'Projects', icon: FolderKanban },
-  { to: '/meetings', label: 'Meetings', icon: Video },
   { to: '/team', label: 'Team', icon: Users },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/calendar', label: 'Calendar', icon: CalendarDays },
@@ -39,20 +39,11 @@ const NAV_ITEMS = [
 const ROUTE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/home': { title: 'Home', subtitle: 'Your studio day at a glance & telemetry pulse' },
   '/projects': { title: 'Your Projects', subtitle: 'Every client project, its tasks and where they stand' },
-  '/meetings': { title: 'Your Meetings', subtitle: 'Calls, crits and the notes they leave behind' },
   '/team': { title: 'Your Team', subtitle: 'Manage the people behind every project' },
-  '/analytics': { title: 'Team Analytics', subtitle: 'How the studio spends its hours & token budgets' },
+  '/analytics': { title: 'Team Analytics', subtitle: 'Project-scoped productivity, activity velocity & token budgets' },
   '/calendar': { title: 'Your Calendar', subtitle: 'Meetings, deadlines and days off in one place' },
-  '/settings': { title: 'Settings', subtitle: 'Appearance, profile, DB adapter & token budgets' },
+  '/settings': { title: 'Settings', subtitle: 'Appearance, DB adapter & token budgets' },
 };
-
-function formatCountdown(seconds: number): string {
-  const abs = Math.max(0, Math.floor(seconds));
-  const h = String(Math.floor(abs / 3600)).padStart(2, '0');
-  const m = String(Math.floor((abs % 3600) / 60)).padStart(2, '0');
-  const s = String(abs % 60).padStart(2, '0');
-  return `-${h}:${m}:${s}`;
-}
 
 export const AppShell: React.FC = () => {
   const { pathname } = useLocation();
@@ -64,12 +55,10 @@ export const AppShell: React.FC = () => {
     dismissUndo,
     errorToast,
     dismissError,
-    signOut,
   } = useWorkspace();
   const { appearance, toggleTheme } = useAppearance();
 
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifReadAt, setNotifReadAt] = useState<number>(0);
@@ -81,6 +70,38 @@ export const AppShell: React.FC = () => {
     }
   });
   const [chatExpanded, setChatExpanded] = useState(false);
+  const [sidebarVisible, setSidebarVisible] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sdd-vibe-sidebar-visible') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const [topbarVisible, setTopbarVisible] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sdd-vibe-topbar-visible') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+
+  const toggleSidebarVisible = (next: boolean) => {
+    setSidebarVisible(next);
+    try {
+      localStorage.setItem('sdd-vibe-sidebar-visible', String(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const toggleTopbarVisible = (next: boolean) => {
+    setTopbarVisible(next);
+    try {
+      localStorage.setItem('sdd-vibe-topbar-visible', String(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
 
   const toggleChatVisible = (next: boolean) => {
     setChatVisible(next);
@@ -114,7 +135,17 @@ export const AppShell: React.FC = () => {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  const meta = ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/home'];
+  const isAdlc = (snapshot.workspaceContext?.projectTopic || '').toLowerCase().includes('adlc');
+  const teamLabel = isAdlc ? 'Agent Team' : 'Dev Team';
+  const navItems = useMemo(
+    () =>
+      NAV_ITEMS.map((item) => (item.to === '/team' ? { ...item, label: teamLabel } : item)),
+    [teamLabel]
+  );
+  const meta =
+    pathname === '/team'
+      ? { title: teamLabel, subtitle: 'Solo developer & AI agent roster' }
+      : ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/home'];
   const codebaseName = useMemo(() => {
     const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);
     return parts[parts.length - 1] || 'SDD-Vibe-Framework';
@@ -133,16 +164,6 @@ export const AppShell: React.FC = () => {
     () => snapshot.members.filter((m) => m.status !== 'offline').length,
     [snapshot.members]
   );
-  const nextMeeting = useMemo(
-    () => snapshot.meetings.find((m) => m.status === 'upcoming') ?? snapshot.meetings[0],
-    [snapshot.meetings]
-  );
-
-  const countdownSec = useMemo(() => {
-    if (!nextMeeting?.scheduledAt) return 0;
-    const diff = Math.floor((new Date(nextMeeting.scheduledAt).getTime() - now.getTime()) / 1000);
-    return Number.isFinite(diff) ? Math.max(0, diff) : 0;
-  }, [nextMeeting, now]);
 
   const notifications = useMemo(() => {
     const list: Array<{ id: string; title: string; meta: string; createdAtMs: number }> = [];
@@ -185,7 +206,7 @@ export const AppShell: React.FC = () => {
   const formattedDate = now.toLocaleDateString([], { day: 'numeric', month: 'short', weekday: 'short' });
 
   return (
-    <div className="min-h-screen flex text-[var(--text-primary)]">
+    <div className="min-h-screen flex lg:gap-4 lg:p-4 text-[var(--text-primary)]">
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/50 lg:hidden"
@@ -195,9 +216,9 @@ export const AppShell: React.FC = () => {
 
       {/* Left Frosted Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 lg:top-4 left-0 z-40 h-screen lg:h-[calc(100vh-2rem)] lg:ml-4 w-[264px] shrink-0 p-4 flex flex-col justify-between glass-panel !rounded-3xl transition-transform duration-200 ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        }`}
+        className={`fixed lg:sticky top-0 lg:top-4 left-0 z-40 h-screen lg:h-[calc(100vh-2rem)] w-[264px] shrink-0 p-4 flex flex-col justify-between glass-panel !rounded-3xl transition-transform duration-200 ${
+          mobileOpen ? 'translate-x-0' : '-translate-x-full'
+        } ${sidebarVisible ? 'lg:translate-x-0 lg:flex' : 'lg:hidden'}`}
       >
         <div className="space-y-4 overflow-y-auto pr-0.5">
           {/* Dynamic Codebase Brand */}
@@ -215,6 +236,15 @@ export const AppShell: React.FC = () => {
             </div>
             <button
               type="button"
+              onClick={() => toggleSidebarVisible(false)}
+              title="Hide sidebar"
+              aria-label="Hide sidebar"
+              className="hidden lg:inline-flex p-1.5 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-subtle)] transition"
+            >
+              <PanelLeftClose className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
               onClick={() => setMobileOpen(false)}
               className="lg:hidden p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             >
@@ -224,7 +254,7 @@ export const AppShell: React.FC = () => {
 
           {/* Nav Links */}
           <nav className="space-y-1">
-            {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
+            {navItems.map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}
@@ -252,25 +282,55 @@ export const AppShell: React.FC = () => {
             onlineCount={onlineCount}
           />
         </div>
-
-        {/* Bottom Log Out */}
-        <div className="pt-2 border-t border-[var(--glass-border)]">
-          <button
-            type="button"
-            onClick={signOut}
-            className="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-xl text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--glass-bg-subtle)] transition"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Log Out</span>
-          </button>
-        </div>
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0 max-w-[1440px]">
+      <div className="flex-1 flex flex-col min-w-0">
+        {/* Floating Restore Controls when Topbar is Hidden */}
+        {!topbarVisible && !sidebarVisible && (
+          <div className="fixed top-4 left-4 z-30">
+            <button
+              type="button"
+              onClick={() => toggleSidebarVisible(true)}
+              title="Show sidebar"
+              aria-label="Show sidebar"
+              className="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--glass-border-hover)] shadow-sm transition"
+            >
+              <PanelLeftOpen className="w-3.5 h-3.5" />
+              Show Sidebar
+            </button>
+          </div>
+        )}
+        {!topbarVisible && (
+          <div className="fixed top-4 right-4 z-30 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleTopbarVisible(true)}
+              title="Show top bar"
+              aria-label="Show top bar"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--glass-border-hover)] shadow-sm transition"
+            >
+              <PanelTopOpen className="w-3.5 h-3.5" />
+              Show Topbar
+            </button>
+          </div>
+        )}
+
         {/* Topbar */}
-        <header className="sticky top-0 z-20 px-5 lg:px-8 pt-5 pb-4 flex items-center justify-between gap-4 backdrop-blur-md">
+        {topbarVisible && (
+        <header className="sticky top-0 z-20 px-4 lg:px-6 pt-3 pb-3 flex items-center justify-between gap-4 backdrop-blur-md">
           <div className="flex items-center gap-3 min-w-0">
+            {!sidebarVisible && (
+              <button
+                type="button"
+                onClick={() => toggleSidebarVisible(true)}
+                title="Show sidebar"
+                aria-label="Show sidebar"
+                className="hidden lg:inline-flex p-2 rounded-xl glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -287,23 +347,32 @@ export const AppShell: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            {/* Show Project Chat Pill (when hidden) */}
-            {!chatVisible && (
-              <button
-                type="button"
-                onClick={() => toggleChatVisible(true)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel !rounded-full text-xs text-[var(--text-primary)] hover:border-[var(--glass-border-hover)] transition"
-                title="Show Project Chat"
-              >
-                <MessageSquare className="w-3.5 h-3.5 text-[var(--accent-strong)]" />
-                <span className="hidden sm:inline">Show Chat</span>
-                {chatMessages.length > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold tandeo-warm-card">
-                    {chatMessages.length}
-                  </span>
-                )}
-              </button>
-            )}
+            {/* Project Chat Toggle Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                if (!chatVisible || !sidebarVisible) {
+                  toggleChatVisible(true);
+                  if (!sidebarVisible) toggleSidebarVisible(true);
+                } else {
+                  toggleChatVisible(false);
+                }
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition ${
+                chatVisible && sidebarVisible
+                  ? 'tandeo-pill-active shadow-sm'
+                  : 'glass-panel !rounded-full text-[var(--text-primary)] hover:border-[var(--glass-border-hover)]'
+              }`}
+              title={chatVisible && sidebarVisible ? 'Hide Project Chat' : 'Open Project Chat'}
+            >
+              <MessageSquare className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Project Chat</span>
+              {chatMessages.length > 0 && (
+                <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold tandeo-warm-card">
+                  {chatMessages.length}
+                </span>
+              )}
+            </button>
             {/* Cmd+K Search Pill */}
             <button
               type="button"
@@ -405,28 +474,22 @@ export const AppShell: React.FC = () => {
             </button>
 
             {/* Next Meeting Countdown Pill */}
-            {nextMeeting && (
-              <div className="hidden md:flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full glass-panel !rounded-full">
-                <div className="w-7 h-7 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] flex items-center justify-center text-[10px] font-bold">
-                  {snapshot.members[0]?.avatarInitials ?? 'CA'}
-                </div>
-                <div className="leading-tight">
-                  <div className="text-[11px] font-semibold text-[var(--text-primary)]">
-                    {new Date(nextMeeting.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                  </div>
-                  <div className="text-[9px] text-[var(--text-muted)]">Starts next meeting</div>
-                </div>
-                <span className="font-mono text-[11px] font-semibold text-[var(--text-primary)] pl-1">
-                  {formatCountdown(countdownSec)}
-                </span>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => toggleTopbarVisible(false)}
+              title="Hide top bar"
+              aria-label="Hide top bar"
+              className="p-2 rounded-full glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition"
+            >
+              <PanelTopClose className="w-4 h-4" />
+            </button>
           </div>
         </header>
+        )}
 
         {/* Page Outlet */}
         <main
-          className={`flex-1 px-5 lg:px-8 pb-12 pt-1 ${
+          className={`flex-1 px-4 lg:px-6 pb-10 ${topbarVisible ? 'pt-2' : 'pt-14'} ${
             appearance.density === 'compact' ? 'space-y-4' : 'space-y-6'
           }`}
         >
@@ -471,7 +534,6 @@ export const AppShell: React.FC = () => {
         </div>
       )}
 
-      <QuickActionModal open={modalOpen} onClose={() => setModalOpen(false)} />
       <CommandFinderModal open={finderOpen} onClose={() => setFinderOpen(false)} />
     </div>
   );

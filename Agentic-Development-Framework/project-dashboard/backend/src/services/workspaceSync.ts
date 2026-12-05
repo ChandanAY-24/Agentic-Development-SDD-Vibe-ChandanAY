@@ -65,6 +65,18 @@ async function runSyncWorkspaceToDb(
         'standard',
       ]
     );
+  } else {
+    // Keep primary developer member synced with the active workspace's git config user.name
+    const lead = existingMembers.find((m) => m.id === 'mem-lead') ?? existingMembers[0];
+    if (lead) {
+      primaryMemberId = lead.id;
+      if (lead.name !== scan.gitUserName) {
+        await db.execute(
+          'UPDATE members SET name = ?, avatar_initials = ? WHERE id = ?',
+          [scan.gitUserName, makeInitials(scan.gitUserName), lead.id]
+        );
+      }
+    }
   }
 
   // 2. Upsert the live workspace project
@@ -115,8 +127,17 @@ async function runSyncWorkspaceToDb(
       const hasExplicitOverride = Boolean(explicitRoot || process.env.SDD_WORKSPACE_ROOT);
       if (!currentRoot || !fs.existsSync(currentRoot) || (hasExplicitOverride && currentRoot !== scan.workspaceRoot)) {
         parsed.workspaceRoot = scan.workspaceRoot;
-        await db.execute('UPDATE settings SET payload = ? WHERE id = ?', [JSON.stringify(parsed), 'default']);
       }
+      if (scan.gitUserName && (!parsed.developerName || currentRoot !== scan.workspaceRoot)) {
+        parsed.developerName = scan.gitUserName;
+      }
+      if (scan.gitUserEmail && (!parsed.developerEmail || currentRoot !== scan.workspaceRoot)) {
+        parsed.developerEmail = scan.gitUserEmail;
+      }
+      if (scan.gitRemoteOrigin && (!parsed.gitRemoteUrl || currentRoot !== scan.workspaceRoot)) {
+        parsed.gitRemoteUrl = scan.gitRemoteOrigin;
+      }
+      await db.execute('UPDATE settings SET payload = ? WHERE id = ?', [JSON.stringify(parsed), 'default']);
     } catch {
       // ignore malformed settings JSON
     }

@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ChatCitation, ChatMessage, Member } from '../../types';
+import { GitHubIcon } from '../ui/GitHubIcon';
 
 interface ChatMessageCardProps {
   msg: ChatMessage;
@@ -67,14 +68,16 @@ function renderSafeMarkdownParts(
       }
 
       if (/^(https?:\/\/|vscode:\/\/file\/)/i.test(href)) {
+        const isGitHub = /^https?:\/\/(www\.)?github\.com\//i.test(href);
         return (
           <a
             key={idx}
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-0.5 text-[var(--accent-strong)] underline hover:opacity-80 font-medium"
+            className="inline-flex items-center gap-1 text-[var(--accent-strong)] underline hover:opacity-80 font-medium"
           >
+            {isGitHub && <GitHubIcon className="w-3 h-3 inline shrink-0" />}
             <span>{label}</span>
             <ExternalLink className="w-2.5 h-2.5 inline shrink-0" />
           </a>

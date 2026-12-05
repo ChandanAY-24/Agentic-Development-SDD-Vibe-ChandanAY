@@ -198,7 +198,7 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.equal(memberRes.json().avatarInitials, 'NK');
   });
 
-  it('agentBridge queues, updates inbox status, and syncs tasks to docs in temp workspace', () => {
+  it('agentBridge enforces one-way tracker isolation (never mutates docs/task.md or dashboard-inbox.md)', () => {
     const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sdd-bridge-'));
     try {
       fs.mkdirSync(path.join(tmpRoot, 'docs'), { recursive: true });
@@ -209,20 +209,15 @@ describe('project-dashboard API (universal workspace sync)', () => {
         target: 'demo',
         instruction: 'Add OAuth login endpoint',
       });
-      assert.ok(item);
-      assert.equal(item.id, 'REQ-001');
-      assert.equal(item.status, 'PENDING');
-
-      const pending = readDashboardInbox(tmpRoot);
-      assert.equal(pending.length, 1);
+      assert.equal(item, null);
+      assert.equal(fs.existsSync(path.join(tmpRoot, 'docs', 'dashboard-inbox.md')), false);
 
       const updated = updateInboxStatus(tmpRoot, 'REQ-001', 'DONE');
-      assert.equal(updated?.status, 'DONE');
+      assert.equal(updated, null);
 
       syncTaskToDocs(tmpRoot, { id: 'TASK-99', title: 'Test bridge', status: 'done', priority: 'high' });
       const taskMd = fs.readFileSync(path.join(tmpRoot, 'docs', 'task.md'), 'utf8');
-      assert.ok(taskMd.includes('TASK-99'));
-      assert.ok(taskMd.includes('[x]'));
+      assert.equal(taskMd, '# Task\n');
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }

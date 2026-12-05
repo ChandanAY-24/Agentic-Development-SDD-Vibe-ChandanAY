@@ -1,11 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Calendar,
   FileText,
-  FolderPlus,
   Play,
-  Plus,
   Search,
   ShieldCheck,
   Trash2,
@@ -14,7 +12,7 @@ import {
 import { useWorkspace } from '../context/WorkspaceContext';
 import { api } from '../services/api';
 import { Priority, Project, ProjectStatus, SkillResolutionResult, TaskStatus, WorkspaceCheckResult } from '../types';
-import { QuickActionModal } from '../components/modals/QuickActionModal';
+import { GitHubIcon } from '../components/ui/GitHubIcon';
 
 const COLUMNS: Array<{ status: TaskStatus; label: string; dot: string }> = [
   { status: 'backlog', label: 'To do', dot: '#a1a1aa' },
@@ -30,6 +28,20 @@ const PRIORITY_STYLE: Record<Priority, string> = {
   critical: 'bg-rose-600/25 text-rose-700 dark:text-rose-200',
 };
 
+function detectUniversalDomain(ctx?: { projectTopic?: string; description?: string; techStack?: string[] }): string {
+  const haystack = [ctx?.projectTopic ?? '', ctx?.description ?? '', ...(ctx?.techStack ?? [])].join(' ').toLowerCase();
+  if (/(computer vision|opencv|yolo|segmentation|vision)/.test(haystack)) return 'cv';
+  if (/(fine-tun|llm|rag|transformer|prompt)/.test(haystack)) return 'llm';
+  if (/(pytorch|tensorflow|scikit|machine learning|\bml\b|\bds\b)/.test(haystack)) return 'ml';
+  if (/(genai|generative ai|diffusion|multimodal)/.test(haystack)) return 'genai';
+  if (/(automation|workflow|cron|n8n|zapier)/.test(haystack)) return 'automation';
+  if (/(ecommerce|e-commerce|shop|storefront|checkout)/.test(haystack)) return 'ecommerce';
+  if (/(kernel|os|systems|rust|c\+\+|embedded)/.test(haystack)) return 'os';
+  if (/(agent|adlc|multi-agent|mcp|fde)/.test(haystack)) return 'agents';
+  if (/(mobile|flutter|react native|desktop|electron)/.test(haystack)) return 'app';
+  return 'saas';
+}
+
 export const ProjectsPage: React.FC = () => {
   const {
     snapshot,
@@ -37,8 +49,6 @@ export const ProjectsPage: React.FC = () => {
     deleteTask,
     updateProject,
     deleteProject,
-    updateFeatureStatus,
-    refresh,
   } = useWorkspace();
   const [tab, setTab] = useState<'board' | 'tasks' | 'timeline' | 'sdd'>('board');
   const [docModal, setDocModal] = useState<{ path: string; content: string; updatedAt: string } | null>(null);
@@ -58,18 +68,33 @@ export const ProjectsPage: React.FC = () => {
   const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
-  const [selectedDomain, setSelectedDomain] = useState<string>('saas');
+  const detectedDomain = useMemo(() => detectUniversalDomain(snapshot.workspaceContext), [snapshot.workspaceContext]);
   const [selectedCmd, setSelectedCmd] = useState<string | null>(null);
   const [resolvedSkills, setResolvedSkills] = useState<SkillResolutionResult | null>(null);
   const [resolvingSkills, setResolvingSkills] = useState(false);
+
+  useEffect(() => {
+    if (tab === 'sdd' && !checkResult && !checking) {
+      let active = true;
+      setChecking(true);
+      api
+        .runWorkspaceCheck()
+        .then((res) => {
+          if (active) setCheckResult(res);
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (active) setChecking(false);
+        });
+      return () => {
+        active = false;
+      };
+    }
+  }, [tab, checkResult, checking]);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-  const [agentPrompt, setAgentPrompt] = useState('');
-  const [dispatching, setDispatching] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   const [drawerProject, setDrawerProject] = useState<Project | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalMode, setModalMode] = useState<'project' | 'task'>('task');
 
   // Tasks list tab state
   const [taskSearch, setTaskSearch] = useState('');
@@ -138,22 +163,18 @@ export const ProjectsPage: React.FC = () => {
         </div>
 
         <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => { setModalMode('project'); setModalOpen(true); }}
-            className="px-3.5 py-2 rounded-full glass-panel !rounded-full text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 hover:border-[var(--glass-border-hover)]"
-          >
-            <FolderPlus className="w-3.5 h-3.5" />
-            New project
-          </button>
-          <button
-            type="button"
-            onClick={() => { setModalMode('task'); setModalOpen(true); }}
-            className="px-3.5 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            New task
-          </button>
+          {snapshot.workspaceContext?.gitRemoteOrigin && (
+            <a
+              href={snapshot.workspaceContext.gitRemoteOrigin}
+              target="_blank"
+              rel="noreferrer"
+              className="px-3.5 py-2 rounded-full glass-panel !rounded-full text-xs font-semibold text-[var(--text-primary)] inline-flex items-center gap-1.5 hover:border-[var(--glass-border-hover)]"
+              title={snapshot.workspaceContext.gitRemoteOrigin}
+            >
+              <GitHubIcon className="w-3.5 h-3.5" />
+              GitHub
+            </a>
+          )}
         </div>
       </div>
 
@@ -210,13 +231,6 @@ export const ProjectsPage: React.FC = () => {
                     <span className="text-xs font-semibold text-[var(--text-primary)]">{col.label}</span>
                     <span className="text-xs font-mono text-[var(--text-muted)]">{colTasks.length}</span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => { setModalMode('task'); setModalOpen(true); }}
-                    className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
                 </div>
 
                 <div className="space-y-2.5">
@@ -468,21 +482,18 @@ export const ProjectsPage: React.FC = () => {
                 Live data parsed from docs/spec.md, docs/agents/, docs/adlc.md, docs/decision-log.md, git status, and logs/
               </p>
               <div className="flex flex-wrap gap-1.5 mt-2">
-                {[
-                  'Autonomy & Budgets',
-                  'AGENT-### Contracts',
-                  'Golden & Trajectory Evals',
-                  'OWASP LLM Top-10',
-                  '14-Team Ecosystem',
-                  'FDE & Fine-Tuning',
-                ].map((topic) => (
-                  <span
-                    key={topic}
-                    className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20"
-                  >
-                    {topic}
-                  </span>
-                ))}
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
+                  Track: ADLC
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-primary)]">
+                  Spec: {snapshot.projects[0]?.specStatus ?? 'PROTOTYPE'}
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
+                  Gate: check_docs + manifest + aeo + ai_security (Read-Only)
+                </span>
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-secondary)]">
+                  Skills: {snapshot.workspaceContext?.skillTriggersAvailable ? 'skill-triggers.json' : 'fallback'}
+                </span>
               </div>
             </div>
             <button
@@ -500,7 +511,7 @@ export const ProjectsPage: React.FC = () => {
               className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
             >
               <Play className="w-3.5 h-3.5" />
-              {checking ? 'Running checks...' : 'Run docs, manifest & AEO'}
+              {checking ? 'Running Read-Only Gate...' : 'Run ADLC Quality Gate (Read-Only)'}
             </button>
           </div>
 
@@ -513,68 +524,42 @@ export const ProjectsPage: React.FC = () => {
                 <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.manifestOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
                   manifest.py --check: {checkResult.manifestOk ? 'PASS' : 'FAIL'}
                 </span>
-                {checkResult.aeoOk !== undefined && (
+                {checkResult.aeoOk !== undefined && !checkResult.aeoOutput?.includes('not present (skipped)') && (
                   <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aeoOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
                     check_aeo.py: {checkResult.aeoOk ? 'PASS' : 'FAIL'}
                   </span>
                 )}
-                {checkResult.aiSecurityOk !== undefined && (
+                {checkResult.aiSecurityOk !== undefined && !checkResult.aiSecurityOutput?.includes('not present (skipped)') && (
                   <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aiSecurityOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
                     ai_security_check.py: {checkResult.aiSecurityOk ? 'PASS' : 'FAIL'}
                   </span>
                 )}
               </div>
               <pre className="p-3 rounded-xl bg-black/20 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap">
-                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}{checkResult.aeoOutput ? `\n${checkResult.aeoOutput}` : ''}{checkResult.aiSecurityOutput ? `\n${checkResult.aiSecurityOutput}` : ''}
+                {[
+                  checkResult.docsOutput,
+                  checkResult.manifestOutput,
+                  checkResult.aeoOutput && !checkResult.aeoOutput.includes('not present (skipped)') ? checkResult.aeoOutput : '',
+                  checkResult.aiSecurityOutput && !checkResult.aiSecurityOutput.includes('not present (skipped)') ? checkResult.aiSecurityOutput : '',
+                ]
+                  .filter(Boolean)
+                  .join('\n')}
               </pre>
             </div>
           )}
 
-          {/* Agent Development Queue (Dashboard -> Agent) */}
+          {/* Tracked Workspace Inbox (Read-Only) */}
           <div className="glass-panel p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
-                  Agent Development Queue ({snapshot.workspaceContext?.inbox?.length ?? 0})
+                  Tracked Workspace Inbox ({snapshot.workspaceContext?.inbox?.length ?? 0})
                 </div>
                 <div className="text-xs text-[var(--text-muted)]">
-                  Updates here write to docs/dashboard-inbox.md so AI agents develop them automatically
+                  Read-only mirror of docs/dashboard-inbox.md synced from your workspace
                 </div>
               </div>
             </div>
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (!agentPrompt.trim() || dispatching) return;
-                setDispatching(true);
-                try {
-                  await api.dispatchToAgent({
-                    kind: 'feature',
-                    target: snapshot.projects[0]?.name ?? 'workspace',
-                    instruction: agentPrompt.trim(),
-                  });
-                  setAgentPrompt('');
-                  await refresh();
-                } finally {
-                  setDispatching(false);
-                }
-              }}
-              className="flex flex-wrap items-center gap-2"
-            >
-              <input
-                value={agentPrompt}
-                onChange={(e) => setAgentPrompt(e.target.value)}
-                placeholder="Describe a feature, fix, or update for the agent to develop..."
-                className="flex-1 min-w-[220px] px-3.5 py-2 rounded-full glass-panel-subtle text-xs outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-              />
-              <button
-                type="submit"
-                disabled={dispatching || !agentPrompt.trim()}
-                className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold disabled:opacity-50"
-              >
-                {dispatching ? 'Queueing...' : 'Send to Agent'}
-              </button>
-            </form>
             <div className="space-y-2 max-h-56 overflow-y-auto">
               {(snapshot.workspaceContext?.inbox ?? []).map((item) => (
                 <div key={item.id} className="p-3 rounded-xl glass-panel-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -586,29 +571,13 @@ export const ProjectsPage: React.FC = () => {
                       {item.kind} · {item.target} · {new Date(item.createdAt).toLocaleString()}
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
-                    {(['PENDING', 'IN_PROGRESS', 'DONE'] as const).map((st) => (
-                      <button
-                        key={st}
-                        type="button"
-                        onClick={async () => {
-                          await api.updateInboxStatus(item.id, st);
-                          await refresh();
-                        }}
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition ${
-                          item.status === st
-                            ? 'tandeo-pill-active font-bold'
-                            : 'bg-black/10 dark:bg-white/10 text-[var(--text-muted)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {st}
-                      </button>
-                    ))}
-                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-black/10 dark:bg-white/10 text-[10px] font-mono font-semibold text-[var(--text-primary)] shrink-0">
+                    {item.status}
+                  </span>
                 </div>
               ))}
               {(snapshot.workspaceContext?.inbox?.length ?? 0) === 0 && (
-                <div className="text-xs text-[var(--text-muted)]">No queued agent requests yet.</div>
+                <div className="text-xs text-[var(--text-muted)]">No items in docs/dashboard-inbox.md.</div>
               )}
             </div>
           </div>
@@ -625,24 +594,9 @@ export const ProjectsPage: React.FC = () => {
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <select
-                  aria-label="Universal Domain Track"
-                  value={selectedDomain}
-                  onChange={(e) => setSelectedDomain(e.target.value)}
-                  className="px-2.5 py-1 rounded-full glass-panel-subtle text-[11px] font-medium outline-none"
-                >
-                  <option value="saas">SaaS / Web</option>
-                  <option value="ecommerce">E-commerce / Brand</option>
-                  <option value="app">Software / App</option>
-                  <option value="agents">Agents Creations</option>
-                  <option value="llm">LLMs / Fine-Tuning / Features</option>
-                  <option value="aiml">AI / ML Development</option>
-                  <option value="genai">Generative AI</option>
-                  <option value="automation">AI Automations</option>
-                  <option value="ml">ML / DL / DS</option>
-                  <option value="cv">Computer Vision</option>
-                  <option value="os">OS / Systems</option>
-                </select>
+                <span className="px-2.5 py-1 rounded-full glass-panel-subtle text-[11px] font-mono text-[var(--text-secondary)]">
+                  Auto-detected: {detectedDomain}
+                </span>
                 <div className="inline-flex items-center gap-1 p-1 rounded-full glass-panel-subtle text-[11px]">
                 {(['all', 'workflow', 'team'] as const).map((f) => (
                   <button
@@ -675,7 +629,7 @@ export const ProjectsPage: React.FC = () => {
                       setSelectedCmd(cmd.command);
                       setResolvingSkills(true);
                       try {
-                        const res = await api.resolveSkills({ command: cmd.command, track: 'ADLC', domain: selectedDomain });
+                        const res = await api.resolveSkills({ command: cmd.command, track: 'ADLC', domain: detectedDomain });
                         setResolvedSkills(res);
                       } catch {
                         setResolvedSkills(null);
@@ -747,7 +701,7 @@ export const ProjectsPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="glass-panel p-5 space-y-3">
               <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
-                Feature Specs ({snapshot.workspaceContext?.features.length ?? 0})
+                Agent &amp; Feature Specs ({snapshot.workspaceContext?.features.length ?? 0})
               </div>
               <div className="space-y-2">
                 {(snapshot.workspaceContext?.features ?? []).map((f) => (
@@ -763,20 +717,13 @@ export const ProjectsPage: React.FC = () => {
                       </div>
                       <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">{f.filePath} · v{f.version}</div>
                     </button>
-                    <select
-                      value={f.status.toUpperCase()}
-                      onChange={(e) => void updateFeatureStatus(f.id, e.target.value)}
-                      className="px-2 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] shrink-0 outline-none text-[var(--text-primary)]"
-                    >
-                      <option value="PROTOTYPE">PROTOTYPE</option>
-                      <option value="DRAFT">DRAFT</option>
-                      <option value="IN REVIEW">IN REVIEW</option>
-                      <option value="APPROVED">APPROVED</option>
-                    </select>
+                    <span className="px-2.5 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] shrink-0 text-[var(--text-primary)]">
+                      {f.status.toUpperCase()}
+                    </span>
                   </div>
                 ))}
                 {(snapshot.workspaceContext?.features.length ?? 0) === 0 && (
-                  <div className="text-xs text-[var(--text-muted)]">No features indexed in docs/spec.md yet.</div>
+                  <div className="text-xs text-[var(--text-muted)]">No agent or feature specs indexed in docs/agents/ or docs/spec.md yet.</div>
                 )}
               </div>
             </div>
@@ -1036,18 +983,6 @@ export const ProjectsPage: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setModalMode('task');
-                  setDrawerProject(null);
-                  setModalOpen(true);
-                }}
-                className="w-full py-3 rounded-full tandeo-pill-active text-xs font-semibold flex items-center justify-center gap-2"
-              >
-                <Plus className="w-4 h-4" />
-                Add a task to {activeDrawerProject.name}
-              </button>
               {activeDrawerProject.id !== 'proj-workspace' && (
                 <button
                   type="button"
@@ -1101,13 +1036,6 @@ export const ProjectsPage: React.FC = () => {
           </div>
         </div>
       )}
-
-      <QuickActionModal
-        open={modalOpen}
-        initialMode={modalMode}
-        defaultProjectId={activeDrawerProject?.id}
-        onClose={() => setModalOpen(false)}
-      />
     </div>
   );
 };

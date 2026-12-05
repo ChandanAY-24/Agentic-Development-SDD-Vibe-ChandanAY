@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext';
-import { MeetingProvider, Priority, TaskStatus, TokenTier } from '../../types';
-import { GlassDatePicker, GlassTimePicker } from '../ui/GlassDateTimePicker';
+import { Priority, TaskStatus, TokenTier } from '../../types';
+import { GlassDatePicker } from '../ui/GlassDateTimePicker';
 
-export type QuickActionMode = 'task' | 'project' | 'meeting' | 'update' | 'token';
+export type QuickActionMode = 'task' | 'update' | 'token';
 
 interface QuickActionModalProps {
   open: boolean;
@@ -23,10 +23,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
     snapshot,
     addProjectUpdate,
     logTokenEvent,
-    createProject,
     createTask,
-    createMeeting,
-    toggleMeetingsEnabled,
   } = useWorkspace();
   const { projects, members, settings } = snapshot;
 
@@ -45,20 +42,6 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
   const [taskDue, setTaskDue] = useState(() => new Date().toISOString().slice(0, 10));
   const [taskHours, setTaskHours] = useState(8);
 
-  // Meeting form
-  const [meetTitle, setMeetTitle] = useState('');
-  const [meetProjectId, setMeetProjectId] = useState(defaultProjectId ?? projects[0]?.id ?? 'proj-1');
-  const [meetDatePart, setMeetDatePart] = useState(() => new Date().toISOString().slice(0, 10));
-  const [meetTimePart, setMeetTimePart] = useState('14:00');
-  const [meetDuration, setMeetDuration] = useState(30);
-  const [meetAgenda, setMeetAgenda] = useState('');
-  const [meetProvider, setMeetProvider] = useState<MeetingProvider>('google_meet');
-  const [meetUrl, setMeetUrl] = useState('');
-  const [meetPasscode, setMeetPasscode] = useState('');
-  const [meetAutoProvision, setMeetAutoProvision] = useState(false);
-  const [meetEmbeddable, setMeetEmbeddable] = useState(false);
-  const [meetPresentation, setMeetPresentation] = useState(false);
-
   // Update form
   const [updProjectId, setUpdProjectId] = useState(projects[0]?.id ?? 'proj-1');
   const [updType, setUpdType] = useState<'commit' | 'spec' | 'milestone' | 'release'>('commit');
@@ -74,30 +57,9 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
   const [tokOutput, setTokOutput] = useState(2400);
   const [tokCached, setTokCached] = useState(6000);
 
-  // Project form
-  const DOMAIN_PRESETS: Record<string, { label: string; stack: string }> = {
-    saas: { label: 'SaaS & Web Apps', stack: 'TypeScript, React, Node.js, PostgreSQL' },
-    ecommerce: { label: 'E-commerce & Brand', stack: 'Next.js, Stripe, PostgreSQL, SEO/GEO' },
-    app: { label: 'Software & App (Mobile/Desktop)', stack: 'Flutter / Electron, TypeScript, SQLite' },
-    agents: { label: 'Agents Creations', stack: 'Python, LangGraph, MCP, ADLC Evals' },
-    llm: { label: 'LLMs Model Making, Fine-Tuning & Feature Mapping', stack: 'Python, PyTorch, PEFT/LoRA, Feast, vLLM' },
-    aiml: { label: 'AI / ML Development', stack: 'Python, scikit-learn, PyTorch, MLflow, Feast' },
-    genai: { label: 'Generative AI Development', stack: 'Python, RAG, Vector DB, Structured Outputs, Evals' },
-    automation: { label: 'AI Automations', stack: 'Python, Webhooks, Cron/Queue, MCP, HITL Gates' },
-    cv: { label: 'Computer Vision (CV)', stack: 'Python, PyTorch, OpenCV, ONNX/TensorRT' },
-    os: { label: 'Operating System (OS) & Systems', stack: 'Rust / C, QEMU, HAL, Memory Safety' },
-  };
-  const [projDomain, setProjDomain] = useState('saas');
-  const [projName, setProjName] = useState('');
-  const [projClient, setProjClient] = useState('');
-  const [projRepo, setProjRepo] = useState('D:/CONTRIBUTION/');
-  const [projBranch, setProjBranch] = useState('main');
-  const [projStack, setProjStack] = useState(DOMAIN_PRESETS.saas.stack);
-
   useEffect(() => {
     if (defaultProjectId) {
       setTaskProjectId(defaultProjectId);
-      setMeetProjectId(defaultProjectId);
     }
   }, [defaultProjectId]);
 
@@ -118,40 +80,6 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
         estimatedHours: Number(taskHours),
       });
       setTaskTitle('');
-      onClose();
-    } else if (mode === 'meeting' && meetTitle.trim()) {
-      if (!settings.meetingsEnabled) return;
-      const providerLabels: Record<MeetingProvider, string> = {
-        google_meet: 'Google Meet',
-        zoom: 'Zoom',
-        webex: 'Cisco Webex',
-        custom: 'Custom Meet App',
-      };
-      await createMeeting({
-        projectId: meetProjectId,
-        title: meetTitle.trim(),
-        scheduledAt: new Date(`${meetDatePart}T${meetTimePart || '09:00'}`).toISOString(),
-        durationMin: Number(meetDuration),
-        status: 'upcoming',
-        agenda: meetAgenda.trim() || 'Studio sync and review',
-        attendeeIds: members.slice(0, 3).map((m) => m.id),
-        sessionTokens: 8000,
-        actionItems: ['Share summary notes in Studio Chat'],
-        locationLabel: providerLabels[meetProvider],
-        provider: meetProvider,
-        meetingUrl: meetUrl.trim(),
-        passcode: meetPasscode.trim(),
-        embeddable: meetProvider === 'custom' ? meetEmbeddable : false,
-        presentationMode: meetPresentation,
-        autoProvision: meetAutoProvision && !meetUrl.trim(),
-      });
-      setMeetTitle('');
-      setMeetAgenda('');
-      setMeetUrl('');
-      setMeetPasscode('');
-      setMeetAutoProvision(false);
-      setMeetEmbeddable(false);
-      setMeetPresentation(false);
       onClose();
     } else if (mode === 'update' && updSummary.trim()) {
       await addProjectUpdate(updProjectId, {
@@ -175,24 +103,6 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
         cachedTokens: Number(tokCached),
       });
       onClose();
-    } else if (mode === 'project' && projName.trim()) {
-      await createProject({
-        name: projName.trim(),
-        client: projClient.trim() || 'Internal Studio',
-        description: `[${DOMAIN_PRESETS[projDomain]?.label ?? 'Universal'}] Developer tracked project`,
-        repoPath: projRepo.trim(),
-        branch: projBranch.trim() || 'main',
-        techStack: projStack.split(',').map((s) => s.trim()).filter(Boolean),
-        specStatus: 'PROTOTYPE',
-        status: 'active',
-        progress: 10,
-        budgetHours: 320,
-        loggedHours: 0,
-        color: '#a3e635',
-      });
-      setProjName('');
-      setProjClient('');
-      onClose();
     }
   };
 
@@ -207,7 +117,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
-            {(['task', 'project', 'meeting', 'update', 'token'] as const).map((tab) => (
+            {(['task', 'update', 'token'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -289,222 +199,6 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
                   onChange={(e) => setTaskHours(Number(e.target.value))}
                   placeholder="Est. hours"
                   className="px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                />
-              </div>
-            </>
-          )}
-
-          {mode === 'meeting' && (
-            !settings.meetingsEnabled ? (
-              <div className="p-4 rounded-2xl glass-panel-subtle space-y-3 text-center">
-                <div className="text-xs font-semibold text-[var(--text-primary)]">
-                  Meeting features are disabled by default
-                </div>
-                <div className="text-[11px] text-[var(--text-muted)]">
-                  Turn ON Meeting features to schedule Google Meet, Zoom, Cisco Webex, or System-Defined Custom Meet rooms.
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void toggleMeetingsEnabled(true)}
-                  className="px-4 py-2 rounded-full lime-glow-btn text-xs font-semibold"
-                >
-                  Turn ON Meeting Features
-                </button>
-              </div>
-            ) : (
-              <>
-                <input
-                  required
-                  autoFocus
-                  value={meetTitle}
-                  onChange={(e) => setMeetTitle(e.target.value)}
-                  placeholder="Meeting title (e.g. Harbor design crit)"
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-                <div className="grid grid-cols-4 gap-1.5">
-                  {(
-                    [
-                      { id: 'google_meet', label: 'Google Meet' },
-                      { id: 'zoom', label: 'Zoom' },
-                      { id: 'webex', label: 'Cisco Webex' },
-                      { id: 'custom', label: 'Custom Meet' },
-                    ] as const
-                  ).map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => setMeetProvider(p.id)}
-                      className={`py-2 px-2 rounded-xl text-[11px] font-semibold transition ${
-                        meetProvider === p.id ? 'tandeo-pill-active' : 'glass-panel-subtle text-[var(--text-secondary)]'
-                      }`}
-                    >
-                      {p.label}
-                    </button>
-                  ))}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-medium text-[var(--text-muted)]">Project</label>
-                    <select
-                      value={meetProjectId}
-                      onChange={(e) => setMeetProjectId(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                    >
-                      {projects.map((p) => (
-                        <option key={p.id} value={p.id}>{p.name}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label className="block text-[11px] font-medium text-[var(--text-muted)]">Duration</label>
-                    <div className="grid grid-cols-4 gap-1.5">
-                      {[15, 30, 45, 60].map((mins) => (
-                        <button
-                          key={mins}
-                          type="button"
-                          onClick={() => setMeetDuration(mins)}
-                          className={`py-2 rounded-xl text-[11px] font-semibold transition ${
-                            meetDuration === mins
-                              ? 'tandeo-pill-active'
-                              : 'glass-panel-subtle text-[var(--text-secondary)]'
-                          }`}
-                        >
-                          {mins}m
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative">
-                  <GlassDatePicker
-                    label="Calendar Date"
-                    value={meetDatePart}
-                    onChange={setMeetDatePart}
-                    align="left"
-                  />
-                  <GlassTimePicker
-                    label="Start Time"
-                    value={meetTimePart}
-                    onChange={setMeetTimePart}
-                  />
-                </div>
-                <div className="grid grid-cols-3 gap-3">
-                  <input
-                    value={meetUrl}
-                    onChange={(e) => setMeetUrl(e.target.value)}
-                    placeholder={
-                      meetProvider === 'google_meet'
-                        ? 'https://meet.google.com/xxx-xxxx-xxx or code'
-                        : meetProvider === 'zoom'
-                          ? 'https://zoom.us/j/... or Meeting ID'
-                          : meetProvider === 'webex'
-                            ? 'https://company.webex.com/meet/...'
-                            : 'System-defined HTTPS Meet URL'
-                    }
-                    className="col-span-2 px-3.5 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
-                  />
-                  <input
-                    value={meetPasscode}
-                    onChange={(e) => setMeetPasscode(e.target.value)}
-                    placeholder="Passcode (opt)"
-                    className="px-3 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
-                  />
-                </div>
-                <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-secondary)]">
-                  <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={meetAutoProvision}
-                      onChange={(e) => setMeetAutoProvision(e.target.checked)}
-                      className="accent-[var(--accent-strong)]"
-                    />
-                    Auto-generate link (if configured)
-                  </label>
-                  <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={meetPresentation}
-                      onChange={(e) => setMeetPresentation(e.target.checked)}
-                      className="accent-[var(--accent-strong)]"
-                    />
-                    Presentation mode
-                  </label>
-                  {meetProvider === 'custom' && (
-                    <label className="flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={meetEmbeddable}
-                        onChange={(e) => setMeetEmbeddable(e.target.checked)}
-                        className="accent-[var(--accent-strong)]"
-                      />
-                      Embed in dashboard
-                    </label>
-                  )}
-                </div>
-                <textarea
-                  rows={2}
-                  value={meetAgenda}
-                  onChange={(e) => setMeetAgenda(e.target.value)}
-                  placeholder="Agenda & discussion points..."
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs outline-none"
-                />
-              </>
-            )
-          )}
-
-          {mode === 'project' && (
-            <>
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  required
-                  autoFocus
-                  value={projName}
-                  onChange={(e) => setProjName(e.target.value)}
-                  placeholder="Project name"
-                  className="px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-                <input
-                  value={projClient}
-                  onChange={(e) => setProjClient(e.target.value)}
-                  placeholder="Client / Studio"
-                  className="px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-              </div>
-              <select
-                aria-label="Universal Project Domain Track"
-                value={projDomain}
-                onChange={(e) => {
-                  const next = e.target.value;
-                  setProjDomain(next);
-                  if (DOMAIN_PRESETS[next]) setProjStack(DOMAIN_PRESETS[next].stack);
-                }}
-                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs outline-none"
-              >
-                {Object.entries(DOMAIN_PRESETS).map(([key, cfg]) => (
-                  <option key={key} value={key}>
-                    {cfg.label} ({key})
-                  </option>
-                ))}
-              </select>
-              <input
-                value={projRepo}
-                onChange={(e) => setProjRepo(e.target.value)}
-                placeholder="Local repo path"
-                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
-              />
-              <div className="grid grid-cols-2 gap-3">
-                <input
-                  value={projBranch}
-                  onChange={(e) => setProjBranch(e.target.value)}
-                  placeholder="Branch (main)"
-                  className="px-3.5 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
-                />
-                <input
-                  value={projStack}
-                  onChange={(e) => setProjStack(e.target.value)}
-                  placeholder="React, TypeScript"
-                  className="px-3.5 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
                 />
               </div>
             </>
@@ -625,7 +319,6 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
             </button>
             <button
               type="submit"
-              disabled={mode === 'meeting' && !settings.meetingsEnabled}
               className="px-5 py-2 rounded-full lime-glow-btn text-xs font-semibold disabled:opacity-40"
             >
               Save {mode}

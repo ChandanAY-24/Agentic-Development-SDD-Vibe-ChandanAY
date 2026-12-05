@@ -1,17 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { CheckCircle2, Database, HelpCircle, Palette, RotateCcw, Save } from 'lucide-react';
+import { HelpCircle, Palette, RotateCcw } from 'lucide-react';
 import { PALETTES, useAppearance } from '../context/AppearanceContext';
 import { useWorkspace } from '../context/WorkspaceContext';
-import { api } from '../services/api';
-import { PaletteId, WorkspaceSettings } from '../types';
+import { PaletteId } from '../types';
 
 export const SettingsPage: React.FC = () => {
   const { appearance, updateAppearance, resetAppearance } = useAppearance();
   const { snapshot, updateSettings, resetWorkspaceData } = useWorkspace();
-  const [tab, setTab] = useState<'appearance' | 'profile' | 'workspace' | 'notifications' | 'data'>('appearance');
+  const [tab, setTab] = useState<'appearance' | 'notifications' | 'data'>('appearance');
   const [form, setForm] = useState(snapshot.settings);
-  const [savedMsg, setSavedMsg] = useState('');
-  const [dbTestMsg, setDbTestMsg] = useState('');
 
   useEffect(() => {
     setForm(snapshot.settings);
@@ -24,26 +21,6 @@ export const SettingsPage: React.FC = () => {
     weeklyDigest: false,
   };
 
-  const handleSave = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await updateSettings(form);
-    setSavedMsg('Settings saved');
-    window.setTimeout(() => setSavedMsg(''), 2500);
-  };
-
-  const handleTestDb = async () => {
-    try {
-      const res = await api.testDbConnection(form.dbProvider, form.databaseUrl);
-      setDbTestMsg(
-        res.ok
-          ? `Connected to ${res.provider.toUpperCase()} (${res.latencyMs}ms)`
-          : `Failed: ${res.message ?? 'Unknown error'}`
-      );
-    } catch (err) {
-      setDbTestMsg(err instanceof Error ? err.message : 'Backend offline');
-    }
-  };
-
   return (
     <div className="space-y-5">
       {/* Sub-tabs */}
@@ -51,8 +28,6 @@ export const SettingsPage: React.FC = () => {
         {(
           [
             ['appearance', 'Appearance'],
-            ['profile', 'Profile'],
-            ['workspace', 'Workspace & DB'],
             ['notifications', 'Notifications'],
             ['data', 'Data & Help'],
           ] as const
@@ -285,198 +260,6 @@ export const SettingsPage: React.FC = () => {
         </div>
       )}
 
-      {/* PROFILE & WORKSPACE/DB FORMS */}
-      {(tab === 'profile' || tab === 'workspace') && (
-        <form onSubmit={handleSave} className="glass-panel p-6 space-y-5 max-w-3xl">
-          {tab === 'profile' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">Developer Name</label>
-                <input
-                  value={form.developerName}
-                  onChange={(e) => setForm({ ...form, developerName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">Role</label>
-                <input
-                  value={form.developerRole}
-                  onChange={(e) => setForm({ ...form, developerRole: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-              </div>
-              <div className="space-y-1.5 md:col-span-2">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">Email</label>
-                <input
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                />
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">
-                  Project Codebase Path (dynamically sets workspace name)
-                </label>
-                <input
-                  value={form.workspaceRoot}
-                  onChange={(e) => setForm({ ...form, workspaceRoot: e.target.value })}
-                  placeholder="D:/CONTRIBUTION/SDD-Vibe/SDD-Vibe-Framework"
-                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono outline-none"
-                />
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[var(--text-secondary)]">Database Adapter</label>
-                  <select
-                    value={form.dbProvider}
-                    onChange={(e) => setForm({ ...form, dbProvider: e.target.value as 'sqlite' | 'postgres' })}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                  >
-                    <option value="sqlite">SQLite (Local Default)</option>
-                    <option value="postgres">PostgreSQL</option>
-                  </select>
-                </div>
-                <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[var(--text-secondary)]">Daily Token Budget</label>
-                  <input
-                    type="number"
-                    value={form.dailyTokenBudget}
-                    onChange={(e) => setForm({ ...form, dailyTokenBudget: Number(e.target.value) })}
-                    className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-                  />
-                </div>
-              </div>
-              <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[var(--text-secondary)]">Connection URL</label>
-                <div className="flex gap-2">
-                  <input
-                    value={form.databaseUrl}
-                    onChange={(e) => setForm({ ...form, databaseUrl: e.target.value })}
-                    className="flex-1 px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={handleTestDb}
-                    className="px-4 py-2 rounded-xl glass-panel-subtle text-xs font-semibold flex items-center gap-1.5"
-                  >
-                    <Database className="w-3.5 h-3.5" />
-                    Test DB
-                  </button>
-                </div>
-                {dbTestMsg && <div className="text-xs text-[var(--accent-strong)]">{dbTestMsg}</div>}
-              </div>
-
-              <div className="pt-3 border-t border-[var(--glass-border)] space-y-3">
-                <label className="flex items-center justify-between cursor-pointer">
-                  <div>
-                    <div className="text-xs font-semibold text-[var(--text-primary)]">
-                      Meeting Features (Video &amp; Presentation)
-                    </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      Disabled by default. Enable to schedule/join Google Meet, Zoom, Cisco Webex, or Custom Meet rooms.
-                    </div>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={Boolean(form.meetingsEnabled)}
-                    onChange={(e) => setForm({ ...form, meetingsEnabled: e.target.checked })}
-                    className="w-4 h-4 accent-[var(--accent-strong)]"
-                  />
-                </label>
-
-                {form.meetingsEnabled && (
-                  <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[var(--text-secondary)]">
-                      System-Defined Custom Meet Base URL (optional, HTTPS)
-                    </label>
-                    <input
-                      value={form.customMeetBaseUrl ?? ''}
-                      onChange={(e) => setForm({ ...form, customMeetBaseUrl: e.target.value })}
-                      placeholder="https://meet.yourdomain.internal"
-                      className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono outline-none"
-                    />
-                  </div>
-                )}
-
-                {/* Project Chat Engine */}
-                <div className="pt-4 border-t border-[var(--glass-border)] space-y-3">
-                  <div>
-                    <div className="text-xs font-semibold text-[var(--text-primary)]">Project Chat Engine</div>
-                    <div className="text-[11px] text-[var(--text-muted)]">
-                      API keys are read strictly from backend environment variables (GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OLLAMA_BASE_URL).
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">Engine Mode</label>
-                      <select
-                        value={form.chatEngineMode ?? 'hybrid'}
-                        onChange={(e) =>
-                          setForm({ ...form, chatEngineMode: e.target.value as WorkspaceSettings['chatEngineMode'] })
-                        }
-                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                      >
-                        <option value="hybrid">Hybrid (Auto)</option>
-                        <option value="deterministic">Deterministic Local Only</option>
-                        <option value="cli">Local CLI (AGENT_CLI_CMD)</option>
-                        <option value="llm">LLM API</option>
-                      </select>
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">LLM Provider</label>
-                      <select
-                        value={form.chatLlmProvider ?? 'gemini'}
-                        onChange={(e) =>
-                          setForm({
-                            ...form,
-                            chatLlmProvider: e.target.value as WorkspaceSettings['chatLlmProvider'],
-                          })
-                        }
-                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                      >
-                        <option value="gemini">Gemini</option>
-                        <option value="openai">OpenAI</option>
-                        <option value="anthropic">Anthropic</option>
-                        <option value="ollama">Ollama (Local)</option>
-                      </select>
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">Model (Optional)</label>
-                      <input
-                        value={form.chatLlmModel ?? ''}
-                        onChange={(e) => setForm({ ...form, chatLlmModel: e.target.value })}
-                        placeholder="e.g. gemini-2.5-flash"
-                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="flex items-center gap-3 pt-2">
-            <button
-              type="submit"
-              className="px-5 py-2.5 rounded-full lime-glow-btn text-xs font-semibold flex items-center gap-1.5"
-            >
-              <Save className="w-3.5 h-3.5" />
-              Save Settings
-            </button>
-            {savedMsg && (
-              <span className="text-xs text-[var(--accent-strong)] flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                {savedMsg}
-              </span>
-            )}
-          </div>
-        </form>
-      )}
-
       {/* NOTIFICATIONS TAB */}
       {tab === 'notifications' && (
         <div className="glass-panel p-6 space-y-4 max-w-xl">
@@ -484,7 +267,6 @@ export const SettingsPage: React.FC = () => {
           {(
             [
               ['mentions', 'Studio chat mentions & replies'],
-              ['meetingReminders', '15-minute meeting countdown alerts'],
               ['budgetAlerts', 'Dual-Budget token threshold warnings'],
               ['weeklyDigest', 'Weekly studio velocity digest'],
             ] as const
@@ -515,7 +297,7 @@ export const SettingsPage: React.FC = () => {
           <div className="glass-panel p-6 space-y-3">
             <h3 className="font-heading font-semibold text-base">Sample Data Reset</h3>
             <p className="text-xs text-[var(--text-secondary)]">
-              Restore the studio workspace, Kanban board, meetings, and chat back to the clean initial dataset.
+              Restore the studio workspace, Kanban board, and chat back to the clean initial dataset.
             </p>
             <button
               type="button"

@@ -8,7 +8,6 @@ import {
   Search,
   Sun,
   Users,
-  Video,
   X,
 } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext';
@@ -33,11 +32,13 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
     const q = query.trim().toLowerCase();
     const items: Array<{ id: string; group: string; title: string; subtitle: string; action: () => void }> = [];
 
+    const isAdlc = (snapshot.workspaceContext?.projectTopic || '').toLowerCase().includes('adlc');
+    const teamLabel = isAdlc ? 'Agent Team' : 'Dev Team';
+
     const routes = [
       { to: '/home', label: 'Home', sub: 'Day at a glance & telemetry pulse' },
       { to: '/projects', label: 'Projects', sub: 'Board, Tasks & Timeline' },
-      { to: '/meetings', label: 'Meetings', sub: 'Upcoming, Recordings & Notes' },
-      { to: '/team', label: 'Team', sub: 'Overview, Members, Workload & Time Tracker' },
+      { to: '/team', label: teamLabel, sub: 'Solo Developer, AI Agents & Pulse' },
       { to: '/analytics', label: 'Analytics', sub: 'Productivity, Time & Token Telemetry' },
       { to: '/calendar', label: 'Calendar', sub: 'Month, Week & Agenda' },
       { to: '/settings', label: 'Settings', sub: 'Appearance, DB Adapter & Budgets' },
@@ -103,21 +104,6 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
       }
     });
 
-    snapshot.meetings.forEach((m) => {
-      if (!q || m.title.toLowerCase().includes(q)) {
-        items.push({
-          id: m.id,
-          group: 'Meetings',
-          title: m.title,
-          subtitle: `${m.durationMin}m · ${m.status}`,
-          action: () => {
-            navigate('/meetings');
-            onClose();
-          },
-        });
-      }
-    });
-
     snapshot.members.forEach((mem) => {
       if (!q || mem.name.toLowerCase().includes(q) || mem.role.toLowerCase().includes(q)) {
         items.push({
@@ -140,7 +126,6 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
 
   const groupIcon = (group: string) => {
     if (group === 'Projects') return <FolderKanban className="w-3.5 h-3.5" />;
-    if (group === 'Meetings') return <Video className="w-3.5 h-3.5" />;
     if (group === 'Team') return <Users className="w-3.5 h-3.5" />;
     return <CalendarDays className="w-3.5 h-3.5" />;
   };
@@ -160,7 +145,7 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, tasks, meetings, people, or jump to a page..."
+            placeholder="Search projects, tasks, people, or jump to a page..."
             className="flex-1 bg-transparent text-sm outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
           />
           <button

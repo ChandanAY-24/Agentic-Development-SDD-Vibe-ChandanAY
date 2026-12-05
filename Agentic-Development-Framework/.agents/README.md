@@ -7,8 +7,8 @@
 <div align="center">
 
 [![Agent Layer](https://img.shields.io/badge/Agent_Engine-Canonical_Source_of_Truth-blue?style=for-the-badge&logo=probot)](.)
-[![Commands](https://img.shields.io/badge/Commands-17_Collision--Free_(ca--agent)-indigo?style=for-the-badge)](commands/README.md)
-[![Skills](https://img.shields.io/badge/Skills-18_Deterministic_Skills-teal?style=for-the-badge)](skills/)
+[![Commands](https://img.shields.io/badge/Commands-32_Collision--Free_(ca--agent)-indigo?style=for-the-badge)](commands/README.md)
+[![Skills](https://img.shields.io/badge/Skills-22_Agentic_&_Deterministic_Skills-teal?style=for-the-badge)](skills/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
 **Framework Track:** SDD-Vibe (1-in-2 Single Workflow) · **Standard:** Cross-IDE Portability Release 2.0.0  
@@ -37,9 +37,9 @@ flowchart LR
     subgraph AgentsRoot ["🛠️ .agents/ CANONICAL ASSET STORE"]
         direction TB
         Commands["`**⚡ commands/ Catalog**
-17 Collision-Free *-ca-agent.md Commands`"]:::asset
+32 Collision-Free *-ca-agent.md Commands`"]:::asset
         Skills["`**📚 skills/ Playbooks**
-18 Reusable Skills & Ecosystem Playbooks`"]:::asset
+22 Reusable Skills & Ecosystem Playbooks`"]:::asset
         Hooks["`**🪝 hooks/ & hooks.json**
 SessionStart, PreToolUse, PostToolUse`"]:::asset
         Templates["`**📑 templates/ Contracts**

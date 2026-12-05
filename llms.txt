@@ -39,7 +39,8 @@ node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://l
 - **SDD-Vibe-Framework**: Zero-dependency deterministic SDLC starter (`Python 3.9+` stdlib + `Node.js >= 18`, `docs/features/` Flat & Modular 2.1/2.2, Project Dashboard).
 - **Agentic-Development-Framework**: Zero-dependency ADLC starter (`docs/agents/`, 14-Team Agentic Ecosystem `/team-ecosystem-ca-agent`, `adlc-evals`, `ai_security_check.py`, FDE, ML/LLM evals, Project Dashboard).
 - **18+ Collision-Free Slash Commands**: `*-ca-agent` namespace in `.agents/commands/`.
-- **Mission Control Dashboard**: Local workspace & token telemetry daemon on port `4200`.
+- **Mission Control Dashboard**: Local workspace & token telemetry daemon on port `4200` (`SDD-Vibe-Framework`) / `4300` (`Agentic-Development-Framework`).
+- **Intentional UI/UX Design Expert & Developer Resources**: `ui-ux-design-expert` skill, `docs/design-patterns.md` (4-Layer Design Stack, anti-AI-slop guardrails, Hallmark references), and `docs/developer-resources.md` (28 free security, performance, DPDP, and launch checklists, plus `ui-ux-pro-max-skill`, `vercel-labs/agent-skills`, `wasp-lang/open-saas`, and `NousResearch/hermes-agent`).
 - **Chandan-Adhikary-Guidance Plugin**: Packaged cross-IDE plugin & master skill (`scripts/build_plugin.py`).
 - **AEO Starter Templates**: Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, and `Schema.org` JSON-LD templates in `.agents/templates/aeo/`.
 

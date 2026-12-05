@@ -24,7 +24,8 @@ Procedure:
    - Type `/` in chat: confirm all 32 `*-ca-agent` commands appear with descriptions.
    - Run terminal check: confirm `.agents/commands/` files exist and are readable.
 2. Define Product & Technical Governance Baseline:
-   - Populate `docs/product.md`, `docs/prd.md` (including Section 5 Technical Requirements), `docs/system-architecture.md`, and `docs/tech-stacks.md`.
+   - Populate `docs/product.md`, `docs/prd.md` (including Section 5 Technical Requirements), `docs/system-architecture.md`, `docs/tech-stacks.md`, and `docs/design.md` Section 0 (using `ui-ux-design-expert` and `docs/design-patterns.md` for UI projects).
+   - Consult `docs/developer-resources.md` for optional security, performance, DPDP, and launch checklists.
    - Maintain `LICENSE.md` and `.github/SECURITY.md`.
 3. 5-Step Cyclic Prompt Loop Initialization:
    - Step 1: Reading Prompt (Ingest user intent, parameters, and constraints).

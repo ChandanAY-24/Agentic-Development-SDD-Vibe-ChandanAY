@@ -86,6 +86,8 @@ export interface WorkspaceScanResult {
   gitDirtyFiles: string[];
   gitUserName: string;
   gitUserEmail: string;
+  gitRemoteOrigin: string | null;
+  pushedCommits: string[];
   recentCommits: ScannedCommit[];
   specStatus: SpecStatus;
   progress: number;
@@ -523,6 +525,16 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
   const gitUserName =
     runGit(workspaceRoot, ['config', 'user.name']) || os.userInfo().username || 'Developer';
   const gitUserEmail = runGit(workspaceRoot, ['config', 'user.email']) || 'dev@local.workspace';
+  const rawRemote = runGit(workspaceRoot, ['remote', 'get-url', 'origin']);
+  const gitRemoteOrigin = rawRemote
+    ? rawRemote
+        .replace(/^git@([^:]+):/, 'https://$1/')
+        .replace(/^ssh:\/\/git@([^/]+)\//, 'https://$1/')
+        .replace(/\.git$/i, '')
+    : null;
+
+  const pushedRaw = runGit(workspaceRoot, ['log', '@{u}', '-n', '30', '--pretty=format:%h']) ?? '';
+  const pushedCommits = pushedRaw ? pushedRaw.split(/\r?\n/).map((s) => s.trim()).filter(Boolean) : [];
 
   const logFormat = '%h%x1f%s%x1f%an%x1f%aI';
   const gitLogRaw = runGit(workspaceRoot, ['log', '-n', '12', `--pretty=format:${logFormat}`]) ?? '';
@@ -581,6 +593,8 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     gitDirtyFiles: gitDirtyFiles.slice(0, 25),
     gitUserName,
     gitUserEmail,
+    gitRemoteOrigin,
+    pushedCommits,
     recentCommits,
     specStatus,
     progress,

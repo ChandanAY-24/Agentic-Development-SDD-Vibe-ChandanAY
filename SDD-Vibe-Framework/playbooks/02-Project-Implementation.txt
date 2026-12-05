@@ -14,13 +14,13 @@ Prerequisites:
 
 Commands & Skills:
 - Commands: `/spec-check-ca-agent`, `/plan-ca-agent`, `/task-ca-agent`, `/tdd-ca-agent`, `/implement-ca-agent`, `/verify-ca-agent`, `/review-ca-agent`
-- Skills: Core repo skills (`spec-validator`, `task-planner`, `tdd-enforcer`, `code-reviewer`).
+- Skills: Core repo skills (`spec-validator`, `task-planner`, `tdd-enforcer`, `code-reviewer`, `ui-ux-design-expert`, `ui-fidelity-review`).
 
 Procedure:
 1. The 5-Step Cyclic Prompt Loop:
    - Step 1 (Read Prompt): Ingest specific task requirements.
-   - Step 2 (Analyze & Plan): Run `/plan-ca-agent` to evaluate architectural impact and test strategy.
-   - Step 3 (Check Docs/Playbooks): Verify `docs/system-architecture.md` (System Design), `docs/design.md`, and relevant playbooks.
+   - Step 2 (Analyze & Plan): Run `/plan-ca-agent` to evaluate architectural impact and test strategy (and predict the #1 best 4-Layer Design Stack via `ui-ux-design-expert` when UI is in scope).
+   - Step 3 (Check Docs/Playbooks): Verify `docs/system-architecture.md` (System Design), `docs/design.md`, `docs/design-patterns.md`, `docs/developer-resources.md`, and relevant playbooks.
    - Step 4 (Review Guidelines): Check which `*.md` files need updates for this task.
    - Step 5 (Overwrite Guidelines): Overwrite/update living docs (`docs/task.md`, `docs/error-tracker.md`) before writing implementation code.
 2. Authority & Spec Check:

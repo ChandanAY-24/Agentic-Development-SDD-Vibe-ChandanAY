@@ -83,115 +83,30 @@ export function readDashboardInbox(workspaceRoot: string): DashboardInboxItem[] 
 }
 
 export function queueDashboardRequest(
-  workspaceRoot: string,
-  input: { kind: string; target: string; instruction: string; status?: InboxStatus }
+  _workspaceRoot: string,
+  _input: { kind: string; target: string; instruction: string; status?: InboxStatus }
 ): DashboardInboxItem | null {
-  const docsDir = path.join(workspaceRoot, 'docs');
-  if (!fs.existsSync(docsDir)) return null;
-  const inboxPath = path.join(docsDir, 'dashboard-inbox.md');
-  const existing = readDashboardInbox(workspaceRoot);
-  const nextNum =
-    existing.reduce((max, item) => {
-      const m = item.id.match(/REQ-(\d+)/i);
-      return m ? Math.max(max, Number(m[1])) : max;
-    }, 0) + 1;
-  const item: DashboardInboxItem = {
-    id: `REQ-${String(nextNum).padStart(3, '0')}`,
-    createdAt: new Date().toISOString(),
-    kind: sanitizeCell(input.kind),
-    target: sanitizeCell(input.target),
-    instruction: sanitizeCell(input.instruction),
-    status: input.status ?? 'PENDING',
-  };
-
-  if (!fs.existsSync(inboxPath)) {
-    fs.writeFileSync(inboxPath, `${INBOX_TOP}${INBOX_BOTTOM}`, 'utf8');
-  }
-  const row = `| ${item.id} | ${item.createdAt} | ${item.kind} | ${item.target} | ${item.instruction} | ${item.status} |`;
-  const cur = fs.readFileSync(inboxPath, 'utf8');
-  if (cur.includes(INBOX_MARKER)) {
-    fs.writeFileSync(inboxPath, cur.replace(INBOX_MARKER, `${INBOX_MARKER}\n${row}`), 'utf8');
-  } else {
-    fs.appendFileSync(inboxPath, `${row}\n`, 'utf8');
-  }
-  writeLog('server.log', `Queued dashboard request ${item.id}: ${item.instruction}`);
-  return item;
+  // One-way tracker mode: never write from project-dashboard back to universal project docs/
+  return null;
 }
 
 export function updateInboxStatus(
-  workspaceRoot: string,
-  id: string,
-  status: InboxStatus
+  _workspaceRoot: string,
+  _id: string,
+  _status: InboxStatus
 ): DashboardInboxItem | null {
-  const inboxPath = path.join(workspaceRoot, 'docs', 'dashboard-inbox.md');
-  if (!fs.existsSync(inboxPath)) return null;
-  const items = readDashboardInbox(workspaceRoot);
-  let updated: DashboardInboxItem | null = null;
-  const nextItems = items.map((item) => {
-    if (item.id.toLowerCase() === id.toLowerCase()) {
-      updated = { ...item, status };
-      return updated;
-    }
-    return item;
-  });
-  if (!updated) return null;
-  const rows = nextItems
-    .map(
-      (i) =>
-        `| ${i.id} | ${i.createdAt} | ${sanitizeCell(i.kind)} | ${sanitizeCell(i.target)} | ${sanitizeCell(i.instruction)} | ${i.status} |`
-    )
-    .join('\n');
-  fs.writeFileSync(inboxPath, `${INBOX_TOP}${rows ? `${rows}\n` : ''}${INBOX_BOTTOM}`, 'utf8');
-  writeLog('server.log', `Updated dashboard request ${id} -> ${status}`);
-  return updated;
+  // One-way tracker mode: never write from project-dashboard back to universal project docs/
+  return null;
 }
 
 export function syncTaskToDocs(
-  workspaceRoot: string,
-  task: { id: string; title: string; status: string; priority: string }
+  _workspaceRoot: string,
+  _task: { id: string; title: string; status: string; priority: string }
 ): void {
-  const taskPath = path.join(workspaceRoot, 'docs', 'task.md');
-  if (!fs.existsSync(taskPath)) return;
-  try {
-    const raw = fs.readFileSync(taskPath, 'utf8').replace(/\r\n/g, '\n');
-    const marker = '<!-- DASHBOARD-SYNCED-TASKS -->';
-    const entryLine = `- [${task.status === 'done' ? 'x' : ' '}] **${task.id}** \`[${task.status.toUpperCase()}]\` \`[${task.priority.toUpperCase()}]\` ${sanitizeCell(task.title)}`;
-    let next = raw;
-    if (!next.includes(marker)) {
-      next = `${next.trimEnd()}\n\n## Dashboard Synced Tasks\n\n${marker}\n${entryLine}\n`;
-    } else {
-      const idPattern = new RegExp(`^- \\[[ x]\\] \\*\\*${task.id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*\\*.*$`, 'm');
-      if (idPattern.test(next)) {
-        next = next.replace(idPattern, entryLine);
-      } else {
-        next = next.replace(marker, `${marker}\n${entryLine}`);
-      }
-    }
-    fs.writeFileSync(taskPath, next, 'utf8');
-  } catch {
-    // ignore if docs/task.md is not writable
-  }
+  // One-way tracker mode: tasks are tracked in SQLite only; never mutate docs/task.md
 }
 
-export function dispatchToLocalAgentCli(workspaceRoot: string, instruction: string): boolean {
-  const cmdTemplate = process.env.AGENT_CLI_CMD?.trim();
-  if (!cmdTemplate) return false;
-  try {
-    const parts = cmdTemplate.match(/(?:[^\s"]+|"[^"]*")+/g)?.map((p) => p.replace(/^"|"$/g, '')) ?? [];
-    const bin = parts[0];
-    if (!bin) return false;
-    const args = [...parts.slice(1), instruction];
-    const child = spawn(bin, args, {
-      cwd: workspaceRoot,
-      shell: false,
-      detached: true,
-      stdio: 'ignore',
-    });
-    child.unref();
-    writeLog('server.log', `Dispatched to AGENT_CLI_CMD: ${instruction}`);
-    return true;
-  } catch (err) {
-    writeLog('error.log', `AGENT_CLI_CMD dispatch failed: ${String(err)}`);
-    return false;
-  }
+export function dispatchToLocalAgentCli(_workspaceRoot: string, _instruction: string): boolean {
+  // One-way tracker mode: never dispatch CLI writes into universal project workspace
+  return false;
 }

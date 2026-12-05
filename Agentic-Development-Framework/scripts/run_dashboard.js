@@ -41,8 +41,8 @@ function parseArgValue(flag) {
 const isWindows = process.platform === "win32";
 const npmCmd = isWindows ? "npm.cmd" : "npm";
 
-const FRONTEND_PORT = parseArgValue("--frontend-port") || process.env.FRONTEND_PORT || "4300";
-const BACKEND_PORT = parseArgValue("--backend-port") || process.env.BACKEND_PORT || process.env.PORT || "4100";
+const FRONTEND_PORT = parseArgValue("--frontend-port") || process.env.FRONTEND_PORT || "4200";
+const BACKEND_PORT = parseArgValue("--backend-port") || process.env.BACKEND_PORT || process.env.PORT || "4000";
 const PROJECT_TOPIC = parseArgValue("--topic") || process.env.PROJECT_TOPIC || "ADLC · Multi-Agent, 14-Team Ecosystem & FDE";
 const targetPath = chartsMode ? "/analytics" : "/home";
 const frontendUrl = `http://127.0.0.1:${FRONTEND_PORT}${targetPath}`;

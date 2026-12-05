@@ -1,16 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
-import { QuickActionModal } from '../components/modals/QuickActionModal';
 
 interface CalItem {
   id: string;
   date: string;
   title: string;
-  kind: 'meeting' | 'task' | 'deadline';
+  kind: 'task' | 'deadline';
   time?: string;
   meta: string;
-  attendeeIds?: string[];
 }
 
 export const CalendarPage: React.FC = () => {
@@ -18,7 +16,6 @@ export const CalendarPage: React.FC = () => {
   const [tab, setTab] = useState<'month' | 'week' | 'agenda'>('month');
   const today = useMemo(() => new Date(), []);
   const [selectedDay, setSelectedDay] = useState<number>(() => new Date().getDate());
-  const [modalOpen, setModalOpen] = useState(false);
 
   const currentYm = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}`;
   const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
@@ -30,21 +27,6 @@ export const CalendarPage: React.FC = () => {
       map[day] = map[day] ?? [];
       map[day].push(item);
     };
-
-    snapshot.meetings.forEach((m) => {
-      const dt = new Date(m.scheduledAt);
-      if (dt.getFullYear() !== today.getFullYear() || dt.getMonth() !== today.getMonth()) return;
-      const d = dt.getDate();
-      add(d, {
-        id: m.id,
-        date: `${currentYm}-${String(d).padStart(2, '0')}`,
-        title: m.title,
-        kind: 'meeting',
-        time: dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        meta: `${m.durationMin} min · ${m.locationLabel ?? 'Video call'}`,
-        attendeeIds: m.attendeeIds,
-      });
-    });
 
     snapshot.tasks.forEach((t) => {
       const parts = t.dueDate.split('-');
@@ -104,10 +86,6 @@ export const CalendarPage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-secondary)]">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
-            Meeting
-          </span>
-          <span className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[var(--accent-strong)]" />
             Task due
           </span>
@@ -115,14 +93,6 @@ export const CalendarPage: React.FC = () => {
             <span className="w-2 h-2 rounded-full border border-[var(--text-primary)]" />
             Deadline
           </span>
-          <button
-            type="button"
-            onClick={() => setModalOpen(true)}
-            className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            Schedule
-          </button>
         </div>
       </div>
 
@@ -190,9 +160,7 @@ export const CalendarPage: React.FC = () => {
                         <div
                           key={ev.id}
                           className={`px-1.5 py-0.5 rounded-md text-[9px] font-medium truncate ${
-                            ev.kind === 'meeting'
-                              ? 'tandeo-pill-active'
-                              : ev.kind === 'task'
+                            ev.kind === 'task'
                               ? 'tandeo-warm-card'
                               : 'border border-[var(--glass-border)]'
                           }`}
@@ -264,19 +232,11 @@ export const CalendarPage: React.FC = () => {
               </div>
               <div className="text-xs text-[var(--text-muted)]">{selectedItems.length} items</div>
             </div>
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
-              className="px-3 py-1.5 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1"
-            >
-              <Plus className="w-3 h-3" />
-              Meeting
-            </button>
           </div>
 
           {selectedItems.length === 0 ? (
             <div className="py-12 text-center text-xs text-[var(--text-muted)]">
-              No meetings or deadlines scheduled for {selectedDay} Nov.
+              No tasks or deadlines scheduled for {selectedDay}.
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -293,8 +253,6 @@ export const CalendarPage: React.FC = () => {
           )}
         </div>
       </div>
-
-      <QuickActionModal open={modalOpen} initialMode="meeting" onClose={() => setModalOpen(false)} />
     </div>
   );
 };

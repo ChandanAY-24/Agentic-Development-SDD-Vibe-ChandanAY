@@ -32,7 +32,7 @@ Procedure:
    - Obtain human approval in `docs/approvals/APR-###.md` and update `docs/spec.md`.
 5. Step-by-Step Pacing & Frontend-First Staging:
    - Develop one spec at a time following `playbooks/02-Project-Implementation.txt`.
-   - For web applications: develop and verify the frontend first via live demo (`/run-ca-agent`) before implementing backend endpoints.
+   - For web applications: lock `docs/design.md` Section 0 via `ui-ux-design-expert` + `docs/design-patterns.md`, then develop and verify the frontend first via live demo (`/run-ca-agent`, `ui-fidelity-review`) before implementing backend endpoints.
    - Maintain execution and test logs in `logs/` (`logs/*.log`), updating `docs/task.md` and `docs/error-tracker.md` upon completion.
 
 Required output:

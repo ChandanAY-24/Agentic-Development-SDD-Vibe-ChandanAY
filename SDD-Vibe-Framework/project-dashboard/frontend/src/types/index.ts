@@ -295,6 +295,10 @@ export interface WorkspaceContextInfo {
   gitBranch: string;
   gitDirtyCount: number;
   gitDirtyFiles?: string[];
+  gitUserName?: string;
+  gitUserEmail?: string;
+  gitRemoteOrigin?: string | null;
+  pushedCommits?: string[];
   frameworkVersion: string;
   projectTopic?: string;
   features: WorkspaceFeature[];
