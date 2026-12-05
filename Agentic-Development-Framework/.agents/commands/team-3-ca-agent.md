@@ -16,10 +16,11 @@ argument-hint: "[screen, component, or design system]"
 - **Best Git Reference (Rank #1 Stars Holder):** [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`)
 
 ## Procedure
-1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 3 section of `02-discovery-design-dev-teams.md`.
+1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, `docs/design-patterns.md`, and the Team 3 section of `02-discovery-design-dev-teams.md`.
 2. **MUST** activate **only Team 3** and run `python scripts/resolve_skills.py --team team-3`.
-3. **MUST** design responsive, accessible UI/UX for the Stage A interactive demo (`ui-fidelity-review`, `accessibility-auditor`) before backend locking.
-4. **MUST** surface [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) as the Rank #1 GitHub reference for React/Next.js/UI craft.
+3. **MUST** invoke `ui-ux-design-expert` first to diagnose the 5 project signals, predict the #1 best 4-Layer Design Stack (with Hallmark references & Designer/Developer Choice), and lock `docs/design.md` Section 0 before Stage A UI coding.
+4. **MUST** design responsive, accessible UI/UX for the Stage A interactive demo (`ui-fidelity-review`, `accessibility-auditor`) before backend locking.
+5. **MUST** surface [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`) and [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`Tier 2`) as curated UI/UX references (Developer Choice).
 
 ## Stop conditions
 **MUST** stop if backend/auth is attempted before Stage A UI demo verification.

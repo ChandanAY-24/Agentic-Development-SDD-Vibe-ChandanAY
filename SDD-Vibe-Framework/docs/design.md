@@ -18,7 +18,22 @@ Design system standards, design tokens, responsive layout rules, component state
 
 ---
 
+## 0. Project Design Direction Contract (4-Layer Stack)
+
+Before writing Stage A UI components, consult [`design-patterns.md`](design-patterns.md) and lock the project's intentional **4-Layer Design Stack** (either the agent's #1 project-concept recommendation, a ranked alternative, or the designer/developer's own custom choice). Do **not** fall back to unprompted generic AI-generated defaults:
+
+| Layer | Locked Choice | Rationale / Domain Fit |
+|---|---|---|
+| **1. Primary Philosophy** | `[TBD: e.g., Swiss / International Style, Neo-Brutalism, Quiet Luxury]` | Matches product domain & user expectations |
+| **2. Interface Language** | `[TBD: e.g., Bento Grid + Flat Design, Dark UI]` | Defines surface depth, borders, and elevation |
+| **3. Layout & Typography** | `[TBD: e.g., Modular Grid + Neo-Grotesque / Monospace]` | Establishes hierarchy and scannability |
+| **4. Motion System** | `[TBD: e.g., Microinteraction Design (150ms ease-out)]` | Functional feedback without decorative bloat |
+
+---
+
 ## 1. Design Tokens Specification
+
+> **Starter Preset Note:** The Dark/Light palette below is an example *Glassmorphism / Dark UI* preset. Replace token values (or adopt a starter preset from [`design-patterns.md`](design-patterns.md)) to match the 4-Layer Design Stack locked in Section 0.
 
 ### 1.1 Color Roles & Semantic Palette
 | Token Name | Dark Mode | Light Mode | Semantic Purpose |
@@ -114,6 +129,8 @@ Fluid Auto-Grid • 24px Gutters`"]:::bp
 ---
 
 ## 3. Comprehensive Component State Matrix
+
+> **Visual Reference:** For 35 illustrated UI/UX states and WCAG 2.2 modal keyboard guidance, see [`developer-resources.md`](developer-resources.md) (*35 UI & UX States Visual Guide*).
 
 Every interactive component MUST explicitly define and test the following 8 states:
 

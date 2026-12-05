@@ -33,6 +33,7 @@ Security, privacy and legal applicability controls.
 ### 4. Web/API threats
 
 - **MUST** — Assess OWASP risks including access control, injection, SSRF, XSS, CSRF, uploads, rate limits and supply chain as applicable.
+- **SHOULD** — Consult [`developer-resources.md`](developer-resources.md) (Section 3) for supplementary IDOR/BOLA, Admin 2FA/MFA, server-side authorization, and DPDP compliance checklists.
 
 ### 5. Data
 

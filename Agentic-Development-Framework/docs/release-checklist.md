@@ -33,6 +33,7 @@ Evidence-based final ship/no-ship approval.
 ### 4. Operational
 
 - **MUST** — Confirm migrations, secrets, health checks, alerts, backups and rollback path.
+- **SHOULD** — Cross-check [`developer-resources.md`](developer-resources.md) (*103 Things Before Shipping to Production* & *Production App Checklist*) before final release sign-off.
 
 ### 5. Documentation
 

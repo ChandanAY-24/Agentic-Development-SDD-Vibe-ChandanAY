@@ -34,7 +34,7 @@
 | **Best For** | Web apps, SaaS MVPs, APIs, databases, auth | AI agents, RAG, MCP tool loops, LLM fine-tuning, ML/CV, FDE |
 | **Lifecycle** | **1-in-2 SDLC:** Stage A (`:3000` UI demo) → Stage B (TDD) | **4-Phase ADLC:** Autonomy & Budgets → Sandbox → Evals → AgentOps |
 | **Contracts** | `docs/features/` (`FEAT-###` · `AC-*` → `TEST-*`) | `docs/agents/` (`AGENT-###` · `EVAL-AGENT###-##` → `TEST-*`) |
-| **Assets** | `17` canonical `*-ca-agent` commands · `17` skills | `32` `*-ca-agent` commands (17 + 15 team) · `21` skills |
+| **Assets** | `17` canonical `*-ca-agent` commands · `18` skills | `32` `*-ca-agent` commands (17 + 15 team) · `22` skills |
 | **Dashboard Ports** | Frontend **`:4200`** · Backend **`:4000`** *(keeps `:3000` free)* | Frontend **`:4300`** · Backend **`:4100`** *(keeps `:3000` free)* |
 | **Security & Evals** | SAST, secret scan, `check_docs.py`, `manifest.py` | OWASP LLM/Agentic Top-10 (`ai_security_check.py`) + Red-Team Evals |
 
@@ -104,7 +104,7 @@ One unified starter blueprint (`SDD-Vibe-Framework/`) that scales smoothly from 
 
 | Workflow Phase | Focus & Philosophy | Key Artifacts & Commands | Exit Gate |
 | :--- | :--- | :--- | :--- |
-| **Phase 1: Architecture & Vibe Discovery** | Domain mastery, HLD/LLD, aesthetic tokens | `docs/product.md`, `docs/design.md`, `docs/plan.md`, `docs/prompts.md`, `/plan-ca-agent` | Human Architecture & Vibe Sign-Off |
+| **Phase 1: Architecture & Vibe Discovery** | Domain mastery, HLD/LLD, intentional 4-layer UI design | `docs/product.md`, `docs/design.md`, `docs/design-patterns.md`, `docs/plan.md`, `/plan-ca-agent` | Human Architecture & Vibe Sign-Off |
 | **Phase 2: Frontend-First Sensory Demo** | Rapid UI shell, mock state, conversational tuning | `docs/features/` (`PROTOTYPE` → `DRAFT`), `/run-ca-agent` (`:3000`) | Visual & Interactive Demo Approved |
 | **Phase 3: Formal Spec Lock & TDD** | Contract-first backend, DB, auth, Red-Green-Refactor | `docs/spec.md`, `docs/approvals/`, `/spec-check-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/implement-ca-agent` | 100% Green Tests (`AC-*` → `TEST-*`) |
 | **Phase 4: Quality Audit & Ship** | Pre-commit review, SAST security, release checklist | `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent` | Zero-Defect Production Release |
@@ -423,8 +423,8 @@ Every module in **SDD-Vibe** is packaged as a self-contained, zero-lock-in colle
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core 1-in-2 SDLC Blueprint** | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/) | Deterministic SDLC governance docs, `docs/features/` lifecycle templates, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core ADLC & Multi-Agent Blueprint** | [`Agentic-Development-Framework/`](Agentic-Development-Framework/) | Agent contracts (`docs/agents/`), Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE & ML/LLM evals | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core 1-in-2 SDLC Blueprint** | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/) | Deterministic SDLC governance docs, `docs/features/` lifecycle templates, `design-patterns.md`, `developer-resources.md`, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`Agentic-Development-Framework/`](Agentic-Development-Framework/) | Agent contracts (`docs/agents/`), Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `ui-ux-design-expert`, FDE & ML/LLM evals | Python 3.9+ stdlib, Node.js ≥ 18 |
 | **17+ Collision-Free Slash Commands** | [`SDD-Vibe-Framework/.agents/commands/`](SDD-Vibe-Framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (32 commands in `Agentic-Development-Framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, AEO/GEO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`SDD-Vibe-Framework/project-dashboard/`](SDD-Vibe-Framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |

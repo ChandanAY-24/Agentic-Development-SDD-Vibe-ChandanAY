@@ -42,6 +42,7 @@
 
 **Scope:** Research-backed UI/UX, brand-aligned visual systems, copywriting, and interactive sensory demos.
 
+- **Design Philosophy Prediction (`ui-ux-design-expert`):** Before building Stage A UI, invoke `ui-ux-design-expert` to diagnose the 5 project signals, predict the **#1 Best Recommended 4-Layer Design Stack** from `docs/design-patterns.md` (with Hallmark benchmarks & Designer/Developer Choice), and lock `docs/design.md` Section 0.
 - **Design Motivation & UI/UX Research:** User flows, wireframes, information architecture, accessibility (WCAG).
 - **Visual System:** Logo, typography, font pairing, color palette (semantic tokens via optional `Realtime-color`), spacing scale, alignment, grid, restraint & white space, visual hierarchy, texture, imagery, SVG waves/blobs/patterns (via optional `Haikei`), illustrations, graphic language, motion/animations (via optional `motion-primitives`), glassmorphism surfaces (via optional `glass-ui` when brand-appropriate), data visualizations.
 - **Conversion & Layout Principles:** Hero sections, social proof, clear CTAs, responsive breakpoints (mobile → 4K), reusable component patterns, design templates, and UX copywriting.

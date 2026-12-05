@@ -29,6 +29,8 @@
 - [`system-architecture.md`](system-architecture.md) — High- and low-level designs, boundaries and decisions.
 - [`tech-stacks.md`](tech-stacks.md) — Approved technology inventory and decision rationale.
 - [`design.md`](design.md) — UI, interaction and visual design contract.
+- [`design-patterns.md`](design-patterns.md) — Intentional 4-layer design pattern taxonomy, project-concept recommendations, and anti-AI-slop guardrails.
+- [`developer-resources.md`](developer-resources.md) — Curated free developer checklists, security playbooks, UI/UX state guides, AI/GEO, and launch references.
 - [`database.md`](database.md) — Persistence architecture, schema, migration and retention contract.
 - [`apis.md`](apis.md) — Machine-checkable API and integration behavior contract.
 - [`security.md`](security.md) — Security, privacy and legal applicability controls.

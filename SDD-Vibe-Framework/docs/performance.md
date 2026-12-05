@@ -29,6 +29,7 @@ Performance constraints and regression methods.
 ### 3. Evaluation
 
 - **MUST** — Specify repeatable load, stress or soak checks as applicable and regression thresholds.
+- **SHOULD** — Consult [`developer-resources.md`](developer-resources.md) (*Vibe Coding Performance Checklist — 100 Checks*) before launch.
 
 ### 4. Remediation
 

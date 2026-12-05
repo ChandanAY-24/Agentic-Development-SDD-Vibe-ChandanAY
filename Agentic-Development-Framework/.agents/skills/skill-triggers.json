@@ -71,6 +71,15 @@
       "file_globs": ["docs/design.md", "*.tsx", "*.jsx", "*.css", "*.scss", "*.html"],
       "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity."
     },
+    "ui-ux-design-expert": {
+      "mode": "mode-1-auto",
+      "priority": 28,
+      "phases": ["phase-1-plan", "phase-2-frontend-demo"],
+      "commands": ["/plan-ca-agent", "/run-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/design.md", "docs/design-patterns.md", "*.tsx", "*.jsx", "*.css", "*.html"],
+      "why_now": "Diagnose 5 project signals, predict the #1 best 4-Layer Design Stack, and lock docs/design.md before Stage A coding."
+    },
     "accessibility-auditor": {
       "mode": "mode-1-auto",
       "priority": 45,
