@@ -23,6 +23,13 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | **Vibe Coding Performance Checklist** | App Development | 100 performance checks across frontend, APIs, databases, caching, testing, and monitoring | https://vikasbuilds.com/resources/vibe-coding-performance-checklist |
 | **Production App Checklist** | App Development | 25 production app tools, free allowances, billing limits, auth, DB, hosting, backups & release readiness | https://vikasbuilds.com/resources/production-app-checklist |
 | **Store Listing Design Checklist** | Play Store | Readable phone screenshots, accurate feature framing, and user-need store review checklist | https://vikasbuilds.com/resources/store-listing-design-checklist |
+| **UI/UX Pro Max (`nextlevelbuilder/ui-ux-pro-max-skill`)** | UI/UX Skill | BM25-searchable UI/UX design intelligence (~80 styles, ~200 palettes, 70+ font pairings, 22+ tech stacks) | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |
+| **Vercel Agent Skills (`vercel-labs/agent-skills`)** | UI/UX Skill | Official React, Next.js, and Web Interface craft guidelines (`Tier 1`) | https://github.com/vercel-labs/agent-skills |
+| **Taste Skill (`Leonxlnx/taste-skill`)** | UI/UX Skill | `design-taste-frontend` anti-AI-slop rules with variance, motion intensity, and visual density dials | https://github.com/Leonxlnx/taste-skill |
+| **Impeccable (`pbakaus/impeccable`)** | UI/UX Skill | `PRODUCT.md`/`DESIGN.md` direction, heuristic UX/a11y `critique`/`audit`, and `polish`/`bolder`/`quieter` commands | https://github.com/pbakaus/impeccable |
+| **Emil Kowalski Skills (`emilkowalski/skills`)** | UI/UX Skill | `emil-design-eng`, `animate`, and `review-animations` rules for easing curves, snappy durations, and layout physics | https://github.com/emilkowalski/skills |
+| **Playwright MCP & Skills (`microsoft/playwright-mcp`)** | Browser / E2E | Official browser automation MCP server and `@playwright/cli` skills for accessibility-tree inspection and E2E testing | https://github.com/microsoft/playwright-mcp |
+| **Awesome Design Skills (`bergside/awesome-design-skills`)** | UI/UX Skill | Curated collection of `DESIGN.md` and `SKILL.md` design-system references for AI coding agents | https://github.com/bergside/awesome-design-skills |
 
 ---
 

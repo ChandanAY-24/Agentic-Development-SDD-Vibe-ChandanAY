@@ -215,6 +215,11 @@ Use these starter token sets when instantiating `docs/design.md` Section 1 for a
 - **Open SaaS (`wasp-lang/open-saas`):** https://github.com/wasp-lang/open-saas — 100% free modern JS SaaS boilerplate (React, NodeJS, Prisma, Shadcn UI) with Auth (Email, Google, GitHub, Slack, MS), email sending, background jobs, landing page, payments (Stripe, Polar.sh), S3 file upload, one-command deploy, and AI-ready `AGENTS.md`, skills, and Claude Code plugin.
 - **UI/UX Pro Max (`nextlevelbuilder/ui-ux-pro-max-skill`):** https://github.com/nextlevelbuilder/ui-ux-pro-max-skill — Searchable local UI/UX design intelligence (~80 styles, ~200 industry color palettes, 70+ Google Fonts pairings, 22+ tech stacks, and UX anti-pattern rules).
 - **Vercel Agent Skills (`vercel-labs/agent-skills`):** https://github.com/vercel-labs/agent-skills — Official React, Next.js, and Web Interface craft guidelines (`Tier 1`).
+- **Taste Skill (`Leonxlnx/taste-skill`):** https://github.com/Leonxlnx/taste-skill — Anti-AI-slop frontend design skill (`design-taste-frontend`) with configurable design variance, motion intensity, visual density dials, and browser pre-flight layout checks.
+- **Impeccable (`pbakaus/impeccable`):** https://github.com/pbakaus/impeccable — Design skill and CLI toolkit (`PRODUCT.md` / `DESIGN.md` direction, heuristic UX/a11y `critique`/`audit`, and `polish`/`bolder`/`quieter` refinement commands) to eliminate generic AI UI defaults.
+- **Emil Kowalski Design Engineering Skills (`emilkowalski/skills`):** https://github.com/emilkowalski/skills — Production UI polish, micro-interaction, and animation craft rules (`emil-design-eng`, `animate`, `review-animations`) covering easing curves, snappy durations, and layout physics.
+- **Playwright MCP & Agent Skills (`microsoft/playwright-mcp`):** https://github.com/microsoft/playwright-mcp — Official browser automation MCP server and `@playwright/cli` skills for live accessibility-tree inspection, visual verification, and E2E UI testing.
+- **Awesome Design Skills (`bergside/awesome-design-skills`):** https://github.com/bergside/awesome-design-skills — Curated collection of `DESIGN.md` and `SKILL.md` design-system references optimized for AI coding agents.
 
 ---
 

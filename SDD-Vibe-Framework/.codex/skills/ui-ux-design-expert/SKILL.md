@@ -50,6 +50,11 @@ Output a structured **Design Direction Proposal**:
    - **Modern Design & Skill References (Developer Choice):**
      - [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`Tier 2` — BM25-searchable 80+ styles, ~200 industry color palettes, 70+ font pairings, 22+ tech stacks).
      - [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1` — React, Next.js, and Web Interface craft guidelines).
+     - [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill) (`Tier 3` — `design-taste-frontend` anti-AI-slop rules with variance, motion, and density dials).
+     - [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable) (`Tier 3` — `PRODUCT.md`/`DESIGN.md` direction, heuristic UX/a11y `critique`/`audit`, and `polish` commands).
+     - [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (`Tier 3` — `emil-design-eng`, `animate`, and `review-animations` rules for easing, durations, and layout physics).
+     - [`microsoft/playwright-mcp`](https://github.com/microsoft/playwright-mcp) (`Tier 1` — Browser automation MCP and `@playwright/cli` skills for live accessibility-tree & visual UI verification).
+     - [`bergside/awesome-design-skills`](https://github.com/bergside/awesome-design-skills) (`Tier 3` — Curated collection of `DESIGN.md` and `SKILL.md` design-system references).
      - [`wasp-lang/open-saas`](https://github.com/wasp-lang/open-saas) (`Tier 2` — Full-stack SaaS + Shadcn UI boilerplate reference) and `docs/design-patterns.md` inspiration links (Awwwards, Behance, Dribbble, Land-book, Godly).
 4. **Designer/Developer Choice:** Explicitly invite the designer/developer to accept the #1 prediction, mix layers, or supply their own custom 4-Layer Stack.
 
