@@ -1,9 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Calendar,
   FileText,
-  Play,
   Search,
   ShieldCheck,
   Trash2,
@@ -11,7 +10,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { api } from '../services/api';
-import { Priority, Project, ProjectStatus, SkillResolutionResult, TaskStatus, WorkspaceCheckResult } from '../types';
+import { Priority, Project, ProjectStatus, SkillResolutionResult, TaskStatus } from '../types';
 import { GitHubIcon } from '../components/ui/GitHubIcon';
 
 const COLUMNS: Array<{ status: TaskStatus; label: string; dot: string }> = [
@@ -65,32 +64,11 @@ export const ProjectsPage: React.FC = () => {
       setDocLoading(false);
     }
   };
-  const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
-  const [checking, setChecking] = useState(false);
   const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
   const detectedDomain = useMemo(() => detectUniversalDomain(snapshot.workspaceContext), [snapshot.workspaceContext]);
   const [selectedCmd, setSelectedCmd] = useState<string | null>(null);
   const [resolvedSkills, setResolvedSkills] = useState<SkillResolutionResult | null>(null);
   const [resolvingSkills, setResolvingSkills] = useState(false);
-
-  useEffect(() => {
-    if (tab === 'sdd' && !checkResult && !checking) {
-      let active = true;
-      setChecking(true);
-      api
-        .runWorkspaceCheck()
-        .then((res) => {
-          if (active) setCheckResult(res);
-        })
-        .catch(() => {})
-        .finally(() => {
-          if (active) setChecking(false);
-        });
-      return () => {
-        active = false;
-      };
-    }
-  }, [tab, checkResult, checking]);
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
@@ -496,57 +474,10 @@ export const ProjectsPage: React.FC = () => {
                 </span>
               </div>
             </div>
-            <button
-              type="button"
-              disabled={checking}
-              onClick={async () => {
-                setChecking(true);
-                try {
-                  const res = await api.runWorkspaceCheck();
-                  setCheckResult(res);
-                } finally {
-                  setChecking(false);
-                }
-              }}
-              className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
-            >
-              <Play className="w-3.5 h-3.5" />
-              {checking ? 'Running Read-Only Gate...' : 'Run ADLC Quality Gate (Read-Only)'}
-            </button>
+            <span className="px-3 py-1.5 rounded-full glass-panel-subtle text-[11px] font-medium text-[var(--text-muted)]">
+              Read-Only Tracker
+            </span>
           </div>
-
-          {checkResult && (
-            <div className="glass-panel p-4 space-y-2 text-xs">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.docsOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
-                  check_docs.py: {checkResult.docsOk ? 'PASS' : 'FAIL'}
-                </span>
-                <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.manifestOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
-                  manifest.py --check: {checkResult.manifestOk ? 'PASS' : 'FAIL'}
-                </span>
-                {checkResult.aeoOk !== undefined && !checkResult.aeoOutput?.includes('not present (skipped)') && (
-                  <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aeoOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
-                    check_aeo.py: {checkResult.aeoOk ? 'PASS' : 'FAIL'}
-                  </span>
-                )}
-                {checkResult.aiSecurityOk !== undefined && !checkResult.aiSecurityOutput?.includes('not present (skipped)') && (
-                  <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aiSecurityOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
-                    ai_security_check.py: {checkResult.aiSecurityOk ? 'PASS' : 'FAIL'}
-                  </span>
-                )}
-              </div>
-              <pre className="p-3 rounded-xl bg-black/20 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap">
-                {[
-                  checkResult.docsOutput,
-                  checkResult.manifestOutput,
-                  checkResult.aeoOutput && !checkResult.aeoOutput.includes('not present (skipped)') ? checkResult.aeoOutput : '',
-                  checkResult.aiSecurityOutput && !checkResult.aiSecurityOutput.includes('not present (skipped)') ? checkResult.aiSecurityOutput : '',
-                ]
-                  .filter(Boolean)
-                  .join('\n')}
-              </pre>
-            </div>
-          )}
 
           {/* Tracked Workspace Inbox (Read-Only) */}
           <div className="glass-panel p-5 space-y-3">

@@ -1520,7 +1520,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
-      "sha256": "e760f17220ba9f3c6e70d14c65882f3d188b16a5d66247d0cb389774c251a272"
+      "sha256": "9f8e48881b6afa541d61736915868b4919b7f3c7be64be56ee23d5a7f425f0c7"
     },
     {
       "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
