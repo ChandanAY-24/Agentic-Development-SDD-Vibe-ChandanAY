@@ -60,6 +60,7 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | Resource | Category | Focus & Key Checks | URL |
 |---|---|---|---|
 | **Claude Company OS Blueprint** | AI | 7 working departments, 42 AI capability entries, source repos, installation checks, `CLAUDE.md` example | https://vikasbuilds.com/resources/claude-company-os-blueprint |
+| **Hermes Agent (`NousResearch/hermes-agent`)** | AI / Agentic | Open-source self-improving AI agent with skill-learning loop, persistent cross-session memory, multi-platform gateways & fine-tuning trajectories | https://github.com/NousResearch/hermes-agent |
 | **SEO and Google AI Visibility (GEO)** | AI | Indexing, useful content, Search Console impressions, and realistic AI citation tracking | https://vikasbuilds.com/resources/beyond-traditional-seo-geo |
 | **AI Citations: Research & Honest Outreach** | AI | Repeatable AI citation research log, source verification, and honest editorial outreach | https://vikasbuilds.com/resources/ai-citation-outreach-kit |
 

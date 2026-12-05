@@ -188,7 +188,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "9e160f5c219cb71590eaf5814378062f9ccaf3565c75f09a19d4e77cea8373eb"
+      "sha256": "15c64d590b5411ddd9b7a5d0acf1044e5bb6eb4ef02aa7b8907c0950b87a73c7"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -608,7 +608,7 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "9e160f5c219cb71590eaf5814378062f9ccaf3565c75f09a19d4e77cea8373eb"
+      "sha256": "15c64d590b5411ddd9b7a5d0acf1044e5bb6eb4ef02aa7b8907c0950b87a73c7"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -856,7 +856,7 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "9e160f5c219cb71590eaf5814378062f9ccaf3565c75f09a19d4e77cea8373eb"
+      "sha256": "15c64d590b5411ddd9b7a5d0acf1044e5bb6eb4ef02aa7b8907c0950b87a73c7"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -1416,7 +1416,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6cbfb2beb4c8bb5a0dc7be5aa96308e830b8d0e352df0867e82a3d23dcfce861"
+      "sha256": "4fe1d54703e0d1a1575d6136f2ae6c03f82656ee3ee14d255ba57245139451dd"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1548,7 +1548,7 @@
     },
     {
       "path": "docs/developer-resources.md",
-      "sha256": "2e2044d6b4112caeb976e44a5d2d24f149876c8512b02e38e32bc36564261f1d"
+      "sha256": "8c888277d322ca1ad0c32be0869db47364e10d5922f6c4780ba64af237bff884"
     },
     {
       "path": "docs/devops.md",

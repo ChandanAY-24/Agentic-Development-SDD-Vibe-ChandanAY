@@ -19,7 +19,7 @@
 4. **ML / LLM Fine-Tuning & FDE (`docs/llm-fine-tuning.md`, `docs/feature-engineering.md`, `docs/forward-deployed-engineering.md`):**
    - `SFT`/`LoRA`/`QLoRA`/`DPO`/`RLHF` specs, leakage/drift guards, and Field-to-Core FDE engagement templates.
 5. **Intentional UI/UX Design Expert & Curated Developer Resources (`ui-ux-design-expert`, `docs/design-patterns.md`, `docs/developer-resources.md`):**
-   - 5-signal project diagnosis and 4-Layer Design Stack prediction (replacing generic AI defaults), backed by Hallmark references, `ui-ux-pro-max-skill`, `vercel-labs/agent-skills`, `wasp-lang/open-saas`, and 28 curated security, performance, DPDP, and launch checklists.
+   - 5-signal project diagnosis and 4-Layer Design Stack prediction (replacing generic AI defaults), backed by Hallmark references, `ui-ux-pro-max-skill`, `vercel-labs/agent-skills`, `wasp-lang/open-saas`, `NousResearch/hermes-agent`, and 28 curated security, performance, DPDP, and launch checklists.
 6. **Project Dashboard (`project-dashboard/`):**
    - Live workspace scanner tracking `docs/agents/`, `docs/adlc.md`, `docs/approvals/`, `docs/task.md`, `logs/`, and `.git/`.
 
