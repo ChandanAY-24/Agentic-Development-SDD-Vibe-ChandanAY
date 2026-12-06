@@ -17,7 +17,7 @@
 **Target Domains:** SaaS MVPs · Enterprise Core · FinTech · HealthTech · Modern Web Apps · Regulated Systems  
 **Supported AI Brains (Any Brain — Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` (see `Agentic-Development-Framework/docs/model-compatibility.md`)
 
-[🌟 Framework Overview](#-framework-overview) • [🏛️ Hybrid Pipeline](#️-1-in-2-hybrid-staged-pipeline) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-workflow-first-choice) • [🔄 Traceability Flow](#-spec-to-code-traceability-contract) • [⚡ Quick-Start](#-quick-start-guide) • [🛡️ Slash Commands](#️-collision-free-agent-slash-commands--ca-agent) • [📁 Structure](#-repository-structure--component-map) • [📋 Governance](#-governance-rules--policies)
+[🌟 Framework Overview](#-framework-overview) • [🏛️ Hybrid Pipeline](#️-1-in-2-hybrid-staged-pipeline) • [🔄 Traceability Flow](#-spec-to-code-traceability-contract) • [⚡ Quick-Start](#-quick-start-guide) • [🛡️ Slash Commands](#️-collision-free-agent-slash-commands--ca-agent) • [📁 Structure](#-repository-structure--component-map) • [📋 Governance](#-governance-rules--policies)
 
 </div>
 
@@ -121,31 +121,6 @@ IN REVIEW → APPROVED`"]:::gov
 ```
 
 </details>
-
----
-
-## 🤖 Agentic Team Ecosystem Workflow (First Choice)
-
-> **Optional 14-Team Scale:** If you also need multi-agent 14-team orchestration, compose with `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), where **SDD-Vibe's 17 `-ca-agent` slash commands, spec locks, and TDD gates** integrate cleanly. *(See [`../Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md`](../Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md) for the 14-team playbook.)*
-
-### Steps 0–9 Execution & Trigger Matrix
-
-| Step | Owning Group / Teams | SDD-Vibe Commands Triggered | External Skills Triggered (Max 1–3/Step, Rank #1 Only) |
-|---|---|---|---|
-| **0. Intake** | Main Agent + Team 14 | `/team-ecosystem-ca-agent` | `anthropics/skills`, `claude-mem` (Core) |
-| **1. Discovery** | Group 1 (Team 2) + Team 12 (+13 Brand) | `/plan-ca-agent` | `grill-me` (Phase-Gate) |
-| **2. Architecture** | Group 1 (Team 2) | `/plan-ca-agent` → `/task-ca-agent` | `find-skill` (Phase-Gate), `serena` (Core) |
-| **3. Sensory Demo** | Group 2 (Team 3 + Team 4) | `/implement-ca-agent` (UI) → `/run-ca-agent` (`:3000`) | `vercel-labs` / `modern-web-guidance`, `recharts` / `motion-dev` (Domain) |
-| **4. Kanban Sync** | Group 1 (Team 1) | `/dashboard-ca-agent` (`#ecosystem` + `/api/kanban-export`) | — |
-| **5. Spec Lock & TDD** | Group 2 (Team 4) | `/spec-check-ca-agent` → `/testing-ca-agent` → `/tdd-ca-agent` | `playwright` (Core), `dify` / `openhands` / `REA` (Domain) |
-| **6. Audit & QA** | Group 3 (Teams 5, 6, 7, 8) | `/review-ca-agent` → `/verify-ca-agent` → `/security-audit-ca-agent` | `gitleaks` (Core), `semgrep` · `trivy` · `trufflehog` (Phase-Gate) |
-| **7. Docs & Brand** | Group 4 (Team 11 + Team 13) | `/handoff-ca-agent` | `ppt-master` (Phase-Gate), `claude-seo` · `postiz-app` (Domain) |
-| **8. Deploy Ops** | Group 3 (Team 9) | `/release-check-ca-agent` | — |
-| **9. 24×7 Ops** | Group 3 (Team 10) + Teams 12, 13 | `/errorlogs-ca-agent` • `/gitlogs-ca-agent` | — |
-
-### Adding New Custom Features Later & Preset Multi-IDE Chat Tabs
-- **New Custom Features (Mid-Project or Post-Launch):** Run `/change-request-ca-agent` if touching an `APPROVED` spec, then invoke `/team-ecosystem-ca-agent` for the new feature so Team 14 guides it through `/plan-ca-agent` → `/task-ca-agent` → `/run-ca-agent` → `/dashboard-ca-agent` → `/spec-check-ca-agent` → `/testing-ca-agent` → `/tdd-ca-agent` → `/review-ca-agent` → `/security-audit-ca-agent`.
-- **Preset Multi-IDE Chat Tabs:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to preset all `17` commands and `19` skills in **Claude Code** (`.claude/`), **Antigravity** (`.agents/workflows/`), **Cursor**, **Windsurf**, **Codex**, and **Copilot**. Use separate chat tabs per Group/Step to keep context windows lean.
 
 ---
 

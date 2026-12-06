@@ -52,7 +52,7 @@ flowchart TB
 
     FullMode -->|"Outputs Spec / Plan"| Checkpoint["`**📌 Checkpoint & Telemetry**
 Update docs/task.md + docs/memory.md
-Monitor Port 4200 Token Gauge`"]:::dash
+Monitor Port 4300 Token Gauge`"]:::dash
     LeanMode -->|"Outputs Code / Tests"| Checkpoint
 ```
 
@@ -88,7 +88,7 @@ Every time you send a message in an AI chat, **the entire conversation history i
 |---|---|---|---|---|
 | **1** | **Marathon Single-Tab Chats** | Turn 40 re-sends Turns 1–39 + every old file read on every reply | **1 Tab per Phase/Task** + checkpoint to `docs/memory.md` & reset | **50–70%** |
 | **2** | **Reading Whole Files** | Reading a 1,200-line file when only 40 lines matter | Search with `rg -n` first; read **50–150 line slices** (`StartLine`–`EndLine`) | **60–85%** |
-| **3** | **Loading All Skills & MCPs** | Dumping 18 skills + 10 MCP schemas into every prompt | **Progressive Disclosure:** load `SKILL.md` + 1–2 refs max; **1–3 external skills/step** | **30–50%** |
+| **3** | **Loading All Skills & MCPs** | Dumping 22 skills + 10 MCP schemas into every prompt | **Progressive Disclosure:** load `SKILL.md` + 1–2 refs max; **1–3 external skills/step** | **30–50%** |
 | **4** | **Pasting Raw Terminal / Test Logs** | Pasting 500 lines of passing tests or stack traces into chat | Redirect to `logs/test.log` or `logs/error.log`; read only **last 30–50 lines** or `ERROR` lines | **70–90%** |
 | **5** | **1 Tool Call Per Turn** | Doing 6 sequential turns instead of 1 batched turn re-sends context 6× | **Batch** independent searches, file reads, and edits in **one parallel turn** | **40–65%** |
 
@@ -154,8 +154,8 @@ Never paste full build or test output into the chat:
 
 ---
 
-### Pillar 7: Live Monitoring via Project-Manager-Dashboard (`127.0.0.1:4200`)
-Launch `/dashboard-ca-agent` (`http://127.0.0.1:4200`) and watch the **AI Model Profiles & Token Telemetry** module:
+### Pillar 7: Live Monitoring via Project-Manager-Dashboard (`127.0.0.1:4300`)
+Launch `/dashboard-ca-agent` (`http://127.0.0.1:4300`) and watch the **AI Model Profiles & Token Telemetry** module:
 - **Context Capacity Gauge:** Trigger `/compact` or a fresh tab before hitting the yellow/red zone.
 - **Prompt Cache Hit Rate:** Fresh, focused tabs with stable prefixes achieve high cache hits (dramatically cheaper input tokens).
 - **5-Hour / Hourly / Daily Rate Windows:** Shift routine tasks to **Lite/Fast** models when approaching window limits, reserving **Pro** quota for `/plan-ca-agent`, complex math, and `/security-audit-ca-agent`.

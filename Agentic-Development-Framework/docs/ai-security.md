@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Establish a unified, zero-dependency **AI Security & Threat-Defense Standard** (aligned with **OWASP Top 10 for LLM & Agentic Applications**) across all Universal Domain Tracks in `SDD-Vibe-Framework`—covering deterministic (`SDLC`), probabilistic/agentic (`ADLC`), and hybrid (`HYBRID`) systems.
+Establish a unified, zero-dependency **AI Security & Threat-Defense Standard** (aligned with **OWASP Top 10 for LLM & Agentic Applications**) across all Universal Domain Tracks in `Agentic-Development-Framework`—covering probabilistic/agentic (`ADLC`), hybrid (`HYBRID`), and deterministic (`SDLC`) systems.
 
 ## Agent read trigger
 

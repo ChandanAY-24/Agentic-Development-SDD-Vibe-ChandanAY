@@ -49,7 +49,7 @@ All **32** custom slash commands (18 canonical workflow commands + 14 direct `/t
 | `/verify-ca-agent` | Phase 4 | Objective verification scorecard against `AC-*` and `TEST-*` evidence. |
 | `/security-audit-ca-agent` | Phase 4 | SAST scan, secret leak detection, and auth/RLS audit. |
 | `/release-check-ca-agent` | Phase 4 | Final ship/no-ship gate (`docs/release-checklist.md`, `check_docs.py`, `manifest.py`). |
-| `/dashboard-ca-agent` | Continuous | Launches the In-IDE Project-Manager-Dashboard on `http://127.0.0.1:4200`. |
+| `/dashboard-ca-agent` | Continuous | Launches the In-IDE Project-Manager-Dashboard on `http://127.0.0.1:4300`. |
 | `/errorlogs-ca-agent` | Continuous | Analyzes `logs/error.log` and `docs/error-tracker.md` for root-cause triage. |
 | `/gitlogs-ca-agent` | Continuous | Audits git commits against authorized task IDs and spec references. |
 | `/handoff-ca-agent` | Continuous | Generates verifiable engineering handoff dossier (`docs/handoff.md`). |

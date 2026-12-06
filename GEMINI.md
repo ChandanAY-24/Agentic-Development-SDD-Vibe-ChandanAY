@@ -89,7 +89,7 @@ Before creating any application code or directories:
 
 ---
 
-## 3. The 18 Canonical Collision-Free Slash Commands (+ 14 Team Commands)
+## 3. Collision-Free Slash Commands (17 SDLC · 32 ADLC+Team)
 
 All custom slash commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens:
 

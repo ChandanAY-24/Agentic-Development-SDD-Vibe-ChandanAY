@@ -11,7 +11,7 @@
 [![Count](https://img.shields.io/badge/Commands-18_Standardized_Tools-indigo?style=for-the-badge)](.)
 [![Logging](https://img.shields.io/badge/Audit_Trail-Mandatory_logs/_Output-teal?style=for-the-badge)](.)
 
-[🌟 Overview](#-overview) • [🔄 Lifecycle State Machine](#-command-lifecycle-state-machine) • [⚡ Dispatch Pipeline](#-command-dispatch--authorization-pipeline) • [📋 Catalog](#-command-catalog-18-canonical--14-team)
+[🌟 Overview](#-overview) • [🔄 Lifecycle State Machine](#-command-lifecycle-state-machine) • [⚡ Dispatch Pipeline](#-command-dispatch--authorization-pipeline) • [📋 Catalog](#-command-catalog-17-canonical-sdlc-commands)
 
 </div>
 

@@ -155,7 +155,7 @@ All 18 /-ca-agent Commands + agentic-team-ecosystem Ready (JIT)`"]):::ready
    ```bash
    python scripts/init_project.py --clean-samples --install-git-hooks
    ```
-4. **Launch Mission Control:** Type **`/dashboard-ca-agent`** in chat and open `http://127.0.0.1:4200` in the IDE Simple Browser.
+4. **Launch Mission Control:** Type **`/dashboard-ca-agent`** in chat and open `http://127.0.0.1:4300` in the IDE Simple Browser.
 5. **Start Building:** Type **`/team-ecosystem-ca-agent`** (or **`/plan-ca-agent`**) to begin Phase 1.
 
 ---

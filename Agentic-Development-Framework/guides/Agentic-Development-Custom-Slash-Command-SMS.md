@@ -85,7 +85,7 @@ All external skills follow the **5-Point Security Vetting Checklist** in [`07-cu
   2. Open `citycare-hms/` in your IDE (Cursor, Antigravity, Windsurf, Claude Code, or VS Code).
   3. Sync IDE adapters (optional): `python scripts/sync_ide_adapters.py --ides all`.
   4. Type `/` in your AI chat box and confirm all **17 `*-ca-agent`** commands appear.
-  5. Type `/dashboard-ca-agent` and open `http://127.0.0.1:4200` in the IDE Simple Browser.
+  5. Type `/dashboard-ca-agent` and open `http://127.0.0.1:4300` in the IDE Simple Browser.
   6. Type `/team-ecosystem-ca-agent saas` (or `software`) so **Team 14 (Manual Workflow Guider)** guides you turn by turn.
 - **Plain-English Result:** Your live Mission Control dashboard is open on the side, showing active tasks, tests, logs (`logs/*.log`), and team progress.
 
@@ -126,7 +126,7 @@ All external skills follow the **5-Point Security Vetting Checklist** in [`07-cu
 
 ### Step 4 (Kanban & Team Sync): Export Progress for Stakeholders
 - **Command to type:** `/dashboard-ca-agent`
-- **What happens:** Open `#ecosystem` in the dashboard (`http://127.0.0.1:4200`) and click **Export GSheet CSV** (`/api/kanban-export`) to share a clean task & sign-off sheet with hospital stakeholders.
+- **What happens:** Open `#ecosystem` in the dashboard (`http://127.0.0.1:4300`) and click **Export GSheet CSV** (`/api/kanban-export`) to share a clean task & sign-off sheet with hospital stakeholders.
 
 ---
 

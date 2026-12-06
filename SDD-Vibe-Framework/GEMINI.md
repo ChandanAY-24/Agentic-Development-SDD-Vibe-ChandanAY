@@ -57,7 +57,7 @@
 ## 2. Mandatory Verification Gate: Step 0 Activation
 
 Before creating or altering codebase files:
-- **Chat Dropdown:** Verify all 18 canonical `*-ca-agent` commands (plus 14 direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands = 32 total) appear when typing `/` (including `/team-ecosystem-ca-agent` for `agentic-team-ecosystem`).
+- **Chat Dropdown:** Verify all 17 canonical `*-ca-agent` commands appear when typing `/`.
 - **Terminal CLI:** Verify command contracts: `ls .agents/commands/*-ca-agent.md`.
 
 ---

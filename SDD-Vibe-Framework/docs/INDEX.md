@@ -68,7 +68,7 @@
 - `docs/changes/`, `docs/approvals/`: change requests (`CR-###`) and approval records (`APR-###`); dashboard drafts `approval-phase-*.md` are gitignored until a human completes them.
 - `docs/domains/`: optional controlled domain extensions.
 - `playbooks/`: 11 operational workflow instructions.
-- `.agents/`: portable skills (`21` playbooks including `workflow-deployment-guider`, `adlc-evals`, `fde-engagement`, and `agentic-team-ecosystem`), `17` collision-free `-ca-agent` commands (including `/activate-ca-agent`), lifecycle hooks and reporting templates (`AGENT-SPEC-TEMPLATE.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `DEVELOPER-INTENT-BRIEF.md`).
+- `.agents/`: portable SDLC skills (`19` playbooks including `workflow-deployment-guider`, `prompt-builder`, and `ui-ux-design-expert`), `17` collision-free `-ca-agent` commands (including `/activate-ca-agent`), lifecycle hooks and reporting templates (`DEVELOPER-INTENT-BRIEF.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`).
 - `scripts/`: `check_docs.py` (documentation/spec conformance) and `manifest.py` (MANIFEST generation and verification), run in CI and pre-commit.
 
 ## Read matrix

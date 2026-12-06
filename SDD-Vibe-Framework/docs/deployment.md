@@ -52,7 +52,7 @@ Release execution and recovery contract.
 
 ### 9. Interactive deployment guidance
 
-- **SHOULD** — Use `.agents/skills/workflow-deployment-guider/SKILL.md` (and **Team 14 + Team 9** in multi-team mode) for step-by-step Pre-Flight, Migration/Secrets, Staged Cutover, Post-Deploy Smoke/AgentOps, and Rollback guidance—always verifying read-only readiness before any mutating deploy action.
+- **SHOULD** — Use `.agents/skills/workflow-deployment-guider/SKILL.md` for step-by-step Pre-Flight, Migration/Secrets, Staged Cutover, Post-Deploy Smoke, and Rollback guidance—always verifying read-only readiness before any mutating deploy action.
 
 ## Evidence and change control
 

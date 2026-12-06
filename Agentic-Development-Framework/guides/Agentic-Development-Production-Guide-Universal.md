@@ -78,7 +78,7 @@ Replace these placeholders when adapting this guide to any project:
 ### Step 0: Blueprint Setup & Command Verification
 1. Copy `Agentic-Development-Framework/` to `{{PROJECT_NAME}}/` and open it at the workspace root.
 2. Verify all 32 `*-ca-agent` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` team commands) appear in the IDE chat `/` dropdown and via `ls .agents/commands/*-ca-agent.md`.
-3. Launch the In-IDE Project-Manager-Dashboard (`/dashboard-ca-agent` at `http://127.0.0.1:4200`).
+3. Launch the In-IDE Project-Manager-Dashboard (`/dashboard-ca-agent` at `http://127.0.0.1:4300`).
 
 ### Phase 1: Architecture & Vibe Discovery (`/plan-ca-agent`, `/task-ca-agent`)
 - Synthesize domain knowledge, `docs/product.md` (`CAP-###`), `docs/prd.md` (`REQ-###`), `docs/system-architecture.md` (HLD/LLD), `docs/design.md` (aesthetic tokens), `docs/plan.md`, and `docs/prompts.md`.

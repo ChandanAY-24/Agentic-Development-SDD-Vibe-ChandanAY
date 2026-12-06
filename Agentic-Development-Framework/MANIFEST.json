@@ -1432,7 +1432,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "3a523c3a5ef020326a4144f84622c81b322e48b262dbb898c461c183644b461f"
+      "sha256": "593272d86f696566d28523b280ee768d7f208202864a87b380e3ab5c4c4c20e7"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1496,7 +1496,7 @@
     },
     {
       "path": "docs/ai-security.md",
-      "sha256": "bad99f0c7d71a1a5a47a3d254dd898b4c75f7f1748fed99c9601c83b18607a6a"
+      "sha256": "63887d58fe65a169280c112ddb84687cbc031b1cf518d3dfe6bb02e75ec4b76f"
     },
     {
       "path": "docs/apis.md",
@@ -1668,7 +1668,7 @@
     },
     {
       "path": "docs/granular-feature-workflow.md",
-      "sha256": "574e548c66f3ef0c3c1ecc2b427fe2747066a05a64641c292a2436110b74413a"
+      "sha256": "27d20807b1c46cdd77cd5f6a055e1387218a5ff7661dfcb01432e09ca49bfdaa"
     },
     {
       "path": "docs/guideline-CHANGELOG.md",
@@ -1776,7 +1776,7 @@
     },
     {
       "path": "guides/Agentic-Development-Activation-Guide.md",
-      "sha256": "8914070e73f12f22e3f5bb64df9490b69d203e4887ef6e740641cdc480c4b65a"
+      "sha256": "cfdaba08cb1b9dbdd55cb5cfd8d35038d8728a6febc9ce6b41ef5a40e4a0cce8"
     },
     {
       "path": "guides/Agentic-Development-Custom-Slash-Command-RMS.md",
@@ -1784,11 +1784,11 @@
     },
     {
       "path": "guides/Agentic-Development-Custom-Slash-Command-SMS.md",
-      "sha256": "968d37cbd5a76b5571b0c533cbc23db0f9733b3e05798a9b9ec04a8dbbd28c62"
+      "sha256": "745f3ebfe9640773b197617bd35ee3042246c30946d7ea16a3b081f23b66d0f5"
     },
     {
       "path": "guides/Agentic-Development-Custom-Slash-Command-Universal.md",
-      "sha256": "812af15d2451a58087dccb4298c20a43bd11ddf533d3184dd9eae2591d9260f3"
+      "sha256": "e47d13c689c56d5b3b901e78b247f9e69e9779d4a1716bae058f3102b4b4624a"
     },
     {
       "path": "guides/Agentic-Development-External-Skills-Guide.md",
@@ -1800,7 +1800,7 @@
     },
     {
       "path": "guides/Agentic-Development-Production-Guide-Universal.md",
-      "sha256": "57c87c09e4f4811ce8ba1fb31f140b9178d7f9c637a632338d314f4dc1e0a9a6"
+      "sha256": "2ea0a26fb8d19526d963626e7812e04f72cdc8570cc1399e7f7b79273139bca6"
     },
     {
       "path": "guides/Agentic-Development-Suggestion-Agent-and-Deployment-Guide.md",
@@ -1816,7 +1816,7 @@
     },
     {
       "path": "guides/Agentic-Development-Token-Optimization-Guide.md",
-      "sha256": "1d41f613a6269e72066da4d2c8445c6cbeb703ec1312da7f5dd6d108c16f656c"
+      "sha256": "48b5190540db19b0515dd2c8432244cf7e44122a29be7f8dbcea312bd937c07d"
     },
     {
       "path": "logs/.gitkeep",

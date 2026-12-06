@@ -45,14 +45,10 @@ Registry of portable agent skills and third-party skills installation policy.
 | `performance-profiler` | `.agents/skills/performance-profiler/` | Profiles latency, Core Web Vitals, query/bundle budgets, and `docs/performance.md`. |
 | `code-reviewer` | `.agents/skills/code-reviewer/` | Reviews code changes for security, architectural integrity, and style conformance. |
 | `security-auditor` | `.agents/skills/security-auditor/` | Audits code for hardcoded secrets, injection vectors, and dependency CVEs. |
-| `ml-evaluation` | `.agents/skills/ml-evaluation/` | Evaluates ML/LLM/CV model accuracy, drift, hallucination thresholds, and dataset lineage. |
-| `adlc-evals` | `.agents/skills/adlc-evals/` | Executes ADLC golden dataset, trajectory/tool-call, LLM-as-judge rubric, and adversarial red-team eval gates (`docs/adlc.md`). |
-| `fde-engagement` | `.agents/skills/fde-engagement/` | Guides Forward Deployed Engineering (FDE) Field-to-Core discovery, sandbox, hardening, upstreaming, and customer handoff (`docs/forward-deployed-engineering.md`). |
-| `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment. |
+| `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing, and Live Deployment. |
 | `prompt-builder` | `.agents/skills/prompt-builder/` | Just-In-Time (JIT) Prompt Suggestion & Distiller engine matching active project scope using ChatGPT, Claude XML, and Prompt Builder patterns with step justifications and Developer Choice. |
 | `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, `CHANGELOG.md`, and traceability matrices synchronized. |
 | `release-validator` | `.agents/skills/release-validator/` | Verifies all quality gates before production deployments (`docs/release-checklist.md`). |
-| `agentic-team-ecosystem` | `.agents/skills/agentic-team-ecosystem/` | Optional default-installed 14-team Agentic AI Development Ecosystem (auto-triggers across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds). |
 
 ### 2.1 Deterministic Phase, Command & File-Event Skill Trigger Matrix
 
@@ -61,11 +57,11 @@ Machine-readable source of truth: [`.agents/skills/skill-triggers.json`](../.age
 | Phase / Moment | Triggering Command(s) | Active Core Skills (Mode 1) | Conditional / Dormant Rules |
 |---|---|---|---|
 | **Phase 0: Intake & Activation** | `/activate-ca-agent`, `SessionStart` | `documentation-sync`, `workflow-deployment-guider` | All build/audit/eval skills stay dormant. |
-| **Phase 1: Discovery & Plan** | `/plan-ca-agent` | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` | `adlc-evals` only if `ADLC`/`HYBRID`; `fde-engagement` only if `FDE` overlay active. |
+| **Phase 1: Discovery & Plan** | `/plan-ca-agent` | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` | Build/audit skills stay dormant during planning. |
 | **Phase 2: Frontend Sensory Demo** | `/run-ca-agent` | `ui-fidelity-review`, `accessibility-auditor`, `workflow-deployment-guider`, `debugging-analyst` *(on error)* | `tdd-enforcer`, `security-auditor`, `release-validator` stay dormant during Stage A UI discovery. |
-| **Phase 3: Spec Lock & TDD** | `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review` *(API)*, `database-migration-review` *(DB)*, `ui-fidelity-review` *(UI)* | `adlc-evals` & `ml-evaluation` only if `ADLC`/`HYBRID`; `performance-profiler` on NFR budgets. |
-| **Phase 4: Audit, Verify & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | `fde-engagement` only if `FDE` overlay active; `adlc-evals` & `ml-evaluation` only if `ADLC`/`HYBRID`. |
-| **Cross-Phase Diagnostics & CR** | `/errorlogs-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent` | `debugging-analyst` (`/errorlogs-ca-agent`), `spec-validator` + `documentation-sync` (`/spec-check-ca-agent`), `spec-validator` + `architecture-review` + `documentation-sync` (`/change-request-ca-agent`) | `agentic-team-ecosystem` triggers **only** on explicit `/team-ecosystem-ca-agent`. |
+| **Phase 3: Spec Lock & TDD** | `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review` *(API)*, `database-migration-review` *(DB)*, `ui-fidelity-review` *(UI)* | `performance-profiler` activates on NFR budgets. |
+| **Phase 4: Audit, Verify & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | — |
+| **Cross-Phase Diagnostics & CR** | `/errorlogs-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent` | `debugging-analyst` (`/errorlogs-ca-agent`), `spec-validator` + `documentation-sync` (`/spec-check-ca-agent`), `spec-validator` + `architecture-review` + `documentation-sync` (`/change-request-ca-agent`) | — |
 
 ---
 
@@ -76,7 +72,7 @@ To guarantee **0 confusion** about which skill to use at a particular time vs. w
 ### Ecosystem Precedence (0-Overlap)
 1. **Built-in Core (`.agents/skills/` + `*-ca-agent` commands):** Always used first for SDD-Vibe process, grilling, spec validation, TDD, review, and release gates.
 2. **Platform-Native (Antigravity / Vercel / Claude Official):** Used next only when the workspace stack matches (e.g., `vercel-labs/agent-skills` for React/Next.js/Vercel; Antigravity native skills for Firebase/Flutter/Gemini/BigQuery/Chrome DevTools; `anthropics/skills` for Claude baseline workflows).
-3. **GitHub / OSS Tier 2–3:** Used only when neither Core nor Platform-Native covers the specialized need (see `.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md`).
+3. **GitHub / OSS Tier 2–3:** Used only when neither Core nor Platform-Native covers the specialized need (see `guides/SDD-Vibe-External-Skills-Guide.md`).
 
 ### 3 Strict Activation Modes
 - **Mode 1 — Auto-Active Core / Stack-Native:** Core `.agents/skills/*` and active IDE-native platform skills matching the current phase/stack. Still disclose activation transparently.

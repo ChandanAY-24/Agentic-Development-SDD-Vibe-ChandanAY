@@ -45,7 +45,7 @@ Every feature moves strictly **one `FEAT-###` at a time** through the following 
 
 | Stage | Developer Action | Agent Action | Commands & Canonical Artifacts |
 |---|---|---|---|
-| **0. Activation Gate** | Type `/` in IDE chat to verify all 17 `*-ca-agent` slash commands are loaded. | Verify `.agents/commands/*-ca-agent.md` exist before creating or editing any code. | `/plan-ca-agent`, `/team-ecosystem-ca-agent` |
+| **0. Activation Gate** | Type `/` in IDE chat to verify all 17 `*-ca-agent` slash commands are loaded. | Verify `.agents/commands/*-ca-agent.md` exist before creating or editing any code. | `/activate-ca-agent`, `/plan-ca-agent` |
 | **1. Pre-Planning & System Design** | Provide domain rules, business constraints, and user goals (or ask the agent to formulate HLD/LLD). | Execute the 5-step cyclic loop; inspect `docs/system-architecture.md`, `docs/prd.md`, and `docs/design.md`. | `/plan-ca-agent`, `docs/system-architecture.md` |
 | **2. Format Inquiry & Tiering** | Choose **Flat** (`docs/features/NNN-name.md`), **Modular 2.1** (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`), or **Modular 2.2** (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`). | **MUST** ask format preference first (per-feature universal basis); auto-classify Tier 1 (1–2 files), Tier 2 (3–6 files), or Tier 3 (7+ files) if unspecified. | `docs/features/FEATURE-TEMPLATE.md`, `playbooks/03-Features-Development.txt` |
 | **3. Living Spec Authoring** | Review drafted requirements (`FR-*`, `NFR-*`) and Given/When/Then acceptance criteria (`AC-FEAT###-##`). | Scaffold `FEAT-###` in `PROTOTYPE` or `DRAFT`, map `CAP-###` → `REQ-###` → `FEAT-###` → `TEST-*`, and update `docs/task.md`. | `docs/features/README.md`, `docs/requirements-traceability.md` |
@@ -58,8 +58,7 @@ Every feature moves strictly **one `FEAT-###` at a time** through the following 
 ## Single-Agent vs. Multi-Agent Execution
 
 - **Single-Agent Sequential Mode:** Ideal for Tier 1 and Tier 2 features. The primary agent executes `/plan-ca-agent` → `/tdd-ca-agent` → `/implement-ca-agent` → `/verify-ca-agent` on one `FEAT-###` at a time.
-- **Multi-Agent Orchestration Mode:** Ideal for Tier 3 features. Invoke `/team-ecosystem-ca-agent` and follow `docs/agents.md`: pass exact `FEAT-###` version, task ID, and allowed files via `.agents/templates/AGENT-TASK-CONTRACT.md`, isolate parallel edits, require `.agents/templates/AGENT-COMPLETION-REPORT.md`, and emit a Memory Delta to `docs/memory.md`.
-- **Just-In-Time (JIT) Opt-In Team Activation Rule:** Never trigger all 14 ecosystem teams at once. Start with **Main Agent + Team 14** only, keep Teams 1–13 dormant, and activate a specific team **only** when the Developer explicitly requests it or confirms a **Team Activation Notice** at that team's exact step (see `.agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md`).
+- **Multi-Agent Sub-Task Mode:** Ideal for Tier 3 features. Pass exact `FEAT-###` version, task ID, and allowed files via `.agents/templates/AGENT-TASK-CONTRACT.md`, isolate parallel edits, require `.agents/templates/AGENT-COMPLETION-REPORT.md`, and emit a Memory Delta to `docs/memory.md`.
 
 ## Evidence and change control
 

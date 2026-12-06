@@ -254,7 +254,7 @@ Team 11 (Docs) • 12 (BI) • 13 (Marketing)`"]:::grp
 
 ### 2. External Skill Mapping & Exact Trigger Timing
 
-External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
+External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[Agentic-Development-External-Skills-Guide.md](Agentic-Development-Framework/guides/Agentic-Development-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
 
 | Trigger Timing | Task / Bottleneck | Rank #1 External Skill | Frequency Tier | Owning Team |
 |---|---|---|---|---|

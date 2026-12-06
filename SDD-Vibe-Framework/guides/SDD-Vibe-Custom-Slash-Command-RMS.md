@@ -62,21 +62,21 @@ flowchart TB
 
 ## 4. Step-by-Step Retail Build Playbook (Steps 0–9)
 
-| Step | Exact Commands to Run | Active Team(s) | Retail Deliverable | Rank #1 Best-Stars Git Reference |
+| Step | Exact Commands to Run | SDLC Phase | Retail Deliverable | Rank #1 Best-Stars Git Reference |
 |---|---|---|---|---|
-| **Step 0** | `/activate-ca-agent` & `/team-14-ca-agent` | Team 14 | Sync IDE adapters, verify `logs/`, classify track (`SDLC` or `HYBRID` if AI demand forecasting) | [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`) |
-| **Step 1** | `/plan-ca-agent` & `/team-2-ca-agent` (+ `/team-12-ca-agent`, `/team-13-ca-agent`) | Teams 2, 12, 13 | Grill POS/inventory/GST/offline rules (`requirements-analysis`), unit economics, GTM | [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`) |
-| **Step 2** | `/plan-ca-agent` & `/spec-check-ca-agent` | Team 2, Team 8 | HLD/LLD (`docs/system-architecture.md`), DB schema (`stores`, `skus`, `orders`, `stock_ledger`), `FEAT-001` | [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator) (`Tier 2`) |
-| **Step 3** | `/run-ca-agent` & `/team-3-ca-agent` | Team 3, Team 4 [UI] | Clickable POS checkout, barcode scan mock, receipt preview on `:3000` (`ui-fidelity-review`, `accessibility-auditor`) | [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`) |
-| **Step 4** | `/task-ca-agent` & `/team-1-ca-agent` | Team 1 | Break approved RMS scope into atomic `TASK-###` entries in `docs/task.md` + Kanban export | [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (`Tier 2`) |
-| **Step 5** | `/tdd-ca-agent`, `/implement-ca-agent` & `/team-4-ca-agent` | Team 4, Team 5 | Write failing `RED` tests for `AC-FEAT001-01` (atomic stock decrement), then implement transactional API | [`mattpocock/skills`](https://github.com/mattpocock/skills) (`Tier 2`) |
-| **Step 6a** | `/testing-ca-agent` & `/team-5-ca-agent` | Team 5 | Run unit, API contract, and E2E POS checkout tests (`logs/test.log`) | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
-| **Step 6b** | `/security-audit-ca-agent` & `/team-6-ca-agent` | Team 6 | Audit RBAC (Cashier vs. Manager void), payment webhook signatures, secrets, SQLi | [`semgrep/semgrep`](https://github.com/semgrep/semgrep) (`Tier 1`) |
-| **Step 6c** | `/review-ca-agent` & `/team-7-ca-agent` | Team 7 | Diff scope review, `api-contract-review`, `database-migration-review` | [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) (`Tier 2`) |
-| **Step 6d** | `/verify-ca-agent` & `/team-8-ca-agent` | Team 8 | Final `AC-FEAT001-*` scorecard, WCAG keyboard checkout audit, latency check | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
-| **Step 7** | `/handoff-ca-agent` & `/team-11-ca-agent` | Team 11, Team 14 | Update `docs/memory.md`, `docs/handoff.md`, store operator runbook, architecture diagrams | [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (`Tier 3`) |
-| **Step 8** | `/release-check-ca-agent` & `/team-9-ca-agent` | Team 9, Team 14 | Pre-flight env/secrets check, DB migration dry-run, container CVE scan, rollback plan | [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) (`Tier 1`) |
-| **Step 9** | `/errorlogs-ca-agent`, `/gitlogs-ca-agent` & `/team-10-ca-agent` | Team 10 | 24×7 POS error log triage, secret hygiene, regression test escalation to Team 4 | [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks) (`Tier 1`) |
+| **Step 0** | `/activate-ca-agent` | Phase 0 | Sync IDE adapters, verify `logs/`, initialize project governance | [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`) |
+| **Step 1** | `/plan-ca-agent` | Phase 1 | Grill POS/inventory/GST/offline rules (`requirements-analysis`), unit economics | [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`) |
+| **Step 2** | `/plan-ca-agent` & `/spec-check-ca-agent` | Phase 1 | HLD/LLD (`docs/system-architecture.md`), DB schema (`stores`, `skus`, `orders`, `stock_ledger`), `FEAT-001` | [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator) (`Tier 2`) |
+| **Step 3** | `/implement-ca-agent` & `/run-ca-agent` | Phase 2 | Clickable POS checkout, barcode scan mock, receipt preview on `:3000` (`ui-fidelity-review`, `accessibility-auditor`) | [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`) |
+| **Step 4** | `/task-ca-agent` & `/dashboard-ca-agent` | Phase 2 | Break approved RMS scope into atomic `TASK-###` entries in `docs/task.md` + Kanban view | [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (`Tier 2`) |
+| **Step 5** | `/tdd-ca-agent` & `/implement-ca-agent` | Phase 3 | Write failing `RED` tests for `AC-FEAT001-01` (atomic stock decrement), then implement transactional API | [`mattpocock/skills`](https://github.com/mattpocock/skills) (`Tier 2`) |
+| **Step 6a** | `/testing-ca-agent` | Phase 3 | Run unit, API contract, and E2E POS checkout tests (`logs/test.log`) | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
+| **Step 6b** | `/security-audit-ca-agent` | Phase 4 | Audit RBAC (Cashier vs. Manager void), payment webhook signatures, secrets, SQLi | [`semgrep/semgrep`](https://github.com/semgrep/semgrep) (`Tier 1`) |
+| **Step 6c** | `/review-ca-agent` | Phase 4 | Diff scope review, `api-contract-review`, `database-migration-review` | [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) (`Tier 2`) |
+| **Step 6d** | `/verify-ca-agent` | Phase 4 | Final `AC-FEAT001-*` scorecard, WCAG keyboard checkout audit, latency check | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
+| **Step 7** | `/handoff-ca-agent` | Phase 4 | Update `docs/memory.md`, `docs/handoff.md`, store operator runbook, architecture diagrams | [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (`Tier 3`) |
+| **Step 8** | `/release-check-ca-agent` | Phase 4 | Pre-flight env/secrets check, DB migration dry-run, container CVE scan, rollback plan | [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) (`Tier 1`) |
+| **Step 9** | `/errorlogs-ca-agent` & `/gitlogs-ca-agent` | Ops | 24×7 POS error log triage, secret hygiene, regression test escalation | [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks) (`Tier 1`) |
 
 ### Checking Exact Triggered Skills Anytime
 

@@ -12,7 +12,7 @@
     },
     {
       "path": ".agents/commands/README.md",
-      "sha256": "093582cd02c86be3a27cfd6565e74a9424c574f39ef240a3b7ecce7c1ebead9a"
+      "sha256": "73e4676094c59df8916e891781ccbbbc0a8d7f5a1cb525ef3c2207560291ece6"
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
@@ -168,7 +168,7 @@
     },
     {
       "path": ".agents/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "5781dee39ecfd890400a5a7e258fb31f58ee8b220436abead9af9809ae621f45"
+      "sha256": "45dc98f6d897a972ffc17330d4510e9ebf45b7957c1112172fb8803c93925e8a"
     },
     {
       "path": ".agents/templates/DEVELOPER-INTENT-BRIEF.md",
@@ -408,7 +408,7 @@
     },
     {
       "path": ".claude/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "5781dee39ecfd890400a5a7e258fb31f58ee8b220436abead9af9809ae621f45"
+      "sha256": "45dc98f6d897a972ffc17330d4510e9ebf45b7957c1112172fb8803c93925e8a"
     },
     {
       "path": ".codex/prompts/activate-ca-agent.md",
@@ -552,7 +552,7 @@
     },
     {
       "path": ".codex/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "5781dee39ecfd890400a5a7e258fb31f58ee8b220436abead9af9809ae621f45"
+      "sha256": "45dc98f6d897a972ffc17330d4510e9ebf45b7957c1112172fb8803c93925e8a"
     },
     {
       "path": ".cursor/commands/activate-ca-agent.md",
@@ -840,11 +840,11 @@
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "bbd2cd6d55085ce74795a0f7fac30ccac9857160610a0ec2e2b537ac29c82052"
+      "sha256": "6a98b745e819f6451c5ec8a1ca9cfc69d020ab648bd153f4a7b64c12bb3566ab"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "cbb58b0bef02ac06bad44d24984d2e6bbffa7b7b5495d2dea36b873db8b94643"
+      "sha256": "8abd14197f195f24e52b914eeffe6516ba6bf882b5b0aafdca8087d24ab33912"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -852,7 +852,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5bc8905fd2c8cf1fa419dd4e47ee764ae834f071e92b1e15e1d8c0eb30521104"
+      "sha256": "254cce623096e1990e8451270fd2f213bd763e6aefdfb0f33c0d2377c5bc85c8"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -872,7 +872,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "3693f8c9535dfe598f8dd20d08ffd146ecb08f75cc893688a8318d0517629387"
+      "sha256": "289f82bef23e9ea7fedf8c9bef8c4170eb41744bb0742418d4441b472de8479a"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -920,7 +920,7 @@
     },
     {
       "path": "docs/code-testing.md",
-      "sha256": "d2d905b9c9e7e3d828947f9ed454e8aa69b9fa59b88810b4a80c4d131ab8384b"
+      "sha256": "3c40054a193f9b9fa330be151458bf7395d87cad6199e3cd27c76f831acad6c0"
     },
     {
       "path": "docs/connectors.md",
@@ -948,7 +948,7 @@
     },
     {
       "path": "docs/deployment.md",
-      "sha256": "bd0cd098dc9b706813b7591583de985c256fa1f9abcddc68ef6ab8dcc3797325"
+      "sha256": "816b6ad91068489aa2b65089b594a4c384a1054ebfb69d0b64aab8fb2cfe6839"
     },
     {
       "path": "docs/design-patterns.md",
@@ -1080,7 +1080,7 @@
     },
     {
       "path": "docs/granular-feature-workflow.md",
-      "sha256": "e14f781d0df875cacaec32b688f0197b88e1f16b5fbbca7e54750ae768cdb560"
+      "sha256": "f3ee43d283461c0d4dbbc0ffeb0b2a20eee2056acabd968b7b76a927512838bf"
     },
     {
       "path": "docs/guideline-CHANGELOG.md",
@@ -1156,7 +1156,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "55d6e36b66736906b88341133e673732f9dc86e48673e05309adc341cc79c520"
+      "sha256": "7e8668bfb8bd861b919fbdbc9a05b402dfad001dfcf168b0661266a3348ca7bf"
     },
     {
       "path": "docs/spec.md",
@@ -1180,7 +1180,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Custom-Slash-Command-RMS.md",
-      "sha256": "e0b5a9ce2970e7f6cc28309337d1b94bd7af166aefd65d289bd5a6839b9d31fb"
+      "sha256": "37ba531e8d8c23c10026b47612092d92a0ae14fb4b29064cd37b8b66f15f268d"
     },
     {
       "path": "guides/SDD-Vibe-Custom-Slash-Command-SMS.md",
@@ -1188,11 +1188,11 @@
     },
     {
       "path": "guides/SDD-Vibe-Custom-Slash-Command-Universal.md",
-      "sha256": "7e832092c651accbbb7956b405bd08d2f31a42b3d27df0ca3ef93aae1974d294"
+      "sha256": "049593e384c5a9fe5dc701da4dafb95c0db2cef1e31e8f74752846bca36c325c"
     },
     {
       "path": "guides/SDD-Vibe-External-Skills-Guide.md",
-      "sha256": "2e154e36295907f0b7db080a14be10dbcd208b225ae78b250fb753a8fd0661c5"
+      "sha256": "9e4c2531db68a80989f00b2e30d026f20613bc34008953f33bece82891c4f4f4"
     },
     {
       "path": "guides/SDD-Vibe-Production-Guide-SMS.md",
@@ -1200,11 +1200,11 @@
     },
     {
       "path": "guides/SDD-Vibe-Production-Guide-Universal.md",
-      "sha256": "8734f46e2f6ae6a8b7f7f5c6e0dcc42ccd39babfbee2bc30f39dc47c26523553"
+      "sha256": "b73fa4a0acef03f634d93c33b0a0ba60d8b21c9cbc720552c18a341285163c85"
     },
     {
       "path": "guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md",
-      "sha256": "1de2881d95ab9a6d4e2d33409460012f7399efb018526ddb4cb153e80ea11839"
+      "sha256": "2a70abbadc265f3505061819aed57314504ab03a6943800d25d923460bafcb16"
     },
     {
       "path": "guides/SDD-Vibe-Time-Estimation-Guide.md",

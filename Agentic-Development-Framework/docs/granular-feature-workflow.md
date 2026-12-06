@@ -31,7 +31,7 @@ flowchart TB
     P4["4. Stage A: Frontend-First Sensory Demo<br/>/run-ca-agent (:3000) -> Visual Approval"]:::dev
     P5["5. Spec Lock & Approval Gate<br/>/spec-check-ca-agent -> APR-### + docs/spec.md"]:::gate
     P6["6. Stage B/C: TDD Red-Green-Refactor<br/>/testing-ca-agent (RED) -> /tdd-ca-agent (GREEN)"]:::agent
-    P7["7. Audit, Logs & Dashboard Sync<br/>/review-ca-agent, /verify-ca-agent, logs/*.log, :4200"]:::agent
+    P7["7. Audit, Logs & Dashboard Sync<br/>/review-ca-agent, /verify-ca-agent, logs/*.log, :4300"]:::agent
     P8{"Next FEAT-###?"}:::gate
 
     S0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8
@@ -52,7 +52,7 @@ Every feature moves strictly **one `FEAT-###` at a time** through the following 
 | **4. Frontend-First Sensory Demo** | Interact with live UI on `:3000` and provide conversational vibe-tuning feedback until satisfied. | Build frontend UI and mock/client state first; never implement backend persistence before visual approval. | `/run-ca-agent`, `docs/plan.md`, `docs/prompts.md` |
 | **5. Spec Lock & Approval** | Record human sign-off in `docs/approvals/APR-###.md` (or request `CR-###` for post-approval edits). | Run `/spec-check-ca-agent`, transition spec to `APPROVED`, and index it in `docs/spec.md`. | `/spec-check-ca-agent`, `/change-request-ca-agent`, `docs/approvals/` |
 | **6. TDD Red-Green-Refactor** | Confirm task scope and review diffs/test evidence. | **RED:** `/testing-ca-agent` writes failing tests per `AC-FEAT###-##`. **GREEN:** `/tdd-ca-agent` & `/implement-ca-agent` write minimal code. **REFACTOR:** clean code while keeping tests 100% green. | `/task-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/implement-ca-agent` |
-| **7. Verification, Logs & Dashboard** | Monitor progress on the In-IDE Project-Manager-Dashboard (`:4200`). | Maintain sanitized logs in `logs/*.log`; run `/review-ca-agent`, `/verify-ca-agent`, `check_docs.py`, and `manifest.py --check`. Update `docs/task.md` & `docs/error-tracker.md`. | `/dashboard-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/errorlogs-ca-agent` |
+| **7. Verification, Logs & Dashboard** | Monitor progress on the In-IDE Project-Manager-Dashboard (`:4300`). | Maintain sanitized logs in `logs/*.log`; run `/review-ca-agent`, `/verify-ca-agent`, `check_docs.py`, and `manifest.py --check`. Update `docs/task.md` & `docs/error-tracker.md`. | `/dashboard-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/errorlogs-ca-agent` |
 | **8. Security, Release & Handoff** | Issue final human go/no-go ship decision. | Run `/security-audit-ca-agent`, `/release-check-ca-agent`, and `/handoff-ca-agent`; append Memory Delta to `docs/memory.md`. | `/security-audit-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` |
 
 ## Single-Agent vs. Multi-Agent Execution
