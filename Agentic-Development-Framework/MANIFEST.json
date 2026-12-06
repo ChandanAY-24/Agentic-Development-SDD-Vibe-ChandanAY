@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 566,
+  "file_count_excluding_manifest": 567,
   "files": [
     {
       "path": ".agents/README.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
@@ -348,7 +348,7 @@
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
@@ -476,7 +476,7 @@
     },
     {
       "path": ".claude/commands/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".claude/commands/release-check-ca-agent.md",
@@ -732,7 +732,7 @@
     },
     {
       "path": ".codex/prompts/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".codex/prompts/release-check-ca-agent.md",
@@ -984,7 +984,7 @@
     },
     {
       "path": ".cursor/commands/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".cursor/commands/release-check-ca-agent.md",
@@ -1160,7 +1160,7 @@
     },
     {
       "path": ".github/prompts/plan-ca-agent.prompt.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".github/prompts/release-check-ca-agent.prompt.md",
@@ -1316,7 +1316,7 @@
     },
     {
       "path": ".windsurf/workflows/plan-ca-agent.md",
-      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
+      "sha256": "22af1eac4f5dcf3af5a4fc0b79d23f6e4504e6d7672e9964fc9517c8843d7e80"
     },
     {
       "path": ".windsurf/workflows/release-check-ca-agent.md",
@@ -1432,7 +1432,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4fe1d54703e0d1a1575d6136f2ae6c03f82656ee3ee14d255ba57245139451dd"
+      "sha256": "5ae1ef644d55f63d93f2431213779d6b09af7b6380e166c69f356695cfcbadb8"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1704,7 +1704,7 @@
     },
     {
       "path": "docs/phases.md",
-      "sha256": "77332f90cac0e6d8c6e61d07866821630a42ce0e2c0580315ad6e989eabd9aa3"
+      "sha256": "439e94ec04e7dd5093ac90e790316b431291f486f2465b3ecdc9ee64dfc9667b"
     },
     {
       "path": "docs/plan.md",
@@ -1813,6 +1813,10 @@
     {
       "path": "guides/Agentic-Development-Team-Based-Guide.md",
       "sha256": "93b06eacb3ed932cf1668d091642d8a4ef638c862b68e881997f42fe4eca6333"
+    },
+    {
+      "path": "guides/Agentic-Development-Time-Estimation-Guide.md",
+      "sha256": "f501165e9751b08e993ef76a33bf6ba14b4c7c480e767894ffc39ebc039227b3"
     },
     {
       "path": "guides/Agentic-Development-Token-Optimization-Guide.md",

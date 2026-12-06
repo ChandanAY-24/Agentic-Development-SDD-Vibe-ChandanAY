@@ -20,7 +20,7 @@ Release milestones and phase-level acceptance.
 
 ### 1. Roadmap
 
-- **MUST** — Define phases, goals, deliverables, owners, timeline and dependency sequence.
+- **MUST** — Define phases, goals, deliverables, owners, timeline and dependency sequence (see [`guides/SDD-Vibe-Time-Estimation-Guide.md`](../guides/SDD-Vibe-Time-Estimation-Guide.md) for domain-based Vibe, SDD, TDD, and Agentic time benchmarks).
 
 ### 2. Exit gates
 
