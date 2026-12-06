@@ -2212,7 +2212,7 @@
     },
     {
       "path": "scripts/check_docs.py",
-      "sha256": "aabcee9ea61dc9519f59c2f87ceb29b7bc8a4b6170690e85051c704eb07ef999"
+      "sha256": "a96222156ffea341b01f00a04f8fe690f47d49a4d74a271856f4e0084b2743bf"
     },
     {
       "path": "scripts/embed_3d_diagrams.py",

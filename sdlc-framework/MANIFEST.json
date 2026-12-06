@@ -1604,7 +1604,7 @@
     },
     {
       "path": "scripts/check_docs.py",
-      "sha256": "72531bb3157d5c21cc69e837e4289f64f17a8941ac14fb7788af27d65605f158"
+      "sha256": "545cb03f10e01934c8b0888f1024054ac5026299b0d30b488d99a47c9f9a8398"
     },
     {
       "path": "scripts/embed_3d_diagrams.py",

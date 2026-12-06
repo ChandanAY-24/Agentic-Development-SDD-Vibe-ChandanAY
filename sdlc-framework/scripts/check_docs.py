@@ -116,6 +116,11 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def check_links(files: list[Path]) -> None:
+    root_resolved = ROOT.resolve()
+    in_monorepo = all(
+        (ROOT.parent / fw).is_dir()
+        for fw in ("vibe-code-framework", "sdlc-framework", "adlc-framework")
+    )
     for p in files:
         if p.suffix != ".md":
             continue
@@ -123,7 +128,12 @@ def check_links(files: list[Path]) -> None:
             if re.match(r"^(https?:|mailto:|#|/)", target) or "[" in target or "TBD" in target:
                 continue
             path = target.split("#", 1)[0]
-            if path and not (p.parent / path).exists():
+            if not path:
+                continue
+            resolved = (p.parent / path).resolve()
+            if not in_monorepo and not resolved.is_relative_to(root_resolved):
+                continue
+            if not resolved.exists():
                 err(f"{rel(p)}: broken link '{target}'")
 
 

@@ -18,12 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Install ESLint and Prettier ephemerally for CI
+        working-directory: sdlc-framework
+        run: npm install --no-save eslint@8 prettier@3
       - name: ESLint check
         working-directory: sdlc-framework
-        run: npx eslint --no-install . --max-warnings 0 || echo "ESLint not installed in zero-dep mode; skipping."
+        run: npx eslint scripts/ tests/ --max-warnings 0
       - name: Prettier format check
         working-directory: sdlc-framework
-        run: npx prettier --no-install --check . || echo "Prettier not installed in zero-dep mode; skipping."
+        run: npx prettier --check .eslintrc.json .prettierrc package.json scripts/run-tests.js tests/test_framework_scripts.js
 
   docs-and-specs:
     runs-on: ubuntu-latest
