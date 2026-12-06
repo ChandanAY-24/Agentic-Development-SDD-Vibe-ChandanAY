@@ -30,7 +30,7 @@
 **SDD-Vibe** is a unified **1-in-2 Single Workflow Framework** that combines **Vibe-Coding's** frontend-first sensory prototyping and fluid conversational iteration with **Spec-Driven Development (SDD) + Test-Driven Development (TDD)** contract authority, Red-Green-Refactor discipline, and production quality gates.
 
 ### The 4 Pillars of SDD-Vibe:
-1. **Architecture & Vibe Discovery First:** Synthesize domain knowledge, HLD/LLD (`docs/system-architecture.md`), intentional 4-layer UI/UX direction (`ui-ux-design-expert`, `docs/design-patterns.md`, `docs/design.md`), and living prompts (`docs/plan.md`, `docs/prompts.md`) before generating code.
+1. **Architecture, JIT Prompting & Vibe Discovery First:** Synthesize domain knowledge, HLD/LLD (`docs/system-architecture.md`), intentional 4-layer UI/UX direction (`ui-ux-design-expert`, `docs/design-patterns.md`, `docs/design.md`), and scope-matched **Just-In-Time (JIT) Prompt Suggestions** (`prompt-builder`, `docs/plan.md`, `docs/prompts.md`) before generating code.
 2. **Frontend-First Sensory Demo:** Build the frontend UI first with `PROTOTYPE` → `DRAFT` living specs, verify interactively via `/run-ca-agent` (`http://localhost:3000`), and tune the experience conversationally until approved.
 3. **Formal Spec Lock & Red-Green-Refactor TDD:** Lock feature specs (`IN REVIEW` → `APPROVED` in `docs/spec.md` & `docs/approvals/`), write failing tests against `AC-FEAT###-##` (`RED`), implement minimal backend/persistence/auth/logic (`GREEN`), and refactor cleanly.
 4. **Mandatory Development Logging (`logs/` Folder):** Always record clean, sanitized development logs (`logs/dev.log`, `logs/test.log`, `logs/server.log`, `logs/error.log`) inside a dedicated `logs/` directory.
@@ -126,7 +126,7 @@ IN REVIEW → APPROVED`"]:::gov
 
 ## 🤖 Agentic Team Ecosystem Workflow (First Choice)
 
-> **First-Choice Feature Development:** Whole features are developed through `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
+> **First-Choice Feature Development:** Whole features can be orchestrated through `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 17 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
 
 ### Steps 0–9 Execution & Trigger Matrix
 
@@ -145,7 +145,7 @@ IN REVIEW → APPROVED`"]:::gov
 
 ### Adding New Custom Features Later & Preset Multi-IDE Chat Tabs
 - **New Custom Features (Mid-Project or Post-Launch):** Run `/change-request-ca-agent` if touching an `APPROVED` spec, then invoke `/team-ecosystem-ca-agent` for the new feature so Team 14 guides it through `/plan-ca-agent` → `/task-ca-agent` → `/run-ca-agent` → `/dashboard-ca-agent` → `/spec-check-ca-agent` → `/testing-ca-agent` → `/tdd-ca-agent` → `/review-ca-agent` → `/security-audit-ca-agent`.
-- **Preset Multi-IDE Chat Tabs:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to preset all `17` commands and `18` skills in **Claude Code** (`.claude/`), **Antigravity** (`.agents/workflows/`), **Cursor**, **Windsurf**, **Codex**, and **Copilot**. Use separate chat tabs per Group/Step to keep context windows lean.
+- **Preset Multi-IDE Chat Tabs:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to preset all `17` commands and `19` skills in **Claude Code** (`.claude/`), **Antigravity** (`.agents/workflows/`), **Cursor**, **Windsurf**, **Codex**, and **Copilot**. Use separate chat tabs per Group/Step to keep context windows lean.
 
 ---
 
@@ -211,7 +211,7 @@ cd MyProductionApp
 
 ### Step 2: Collision-Free Activation (`activate ca agents`) & Slash Commands
 After renaming `SDD-Vibe-Framework/` to your chosen project folder name (e.g., `MyProductionApp/` — see [`guides/SDD-Vibe-Activation-Guide.md`](guides/SDD-Vibe-Activation-Guide.md) for full details):
-1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, and readies all `18` `*-ca-agent` commands. *(Uses `activate ca agents` instead of bare `activate`/`start`/`run` to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
+1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, and readies all `17` `*-ca-agent` commands. *(Uses `activate ca agents` instead of bare `activate`/`start`/`run` to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):**
    ```bash
    # Windows (CMD / PowerShell)
@@ -231,6 +231,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Command | Category | Operational Purpose |
 | :--- | :--- | :--- |
+| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 19 skills, and hooks for the current IDE. |
 | `/plan-ca-agent` | Planning | Scoped, read-only system design and architectural alignment. |
 | `/task-ca-agent` | Planning | Atomic task harness initialization and contract tracking. |
 | `/spec-check-ca-agent` | Specs | Validates feature spec compliance against acceptance criteria. |
@@ -239,6 +240,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 | `/tdd-ca-agent` | Execution | Red-Green-Refactor implementation satisfying acceptance criteria. |
 | `/implement-ca-agent` | Execution | Scope-restricted feature implementation. |
 | `/run-ca-agent` | Execution | Local runtime verification (Phase 2 sensory demo & backend runtime). |
+| `/dashboard-ca-agent` | Dashboard | Launches and verifies the live In-IDE Project-Manager-Dashboard (`:4200`). |
 | `/review-ca-agent` | Quality | Pre-commit diff, lint, and security review. |
 | `/verify-ca-agent` | Quality | Objective scorecard validation against specification contracts. |
 | `/security-audit-ca-agent` | Security | SAST, secret leak, and dependency audit across codebase. |
@@ -246,7 +248,8 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 | `/errorlogs-ca-agent` | Diagnostics | Structured runtime error triage and stack trace analysis. |
 | `/gitlogs-ca-agent` | Diagnostics | Commit history and git traceability validation against task IDs. |
 | `/handoff-ca-agent` | Handoff | Generates verifiable engineering handoff report for team transfer. |
-| `/team-ecosystem-ca-agent` | Orchestration | **First-choice** 14-team `agentic-team-ecosystem` orchestrator across Steps 0–9. |
+
+> *Note:* For 14-team orchestration (`/team-ecosystem-ca-agent` and `/team-1-ca-agent` .. `/team-14-ca-agent`), use `Agentic-Development-Framework/`. Every `/*-ca-agent` command also triggers **Just-In-Time (JIT) Prompt Suggestions** (`prompt-builder`) matched to active project scope.
 
 ---
 
@@ -266,7 +269,7 @@ flowchart LR
         AGENTS["`**🤖 Agent Master Directives**
 AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
         AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-18 Commands • 21 Skills • Hooks`"]:::agent
+17 Commands • 19 Skills • Hooks`"]:::agent
         DocsDir["`**📑 docs/ Living Specs & Architecture**
 Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
         TestsDir["`**🧪 tests/ Automated Test Harness**
@@ -282,7 +285,7 @@ Structured Runtime Logs • Redacted PII`"]:::log
 
 ## 📋 Governance Rules & Policies
 
-- **Release & Guideline Baseline:** Framework release **`v2.1.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
+- **Release & Guideline Baseline:** Framework release **`v2.2.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
 - **Feature Lifecycle:** `PROTOTYPE` (Frontend Sensory Demo) → `DRAFT` → `IN REVIEW` → `APPROVED` (Formal Lock for Backend/Auth/Persistence) → `SUPERSEDED` / `DEPRECATED`.
 - **Dual Format Policy:**
   - **Flat Format (`docs/features/NNN-name.md`):** Tier 1 (Easy) and Tier 2 (Intermediate) features.
