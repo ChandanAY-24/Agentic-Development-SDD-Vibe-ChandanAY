@@ -21,5 +21,11 @@ argument-hint: "[ROI, budget, or telemetry scope]"
 3. **MUST** analyze ROI, unit economics, token/infra cost budgets, and KPI telemetry.
 4. **MUST** surface [`recharts/recharts`](https://github.com/recharts/recharts) as the Rank #1 GitHub reference for financial/telemetry charts.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop if financial/cost assumptions lack verified sources (`[ASSUMPTION — NEEDS CONFIRMATION]`).

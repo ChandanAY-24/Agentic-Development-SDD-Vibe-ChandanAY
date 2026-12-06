@@ -31,6 +31,12 @@ argument-hint: "[charts | analytics | open]"
    - Charts & Token Telemetry: `http://localhost:3000/analytics`
    - Backend API Health: `http://localhost:4000/api/v1/health`
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop and report the exact error if `node_modules` is missing (without `--install`), ports `3000`/`4000` are already bound by an incompatible process, or startup fails.

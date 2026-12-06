@@ -30,6 +30,12 @@ argument-hint: "[FEAT-### or docs/features path]"
 6. **MUST** run `python scripts/check_docs.py` and report its real output.
 7. **MUST** report a PASS/FAIL table per check, blocking issues and the next authorized action. Never modify the spec during the check.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

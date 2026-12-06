@@ -35,6 +35,12 @@ argument-hint: "[charts | analytics | open]"
 - **Step & Teams:** `Steps 0–9 Telemetry` → **Team 1** (`/team-1-ca-agent`) + **Team 12** (`/team-12-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md`
 - **Best Git Reference (Rank #1):** [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2`)
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop and report the exact error if `node_modules` is missing (without `--install`), ports `3000`/`4000` are already bound by an incompatible process, or startup fails.

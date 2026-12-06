@@ -42,6 +42,12 @@ argument-hint: "[goal or TASK-###]"
 - **Step & Teams:** `Steps 1–2` → **Team 2** (`/team-2-ca-agent`), **Team 12** (`/team-12-ca-agent`), **Team 13** (`/team-13-ca-agent`), **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
 - **Best Git Reference (Rank #1):** [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator) (`Tier 2`) & [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`)
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop on an unresolved `CRITICAL` ambiguity, unverified domain assumption affecting security/data/architecture, unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

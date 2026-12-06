@@ -36,6 +36,12 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 - **Step & Team:** `Step 0` → **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md`
 - **Best Git Reference (Rank #1):** [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) (`Tier 1`)
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop if `scripts/init_project.py`, `check_docs.py`, or `manifest.py --check` reports errors.

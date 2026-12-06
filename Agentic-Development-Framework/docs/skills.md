@@ -49,6 +49,7 @@ Registry of portable agent skills and third-party skills installation policy.
 | `adlc-evals` | `.agents/skills/adlc-evals/` | Executes ADLC golden dataset, trajectory/tool-call, LLM-as-judge rubric, and adversarial red-team eval gates (`docs/adlc.md`). |
 | `fde-engagement` | `.agents/skills/fde-engagement/` | Guides Forward Deployed Engineering (FDE) Field-to-Core discovery, sandbox, hardening, upstreaming, and customer handoff (`docs/forward-deployed-engineering.md`). |
 | `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment. |
+| `prompt-builder` | `.agents/skills/prompt-builder/` | Just-In-Time (JIT) Prompt Suggestion & Distiller engine matching active project scope using ChatGPT, Claude XML, and Prompt Builder patterns with step justifications and Developer Choice. |
 | `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, `CHANGELOG.md`, and traceability matrices synchronized. |
 | `release-validator` | `.agents/skills/release-validator/` | Verifies all quality gates before production deployments (`docs/release-checklist.md`). |
 | `agentic-team-ecosystem` | `.agents/skills/agentic-team-ecosystem/` | Optional default-installed 14-team Agentic AI Development Ecosystem (auto-triggers across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds). |

@@ -21,5 +21,11 @@ argument-hint: "[environment or release tag]"
 3. **MUST** run `release-validator` and `workflow-deployment-guider` pre-flight, container/IaC, migration, and rollback checks before cutover.
 4. **MUST** surface [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) as the Rank #1 GitHub reference for release-gate vulnerability scanning.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop on missing release approval, unverified rollback, or failing pre-flight checks.

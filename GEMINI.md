@@ -85,6 +85,7 @@ Before creating any application code or directories:
 
 ### Directive 9: Proactive Next-Move & Developer Choice (Chat & All Teams)
 - Whenever giving suggestions or finishing a step in chat (including across `Teams 1–14`), proactively offer **either** the **Best Next Move (Recommended)** for the project (exact command, file, or action), **Developer's Choice** options, **or both** together so the developer can accept the optimal next step or choose their own path.
+- **Just-In-Time (JIT) Prompt Suggestions:** Whenever a developer writes a short/ambiguous prompt, pastes a long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always letting the developer use their own prompt.
 
 ---
 

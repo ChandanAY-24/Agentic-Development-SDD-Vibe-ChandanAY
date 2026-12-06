@@ -48,10 +48,10 @@ When multiple sub-agents or teams produce findings, synthesize them into **one**
 ```
 
 #### Quick Chat Next-Move Footer (Everyday Chat & All Teams)
-For everyday chat suggestions or completed steps (outside full phase transitions), close with **either** *Best Next Move only*, *Developer's Choice only*, or *Both* together:
+For everyday chat suggestions or completed steps (outside full phase transitions), close with **either** *Best Next Move only*, *Developer's Choice only*, or *Both* together (and invoke `.agents/skills/prompt-builder/SKILL.md` when the developer's prompt is short/ambiguous or long/unstructured):
 ```markdown
 **Best Next Move (Recommended):** `<exact command or concrete action>` — *<1-line why this unblocks or advances the project>*
-**Or Your Choice:** `<alternative A>` | `<alternative B>` | *tell me your preferred direction*
+**Or Your Choice:** `<alternative A>` | `<alternative B>` | *use your own prompt*
 ```
 *(Use Best Next Move alone when one step is clearly optimal, Developer's Choice alone when the decision is open-ended, or both together when helpful.)*
 

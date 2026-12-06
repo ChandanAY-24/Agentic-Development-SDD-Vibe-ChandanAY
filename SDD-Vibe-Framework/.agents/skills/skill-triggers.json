@@ -54,6 +54,46 @@
       ],
       "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
     },
+    "prompt-builder": {
+      "mode": "mode-1-auto",
+      "priority": 16,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/plan-ca-agent",
+        "/run-ca-agent",
+        "/tdd-ca-agent",
+        "/testing-ca-agent",
+        "/implement-ca-agent",
+        "/task-ca-agent",
+        "/spec-check-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent",
+        "/security-audit-ca-agent",
+        "/release-check-ca-agent",
+        "/change-request-ca-agent",
+        "/handoff-ca-agent",
+        "/dashboard-ca-agent",
+        "/errorlogs-ca-agent",
+        "/gitlogs-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/prompts.md",
+        ".agents/templates/JIT-PROMPT-BUILDER.md"
+      ],
+      "why_now": "Provide scope-matched JIT prompt suggestions (ChatGPT, Claude XML, Prompt Builder) with step justifications and non-blocking Developer Choice."
+    },
     "prd-writer": {
       "mode": "mode-1-auto",
       "priority": 20,

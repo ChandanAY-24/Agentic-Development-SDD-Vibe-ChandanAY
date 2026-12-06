@@ -76,3 +76,7 @@ Both checks must report **0 errors** before any release.
 ## 5. Strict Terminology Privacy Directive
 
 - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
+
+## 6. Just-In-Time (JIT) Prompt Suggestions & Developer Choice
+
+- When a developer provides a short/ambiguous or long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always honoring the developer's choice to use their own prompt.

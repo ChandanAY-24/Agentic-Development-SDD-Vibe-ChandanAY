@@ -21,5 +21,11 @@ argument-hint: "[next step, trade-off, or model routing]"
 3. **MUST** include the **Best Git Reference (Rank #1 Stars Holder)** (`https://github.com/<org>/<repo>`) on every suggestion card.
 4. **MUST** keep Teams 1–13 dormant unless explicitly requested or confirmed at a gate.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop on intent drift against `DEVELOPER-INTENT-BRIEF.md` or model capability below `docs/model-compatibility.md` floors.

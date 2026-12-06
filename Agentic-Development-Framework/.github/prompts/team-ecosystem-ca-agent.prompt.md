@@ -31,6 +31,12 @@ argument-hint: "[project-type or step number, e.g. saas | ecommerce | agents | l
 - **Step & Team:** `Steps 0–9` → **Main Agent + Team 14** (`/team-14-ca-agent`) | **Direct Team Commands:** `/team-1-ca-agent` .. `/team-14-ca-agent`
 - **Best Git Reference (Rank #1):** [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`)
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop and ask the Developer on domain ambiguity, missing gate approval, security/secret leak findings, or unauthorized edits to `APPROVED` specs.

@@ -38,3 +38,7 @@
 Before creating or altering codebase files:
 - **Chat Dropdown:** Verify all `*-ca-agent` commands (including `/team-ecosystem-ca-agent` and `/team-1-ca-agent` .. `/team-14-ca-agent`) appear when typing `/`.
 - **Terminal CLI:** Run `python scripts/check_docs.py`, `python scripts/ai_security_check.py`, and `python scripts/manifest.py --check`.
+
+## 4. Just-In-Time (JIT) Prompt Suggestions & Developer Choice
+
+- When a developer provides a short/ambiguous or long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always honoring the developer's choice to use their own prompt.

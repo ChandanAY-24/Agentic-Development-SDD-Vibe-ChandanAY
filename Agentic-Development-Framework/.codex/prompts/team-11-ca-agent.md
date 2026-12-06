@@ -21,5 +21,11 @@ argument-hint: "[docs scope or handoff target]"
 3. **MUST** synchronize `docs/INDEX.md`, `docs/memory.md`, `docs/handoff.md`, and `docs/CHANGELOG.md` (`documentation-sync`).
 4. **MUST** surface [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) as the Rank #1 GitHub reference when generating HTML+SVG diagrams.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop if `python scripts/check_docs.py` reports unresolved doc or traceability errors.

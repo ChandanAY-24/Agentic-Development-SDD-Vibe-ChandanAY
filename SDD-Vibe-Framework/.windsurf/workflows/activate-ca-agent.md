@@ -32,6 +32,12 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 5. **Report Activation Ready:**
    - Confirm all `18` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/team-ecosystem-ca-agent` or `/plan-ca-agent` as the next step.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 
 **MUST** stop if `scripts/init_project.py`, `check_docs.py`, or `manifest.py --check` reports errors.

@@ -21,5 +21,11 @@ argument-hint: "[FEAT-### or release gate]"
 3. **MUST** verify every acceptance criterion (`spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`) against real observed results.
 4. **MUST** surface [`microsoft/playwright`](https://github.com/microsoft/playwright) as the Rank #1 GitHub reference for deterministic QA verification.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop if any `AC-FEAT###-##` or `NFR` budget fails verification.

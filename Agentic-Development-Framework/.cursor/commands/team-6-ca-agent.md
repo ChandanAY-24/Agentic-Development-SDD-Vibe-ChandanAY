@@ -21,5 +21,11 @@ argument-hint: "[target path, auth, or dependency set]"
 3. **MUST** run `security-auditor` checks (secrets, SAST, OWASP, auth/RBAC, 2FA & hidden file extension checks) and record findings.
 4. **MUST** surface [`semgrep/semgrep`](https://github.com/semgrep/semgrep) / [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks) as Rank #1 GitHub security references.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop immediately on any secret leak, critical CVE, or auth/privilege bypass.

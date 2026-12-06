@@ -21,5 +21,11 @@ argument-hint: "[domain, HLD/LLD, or FEAT-###]"
 3. **MUST** complete domain research, `requirements-analysis` grilling (`0` `CRITICAL` ambiguities), HLD/LLD/DB architecture, and `FEAT-###` spec planning.
 4. **MUST** surface `upstash/context7` (live docs) or `backnotprop/plannotator` (visual plan review) as Rank #1 GitHub references when external tooling is needed.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop on unresolved `CRITICAL` ambiguities or unverified domain/regulatory assumptions.

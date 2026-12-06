@@ -21,5 +21,11 @@ argument-hint: "[task scope or FEAT-###]"
 3. **MUST** sync tasks with `docs/task.md` and offer Kanban / Google Sheet CSV export after Stage A UI demo approval.
 4. **MUST** surface the Rank #1 Best-Stars GitHub reference (`paperclipai/paperclip`) when suggesting external task-board tooling.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop on unapproved scope changes, overlapping `Allowed files` in parallel `READY` tasks, or missing `FEAT-###` references.

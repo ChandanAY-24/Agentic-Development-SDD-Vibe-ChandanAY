@@ -21,5 +21,11 @@ argument-hint: "[FEAT-### or TASK-###]"
 3. **MUST** enforce `APPROVED` `FEAT-###` spec lock and Red-Green-Refactor TDD (`tdd-enforcer`) for all Step 5 backend/AI/CV/OS code, logging outputs to `logs/`.
 4. **MUST** surface [`anthropics/skills`](https://github.com/anthropics/skills) / [`upstash/context7`](https://github.com/upstash/context7) as Rank #1 GitHub references.
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop on unapproved specs, missing failing tests before implementation, or security/secret violations.

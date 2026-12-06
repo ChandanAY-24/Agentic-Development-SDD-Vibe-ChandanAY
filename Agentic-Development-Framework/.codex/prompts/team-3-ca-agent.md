@@ -22,5 +22,11 @@ argument-hint: "[screen, component, or design system]"
 4. **MUST** design responsive, accessible UI/UX for the Stage A interactive demo (`ui-fidelity-review`, `accessibility-auditor`) before backend locking.
 5. **MUST** surface [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`), [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (`Tier 2`), [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill), [`pbakaus/impeccable`](https://github.com/pbakaus/impeccable), [`emilkowalski/skills`](https://github.com/emilkowalski/skills), [`microsoft/playwright-mcp`](https://github.com/microsoft/playwright-mcp) (`Tier 1`), and [`bergside/awesome-design-skills`](https://github.com/bergside/awesome-design-skills) as curated UI/UX references (Developer Choice).
 
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
 ## Stop conditions
 **MUST** stop if backend/auth is attempted before Stage A UI demo verification.
