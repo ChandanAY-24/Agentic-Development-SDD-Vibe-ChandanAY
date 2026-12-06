@@ -24,12 +24,12 @@ Before generating any JIT prompt suggestion, **MUST** read the active project sc
 - `docs/product.md` (vision, target domain, explicit **Non-Goals**)
 - `docs/tech-stacks.md` (approved languages, frameworks, libraries)
 - `docs/phases.md` (active phase & Stage A–D position)
-- `docs/spec.md` & `docs/task.md` (active `FEAT-###` / `AGENT-###` and `TASK-###`)
+- `docs/spec.md` & `docs/task.md` (active `FEAT-###` and `TASK-###`)
 - `DEVELOPER-INTENT-BRIEF.md` (if present) and `logs/error.log` (when debugging)
 
 **Scope-Match Rules:**
 1. **Pre-Fill Real Context:** Replace generic placeholders with actual active `FEAT-###` / `TASK-###`, stack, and allowed file paths from the project.
-2. **Track & Stage Gating:** Never suggest Stage B/C backend, DB, or auth prompts during Stage A (Frontend-First demo), and never force `ADLC` overhead onto pure `SDLC` apps.
+2. **Stage Gating:** Never suggest Stage B/C backend, DB, or auth prompts during Stage A (Frontend-First demo).
 3. **Non-Goal & Stack Guard:** Never suggest features listed in Non-Goals or libraries outside `docs/tech-stacks.md`. If the developer's prompt drifts out of scope, flag it and offer **(a) a Scoped-In Prompt** or **(b) a `/change-request-ca-agent` Prompt**.
 
 ## Workflow
@@ -46,12 +46,11 @@ Expand terse prompts into **Option A (Quick-Fire)** and **Option B (Detailed)** 
 - **Planning & Spec Handoff (`/plan-ca-agent`, `/spec-check-ca-agent`):** Highlight the **Developer's Per-Feature Format Choice** before scaffolding (`1. Flat: docs/features/NNN-name.md`, `2. Modular 2.1: docs/features/NNN-name/{feature,acceptance,test-plan}.md`, `3. Modular 2.2: docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`), enforce globally unique `NNN-`, and include the **Post-Planning `docs/*.md` Handoff** (`docs/INDEX.md`, `docs/spec.md`, `docs/task.md`, `docs/memory.md`, `check_docs.py`, `manifest.py`).
 - **UI / Stage A:** Reference `docs/design.md` & `docs/design-patterns.md` (4-Layer Design Stack).
 - **Debugging / Errors:** Reference `logs/error.log`, `docs/error-tracker.md`, and `debugging-analyst`.
-- **ADLC / Agent Evals (if `ADLC`/`HYBRID`):** Reference `AGENT-###` and `EVAL-AGENT###-##`.
 
 ### 4. JIT Prompt Suggestion Card (Output Format)
 Present one concise, non-blocking card:
 ```markdown
-### 💡 JIT Prompt Suggestion ([Command / Phase] — [Track: SDLC|ADLC|HYBRID])
+### 💡 JIT Prompt Suggestion ([Command / Phase])
 - **Prompt Health & Token Tip:** [e.g., Missing acceptance criteria & target files | Tip: Reference docs/features/001-auth.md instead of pasting code]
 - **Why This Step Matters (Reference):** [1-line justification citing docs/prompts.md, docs/phases.md, or AGENTS.md]
 - **Option A (Recommended — Quick-Fire):**
@@ -62,7 +61,7 @@ Present one concise, non-blocking card:
 ```
 
 ### 5. Optional Prompt Versioning
-When a chosen prompt produces strong, reusable results for a `FEAT-###` or `AGENT-###`, offer to record its version and outcome in `docs/prompts.md` (§6 Iteration).
+When a chosen prompt produces strong, reusable results for a `FEAT-###`, offer to record its version and outcome in `docs/prompts.md` (§6 Iteration).
 
 ## Restrictions
 

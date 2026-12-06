@@ -8,7 +8,7 @@ argument-hint: "[recipient and scope]"
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Summarize verified state, docs, test evidence, blockers and next authorized tasks, and serve as the canonical **Solo ↔ Team transition gate** at any `TASK-###` or `FEAT-###` boundary.
+**Purpose:** Summarize verified state, docs, test evidence, blockers and next authorized tasks.
 
 ## When to run
 
@@ -31,7 +31,7 @@ argument-hint: "[recipient and scope]"
 ## JIT Prompt Suggestion & Reference
 
 - **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
-  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
   - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
 
 ## Stop conditions

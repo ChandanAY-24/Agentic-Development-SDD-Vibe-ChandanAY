@@ -187,15 +187,3 @@ Use this quick decision table anytime during development:
 | **"App crashed or a production bug was reported."** | **Team 10 → Team 4** | `/errorlogs-ca-agent` *(Team 10 triages, Team 4 fixes via TDD)* |
 | **"I'm lost—what should I do next?"** | **Team 14** | `"Team 14, what is my current step and next command?"` |
 
----
-
-## 5. Multi-Developer Same-Repo & Solo ↔ Team Connection Seam
-
-The 14-team `agentic-team-ecosystem` and **Agentic-Development** connect **Solo** and **Multi-Developer Team** workflows at **Step 4 (`APPROVED FEAT-###` in `docs/spec.md` → `TASK-###` in `docs/task.md`)**:
-
-- **Shared Upstream (Steps 0–3):** Team 14, Team 2, Team 12, Team 3, and Team 4 [UI only] establish one shared architecture and `:3000` sensory demo.
-- **Step 4 Seam (`Team 1` + `docs/task.md`):** Team 1 decomposes `APPROVED` `FEAT-###` specs into `TASK-###` items with `Mode` (`solo | team`), `Owner`, `Branch` (`feat/FEAT-###-TASK-###-short-slug`), `Depends on`, and **disjoint `Allowed files`**.
-- **Step 5 Parallel Build (`Team 4`):** Multiple developers + Team 4 specialists work on separate `TASK-###` branches in the same GitHub repository without conflicts, writing deltas only to their scoped `Related-Agent Memory Lanes` in `docs/memory.md`.
-- **Steps 6–9 & Handoffs:** Teams 5–8 gate every PR, **Team 11 + `/handoff-ca-agent`** syncs `docs/handoff.md` between owners (including Solo ↔ Team transitions), and Teams 9–10 deploy and monitor.
-
-> **Full Playbook:** See **[Agentic-Development-Solo-Team-Guide.md](Agentic-Development-Solo-Team-Guide.md)** for the complete GitHub branching/worktree strategy, 4-channel developer sync loop, and risk prevention matrix.

@@ -30,12 +30,12 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 4. **Optional Sample Cleanup & Git Hook Inquiry:**
    - If sample specs (`docs/features/001-example-feature`, `002-student-enrollment.md`) are still present, ask the Developer in 1 line whether to clean them (`python scripts/init_project.py --clean-samples --install-git-hooks`).
 5. **Report Activation Ready:**
-   - Confirm all `18` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/team-ecosystem-ca-agent` or `/plan-ca-agent` as the next step.
+   - Confirm all `17` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/plan-ca-agent` as the next step.
 
 ## JIT Prompt Suggestion & Reference
 
 - **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
-  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
   - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
 
 ## Stop conditions

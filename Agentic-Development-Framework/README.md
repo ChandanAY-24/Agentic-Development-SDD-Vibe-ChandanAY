@@ -50,9 +50,8 @@ node scripts/run_dashboard.js
 - **[Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md](guides/Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-track guide for ADLC vs. SDLC vs. Hybrid and Forward Deployed Engineering (FDE).
 - **[Agentic-Development-Team-Based-Guide.md](guides/Agentic-Development-Team-Based-Guide.md)** — Operational playbook for the 4-Group / 14-Team `agentic-team-ecosystem`.
 - **[Agentic-Development-External-Skills-Guide.md](guides/Agentic-Development-External-Skills-Guide.md)** — External skills & MCP registry with Rank #1 selection criteria and 5-Point Security Vetting.
-- **[Agentic-Development-Solo-Team-Guide.md](guides/Agentic-Development-Solo-Team-Guide.md)** — Solo ↔ Team scaling via `APPROVED AGENT-### / FEAT-###` → `TASK-###`.
 - **[Agentic-Development-Token-Optimization-Guide.md](guides/Agentic-Development-Token-Optimization-Guide.md)** — Dual-Budget token strategy and effort routing.
-- **[Agentic-Development-Suggestion-Agent-and-Deployment-Guide.md](guides/Agentic-Development-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-last suggestion & deployment guidance across Solo and Team workflows.
+- **[Agentic-Development-Suggestion-Agent-and-Deployment-Guide.md](guides/Agentic-Development-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-last suggestion & deployment guidance across single-agent and multi-team workflows.
 - **[Agentic-Development-Custom-Slash-Command-Universal.md](guides/Agentic-Development-Custom-Slash-Command-Universal.md)** — Operational reference for all 32 `*-ca-agent` commands.
 - **[Agentic-Development-Production-Guide-Universal.md](guides/Agentic-Development-Production-Guide-Universal.md)** — Universal ADLC & Hybrid production playbook.
 - **Domain Reference Guides:** [Custom-Slash-Command-RMS.md](guides/Agentic-Development-Custom-Slash-Command-RMS.md) · [Custom-Slash-Command-SMS.md](guides/Agentic-Development-Custom-Slash-Command-SMS.md) · [Production-Guide-SMS.md](guides/Agentic-Development-Production-Guide-SMS.md) · [Time-Estimation-Guide.md](guides/Agentic-Development-Time-Estimation-Guide.md)

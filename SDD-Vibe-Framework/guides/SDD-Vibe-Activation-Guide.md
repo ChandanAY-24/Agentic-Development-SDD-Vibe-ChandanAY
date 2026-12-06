@@ -1,13 +1,13 @@
 # SDD-Vibe Complete Activation Guide (`activate ca agents`)
-### Zero-Conflict Bootstrap for All 18 Custom Slash Commands, `agentic-team-ecosystem`, IDE Adapters, Hooks & `.py` Scripts
+### Zero-Conflict Bootstrap for All 17 Canonical Slash Commands, Skills, IDE Adapters, Hooks & `.py` Scripts
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![Cross-IDE Portability Engine 3D Sync Hub](../docs/diagrams/3d-cross-ide-portability.svg)
 
 <div align="center">
 
-[![Commands](https://img.shields.io/badge/Slash_Commands-18_*-ca--agent-blue?style=for-the-badge)](.)
-[![Skills](https://img.shields.io/badge/Skills-18_Including_14--Team_Ecosystem-indigo?style=for-the-badge)](.)
+[![Commands](https://img.shields.io/badge/Slash_Commands-17_*-ca--agent-blue?style=for-the-badge)](.)
+[![Skills](https://img.shields.io/badge/Skills-19_SDLC_Skills-indigo?style=for-the-badge)](.)
 [![IDEs](https://img.shields.io/badge/IDEs-6_Adapters_Synced-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
@@ -119,13 +119,13 @@ Python: python scripts/init_project.py --ides all`"]):::trigger
 .codex/prompts+skills/ • .github/prompts/`"]:::ide
 
     IDE1 & IDE2 & IDE3 ==> Ready(["`**🎉 Workspace Ready**
-All 18 /-ca-agent Commands + agentic-team-ecosystem Ready (JIT)`"]):::ready
+All 17 /-ca-agent Commands + Skills Ready`"]):::ready
 ```
 
 ### Exact Breakdown of Synced Assets
-1. **All `18` Collision-Free `*-ca-agent` Slash Commands:**
-   - `/activate-ca-agent`, `/team-ecosystem-ca-agent`, `/plan-ca-agent`, `/task-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`, `/gitlogs-ca-agent`, `/handoff-ca-agent`.
-2. **`agentic-team-ecosystem` + All `18` Skills:**
+1. **All `17` Collision-Free `*-ca-agent` Slash Commands:**
+   - `/activate-ca-agent`, `/plan-ca-agent`, `/task-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`, `/gitlogs-ca-agent`, `/handoff-ca-agent`.
+2. **All `19` SDLC Skills:**
    - Discovered natively from `.agents/skills/` by Antigravity, Cursor, Windsurf, and Copilot, and copied into `.claude/skills/` (Claude Code) and `.codex/skills/` (Codex).
 3. **Executable Lifecycle Hooks (`.agents/hooks.json` & `.claude/settings.json`):**
    - `SessionStart` (`scripts/hooks/session_start.py`): Checks workspace health and emits an `activation_hint` if IDE adapters are not yet synced.
@@ -136,14 +136,14 @@ All 18 /-ca-agent Commands + agentic-team-ecosystem Ready (JIT)`"]):::ready
 
 ---
 
-## 4. Registration vs. Execution (`activate ca agents` → `/team-ecosystem-ca-agent`)
+## 4. Registration vs. Execution (`activate ca agents` → `/plan-ca-agent`)
 
 > [!IMPORTANT]
-> **Why `agentic-team-ecosystem` is registered at activation, not auto-expanded:**
-> Loading all 14 team playbooks into your chat context before you even state your project domain would waste tokens.
+> **Why skills are registered at activation, not auto-expanded:**
+> Loading all skill playbooks into your chat context before you even state your project domain would waste tokens.
 
-- **`activate ca agents` (Step 0A — Registration):** Installs, syncs, and verifies all `18` slash commands and all `18` skills (including `agentic-team-ecosystem`) across your IDEs at **zero extra token cost**.
-- **`/team-ecosystem-ca-agent` (Step 0B — Execution):** When you are ready to build, type `/team-ecosystem-ca-agent` (e.g., `/team-ecosystem-ca-agent saas` or `/team-ecosystem-ca-agent software`). **Team 14 (Manual Workflow Guider)** activates Step 0, classifies your domain, and guides you turn by turn with SDD-Vibe gates.
+- **`activate ca agents` (Step 0A — Registration):** Installs, syncs, and verifies all `17` slash commands and all `19` SDLC skills across your IDEs at **zero extra token cost**.
+- **`/plan-ca-agent` (Step 0B — Planning):** When you are ready to build, type `/plan-ca-agent` to classify your project, run domain research, and guide you turn by turn with SDD-Vibe gates.
 
 ---
 
@@ -156,7 +156,7 @@ All 18 /-ca-agent Commands + agentic-team-ecosystem Ready (JIT)`"]):::ready
    python scripts/init_project.py --clean-samples --install-git-hooks
    ```
 4. **Launch Mission Control:** Type **`/dashboard-ca-agent`** in chat and open `http://127.0.0.1:4200` in the IDE Simple Browser.
-5. **Start Building:** Type **`/team-ecosystem-ca-agent`** (or **`/plan-ca-agent`**) to begin Phase 1.
+5. **Start Building:** Type **`/plan-ca-agent`** to begin Phase 1.
 
 ---
 

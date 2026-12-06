@@ -126,7 +126,7 @@ IN REVIEW → APPROVED`"]:::gov
 
 ## 🤖 Agentic Team Ecosystem Workflow (First Choice)
 
-> **First-Choice Feature Development:** Whole features can be orchestrated through `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 17 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
+> **Optional 14-Team Scale:** If you also need multi-agent 14-team orchestration, compose with `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), where **SDD-Vibe's 17 `-ca-agent` slash commands, spec locks, and TDD gates** integrate cleanly. *(See [`../Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md`](../Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md) for the 14-team playbook.)*
 
 ### Steps 0–9 Execution & Trigger Matrix
 
@@ -182,18 +182,6 @@ src/modules/students/enroll.ts`"]:::code
 ```
 
 </details>
-
----
-
-## 🔗 Solo ↔ Team Single Connection Point (`FEAT-###` → `TASK-###`)
-
-**SDD-Vibe** supports both **Solo Developer Development** and **Team Developer Development** (human teams and/or the 14-team `agentic-team-ecosystem`) through **one single architectural seam**:
-
-- **Shared Upstream (Stage A):** Architecture, domain synthesis, and `:3000` sensory UI demo (`PROTOTYPE` → `DRAFT`) are identical for Solo and Team.
-- **The Single Seam (`docs/spec.md` + `docs/task.md`):** Once `FEAT-###` is `APPROVED` (`docs/approvals/APR-###.md`), `TASK-###` items in `docs/task.md` carry `Mode` (`solo | team`), `Owner`, `Branch`, `Depends on`, and `Allowed files`:
-  - **Solo (`Mode: solo`):** Sequential `TASK-###` execution (`1 FEAT-###` at a time) using `Global Verified State` in `docs/memory.md`.
-  - **Team (`Mode: team`):** Parallel `READY` `TASK-###` branches (`feat/FEAT-###-TASK-###-*`) with disjoint `Allowed files`, serialized shared dependencies, scoped `Related-Agent Memory Lanes` in `docs/memory.md`, and `/handoff-ca-agent` transfers.
-- **Shared Downstream (Stage B):** Both modes converge at `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, and `/release-check-ca-agent`.
 
 ---
 
@@ -296,6 +284,6 @@ Structured Runtime Logs • Redacted PII`"]:::log
 - **Development Logging:** All command runs and background test suites must write sanitized output to `logs/*.log`.
 - **Execution Playbooks (`playbooks/`):** Operational `.txt` runbooks (`01-Setup-Project.txt` through `11-Checklist.txt`) govern setup, implementation, feature specs, auth, MCP, integrations, QA, debugging, validation, error handling, and release checklists.
 - **Granular Feature Workflow, Design Patterns & External Skills:** Follow [`docs/granular-feature-workflow.md`](docs/granular-feature-workflow.md) for Tier 1–3 feature pacing, [`docs/design-patterns.md`](docs/design-patterns.md) (`ui-ux-design-expert`) for intentional 4-layer UI/UX design, [`docs/developer-resources.md`](docs/developer-resources.md) for curated security/performance/launch checklists, and [`docs/skills.md`](docs/skills.md) for verified GitHub/official external skills and plugins.
-- **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** Supports deterministic `SDLC`, probabilistic `ADLC` (`Agentic-Development-Framework/docs/adlc.md`), `HYBRID` builds, and an optional `FDE` Field-to-Core overlay (`Agentic-Development-Framework/docs/forward-deployed-engineering.md`)—see `Agentic-Development-Framework/guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md`.
+- **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** For probabilistic `ADLC` builds, `HYBRID` apps, or `FDE` engagements, compose with [`Agentic-Development-Framework/`](../Agentic-Development-Framework/README.md) — see [`Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md`](../Agentic-Development-Framework/guides/Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md).
 - **AEO & AI-Agent Discoverability:** Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, and `Schema.org` JSON-LD starter templates live in [`.agents/templates/aeo/`](.agents/templates/aeo/), validated by `python scripts/check_aeo.py --check`.
-- **Time Estimation Benchmarks:** See [`guides/SDD-Vibe-Time-Estimation-Guide.md`](guides/SDD-Vibe-Time-Estimation-Guide.md) for granular domain-by-domain time breakdowns across Vibe Coding, SDD, TDD, Agentic/ADLC, and HYBRID builds.
+- **Time Estimation Benchmarks:** See [`guides/SDD-Vibe-Time-Estimation-Guide.md`](guides/SDD-Vibe-Time-Estimation-Guide.md) for granular domain-by-domain time breakdowns across Vibe Coding, SDD, and TDD builds.

@@ -286,18 +286,6 @@ Run `python scripts/sync_ide_adapters.py --ides all` (inside `SDD-Vibe-Framework
 
 ---
 
-## 🔗 Solo ↔ Team Development (Single Connection Point)
-
-**SDD-Vibe** runs both **Solo Developer Development** and **Team Developer Development** (multi-developer GitHub repos + the 14-team `agentic-team-ecosystem`) from the same codebase by connecting them at **one single architectural seam**:
-
-- **Shared Upstream (Stage A):** Architecture, domain synthesis, and `:3000` sensory UI demo (`PROTOTYPE` → `DRAFT`) are identical.
-- **The Single Connection Point (`APPROVED FEAT-###` → `TASK-###` in [`SDD-Vibe-Framework/docs/task.md`](SDD-Vibe-Framework/docs/task.md)):**
-  - **Solo (`Mode: solo`):** Sequential `TASK-###` execution (`1 FEAT-###` at a time) using `Global Verified State` in `docs/memory.md`.
-  - **Team (`Mode: team`):** Parallel `READY` `TASK-###` branches (`feat/FEAT-###-TASK-###-*`) with **disjoint `Allowed files`**, serialized shared dependencies (`Depends on`), scoped `Related-Agent Memory Lanes`, and `/handoff-ca-agent` transfers.
-- **Full Playbook:** See **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Solo-Team-Guide.md)** for GitHub branch/worktree mechanics, the 4-channel developer sync loop, risk prevention matrix, and Solo ↔ Team scaling.
-
----
-
 ## 📁 Repository Architecture Blueprint
 
 ```text
@@ -401,14 +389,13 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 ## 📖 Complete Documentation Catalog
 
 ### 1. Unified 1-in-2 Framework Master Guides
-- **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Solo-Team-Guide.md)** — **Single Connection Point (`APPROVED FEAT-###` → `TASK-###`)** unifying Solo Developer and Multi-Developer Team workflows on the same GitHub repository (branch/worktree isolation, disjoint `Allowed files`, 4-channel sync, risk prevention, and 14-team ecosystem alignment).
-- **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and `agentic-team-ecosystem` registration.
+- **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and IDE adapter sync.
 - **[Agentic-Development-Team-Based-Guide.md](Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
-- **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
+- **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, and Working Details).
 - **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
 - **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
 - **[Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md](Agentic-Development-Framework/guides/Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
-- **[SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for Solo & Teams.
+- **[SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing, and Live Deployment.
 - **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 17 canonical SDLC commands (see [Agentic-Development-Custom-Slash-Command-Universal.md](Agentic-Development-Framework/guides/Agentic-Development-Custom-Slash-Command-Universal.md) for all 32 ADLC + 14-team commands).
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)

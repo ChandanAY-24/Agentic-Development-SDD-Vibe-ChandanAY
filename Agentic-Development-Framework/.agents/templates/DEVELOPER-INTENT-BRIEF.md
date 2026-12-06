@@ -1,6 +1,6 @@
 # Developer Intent Brief (Optional — Zero-Drift Anchor)
 
-> **Purpose:** Capture the developer's exact mental model, core pain points, and non-negotiables in plain language *before* architecture or code—so Solo agents and 14-Team ecosystems build the exact desired product.
+> **Purpose:** Capture the developer's exact mental model, core pain points, and non-negotiables in plain language *before* architecture or code—so single-agent workflows and 14-Team ecosystems build the exact desired product.
 
 | Field | Value |
 |---|---|

@@ -63,4 +63,4 @@ All `17` existing `/-ca-agent` commands remain unchanged and composable:
 | `/plan-ca-agent` | `FEAT-###` + HLD/LLD | Track = `ADLC`/`HYBRID`, `AGENT-###`, `docs/adlc.md` | `FDE: Yes`, `FDE-###`, `KPI-FDE###-##` |
 | `/testing-ca-agent` | Unit / Integration / E2E | `adlc-evals` (Golden, Trajectory, Rubric, Red-Team) | Customer-sandbox & connector tests |
 | `/verify-ca-agent` | `AC-FEAT###-##` pass/fail | `EVAL-AGENT###-##` (`pass@k`, latency, cost) | `KPI-FDE###-##` & hardening checklist |
-| `/handoff-ca-agent` | Solo ↔ Team `docs/handoff.md` | Model/prompt version & AgentOps state | `fde-engagement` runbook + `CR-###` triage |
+| `/handoff-ca-agent` | `docs/handoff.md` + `docs/memory.md` | Model/prompt version & AgentOps state | `fde-engagement` runbook + `CR-###` triage |

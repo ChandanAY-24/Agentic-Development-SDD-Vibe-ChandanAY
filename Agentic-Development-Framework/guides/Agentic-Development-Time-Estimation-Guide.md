@@ -1,7 +1,7 @@
 # Agentic-Development Time Estimation Guide (ADLC, SDLC & HYBRID)
 ### Granular Domain-by-Domain Benchmarks for Vibe Coding, SDD, TDD & Agentic Builds
 
-> **Purpose:** Provide realistic, approximate development time ranges for **Solo Developers** and **Parallel Teams** (`Mode: team` / 14-Team Ecosystem) across **Vibe Coding**, **Spec-Driven Development (SDD)**, **Test-Driven Development (TDD)**, and **Agentic / ADLC** tracks, broken down by **Domain**, **Complexity Tier**, and **Lifecycle Phase**.
+> **Purpose:** Provide realistic, approximate development time ranges for **Single-Agent** and **14-Team Ecosystem** workflows across **Vibe Coding**, **Spec-Driven Development (SDD)**, **Test-Driven Development (TDD)**, and **Agentic / ADLC** tracks, broken down by **Domain**, **Complexity Tier**, and **Lifecycle Phase**.
 
 ---
 
@@ -20,11 +20,11 @@
 
 ## 2. Granular Domain-by-Domain Time Breakdown (`DOMAIN_TRACK_MAP`)
 
-> *Note:* Ranges below show **MVP / Single-Feature** vs. **Production-Grade** effort for a **Solo Developer** (with AI agent assistance). Parallel **Team / 14-Team Ecosystem** execution typically reduces wall-clock time by **`1.5x–2.5x`** with `+10%` review/handoff overhead.
+> *Note:* Ranges below show **MVP / Single-Feature** vs. **Production-Grade** effort for a **Single-Agent** workflow (with AI agent assistance). Parallel **14-Team Ecosystem** execution typically reduces wall-clock time by **`1.5x–2.5x`** with `+10%` review/handoff overhead.
 
 ### A. `ADLC` & `HYBRID` AI / ML Domains
 
-| Domain | Recommended Track | Vibe / Prompt & Trajectory Sandbox | SDD (`AGENT-###` / `FEAT-###` Lock) | TDD + ADLC Evals (Golden, Trajectory, Red-Team) | AI Security, MCP Guardrails & AgentOps | Total MVP (Solo) | Total Production (Solo) |
+| Domain | Recommended Track | Vibe / Prompt & Trajectory Sandbox | SDD (`AGENT-###` / `FEAT-###` Lock) | TDD + ADLC Evals (Golden, Trajectory, Red-Team) | AI Security, MCP Guardrails & AgentOps | Total MVP | Total Production |
 |---|---|---|---|---|---|---|---|
 | **AI Agents & AI Automations** *(MCP, RAG, HITL)* | `ADLC` | `4–12 hrs` | `3–8 hrs` | `6–18 hrs` | `4–10 hrs` | `~2–4 days` | `~5–10 days` |
 | **LLMs Model Making, Fine-Tuning & Feature Eng.** | `ADLC` / `HYBRID` | `6–16 hrs` | `4–12 hrs` | `10–28 hrs` | `6–16 hrs` | `~3–6 days` | `~1–2.5 weeks` |
@@ -33,7 +33,7 @@
 
 ### B. `SDLC` & `HYBRID` Product Domains
 
-| Domain | Recommended Track | Vibe / Sandbox (Stage A) | SDD (Plan, Spec & Handoff) | TDD / Evals (Red-Green-Refactor) | Auth, Security, Audit & Deploy | Total MVP (Solo) | Total Production (Solo) |
+| Domain | Recommended Track | Vibe / Sandbox (Stage A) | SDD (Plan, Spec & Handoff) | TDD / Evals (Red-Green-Refactor) | Auth, Security, Audit & Deploy | Total MVP | Total Production |
 |---|---|---|---|---|---|---|---|
 | **SaaS & Web Apps** | `SDLC` *(or `HYBRID`)* | `4–12 hrs` | `2–6 hrs` | `6–16 hrs` | `3–8 hrs` | `~1.5–3 days` | `~4–8 days` |
 | **E-commerce & Brand / Product / Service** | `SDLC` *(or `HYBRID`)* | `6–16 hrs` | `3–8 hrs` | `8–20 hrs` | `4–10 hrs` | `~2–4 days` | `~5–10 days` |
@@ -61,7 +61,7 @@ Apply these multipliers to your base domain estimate when planning sprints or `/
 
 | Factor | Time Multiplier | Why |
 |---|---|---|
-| **Parallel Team / 14-Team Ecosystem** (`Mode: team`) | `0.45x – 0.65x` wall-clock *(`+10%` review overhead)* | Disjoint `Allowed files` & parallel worktrees (`Team 1–14`) run UI, agents, backend, and QA concurrently |
+| **14-Team Ecosystem** *(Parallel Squads)* | `0.45x – 0.65x` wall-clock *(`+10%` review overhead)* | Disjoint `Allowed files` & parallel worktrees (`Team 1–14`) run UI, agents, backend, and QA concurrently |
 | **Regulated Compliance** *(HIPAA, PCI-DSS, SOC2, GDPR)* | `+25% – +50%` | Extra threat modeling, audit logs, PII redaction, and RBAC/RLS verification |
 | **External APIs / Legacy Systems / Custom MCPs** | `+20% – +40%` | Rate limits, schema drift, retry/circuit-breaker testing, and contract mocking |
 | **Data Labeling / Golden Eval Curation (`ADLC` / `CV` / `ML`)** | `+20% – +35%` | Curating clean ground-truth datasets (`EVAL-AGENT###-##`) and red-team suites |
@@ -73,7 +73,7 @@ Apply these multipliers to your base domain estimate when planning sprints or `/
 
 ```markdown
 ### Approximate Time Budget ([Domain] — [Track: ADLC | SDLC | HYBRID])
-- **Mode:** [Solo | Parallel Team] | **Tier:** [Tier 1 | Tier 2 | Tier 3]
+- **Execution:** [Single-Agent | 14-Team Ecosystem] | **Tier:** [Tier 1 | Tier 2 | Tier 3]
 - **Phase 0–1 (Intake, Grilling, Plan & Post-Planning Handoff):** ~[X hrs]
 - **Phase 2 (Trajectory Sandbox / Stage A Vibe Sensory Demo):** ~[X hrs]
 - **Phase 3 (Contract Lock, TDD Red-Green-Refactor / ADLC Evals):** ~[X hrs / days]

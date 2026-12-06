@@ -11,7 +11,7 @@ Prerequisites:
 
 Commands & Skills:
 - Commands: `/tdd-ca-agent`, `/testing-ca-agent`, `/verify-ca-agent`
-- Skills: `tdd-enforcer`, `accessibility-auditor`, `ui-fidelity-review`, `ml-evaluation`
+- Skills: `tdd-enforcer`, `accessibility-auditor`, `ui-fidelity-review`
 
 Procedure:
 1. Run Targeted & Suite Tests:
@@ -19,7 +19,6 @@ Procedure:
    - Never relax assertions or skip failing tests to force green output.
 2. Specialized Quality Gates (when applicable):
    - UI changes: run `accessibility-auditor` and `ui-fidelity-review`.
-   - ML/AI changes: run `ml-evaluation`.
 3. Traceability & Docs Verification:
    - Run `python scripts/check_docs.py` and `/verify-ca-agent`.
 

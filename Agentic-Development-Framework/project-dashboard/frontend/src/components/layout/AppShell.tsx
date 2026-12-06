@@ -144,7 +144,7 @@ export const AppShell: React.FC = () => {
   );
   const meta =
     pathname === '/team'
-      ? { title: teamLabel, subtitle: 'Solo developer & AI agent roster' }
+      ? { title: teamLabel, subtitle: 'Developer & AI agent roster' }
       : ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/home'];
   const codebaseName = useMemo(() => {
     const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);

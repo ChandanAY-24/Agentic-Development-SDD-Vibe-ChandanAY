@@ -1,6 +1,6 @@
 # SDD-Vibe Guide: First-to-Last Suggestion & Deployment Guidance Agents
 
-> **Goal:** Build the *exact* product in the developer's mind—from **Research & Pain-Point Solving** through **Design, Planning, Prototyping, Build, Testing/Evals, and Live Deployment**—for both **Solo** and **Multi-Team** workflows, with **zero clashes** and full flexibility.
+> **Goal:** Build the *exact* product in the developer's mind—from **Research & Pain-Point Solving** through **Design, Planning, Prototyping, Build, Testing, and Live Deployment**—with **zero clashes** and full flexibility.
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![CI/CD & Quality Gate Pipeline](../docs/diagrams/flow-cicd-devops.svg)

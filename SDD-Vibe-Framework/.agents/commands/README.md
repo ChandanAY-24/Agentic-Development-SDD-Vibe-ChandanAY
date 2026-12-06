@@ -58,7 +58,6 @@ stateDiagram-v2
     ReleaseGate --> [*]: 🎉 Production Ship
 
     state SupportTools {
-        TeamEcosystem: 🤖 /team-ecosystem-ca-agent (14-Team Orchestrator)
         ErrorTriage: 🐛 /errorlogs-ca-agent (RCA Analysis)
         GitAudit: 🗄️ /gitlogs-ca-agent (Traceability)
         HandoffDossier: 📑 /handoff-ca-agent (Engineering Dossier)
@@ -94,12 +93,11 @@ Standardized Report to Chat & UI`"]):::report
 
 ---
 
-## 📋 Command Catalog (18 Canonical + 14 Team)
+## 📋 Command Catalog (17 Canonical SDLC Commands)
 
 | Command | Category | Purpose | Required Evidence |
 | :--- | :--- | :--- | :--- |
 | **`/activate-ca-agent`** | Setup | Collision-free workspace activation (`activate ca agents`) after renaming `SDD-Vibe-Framework/`. | Synced IDE adapters, `check_docs.py`, `manifest.py --check`, `logs/`. |
-| **`/team-ecosystem-ca-agent`** | Orchestration | Step-by-step 14-team Agentic AI Development Ecosystem (). | Domain classification, gated step report, `logs/*.log`. |
 | **`/plan-ca-agent`** | Planning | Scoped, read-only system design proposal. | Plan artifact, risk analysis, no code modified. |
 | **`/task-ca-agent`** | Planning | Atomic task harness initialization and contract tracking. | `docs/task.md` entry, sequential task ID. |
 | **`/spec-check-ca-agent`** | Specs | Feature specification compliance verification. | Traceability verification table against `AC-*`. |

@@ -38,7 +38,7 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
     const routes = [
       { to: '/home', label: 'Home', sub: 'Day at a glance & telemetry pulse' },
       { to: '/projects', label: 'Projects', sub: 'Board, Tasks & Timeline' },
-      { to: '/team', label: teamLabel, sub: 'Solo Developer, AI Agents & Pulse' },
+      { to: '/team', label: teamLabel, sub: 'Developer, AI Agents & Pulse' },
       { to: '/analytics', label: 'Analytics', sub: 'Productivity, Time & Token Telemetry' },
       { to: '/calendar', label: 'Calendar', sub: 'Month, Week & Agenda' },
       { to: '/settings', label: 'Settings', sub: 'Appearance, DB Adapter & Budgets' },

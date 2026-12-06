@@ -25,14 +25,13 @@ argument-hint: "[FEAT-### version or TASK-###]"
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Compare actual results to approved acceptance criteria and record deviations without claiming guaranteed 100% fidelity.
    - **Skill Trigger:** Invoke `spec-validator` (`.agents/skills/spec-validator/SKILL.md`), `accessibility-auditor` (`.agents/skills/accessibility-auditor/SKILL.md`), `performance-profiler` (`.agents/skills/performance-profiler/SKILL.md`), and `documentation-sync` (`.agents/skills/documentation-sync/SKILL.md`).
-   - For `FDE` engagements: verify customer KPI targets (`KPI-FDE###-##`) and environment-hardening checklist items (`FDE-###`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
 ## JIT Prompt Suggestion & Reference
 
 - **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
-  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
   - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
 
 ## Stop conditions

@@ -6,7 +6,7 @@
 ![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
 
 ## 1. Domain Concept
-`project-dashboard` is a local-first **Universal Developer Project & Token Telemetry Dashboard** designed for solo developers and hybrid human + AI agent teams. It tracks:
+`project-dashboard` is a local-first **Universal Developer Project & Token Telemetry Dashboard** designed for developers and hybrid human + AI agent teams. It tracks:
 1. **Universal Project Updates:** Local repositories, active branches, commit/update feeds, spec lifecycle (`PROTOTYPE` → `DRAFT` → `IN REVIEW` → `APPROVED`), Kanban tasks, dev syncs, and release milestones.
 2. **Dual-Budget Token Telemetry:** Tracks `input_tokens`, `output_tokens`, `cached_tokens`, and USD cost across three model tiers:
    - **Lean-Burn (`lean`)**: Lite/Fast models for discovery, formatting, log tailing, and routine checks.

@@ -66,8 +66,8 @@ Allocate your **best models (Pro / High-Reasoning)**, **clean context windows**,
    - Running `/plan-ca-agent` with `requirements-analysis` and `grill-me` to uncover hidden edge cases, compliance rules (HIPAA, FERPA, PCI), and domain invariants *before* writing code.
 2. **System Architecture & Complex Data Modeling (Phase 1 / Step 2):**
    - Designing HLD/LLD (`docs/system-architecture.md`), PostgreSQL Row-Level Security (RLS), concurrency/locking, state machines, and API contracts (`docs/apis.md`).
-3. **Complex Computations, Algorithms & ML/Data Pipelines:**
-   - Financial ledger math, scheduling/routing algorithms, distributed race conditions, ML evaluation (`ml-evaluation`), and performance bottleneck profiling (`performance-profiler`).
+3. **Complex Computations & Algorithms:**
+   - Financial ledger math, scheduling/routing algorithms, distributed race conditions, and performance bottleneck profiling (`performance-profiler`).
 4. **Security Threat Modeling & Audit Triage (Phase 4 / Step 6):**
    - Running `/security-audit-ca-agent` (`security-auditor`), reviewing RBAC/ABAC bypass vectors, and triaging `semgrep`/`trivy` findings.
 5. **Hard Root-Cause Debugging (`/errorlogs-ca-agent`):**
@@ -112,7 +112,7 @@ Match the model to the cognitive difficulty of each SDD-Vibe command:
 ---
 
 ### Pillar 2: Progressive Disclosure & Scoped Memory Lanes
-- **Skills (`SKILL.md`):** Only load the single `SKILL.md` and the 1–2 reference files needed for your current step (per `Agentic-Development-Framework` (`06-kanban-gsheet-and-token-ops.md`)). Never load all 14 team reference files at once.
+- **Skills (`SKILL.md`):** Only load the single `SKILL.md` and the 1–2 reference files needed for your current step. Never load unused skills into context at once.
 - **Related-Agent Memory Lanes (`docs/memory.md`):** Instead of re-explaining the whole project in every new chat, agents read/write only their **Role Lane** (e.g., *Lane 2: UI/UX*, *Lane 3: Implementation & TDD*, *Lane 4: Security & Error Triage*) in 5–10 bullet lines.
 - **External GitHub Tools for Token Savings:**
   - `serena` *(Tier 2)*: Semantic symbol-level code lookup & editing (avoids reading entire files).
@@ -122,7 +122,7 @@ Match the model to the cognitive difficulty of each SDD-Vibe command:
 
 ### Pillar 3: Multi-Tab Context Isolation & `/compact` Checkpointing
 Keep separate IDE chat tabs so each context window stays small and laser-focused:
-- **Tab 1 — Strategy & Blueprint (Full-Potential Model):** `/team-ecosystem-ca-agent` + `/plan-ca-agent` + `/task-ca-agent`.
+- **Tab 1 — Strategy & Blueprint (Full-Potential Model):** `/plan-ca-agent` + `/task-ca-agent`.
 - **Tab 2 — Frontend Sensory Demo (Standard Model):** `/implement-ca-agent` (UI) + `/run-ca-agent` (`:3000`).
 - **Tab 3 — Spec Lock & TDD Backend (Pro for Logic / Lite for Test Runs):** `/spec-check-ca-agent` + `/testing-ca-agent` + `/tdd-ca-agent`.
 - **Tab 4 — Audit, Release & Ops:** `/review-ca-agent` + `/security-audit-ca-agent` + `/release-check-ca-agent` + `/dashboard-ca-agent`.

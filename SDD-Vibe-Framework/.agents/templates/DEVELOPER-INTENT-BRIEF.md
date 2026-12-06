@@ -1,12 +1,10 @@
 # Developer Intent Brief (Optional — Zero-Drift Anchor)
 
-> **Purpose:** Capture the developer's exact mental model, core pain points, and non-negotiables in plain language *before* architecture or code—so Solo agents and 14-Team ecosystems build the exact desired product.
+> **Purpose:** Capture the developer's exact mental model, core pain points, and non-negotiables in plain language *before* architecture or code—so AI agents build the exact desired product.
 
 | Field | Value |
 |---|---|
-| Project / Feature | [Name or FEAT-### / AGENT-###] |
-| Lifecycle Track | SDLC \| ADLC \| HYBRID |
-| FDE Overlay | No \| Yes (FDE-###) |
+| Project / Feature | [Name or FEAT-###] |
 | Owner | [Developer Name] |
 | Chat Thread ID | [main \| FEAT-###] |
 | Intent Gate Confirmed | No \| Yes (Option ID) |

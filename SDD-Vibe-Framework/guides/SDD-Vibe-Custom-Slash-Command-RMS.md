@@ -5,7 +5,7 @@
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow: Visual Prototype + Spec-Driven Development & TDD)  
 **Reference Project:** OmniMart Role-Based Retail Management System (RMS)  
-**Commands Covered:** All 32 `*-ca-agent` commands (18 canonical workflow + 14 direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands)  
+**Commands Covered:** All 17 canonical `*-ca-agent` SDLC commands  
 **Target Audience:** Founders, store owners, product managers, and engineers — explained clearly with exact commands, deterministic skill triggers (`scripts/resolve_skills.py`), Rank #1 Best-Stars GitHub references, and `"In Case of Scenario..."` playbooks.
 
 ---

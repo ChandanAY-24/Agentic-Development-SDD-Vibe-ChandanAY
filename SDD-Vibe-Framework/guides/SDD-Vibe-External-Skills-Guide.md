@@ -8,7 +8,6 @@
 
 [![Policy](https://img.shields.io/badge/Policy-Developer's_Choice_(Opt--In)-blue?style=for-the-badge)](../docs/skills.md)
 [![Selection](https://img.shields.io/badge/Default_Criteria-Rank_%231_Only-indigo?style=for-the-badge)](.)
-[![Teams](https://img.shields.io/badge/Mapping-14_Agentic_Teams-teal?style=for-the-badge)](SDD-Vibe-Team-Based-Guide.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Release:** SDD-Vibe 2.0.0 Universal  

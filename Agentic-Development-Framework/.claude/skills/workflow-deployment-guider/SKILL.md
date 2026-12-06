@@ -1,6 +1,6 @@
 ---
 name: workflow-deployment-guider
-description: "First-to-last Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for Solo and Multi-Team workflows."
+description: "First-to-last Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for single-agent and 14-Team workflows."
 ---
 
 # Skill: workflow-deployment-guider

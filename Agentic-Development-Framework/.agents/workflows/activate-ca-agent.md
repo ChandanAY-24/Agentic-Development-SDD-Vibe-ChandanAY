@@ -1,5 +1,5 @@
 ---
-description: "Bootstrap and verify all SDD-Vibe *-ca-agent commands, IDE adapters, logs/ hygiene, and docs after copying or renaming the framework."
+description: "Bootstrap and verify all Agentic-Development *-ca-agent commands, IDE adapters, logs/ hygiene, and docs after copying or renaming the framework."
 argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-git-hooks]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Zero-friction, idempotent workspace activation after copying or renaming `SDD-Vibe-Framework/` to a new project folder. Also triggered when the Developer prompts **`activate ca agents`** in chat.
+**Purpose:** Zero-friction, idempotent workspace activation after copying or renaming `Agentic-Development-Framework/` to a new project folder. Also triggered when the Developer prompts **`activate ca agents`** in chat.
 
 ## When to run
 
@@ -30,7 +30,7 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 4. **Optional Sample Cleanup & Git Hook Inquiry:**
    - If sample specs (`docs/features/001-example-feature`, `002-student-enrollment.md`) are still present, ask the Developer in 1 line whether to clean them (`python scripts/init_project.py --clean-samples --install-git-hooks`).
 5. **Report Activation Ready:**
-   - Confirm all `18` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/team-ecosystem-ca-agent` or `/plan-ca-agent` as the next step.
+   - Confirm all `32` `*-ca-agent` slash commands (`18` canonical + `14` team) are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4300`), and recommend `/team-ecosystem-ca-agent` or `/plan-ca-agent` as the next step.
 
 ## Ecosystem Team Mapping (Optional JIT)
 - **Step & Team:** `Step 0` → **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md`

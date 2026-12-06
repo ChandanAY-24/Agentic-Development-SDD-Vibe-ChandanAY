@@ -49,7 +49,7 @@ flowchart TB
     classDef s4 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
 
     S0["`**Step 0: Setup & Mission Control**
-/team-ecosystem-ca-agent + /dashboard-ca-agent`"]:::s0
+/activate-ca-agent + /dashboard-ca-agent`"]:::s0
     S1["`**SDLC 1-2: Plan & Design (HLD/LLD + RBAC)**
 /plan-ca-agent + /task-ca-agent`"]:::s1
     S2["`**SDLC 3: Clickable UI Demo (No Real DB Yet)**
@@ -67,7 +67,7 @@ All external skills follow the **5-Point Security Vetting Checklist** in [`docs/
 
 | SDLC Stage | SDD-Vibe Slash Command | Core Repo Skill | External GitHub / Official Skill or Plugin (Rank #1) | Why This Skill Is Used Here |
 | :--- | :--- | :--- | :--- | :--- |
-| **Step 0 (Setup)** | `/team-ecosystem-ca-agent` | `agentic-team-ecosystem` | [`anthropics/skills`](https://github.com/anthropics/skills) · `claude-mem` | Cross-IDE skill baseline & persistent session memory |
+| **Step 0 (Setup)** | `/activate-ca-agent` | `workflow-deployment-guider` | [`anthropics/skills`](https://github.com/anthropics/skills) · `claude-mem` | Cross-IDE skill baseline & persistent session memory |
 | **Step 1 (Planning)** | `/plan-ca-agent` | `requirements-analysis`, `prd-writer` | `grill-me` *(GitHub Tier 3)* | Grills every hospital rule & edge case before coding |
 | **Step 2 (Design)** | `/plan-ca-agent` → `/task-ca-agent` | `architecture-review`, `task-planner` | [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator) · [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) · `serena` | Visual plan annotation, HLD/ER diagrams, symbol search |
 | **Step 3 (UI Demo)** | `/implement-ca-agent` → `/run-ca-agent` | `ui-fidelity-review` | [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) · [`juxtopposed/realtimecolors`](https://github.com/juxtopposed/realtimecolors) · [`ibelick/motion-primitives`](https://github.com/ibelick/motion-primitives) | Clean Next.js/React UI, accessible color tokens, subtle motion |
@@ -86,7 +86,7 @@ All external skills follow the **5-Point Security Vetting Checklist** in [`docs/
   3. Sync IDE adapters (optional): `python scripts/sync_ide_adapters.py --ides all`.
   4. Type `/` in your AI chat box and confirm all **17 `*-ca-agent`** commands appear.
   5. Type `/dashboard-ca-agent` and open `http://127.0.0.1:4200` in the IDE Simple Browser.
-  6. Type `/team-ecosystem-ca-agent saas` (or `software`) so **Team 14 (Manual Workflow Guider)** guides you turn by turn.
+  6. Type `/plan-ca-agent` to begin Phase 1 domain synthesis and architecture planning.
 - **Plain-English Result:** Your live Mission Control dashboard is open on the side, showing active tasks, tests, logs (`logs/*.log`), and team progress.
 
 ---
@@ -177,7 +177,7 @@ All external skills follow the **5-Point Security Vetting Checklist** in [`docs/
 ### Scenario B: "What if the Hospital Director asks for a brand-new 'Lab Report PDF Upload' feature mid-project?"
 - **What to type (never just hack it in!):**
   1. If it changes an already-`APPROVED` feature, type `/change-request-ca-agent` first to log `CR-001` and check impact.
-  2. Type `/team-ecosystem-ca-agent lab-report-upload` so **Team 14** guides the new feature cleanly through the exact same safe loop:
+  2. Type `/plan-ca-agent lab-report-upload` to plan the new feature cleanly through the exact same safe loop:
      `/plan-ca-agent` → `/task-ca-agent` → `docs/features/004-lab-upload.md` (`PROTOTYPE`) → `/implement-ca-agent` + `/run-ca-agent` (preview UI) → `/dashboard-ca-agent` (Kanban sync) → `/spec-check-ca-agent` (`APPROVED`) → `/testing-ca-agent` (`RED`) → `/tdd-ca-agent` (`GREEN`) → `/review-ca-agent` → `/security-audit-ca-agent`.
 
 ### Scenario C: "What if a test fails or the app crashes on a Doctor's screen?"

@@ -7,10 +7,10 @@ A local-first, full-stack **Pure Read-Only Live Project Tracker & Dual-Budget To
 
 ## Features
 
-- **6-Route Pure Read-Only Tracker Architecture** (Frosted Glass + Lime Accent, Solo Developer Mode):
+- **6-Route Pure Read-Only Tracker Architecture** (Frosted Glass + Lime Accent):
   - `/home` — **Command Center**: Live sync banner, **Day at a glance** progress ring, **4 Task Status KPI cards** (`To Do`, `In-Progress`, `Review`, `Complete`), specs/commands readiness, weekly hours, Dual-Budget Token Telemetry pulse, active project progress, and today's agenda.
   - `/projects` — **Board · Projects**: Read-only Kanban Board, Tasks List, Timeline, and **ADLC / SDD Specs & Gate** view with auto-run **Read-Only Quality Gate** (`check_docs.py`, `manifest.py --check`, plus `check_aeo.py` & `ai_security_check.py` in ADLC), **Auto-Detected Slash Commands & Skill Resolver**, read-only **Tracked Workspace Inbox**, ADRs, approvals, and error/risk trackers.
-  - `/team` — **Agent Team (ADLC) / Dev Team (SDLC)**: Read-only Solo Mode AI Agent & squad tracker with workload schedule and activity history.
+  - `/team` — **Agent Team (ADLC) / Dev Team (SDLC)**: Read-only AI Agent & squad tracker with workload schedule and activity history.
   - `/analytics` — **Team Analytics**: Project-scoped KPIs, **Productivity** score + rolling baseline chart, **Activity velocity**, and Dual-Budget Token Telemetry Hub (`Lean-Burn`, `Standard`, `Full-Potential` model tiers, input/output/cached tokens, per-command breakdown, CSV export).
   - `/calendar` — **Calendar**: Read-only task & deadline schedule with daily token burn heatmap.
   - `/settings` — **Settings**: Theme, 5 colour palettes, custom accent, typography, glass/solid surface, density, calmer motion, and notification preferences.
