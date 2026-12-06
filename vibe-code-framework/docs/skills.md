@@ -20,35 +20,29 @@ Registry of portable agent skills and third-party skills installation policy.
 
 ## 1. Developer Choice Policy for External Skills
 
-- **External Skills are Developer Choice:** Pre-bundling arbitrary third-party guidelines (e.g., `andrej-karpathy-skill` or unverified GitHub skills) is strictly avoided. The repository template contains only core deterministic engineering skills.
+- **External Skills are Developer Choice:** Pre-bundling arbitrary unverified third-party GitHub skills is strictly avoided. The repository template contains only essential core engineering skills (including `andrej-karpathy-skill`).
 - **GitHub Installation on Demand:** Developers may freely install external skills directly from GitHub repositories or their personal IDE plugin manager if desired.
 - **No Direct Hardcoded Dependencies:** Agents must never require or mandate third-party external skills unless explicitly configured and installed by the project developer.
 
 ---
 
-## 2. Core Repository Skills Matrix (21 Portable Skills)
+## 2. Core Repository Skills Matrix (13 Portable Vibe Skills)
 
 | Skill Name | Location | Primary Operational Scope |
 |---|---|---|
+| `andrej-karpathy-skill` | `.agents/skills/andrej-karpathy-skill/` | Essential coding discipline: think before coding, simplicity first, surgical diffs, and goal-driven verification. |
 | `requirements-analysis` | `.agents/skills/requirements-analysis/` | Pre-start pin-point developer grilling, domain research, and ambiguity elimination (`0` blockers gate). |
 | `prd-writer` | `.agents/skills/prd-writer/` | Authors/updates `docs/prd.md` with measurable outcomes and technical requirements. |
-| `task-planner` | `.agents/skills/task-planner/` | Reviews HLD/LLD, service boundaries, data consistency, and `docs/system-architecture.md`. |
-| `task-planner` | `.agents/skills/task-planner/` | Generates granular, atomic tasks mapped to approved specifications in `docs/task.md`. |
-| `documentation-sync` | `.agents/skills/documentation-sync/` | Validates `docs/features/` against canonical AC IDs and Given/When/Then contracts. |
-| `code-reviewer` | `.agents/skills/code-reviewer/` | Validates API schemas, versioning, error envelopes, and `docs/system-architecture.md` conformance. |
-| `code-reviewer` | `.agents/skills/code-reviewer/` | Audits schema changes, rollbacks, indexing, and `docs/system-architecture.md` safety. |
+| `task-planner` | `.agents/skills/task-planner/` | Synthesizes lightweight architecture (`docs/system-architecture.md`) and granular tasks (`docs/task.md`). |
 | `ui-ux-design-expert` | `.agents/skills/ui-ux-design-expert/` | Principal UI/UX Designer: diagnoses 5 project signals, predicts the #1 best 4-Layer Design Stack, and locks `docs/design.md`. |
-| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Phase 2 sensory demo layout, responsiveness, and `docs/design.md` fidelity. |
+| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Stage A sensory demo layout, responsiveness, and `docs/design.md` fidelity. |
 | `accessibility-auditor` | `.agents/skills/accessibility-auditor/` | Audits WCAG compliance, keyboard navigation, contrast, and `docs/accessibility.md`. |
-| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Enforces the Frontend-First Sensory Demo cycle and verifies failing tests before implementation. |
 | `debugging-analyst` | `.agents/skills/debugging-analyst/` | Performs root-cause analysis on runtime failures, `logs/`, and `docs/error-tracker.md`. |
-| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Profiles latency, Core Web Vitals, query/bundle budgets, and `docs/design.md`. |
-| `code-reviewer` | `.agents/skills/code-reviewer/` | Reviews code changes for security, architectural integrity, and style conformance. |
+| `code-reviewer` | `.agents/skills/code-reviewer/` | Reviews code changes for clarity, architectural integrity, and `docs/design-patterns.md` conformance. |
 | `security-auditor` | `.agents/skills/security-auditor/` | Audits code for hardcoded secrets, injection vectors, and dependency CVEs. |
-| `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Pain-Point Solving, Design, Planning, Build, Testing, and Live Deployment. |
-| `prompt-builder` | `.agents/skills/prompt-builder/` | Just-In-Time (JIT) Prompt Suggestion & Distiller engine matching active project scope using ChatGPT, Claude XML, and Prompt Builder patterns with step justifications and Developer Choice. |
-| `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, `CHANGELOG.md`, and traceability matrices synchronized. |
-| `code-reviewer` | `.agents/skills/code-reviewer/` | Verifies all quality gates before production deployments (`docs/acceptance-criteria.md`). |
+| `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Design, Build, and Deployment. |
+| `prompt-builder` | `.agents/skills/prompt-builder/` | Just-In-Time (JIT) Prompt Suggestion & Distiller engine matching active project scope using ChatGPT, Claude XML, and Prompt Builder patterns. |
+| `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, Flat Mode `docs/features/`, and `CHANGELOG.md` synchronized. |
 
 ### 2.1 Deterministic Phase, Command & File-Event Skill Trigger Matrix
 
@@ -57,10 +51,10 @@ Machine-readable source of truth: [`.agents/skills/skill-triggers.json`](../.age
 | Phase / Moment | Triggering Command(s) | Active Core Skills (Mode 1) | Conditional / Dormant Rules |
 |---|---|---|---|
 | **Phase 0: Intake & Activation** | `/activate-ca-agent`, `SessionStart` | `documentation-sync`, `workflow-deployment-guider` | All build/audit/eval skills stay dormant. |
-| **Phase 1: Discovery & Plan** | `/plan-ca-agent` | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `task-planner`, `task-planner`, `documentation-sync` | Build/audit skills stay dormant during planning. |
+| **Phase 1: Discovery & Plan** | `/plan-ca-agent` | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `task-planner`, `documentation-sync` | Build/audit skills stay dormant during planning. |
 | **Phase 2: Frontend Sensory Demo** | `/run-ca-agent` | `ui-fidelity-review`, `accessibility-auditor`, `workflow-deployment-guider`, `debugging-analyst` *(on error)* | `ui-fidelity-review`, `security-auditor`, `code-reviewer` stay dormant during Stage A UI discovery. |
-| **Phase 3: Spec Lock & TDD** | `/implement-ca-agent`, `/implement-ca-agent`, `/plan-ca-agent`, `/verify-ca-agent` | `documentation-sync`, `ui-fidelity-review`, `task-planner`, `code-reviewer` *(API)*, `code-reviewer` *(DB)*, `ui-fidelity-review` *(UI)* | `ui-fidelity-review` activates on NFR budgets. |
-| **Phase 4: Audit, Verify & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/verify-ca-agent`, `/review-ca-agent` | `code-reviewer`, `security-auditor`, `documentation-sync`, `accessibility-auditor`, `ui-fidelity-review`, `documentation-sync`, `code-reviewer`, `workflow-deployment-guider` | — |
+| **Phase 3: Spec Lock & TDD** | `/implement-ca-agent`, `/plan-ca-agent`, `/verify-ca-agent` | `documentation-sync`, `ui-fidelity-review`, `task-planner`, `code-reviewer` *(API)*, `code-reviewer` *(DB)*, `ui-fidelity-review` *(UI)* | `ui-fidelity-review` activates on NFR budgets. |
+| **Phase 4: Audit, Verify & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/review-ca-agent` | `code-reviewer`, `security-auditor`, `documentation-sync`, `accessibility-auditor`, `ui-fidelity-review`, `documentation-sync`, `code-reviewer`, `workflow-deployment-guider` | — |
 | **Cross-Phase Diagnostics & CR** | `/errorlogs-ca-agent`, `/verify-ca-agent`, `/plan-ca-agent` | `debugging-analyst` (`/errorlogs-ca-agent`), `documentation-sync` + `documentation-sync` (`/verify-ca-agent`), `documentation-sync` + `task-planner` + `documentation-sync` (`/plan-ca-agent`) | — |
 
 ---

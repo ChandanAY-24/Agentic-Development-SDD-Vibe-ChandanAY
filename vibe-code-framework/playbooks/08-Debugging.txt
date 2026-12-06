@@ -6,15 +6,15 @@ Read trigger: MUST read when investigating bugs, test failures, or runtime regre
 Applicability: Vibe-Code (1-in-2 Single Workflow)
 
 Prerequisites:
-- Read `docs/error-tracker.md`, `docs/error-tracker.md`, and `docs/error-tracker.md`.
+- Read `docs/error-tracker.md`,.
 
 Commands & Skills:
-- Commands: `/errorlogs-ca-agent`, `/errorlogs-ca-agent`, `/implement-ca-agent`, `/verify-ca-agent`
+- Commands: `/errorlogs-ca-agent`, `/implement-ca-agent`, `/verify-ca-agent`
 - Skills: `debugging-analyst`, `ui-fidelity-review`
 
 Procedure:
 1. Capture Evidence:
-   - Run `/errorlogs-ca-agent` and `/errorlogs-ca-agent` to inspect actual stack traces, inputs, and recent commits.
+   - Run `/errorlogs-ca-agent` to inspect actual stack traces, inputs, and recent commits.
 2. Reproduce with a Failing Test:
    - Write a minimal failing regression test (`TEST-FEAT###-##` or unit test) before touching production code.
 3. Fix & Verify:

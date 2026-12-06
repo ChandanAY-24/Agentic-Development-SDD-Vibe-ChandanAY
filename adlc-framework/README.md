@@ -15,7 +15,7 @@
 [![Framework](https://img.shields.io/badge/Framework-ADLC_Full_Orchestration-7c3aed?style=for-the-badge&logo=shield)](.)
 [![Release](https://img.shields.io/badge/Version-2.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Slash_Commands-32_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
-[![Skills](https://img.shields.io/badge/Skills-23_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
+[![Skills](https://img.shields.io/badge/Skills-24_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4300_%2F_4100-teal?style=for-the-badge)](project-dashboard/README.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 

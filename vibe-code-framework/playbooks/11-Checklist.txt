@@ -18,7 +18,7 @@ Checklist:
 3. [ ] All target IDE adapters synced (`python scripts/sync_ide_adapters.py --ides ...`) and `.agents/hooks.json` active.
 4. [ ] All implemented `FEAT-###` specs are `APPROVED` in `docs/features/` with `APR-###` in `docs/decision-log.md`.
 5. [ ] Full test suite and `/security-audit-ca-agent` pass with real recorded output.
-6. [ ] `docs/CHANGELOG.md` updated for product changes; `docs/memory.md` and `docs/memory.md` synced via `/review-ca-agent`.
+6. [ ] `docs/CHANGELOG.md` updated for product changes; `docs/memory.md` synced via `/review-ca-agent`.
 7. [ ] Rollback plan verified in `docs/environments.md` and `docs/error-tracker.md`.
 8. [ ] Optional pre-launch cross-check against `docs/developer-resources.md` (*103 Things Before Shipping to Production* & *Vibe Coding Performance Checklist*).
 

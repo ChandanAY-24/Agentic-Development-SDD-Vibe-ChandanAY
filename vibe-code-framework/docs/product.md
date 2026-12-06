@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Canonical definition of the product: what it is, who it serves, why it exists, what it does and does not do, and how success is measured. This is the parent document from which `docs/prd.md`, approved feature specifications (`docs/features/`, `docs/features/`), `docs/design.md` and `docs/phases.md` are derived.
+Canonical definition of the product: what it is, who it serves, why it exists, what it does and does not do, and how success is measured. This is the parent document from which `docs/prd.md`, approved feature specifications (`docs/features/`), `docs/design.md` and `docs/phases.md` are derived.
 
 ### How this file relates to other product documents
 

@@ -13,8 +13,8 @@ Prerequisites:
 - **MANDATORY DEVELOPMENT LOGGING:** Pipe and maintain test executions, build logs, and runtime outputs inside dedicated log files in `logs/` (`logs/test.log`, `logs/dev.log`, `logs/error.log`). Never scatter raw logs in project root.
 
 Commands & Skills:
-- Commands: `/verify-ca-agent`, `/plan-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/implement-ca-agent`, `/verify-ca-agent`, `/review-ca-agent`
-- Skills: Core repo skills (`documentation-sync`, `task-planner`, `ui-fidelity-review`, `code-reviewer`, `ui-ux-design-expert`, `ui-fidelity-review`).
+- Commands: `/verify-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/review-ca-agent`
+- Skills: Core repo skills (`andrej-karpathy-skill`, `task-planner`, `ui-ux-design-expert`, `ui-fidelity-review`, `code-reviewer`, `documentation-sync`).
 
 Procedure:
 1. The 5-Step Cyclic Prompt Loop:

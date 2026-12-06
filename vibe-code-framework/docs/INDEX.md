@@ -46,8 +46,8 @@
 
 ## Additional directories
 
-- `docs/features/`: prototype feature notes (`PROTOTYPE` → `DRAFT`, `FEATURE-TEMPLATE.md`, `features/README.md`).
+- `docs/features/`: strictly Flat Mode prototype feature notes (`NNN-kebab-name.md`, `PROTOTYPE` → `DRAFT`, `FEATURE-TEMPLATE.md`, `features/README.md`).
 - `docs/adrs/`: lightweight architecture notes (`ADR-TEMPLATE.md`).
 - `docs/domains/`: optional domain notes.
-- `.agents/`: `12` Vibe-focused skills and `9` default optional `*-ca-agent` commands.
+- `.agents/`: `13` Vibe-focused skills (including `andrej-karpathy-skill`) and `9` default optional `*-ca-agent` commands.
 - `scripts/`: `check_docs.py` and `manifest.py`.

@@ -287,6 +287,34 @@
         "docs/features/README.md"
       ],
       "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized."
+    },
+    "andrej-karpathy-skill": {
+      "mode": "mode-1-auto",
+      "priority": 18,
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "phases": [
+        "phase-1-plan",
+        "phase-2-vibe-ui",
+        "phase-4-audit"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "file_globs": [
+        "src/**",
+        "app/**",
+        "frontend/**",
+        "backend/**",
+        "docs/features/**"
+      ],
+      "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification."
     }
   },
   "command_team_map": {

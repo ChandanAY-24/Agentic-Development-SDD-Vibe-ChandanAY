@@ -6,7 +6,7 @@ Read trigger: MUST read when designing API error responses, retry logic, or inci
 Applicability: Vibe-Code (1-in-2 Single Workflow)
 
 Prerequisites:
-- Read `docs/error-tracker.md`, `docs/system-architecture.md`, `docs/error-tracker.md`, and `docs/error-tracker.md`.
+- Read `docs/error-tracker.md`, `docs/system-architecture.md`,.
 
 Commands & Skills:
 - Commands: `/errorlogs-ca-agent`, `/implement-ca-agent`, `/security-audit-ca-agent`

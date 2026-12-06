@@ -6,11 +6,11 @@ Read trigger: MUST read before running QA suites or signing off on feature verif
 Applicability: Vibe-Code (1-in-2 Single Workflow)
 
 Prerequisites:
-- Read `docs/acceptance-criteria.md`, `docs/acceptance-criteria.md`, and `docs/accessibility.md`.
+- Read `docs/acceptance-criteria.md`, and `docs/accessibility.md`.
 - Confirm every `AC-FEAT###-##` has a `TEST-FEAT###-##` mapping in `docs/features/`.
 
 Commands & Skills:
-- Commands: `/implement-ca-agent`, `/verify-ca-agent`, `/verify-ca-agent`
+- Commands: `/implement-ca-agent`, `/verify-ca-agent`
 - Skills: `ui-fidelity-review`, `accessibility-auditor`, `ui-fidelity-review`
 
 Procedure:

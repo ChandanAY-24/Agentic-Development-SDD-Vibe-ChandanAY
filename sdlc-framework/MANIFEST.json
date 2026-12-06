@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 414,
+  "file_count_excluding_manifest": 417,
   "files": [
     {
       "path": ".agents/README.md",
@@ -95,6 +95,10 @@
       "sha256": "5f7b5860516045bb748ceb770f6eb2fc25feb0d9be66478c21b9fa972fecf7f3"
     },
     {
+      "path": ".agents/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "1bea9d3e7216a45434b3b33e9b12fe6f05c3ee24788fa1980eb1512a24080e46"
+    },
+    {
       "path": ".agents/skills/api-contract-review/SKILL.md",
       "sha256": "9e096f024ed8384016cd5634bf7431f8d04bada49793c0e1646421d10799e591"
     },
@@ -144,7 +148,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "42487fd42ba2628c67edc4d5436fb615bc661aa0a36e86d269dc9e83b862538e"
+      "sha256": "a96a9a3b54188923659d4b8ff11f95a025fee4ffe7111a430df189e08c503d2f"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -339,6 +343,10 @@
       "sha256": "5f7b5860516045bb748ceb770f6eb2fc25feb0d9be66478c21b9fa972fecf7f3"
     },
     {
+      "path": ".claude/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "1bea9d3e7216a45434b3b33e9b12fe6f05c3ee24788fa1980eb1512a24080e46"
+    },
+    {
       "path": ".claude/skills/api-contract-review/SKILL.md",
       "sha256": "9e096f024ed8384016cd5634bf7431f8d04bada49793c0e1646421d10799e591"
     },
@@ -481,6 +489,10 @@
     {
       "path": ".codex/skills/accessibility-auditor/SKILL.md",
       "sha256": "5f7b5860516045bb748ceb770f6eb2fc25feb0d9be66478c21b9fa972fecf7f3"
+    },
+    {
+      "path": ".codex/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "1bea9d3e7216a45434b3b33e9b12fe6f05c3ee24788fa1980eb1512a24080e46"
     },
     {
       "path": ".codex/skills/api-contract-review/SKILL.md",
@@ -852,7 +864,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b239e70f95c493815b4226526313d4e9e2603739ae448753dee17f859f8ae7a1"
+      "sha256": "8023455a20e9746c28cbf3ed3f78110191e945aa23c759cec35ce0e8e86cc322"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1156,7 +1168,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "98b37168a884ad4ac0f90a198c96bfd96cbf6796ade83cd2aaf8dabdb3371c15"
+      "sha256": "662e991bb4ddd2a9e6e69fec76d5b4088540c33004ce52005e024f97467f91b4"
     },
     {
       "path": "docs/spec.md",

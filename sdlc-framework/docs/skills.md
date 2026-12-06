@@ -20,16 +20,17 @@ Registry of portable agent skills and third-party skills installation policy.
 
 ## 1. Developer Choice Policy for External Skills
 
-- **External Skills are Developer Choice:** Pre-bundling arbitrary third-party guidelines (e.g., `andrej-karpathy-skill` or unverified GitHub skills) is strictly avoided. The repository template contains only core deterministic engineering skills.
+- **External Skills are Developer Choice:** Pre-bundling arbitrary unverified third-party GitHub skills is strictly avoided. The repository template contains only essential core engineering skills (including `andrej-karpathy-skill`).
 - **GitHub Installation on Demand:** Developers may freely install external skills directly from GitHub repositories or their personal IDE plugin manager if desired.
 - **No Direct Hardcoded Dependencies:** Agents must never require or mandate third-party external skills unless explicitly configured and installed by the project developer.
 
 ---
 
-## 2. Core Repository Skills Matrix (21 Portable Skills)
+## 2. Core Repository Skills Matrix (20 Portable Skills)
 
 | Skill Name | Location | Primary Operational Scope |
 |---|---|---|
+| `andrej-karpathy-skill` | `.agents/skills/andrej-karpathy-skill/` | Essential coding discipline: think before coding, simplicity first, surgical diffs, and goal-driven verification. |
 | `requirements-analysis` | `.agents/skills/requirements-analysis/` | Pre-start pin-point developer grilling, domain research, and ambiguity elimination (`0` blockers gate). |
 | `prd-writer` | `.agents/skills/prd-writer/` | Authors/updates `docs/prd.md` with measurable outcomes and technical requirements. |
 | `architecture-review` | `.agents/skills/architecture-review/` | Reviews HLD/LLD, service boundaries, data consistency, and `docs/system-architecture.md`. |

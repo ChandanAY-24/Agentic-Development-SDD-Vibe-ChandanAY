@@ -9,15 +9,15 @@ Prerequisites:
 - Read `docs/design-patterns.md`, `docs/acceptance-criteria.md`, `docs/phases.md`, and `docs/features/README.md`.
 
 Commands & Skills:
-- Commands: `/verify-ca-agent`, `/verify-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`
-- Skills: `documentation-sync`, `code-reviewer`, `documentation-sync`, `code-reviewer`
+- Commands: `/verify-ca-agent`, `/review-ca-agent`
+- Skills: Core repo skills (`andrej-karpathy-skill`, `code-reviewer`, `documentation-sync`).
 
 Procedure:
 1. Documentation & Manifest Gates:
    - Run: `python scripts/check_docs.py`
    - Run: `python scripts/manifest.py --check` (or `generate` if package files changed intentionally).
 2. Spec & Code Gates:
-   - Run `/verify-ca-agent`, `/verify-ca-agent`, and `/review-ca-agent`.
+   - Run `/verify-ca-agent`, and `/review-ca-agent`.
 3. Release Gate (before phase exit or deploy):
    - Run `/verify-ca-agent` (skill: `code-reviewer`) against `docs/acceptance-criteria.md` and `docs/phases.md`.
    - Record human phase exit approval (`APR-###`) in `docs/decision-log.md`.

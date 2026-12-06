@@ -11,7 +11,7 @@ Prerequisites:
 
 Commands & Skills:
 - Commands: `/security-audit-ca-agent`, `/verify-ca-agent`, `/implement-ca-agent`, `/review-ca-agent`
-- Skills: `security-auditor`, `code-reviewer`, `code-reviewer`
+- Skills: `security-auditor`, `code-reviewer`
 
 Procedure:
 1. Threat & Boundary Check:

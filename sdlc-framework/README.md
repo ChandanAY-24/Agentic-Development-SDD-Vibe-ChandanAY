@@ -200,7 +200,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Command | Category | Operational Purpose |
 | :--- | :--- | :--- |
-| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 19 skills, and hooks for the current IDE. |
+| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 20 skills, and hooks for the current IDE. |
 | `/plan-ca-agent` | Planning | Scoped, read-only system design and architectural alignment. |
 | `/task-ca-agent` | Planning | Atomic task harness initialization and contract tracking. |
 | `/spec-check-ca-agent` | Specs | Validates feature spec compliance against acceptance criteria. |

@@ -21,7 +21,7 @@ Procedure:
 1. Custom Slash Commands & Terminal Activation (Step 0):
    - Open renamed project root in IDE.
    - Type `activate ca agents` (or `/activate-ca-agent`) in chat, OR run `.\activate-ca-agents.bat` / `./activate-ca-agents` (or `python scripts/init_project.py --ides all`) in terminal.
-   - Type `/` in chat: confirm all 17 `*-ca-agent` commands appear with descriptions.
+   - Type `/` in chat: confirm the 9 optional `*-ca-agent` commands appear with descriptions.
    - Run terminal check: confirm `.agents/commands/` files exist and are readable.
 2. Define Product & Technical Governance Baseline:
    - Populate `docs/product.md`, `docs/prd.md` (including Section 5 Technical Requirements), `docs/system-architecture.md`, `docs/tech-stacks.md`, and `docs/design.md` Section 0 (using `ui-ux-design-expert` and `docs/design-patterns.md` for UI projects).

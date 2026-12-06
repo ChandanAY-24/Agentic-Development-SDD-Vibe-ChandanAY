@@ -77,7 +77,7 @@ Copy into the project instantiation (below this section or into a dedicated file
 #### 2. UI/UX & Sensory Demo Lane (Team 3, `ui-fidelity-review`, `accessibility-auditor`)
 - [Design token, layout decision, or `:3000` sensory sign-off] — source: [docs/design.md or docs/plan.md] (DD-MM-YYYY)
 
-#### 3. Implementation & TDD Lane (Team 4, `/implement-ca-agent`, `/implement-ca-agent`, `ui-fidelity-review`)
+#### 3. Implementation & TDD Lane (Team 4, `/implement-ca-agent`, `ui-fidelity-review`)
 - [Active `AC-FEAT###-##` test state or API/DB contract note] — source: [docs/features/NNN-name.md] (DD-MM-YYYY)
 
 #### 4. Security, QA & Error Triage Lane (Team 5/6/7/8, `security-auditor`, `/errorlogs-ca-agent`)

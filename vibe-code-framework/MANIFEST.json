@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 314,
+  "file_count_excluding_manifest": 317,
   "files": [
     {
       "path": ".agents/README.md",
@@ -63,6 +63,10 @@
       "sha256": "97017c06680690d9ea347d057821311700468cb370909c25aa8f59334f84687c"
     },
     {
+      "path": ".agents/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
+    },
+    {
       "path": ".agents/skills/code-reviewer/SKILL.md",
       "sha256": "c864fb94c30680ec3e9e19da804341f335564c89bcf3cab8ccc941cfec5803f1"
     },
@@ -92,7 +96,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "ee217c65167c42930ef02b35b51f9a17406391ec7d82ffab29fdf873630a94ff"
+      "sha256": "3e8a9ec61d5419314b0bd00d84e037657110e45690641f3b3ea3a083c3ce4f6a"
     },
     {
       "path": ".agents/skills/task-planner/SKILL.md",
@@ -215,6 +219,10 @@
       "sha256": "97017c06680690d9ea347d057821311700468cb370909c25aa8f59334f84687c"
     },
     {
+      "path": ".claude/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
+    },
+    {
       "path": ".claude/skills/code-reviewer/SKILL.md",
       "sha256": "c864fb94c30680ec3e9e19da804341f335564c89bcf3cab8ccc941cfec5803f1"
     },
@@ -297,6 +305,10 @@
     {
       "path": ".codex/skills/accessibility-auditor/SKILL.md",
       "sha256": "97017c06680690d9ea347d057821311700468cb370909c25aa8f59334f84687c"
+    },
+    {
+      "path": ".codex/skills/andrej-karpathy-skill/SKILL.md",
+      "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
     },
     {
       "path": ".codex/skills/code-reviewer/SKILL.md",
@@ -544,7 +556,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f5185b5d8da08784ba3b87a8b554668085c76adb41a143fa7fb37e2e4f4fc0d7"
+      "sha256": "92153ba5a6a6c1dfcd5a0fcd70fa05bdf2738b903ccddc2bd300afad0f0df048"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -564,7 +576,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "c8910808e16cbc91a2027116963021f84c4ade33678436b1723f526810ef14a2"
+      "sha256": "467e8630cc58a9b9d716ef12fce92289b368649420a1d3a56bd38deef7c1ed10"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -724,7 +736,7 @@
     },
     {
       "path": "docs/granular-feature-workflow.md",
-      "sha256": "76b4ed25a2efbfa997a83100b4e2c480bf174b0c3df1ed0f3cd35d990ca1eb72"
+      "sha256": "23b0138f856143f1f803637569b89cdbf6ccbbaa9111a265595c707b9b41b72b"
     },
     {
       "path": "docs/guideline-CHANGELOG.md",
@@ -736,7 +748,7 @@
     },
     {
       "path": "docs/memory.md",
-      "sha256": "4d83b6a5ab5cec1e0d29039f4854550afe174faf816fe10ec5103ca8c31ee919"
+      "sha256": "77bfc026559274785a122f648ad0706c04b4db92fba785e2e1a4243d758093e1"
     },
     {
       "path": "docs/phases.md",
@@ -756,11 +768,11 @@
     },
     {
       "path": "docs/product.md",
-      "sha256": "5f1e263bb94ab7f66ecd62b5a5f8c6878bc7743a6257e04b5163a1ed7280cb19"
+      "sha256": "15729a5772be45a969c30cbc8af88bbbfea97e543517c3f9872cde15654c2d95"
     },
     {
       "path": "docs/prompts.md",
-      "sha256": "4d1c2f190512bbe112ff6da2cb901c48a257255d56228427f38c3af29d9959bc"
+      "sha256": "f16004f6f626919e81ce226867ed33f79068e83fbd3f48539ed400000905f35d"
     },
     {
       "path": "docs/rules.md",
@@ -768,7 +780,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "95174a6dc13cb0d24bcfe511b504312606272695377759bd6e1fa83682657d7d"
+      "sha256": "a0b26df22de540ce9b1616ef7ff5fc2a9684820a952c83ab04fb9e6257ec06fc"
     },
     {
       "path": "docs/system-architecture.md",
@@ -824,11 +836,11 @@
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
-      "sha256": "f585f79d3475b32b941f7855b39e2eb34f31b7c1aaea59e82a1480fc62122209"
+      "sha256": "497625db573e1141ff6036f004d0c92384b5bba1e4a2f0879f25e5b236d7e202"
     },
     {
       "path": "playbooks/02-Project-Implementation.txt",
-      "sha256": "5825d025e1fd29629f52d7c407494a2f6bb176475eb2cd6da882ac455f66a26c"
+      "sha256": "54c47138f9c01fbe458e7dd8e0dd19bdd035a55a35298187452fb2b70293d6bf"
     },
     {
       "path": "playbooks/03-Features-Development.txt",
@@ -836,7 +848,7 @@
     },
     {
       "path": "playbooks/04-Authentication-Security.txt",
-      "sha256": "4973f12fe14d07d39f21ca8957b8c4a2f7adcb089d0c92fcfb4d649ca30120af"
+      "sha256": "811c6334ed44a8ad8840808fc133e9649410629617e86964b22c5d29389eb5a4"
     },
     {
       "path": "playbooks/05-MCP-Connection.txt",
@@ -844,27 +856,27 @@
     },
     {
       "path": "playbooks/06-Integrations.txt",
-      "sha256": "bcc662c90280ae1436124756b453e0506f5be23b8fbc8f2a6feab2b2d0d1b6ec"
+      "sha256": "6d8df91a060ea9978149466c3be9b1d884e086af89a4557f722c7e78f0684bd5"
     },
     {
       "path": "playbooks/07-Testing-QA.txt",
-      "sha256": "e5e2982e8d1e3dcfb6a15572f76c802305a1a2d1184c0bb9de4599ba16a32c8f"
+      "sha256": "58a2a88597e1cefd5ce816e4c614f49be8118f7e8022f7fd793fa8a57b1746e1"
     },
     {
       "path": "playbooks/08-Debugging.txt",
-      "sha256": "5963a313faf01d887ad0624b0ccc9ec1ac41ab3046af185b752a343b4eba370f"
+      "sha256": "2d2c8eab9d2634ebb8e81441fa3c3d3d48e60f095e64ef0e7f88d7b83bc7fbb2"
     },
     {
       "path": "playbooks/09-Validation.txt",
-      "sha256": "538d6a71ae8470b56069212fc56528e71322a885ee1f9da08807830027a3b953"
+      "sha256": "d08564730e1e689487fb3a07d3bf1e4cbf0ce64f0c6641daaddb5ba7e64a0cf7"
     },
     {
       "path": "playbooks/10-Error-Handling.txt",
-      "sha256": "91ce7826b69285c179697d89d0ac856ac757e20f588d81f385e3938f842fc969"
+      "sha256": "3908a1b88dfbb0be5c63798ffe6e2843280f7c456fe9bc3cfd13b81e3fdf272f"
     },
     {
       "path": "playbooks/11-Checklist.txt",
-      "sha256": "8ba889567aa0e17ed57743d0f7f01a396f6f43e6225929f037145f69be22e760"
+      "sha256": "864aa689954e81322ae2b5b4e94421d5dfdc7b5cc37cd38abbd5b9f43c9c6e7b"
     },
     {
       "path": "project-dashboard/.gitignore",

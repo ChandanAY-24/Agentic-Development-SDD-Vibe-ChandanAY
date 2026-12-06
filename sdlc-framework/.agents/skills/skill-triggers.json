@@ -464,6 +464,37 @@
         "docs/release-checklist.md"
       ],
       "why_now": "Validate all release gates, traceability, and rollback readiness before ship."
+    },
+    "andrej-karpathy-skill": {
+      "mode": "mode-1-auto",
+      "priority": 18,
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "phases": [
+        "phase-1-plan",
+        "phase-2-vibe-ui",
+        "phase-3-spec-tdd",
+        "phase-4-audit"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/tdd-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "file_globs": [
+        "src/**",
+        "app/**",
+        "frontend/**",
+        "backend/**",
+        "tests/**",
+        "docs/features/**"
+      ],
+      "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification."
     }
   },
   "command_team_map": {
