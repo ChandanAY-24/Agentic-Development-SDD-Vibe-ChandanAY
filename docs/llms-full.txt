@@ -1,8 +1,8 @@
-# SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
+# Agentic-SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
 
-> **Entity Summary:** SDD-Vibe (1-in-2 Single Workflow Framework) is an open-source, zero-dependency, MIT-licensed engineering framework created by Chandan Adhikary. It unifies rapid Vibe-Coding (frontend-first sensory prototyping) with Spec-Driven Development (SDD) and Red-Green-Refactor Test-Driven Development (TDD) for autonomous AI coding agents across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
+> **Entity Summary:** Agentic-SDD-Vibe is an open-source, zero-dependency, MIT-licensed tri-framework engineering suite created by Chandan Adhikary. It pairs `vibe-code-framework/` (Stage A frontend-first sensory prototyping, 9 optional commands), `sdlc-framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD, 17 commands), and `adlc-framework/` (ADLC, 14-Team Ecosystem, 32 commands, Golden/Trajectory/Red-Team Evals, FDE, and OWASP LLM/Agentic Top-10 AI Security) across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
 
-- **Version:** `2.1.0`
+- **Version:** `2.2.0`
 - **License:** MIT (`LICENSE.md`)
 - **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
 - **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
@@ -25,13 +25,14 @@
 
 | Collection | Location | Contents | Tech Stack / Runtime |
 |---|---|---|---|
+| **vibe-code-framework** | `vibe-code-framework/` | Stage A frontend-first sensory prototyping, Flat Mode `docs/features/`, `9` optional commands, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js >= 18 |
 | **sdlc-framework** | `sdlc-framework/` | Core 1-in-2 starter template, `docs/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
+| **adlc-framework** | `adlc-framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
 | **18+ Slash Commands** | `sdlc-framework/.agents/commands/` | Collision-free `*-ca-agent` workflow contracts | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | `adlc-framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
 | **Mission Control Dashboard** | `sdlc-framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
 | **3D & Workflow SVG Pack** | `docs/diagrams/` | 19 architecture & pipeline SVGs + `gallery.html` | Pure SVG + HTML |
 | **AEO Starter Templates** | `sdlc-framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |
-| **Chandan-Adhikary-Guidance Plugin** | `sdlc-framework/scripts/build_plugin.py` | Cross-IDE plugin packager & master skill | Python 3.9+ stdlib |
 
 ---
 

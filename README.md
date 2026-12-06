@@ -327,30 +327,34 @@ node --version     # >= v18.0.0
 ```
 
 ### Download / Clone / Fork Options
-- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract **`sdlc-framework/`** (deterministic SDLC) or **`adlc-framework/`** (ADLC + 14-Team + FDE), and work 100% locally.
+- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract **`vibe-code-framework/`** (Vibe-Coding prototyping), **`sdlc-framework/`** (deterministic SDLC), or **`adlc-framework/`** (ADLC + 14-Team + FDE), and work 100% locally.
 - **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
 
 ---
 
 ## ⚡ Quick-Start Guide (Step-by-Step for Any Project)
 
-### Step 1: Choose & Copy Your Blueprint (`sdlc-framework/` or `adlc-framework/`)
+### Step 1: Choose & Copy Your Blueprint (`vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/`)
 
 - **Option A — 1-Click GitHub Template:** Click **Use this template → Create a new repository** on GitHub *(enabled via Repo Settings → Template repository)*, then open your chosen framework folder at the workspace root.
 - **Option B — Copy & Rename Locally:**
-  1. Copy **`sdlc-framework/`** *(for web/SaaS/APIs)* **or** **`adlc-framework/`** *(for AI agents/RAG/MCP/fine-tuning/FDE)* to your clean workspace.
+  1. Copy **`vibe-code-framework/`** *(for rapid frontend-first sensory prototypes & demos)*, **`sdlc-framework/`** *(for production web/SaaS/APIs)*, **or** **`adlc-framework/`** *(for AI agents/RAG/MCP/fine-tuning/FDE)* to your clean workspace.
   2. Rename the directory to your target application name using **any naming style you prefer** — `UPPERCASE`, `lowercase`, `CamelCase`, `PascalCase`, `snake_case`, or `kebab-case` (e.g., `MyAwesomeSaaS/`, `my-agent-app/`, `MY_SAAS/`, or `myAwesomeApp/`).
   3. Open the renamed folder at the **root** in your AI coding IDE (Cursor, Windsurf, Claude Code, Antigravity, VS Code).
 
 ### Step 2: Collision-Free Activation (`activate ca agents`), Verification & Dashboard
 Inside your renamed project folder:
-1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
+1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(In `vibe-code-framework/`, commands are optional — plain-English prompts work too. Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
 3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`:
+   - In **`vibe-code-framework/`**: verify all `9` optional `*-ca-agent` commands appear (`/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`).
    - In **`sdlc-framework/`**: verify all `17` canonical `*-ca-agent` commands appear.
    - In **`adlc-framework/`**: verify all `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear.
 4. **Launch Mission Control Dashboard (Zero Port Conflict with `:3000` Project Frontend):**
    ```bash
+   # vibe-code-framework (Vibe-Code) -> Frontend :4400, Backend :4002
+   node scripts/run_dashboard.js --install
+
    # sdlc-framework (SDLC) -> Frontend :4200, Backend :4000
    node scripts/run_dashboard.js --install
 
@@ -364,6 +368,7 @@ Inside your renamed project folder:
 
 | Track | Framework | 4–5 Step Fast-Track Loop |
 |---|---|---|
+| **Vibe-Code Track** *(Frontend Sensory Demo / Prototypes)* | `vibe-code-framework/` | *(Optional)* `/activate-ca-agent` → `/plan-ca-agent` (`docs/features/` Flat Mode `PROTOTYPE`) → `/implement-ca-agent` → `/run-ca-agent` (`:3000` UI demo) → `/verify-ca-agent` |
 | **SDLC Track** *(Web / SaaS / API)* | `sdlc-framework/` | `/activate-ca-agent` → `/plan-ca-agent` (`docs/features/` `PROTOTYPE`) → `/run-ca-agent` (`:3000` UI demo) → `/tdd-ca-agent` (`APPROVED` + Red-Green-Refactor) → `/verify-ca-agent` |
 | **ADLC Track** *(Agents / RAG / LLM / FDE)* | `adlc-framework/` | `/activate-ca-agent` → `/team-ecosystem-ca-agent` or `/plan-ca-agent` (`docs/agents/` `AGENT-###` + autonomy/budgets) → `/run-ca-agent` (trajectory sandbox) → `/tdd-ca-agent` (`adlc-evals`) → `/security-audit-ca-agent` (`ai_security_check.py`) → `/verify-ca-agent` |
 
@@ -418,7 +423,6 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
 | **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
 | **AEO & AI-Discoverability Kit** | [`sdlc-framework/.agents/templates/aeo/`](sdlc-framework/.agents/templates/aeo/) | Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD templates & `check_aeo.py` | Markdown, XML, JSON-LD, Python |
-| **Chandan-Adhikary-Guidance Plugin** | [`build_plugin.py`](sdlc-framework/scripts/build_plugin.py) | Cross-IDE plugin packager & master skill builder | Python 3.9+ stdlib |
 
 ---
 
