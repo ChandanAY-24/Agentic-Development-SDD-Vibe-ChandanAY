@@ -1280,7 +1280,7 @@
     },
     {
       "path": "project-dashboard/README.md",
-      "sha256": "5fd96755aa3736a0a3c6e15900a008024df473134319174c4943b839c71cd563"
+      "sha256": "9527e8a6759c9313f8f20a9a0bbe559f3d0c38ce6ec15cc3f4f44ada7c70f0ab"
     },
     {
       "path": "project-dashboard/RUN_GUIDE.md",
@@ -1584,7 +1584,7 @@
     },
     {
       "path": "scripts/build_plugin.py",
-      "sha256": "ee702d0146cb94701bbbc237dbe276884cae228829d256a353b1c77ae10fb423"
+      "sha256": "34351fa98b532dc06e7efb808b48751516e1b3d1c7dc735de89c0aa723424d5b"
     },
     {
       "path": "scripts/check_aeo.py",
@@ -1620,7 +1620,7 @@
     },
     {
       "path": "scripts/log_telemetry.py",
-      "sha256": "3350a346c7e1bf718d8c143fd8b1e158b61056fc4230c3e4aa22d8eb2ac4714c"
+      "sha256": "657ea95a5135718f0bf34f8060b0b848d03bf70bac0879c57708d44e87b9db64"
     },
     {
       "path": "scripts/manifest.py",

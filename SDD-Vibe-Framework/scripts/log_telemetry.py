@@ -39,6 +39,7 @@ COMMAND_EFFORT_MAP: dict[str, tuple[str, str]] = {
     "/implement-ca-agent": ("medium", "standard"),
     "/task-ca-agent": ("medium", "standard"),
     "/testing-ca-agent": ("medium", "standard"),
+    "/team-ecosystem-ca-agent": ("medium", "standard"),
 }
 
 EFFORT_TO_TIER = {"low": "lean", "medium": "standard", "high": "full"}

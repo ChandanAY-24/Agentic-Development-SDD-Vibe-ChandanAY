@@ -1876,7 +1876,7 @@
     },
     {
       "path": "project-dashboard/GEMINI.md",
-      "sha256": "25fa3a99c8d872fd1e46600202b0a77873e919adaffb94034e0b7927c8c608e2"
+      "sha256": "c74e407846a1c1ab0fda5671cf61c01e26dfa24dfa0d2d618bb1ab06a784a44e"
     },
     {
       "path": "project-dashboard/LICENSE",
@@ -2192,7 +2192,7 @@
     },
     {
       "path": "scripts/build_plugin.py",
-      "sha256": "f5dcdf3495fec4ad0b9065eb5ee3ce088b5e314c2a721f56c97b405e780d7a2f"
+      "sha256": "34351fa98b532dc06e7efb808b48751516e1b3d1c7dc735de89c0aa723424d5b"
     },
     {
       "path": "scripts/check_aeo.py",

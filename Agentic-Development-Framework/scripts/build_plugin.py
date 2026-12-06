@@ -203,6 +203,8 @@ def build_commands_index() -> str:
 
 def build_team_ecosystem_ref() -> str:
     src = FRAMEWORK_ROOT / ".agents" / "skills" / "agentic-team-ecosystem" / "SKILL.md"
+    if not src.exists():
+        return ""
     text = src.read_text(encoding="utf-8").replace("\r\n", "\n")
     # Strip frontmatter
     text = re.sub(r"^---\n.*?\n---\n+", "", text, count=1, flags=re.S)
@@ -221,6 +223,8 @@ def build_team_ecosystem_ref() -> str:
 
 def build_model_and_effort_ref() -> str:
     src = FRAMEWORK_ROOT / "docs" / "model-compatibility.md"
+    if not src.exists():
+        return "# Model & Effort Routing\n\nSee `scripts/log_telemetry.py` for per-command effort and tier defaults.\n"
     return src.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
@@ -531,7 +535,9 @@ def build(out_dir: Path) -> None:
 
     write_lf(skill_root / "SKILL.md", build_master_skill_md())
     write_lf(skill_root / "references" / "commands-index.md", build_commands_index())
-    write_lf(skill_root / "references" / "team-ecosystem.md", build_team_ecosystem_ref())
+    team_ref = build_team_ecosystem_ref()
+    if team_ref:
+        write_lf(skill_root / "references" / "team-ecosystem.md", team_ref)
     write_lf(skill_root / "references" / "model-and-effort.md", build_model_and_effort_ref())
     write_lf(skill_root / "references" / "quality-gates.md", build_quality_gates_ref())
     write_lf(skill_root / "scripts" / "bootstrap_sdd_vibe.py", build_bootstrap_script())

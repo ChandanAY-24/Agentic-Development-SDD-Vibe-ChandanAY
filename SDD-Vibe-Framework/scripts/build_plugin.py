@@ -149,23 +149,24 @@ Check whether the current workspace already has `docs/spec.md` or `.sdd-vibe`:
 
 ## Step 2: Route by 4-Phase 1-in-2 Pipeline (Correct Time, Correct Skill)
 
-Resolve exact active skills anytime via `python scripts/resolve_skills.py --command <cmd>` (or `--phase <phase>` / `--file <path>`).
+Resolve exact active skills anytime via `python scripts/resolve_skills.py --command <cmd> --track <SDLC|ADLC|HYBRID>` (or `--phase <phase>` / `--file <path>`).
 
 | Phase | Trigger / Intent | Active Gate Skills (Mode 1) | Reference to Load |
 |---|---|---|---|
 | **Phase 0: Intake & Activate** | `/activate-ca-agent`, `SessionStart` | `documentation-sync`, `workflow-deployment-guider` | [references/commands-index.md](references/commands-index.md) |
-| **Phase 1: Discovery & Plan** | `/plan-ca-agent`, PRD, HLD/LLD | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` | [references/commands-index.md](references/commands-index.md) |
+| **Phase 1: Discovery & Plan** | `/plan-ca-agent`, PRD, HLD/LLD, model selection | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` *(+ `adlc-evals` if ADLC/HYBRID, `fde-engagement` if FDE)* | [references/model-and-effort.md](references/model-and-effort.md) & [references/commands-index.md](references/commands-index.md) |
 | **Phase 2: Frontend Sensory Demo** | Stage A UI-first prototype, `/run-ca-agent`, visual check | `ui-fidelity-review`, `accessibility-auditor`, `workflow-deployment-guider`, `debugging-analyst` *(on error)* | [references/commands-index.md](references/commands-index.md) |
-| **Phase 3: Spec Lock & TDD** | Approve `docs/features/`, `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review`, `database-migration-review` | [references/quality-gates.md](references/quality-gates.md) |
+| **Phase 3: Spec Lock & TDD** | Approve `docs/features/`, `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review`, `database-migration-review` *(+ `adlc-evals`, `ml-evaluation` if ADLC/HYBRID)* | [references/quality-gates.md](references/quality-gates.md) |
 | **Phase 4: Audit & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | [references/quality-gates.md](references/quality-gates.md) |
+| **Multi-Team Scale (Optional)** | `/team-ecosystem-ca-agent`, 14-team orchestration | `agentic-team-ecosystem`, `workflow-deployment-guider` | [references/team-ecosystem.md](references/team-ecosystem.md) |
 
-> **Lean MVP Fast-Track (4 Core Commands):** For small prototypes or MVPs, run `/activate-ca-agent` → `/plan-ca-agent` → `/run-ca-agent` → `/tdd-ca-agent` + `/verify-ca-agent`, and scale up to the remaining commands only when needed.
+> **Lean MVP Fast-Track (4 Core Commands):** For small prototypes or MVPs, run `/activate-ca-agent` → `/plan-ca-agent` → `/run-ca-agent` → `/tdd-ca-agent` + `/verify-ca-agent`, and scale up to the remaining commands or 14-team ecosystem only when needed.
 
 ## Step 3: Core Execution Rules
 
 1. **Auto-Effort & Telemetry:** When effort isn't pinned, use `low` (intake/dashboard/gitlogs/activate), `medium` (UI/feature coding), `high` (`/plan-ca-agent`, `/tdd-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/errorlogs-ca-agent`). Log non-zero token usage via `scripts/log_telemetry.py` when present.
 2. **Staged Web Development:** Never build backend/auth before Stage A frontend demo is verified on screen.
-3. **Templates:** Use [templates/](templates/) for PRDs, feature specs, task contracts, and completion reports.
+3. **Templates:** Use [templates/](templates/) for PRDs, feature specs, task contracts, FDE engagements, and completion reports.
 4. **Zero-Conflict Guarantee:** Keep all commands under `*-ca-agent` and never install external skills without developer confirmation.
 """
 
@@ -200,6 +201,26 @@ def build_commands_index() -> str:
     return "\n".join(lines)
 
 
+def build_team_ecosystem_ref() -> str:
+    src = FRAMEWORK_ROOT / ".agents" / "skills" / "agentic-team-ecosystem" / "SKILL.md"
+    if not src.exists():
+        return ""
+    text = src.read_text(encoding="utf-8").replace("\r\n", "\n")
+    # Strip frontmatter
+    text = re.sub(r"^---\n.*?\n---\n+", "", text, count=1, flags=re.S)
+    refs_dir = src.parent / "references"
+    extra = ["\n---\n\n## Bundled Team Playbook Summaries\n"]
+    if refs_dir.exists():
+        for ref_file in sorted(refs_dir.glob("*.md")):
+            first_heading = ref_file.stem
+            for line in ref_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                if line.startswith("# "):
+                    first_heading = line[2:].strip()
+                    break
+            extra.append(f"- **{ref_file.name}**: {first_heading}")
+    return text.strip() + "\n" + "\n".join(extra) + "\n"
+
+
 def build_model_and_effort_ref() -> str:
     src = FRAMEWORK_ROOT / "docs" / "model-compatibility.md"
     if not src.exists():
@@ -216,7 +237,7 @@ def build_quality_gates_ref() -> str:
         "",
     ]
     for skill_dir in sorted(skills_dir.iterdir()):
-        if not skill_dir.is_dir():
+        if not skill_dir.is_dir() or skill_dir.name == "agentic-team-ecosystem":
             continue
         skill_md = skill_dir / "SKILL.md"
         if not skill_md.exists():
@@ -439,26 +460,27 @@ git --version
    ```bash
    python <path-to-skill>/scripts/bootstrap_sdd_vibe.py --target . --ides all
    ```
-   This creates `.sdd-vibe`, `docs/` (`plan.md`, `spec.md`, `task.md`, `memory.md`, `decision-log.md`, `features/`), `logs/`, `scripts/`, and all 17 `*-ca-agent` commands.
+   This creates `.sdd-vibe`, `docs/` (`plan.md`, `spec.md`, `task.md`, `memory.md`, `decision-log.md`, `features/`), `logs/`, `scripts/`, and all 32 `*-ca-agent` commands.
 2. **Follow the 4-Phase 1-in-2 Pipeline:**
    - **Phase 1 (Plan):** `/plan-ca-agent` — Domain knowledge, HLD/LLD, ambiguity grilling.
    - **Phase 2 (Frontend Demo):** `/run-ca-agent` — Stage A UI-first sensory verification.
    - **Phase 3 (Spec Lock & TDD):** `/tdd-ca-agent` & `/implement-ca-agent` — Lock `docs/features/` and build backend/auth with Red-Green-Refactor.
    - **Phase 4 (Audit & Ship):** `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`.
+3. **Optional 14-Team Scale:** Invoke `/team-ecosystem-ca-agent` when orchestrating full multi-team SaaS, E-commerce, App, ML/DL, CV, or OS builds.
 
 ### Lean Quick-Start Profile (MVP Fast-Track — 4 Core Commands)
-Building an MVP or rapid prototype? You do **not** need all 17 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
+Building an MVP or rapid prototype? You do **not** need all 32 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
 1. **`/activate-ca-agent`** — Bootstrap `.sdd-vibe`, `docs/`, `logs/`, and IDE adapters.
 2. **`/plan-ca-agent`** — Formulate system design + create 1 `PROTOTYPE` spec in `docs/features/`.
 3. **`/run-ca-agent`** — Build and visually verify the Stage A frontend-first sensory demo (`:3000`).
 4. **`/tdd-ca-agent`** → **`/verify-ca-agent`** — Lock the spec (`APPROVED`), run Red-Green-Refactor for backend/auth, and verify all `AC-*` gates.
-*(Scale up to `/dashboard-ca-agent` or `/security-audit-ca-agent` as your project grows.)*
+*(Scale up to `/dashboard-ca-agent`, `/security-audit-ca-agent`, or `/team-ecosystem-ca-agent` only when your project grows.)*
 
 ---
 
 ## 4. Zero-Conflict Guarantees
-- **Single Skill Entry:** All 19 internal SDLC gate skills are consolidated into `references/` with progressive disclosure.
-- **Collision-Free Commands:** All 17 canonical slash commands use the `*-ca-agent` suffix so they never shadow IDE commands (`/plan`, `/review`, `/plugin`, etc.).
+- **Single Skill Entry:** All 19 internal gate skills are consolidated into `references/` with progressive disclosure.
+- **Collision-Free Commands:** All 32 slash commands (18 canonical + 14 direct `/team-1-ca-agent`..`/team-14-ca-agent`) use the `*-ca-agent` suffix so they never shadow IDE commands (`/plan`, `/review`, `/plugin`, etc.).
 - **Workspace-Scoped Rules & Hooks:** Dormant in unrelated repositories until `.sdd-vibe` or `docs/spec.md` is present.
 """
 
@@ -513,6 +535,9 @@ def build(out_dir: Path) -> None:
 
     write_lf(skill_root / "SKILL.md", build_master_skill_md())
     write_lf(skill_root / "references" / "commands-index.md", build_commands_index())
+    team_ref = build_team_ecosystem_ref()
+    if team_ref:
+        write_lf(skill_root / "references" / "team-ecosystem.md", team_ref)
     write_lf(skill_root / "references" / "model-and-effort.md", build_model_and_effort_ref())
     write_lf(skill_root / "references" / "quality-gates.md", build_quality_gates_ref())
     write_lf(skill_root / "scripts" / "bootstrap_sdd_vibe.py", build_bootstrap_script())
@@ -536,7 +561,7 @@ def build(out_dir: Path) -> None:
         shutil.copytree(tpl_src, tpl_dst)
 
     # Copy runtime helper scripts & skill trigger registry
-    for name in ("check_docs.py", "check_aeo.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
+    for name in ("check_docs.py", "check_aeo.py", "ai_security_check.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
         src = FRAMEWORK_ROOT / "scripts" / name
         if src.exists():
             shutil.copy2(src, skill_root / "scripts" / name)
