@@ -91,7 +91,7 @@ Best for complex multi-constraint tasks, agent contracts, evals, and zero-ambigu
 | Command | Short JIT Prompt (Pre-Fill Scope) | Why This Step Matters (Justification & Reference) |
 |---|---|---|
 | `/activate-ca-agent` | `"Activate ca-agents for [project], check docs & logs/, keep sample specs."` | Syncs all 32 `*-ca-agent` commands and verifies workspace health (`AGENTS.md` Step 0). |
-| `/plan-ca-agent` | `"Plan [AGENT-### / FEAT-###] for [track] in docs/tech-stacks.md; grill ambiguities first."` | Prevents speculative coding; resolves `CRITICAL` ambiguities before specs (`AGENTS.md` Directive 1–2). |
+| `/plan-ca-agent` | `"Plan [AGENT-### / FEAT-###] for [track]; pick format (Flat / Modular 2.1 / Modular 2.2) with NNN- prefix & run Post-Planning handoff."` | Prevents speculative coding, honors per-spec format choice, and syncs `docs/*.md` (`AGENTS.md` Directive 1–2 & `plan-ca-agent` Step 5). |
 | `/run-ca-agent` | `"Run local sandbox/app & verify Stage A / trajectory behavior; log to logs/dev.log."` | Verifies interactive UI or agent trajectory before locking production contracts (`docs/phases.md`). |
 | `/tdd-ca-agent` | `"Write failing tests/evals for [AC-### / EVAL-AGENT###] from APPROVED spec, then pass."` | Enforces Red-Green-Refactor & eval traceability against `APPROVED` contracts (`docs/code-testing.md`). |
 | `/testing-ca-agent` | `"Run [unit/eval/e2e] suite for [AGENT-### / FEAT-###], log to logs/test.log."` | Isolates test/eval verification from implementation changes (`docs/code-testing.md`). |

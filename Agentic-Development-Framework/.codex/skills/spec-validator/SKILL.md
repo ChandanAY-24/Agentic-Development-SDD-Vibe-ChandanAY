@@ -17,6 +17,7 @@ description: "Validate feature specifications in docs/features/ for lifecycle st
 
 - **MUST** read `AGENTS.md`, relevant `docs/` policy, current approved feature/spec and task.
 - **MUST** validate against `docs/features/README.md` (location, naming, format, lifecycle) and the ID scheme in `docs/requirements-traceability.md`.
+- **MUST** enforce the globally unique `NNN-` numeric prefix across whichever format the developer chooses per spec (**Flat**, **Modular 2.1**, or **Modular 2.2**), and verify the **Post-Planning `docs/*.md` Handoff** (`docs/INDEX.md`, `docs/spec.md`, `docs/task.md`, `docs/memory.md`, `check_docs.py`, `manifest.py`).
 - **MUST** fail validation when an AC lacks Given/When/Then, FR/NFR coverage or a TEST mapping, or when an `APPROVED` feature lacks an approval reference.
 ## Workflow
 

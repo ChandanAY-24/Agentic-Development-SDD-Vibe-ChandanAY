@@ -44,7 +44,7 @@
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
@@ -236,7 +236,7 @@
     },
     {
       "path": ".agents/skills/prompt-builder/SKILL.md",
-      "sha256": "d07e631c39cadbd34a4b6844a80affea4e5e5be395ad264927416b9a491a95d5"
+      "sha256": "0b5cd092e4dc382f97f8931e92abc29811f8e2ee933f9e2ac0db428d3061bbee"
     },
     {
       "path": ".agents/skills/release-validator/SKILL.md",
@@ -256,7 +256,7 @@
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
-      "sha256": "037a7a8cf2f209a4ee1984861c4f27b5359c97332117c6f8d68a94ec3e480be2"
+      "sha256": "9d86aea140dc182aa86d7ea017f915bedf73a916075352bc3db38742c6698ea9"
     },
     {
       "path": ".agents/skills/task-planner/SKILL.md",
@@ -348,7 +348,7 @@
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
@@ -476,7 +476,7 @@
     },
     {
       "path": ".claude/commands/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".claude/commands/release-check-ca-agent.md",
@@ -664,7 +664,7 @@
     },
     {
       "path": ".claude/skills/prompt-builder/SKILL.md",
-      "sha256": "d07e631c39cadbd34a4b6844a80affea4e5e5be395ad264927416b9a491a95d5"
+      "sha256": "0b5cd092e4dc382f97f8931e92abc29811f8e2ee933f9e2ac0db428d3061bbee"
     },
     {
       "path": ".claude/skills/release-validator/SKILL.md",
@@ -680,7 +680,7 @@
     },
     {
       "path": ".claude/skills/spec-validator/SKILL.md",
-      "sha256": "037a7a8cf2f209a4ee1984861c4f27b5359c97332117c6f8d68a94ec3e480be2"
+      "sha256": "9d86aea140dc182aa86d7ea017f915bedf73a916075352bc3db38742c6698ea9"
     },
     {
       "path": ".claude/skills/task-planner/SKILL.md",
@@ -732,7 +732,7 @@
     },
     {
       "path": ".codex/prompts/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".codex/prompts/release-check-ca-agent.md",
@@ -916,7 +916,7 @@
     },
     {
       "path": ".codex/skills/prompt-builder/SKILL.md",
-      "sha256": "d07e631c39cadbd34a4b6844a80affea4e5e5be395ad264927416b9a491a95d5"
+      "sha256": "0b5cd092e4dc382f97f8931e92abc29811f8e2ee933f9e2ac0db428d3061bbee"
     },
     {
       "path": ".codex/skills/release-validator/SKILL.md",
@@ -932,7 +932,7 @@
     },
     {
       "path": ".codex/skills/spec-validator/SKILL.md",
-      "sha256": "037a7a8cf2f209a4ee1984861c4f27b5359c97332117c6f8d68a94ec3e480be2"
+      "sha256": "9d86aea140dc182aa86d7ea017f915bedf73a916075352bc3db38742c6698ea9"
     },
     {
       "path": ".codex/skills/task-planner/SKILL.md",
@@ -984,7 +984,7 @@
     },
     {
       "path": ".cursor/commands/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".cursor/commands/release-check-ca-agent.md",
@@ -1160,7 +1160,7 @@
     },
     {
       "path": ".github/prompts/plan-ca-agent.prompt.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".github/prompts/release-check-ca-agent.prompt.md",
@@ -1316,7 +1316,7 @@
     },
     {
       "path": ".windsurf/workflows/plan-ca-agent.md",
-      "sha256": "721568cadbd8d957c54c83e170e396a8daa61aba2c2bdb0331664c5016ec85ac"
+      "sha256": "06e3b46dc9a9c2410cfe226bd1281a28484cdaca2d246e909bb913343e104045"
     },
     {
       "path": ".windsurf/workflows/release-check-ca-agent.md",
@@ -1724,7 +1724,7 @@
     },
     {
       "path": "docs/prompts.md",
-      "sha256": "5568179f57576c92e747cefbc88578446df7e67206fcc92cc6cfe4273beb49c1"
+      "sha256": "d19b1b4d786495c5da877b32d7d5732ae9feec3e88060cd5eaaed7c7b656297b"
     },
     {
       "path": "docs/release-checklist.md",

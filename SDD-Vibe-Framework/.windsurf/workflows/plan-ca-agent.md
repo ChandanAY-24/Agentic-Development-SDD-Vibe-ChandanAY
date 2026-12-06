@@ -32,9 +32,13 @@ argument-hint: "[goal or TASK-###]"
 3. **MUST** inspect existing artifacts and identify missing approvals, conflicts, or `[ASSUMPTION]` items.
 4. **MUST** output a **Domain & Ambiguity Scorecard** (`0` unresolved `CRITICAL` blockers required) and propose a bounded plan; obtain explicit developer approval before production implementation or Phase 2/3 transition.
 5. **MUST** execute the **Post-Planning `docs/*.md` Handoff** once planning docs are written:
-   - Enforce the `NNN-` numeric prefix on **Flat** (`docs/features/NNN-name.md`), **Modular 2.1** (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`), and **Modular 2.2** (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`) feature specs, whichever format the developer chooses per feature.
-   - Register new docs in `docs/INDEX.md`, index features in `docs/spec.md`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
-   - Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
+   > **Developer Choice (Per Feature) — Pick Spec Format Before Scaffolding:**
+   > 1. **Flat:** `docs/features/NNN-name.md` *(Recommended for Tier 1–2 single-file features)*
+   > 2. **Modular 2.1:** `docs/features/NNN-name/{feature,acceptance,test-plan}.md` *(Tier 3 standalone complex features)*
+   > 3. **Modular 2.2:** `docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md` *(Multi-feature domain modules)*
+   - **Enforce `NNN-` Prefix:** Enforce a globally unique `NNN-` numeric prefix on whichever format the developer chooses per feature.
+   - **Handoff & Sync:** Register new docs in `docs/INDEX.md`, index features in `docs/spec.md`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
+   - **Verify:** Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
 6. **MUST** run applicable objective checks; never invent execution results.
 7. **MUST** report changed files, actual results, deviations, `[ASSUMPTION]` items, and next authorized action.
 

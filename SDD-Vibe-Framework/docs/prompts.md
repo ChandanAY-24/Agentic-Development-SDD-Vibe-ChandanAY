@@ -91,7 +91,7 @@ Best for complex multi-constraint tasks, specs, and zero-ambiguity execution:
 | Command | Short JIT Prompt (Pre-Fill Scope) | Why This Step Matters (Justification & Reference) |
 |---|---|---|
 | `/activate-ca-agent` | `"Activate ca-agents for [project], check docs & logs/, keep sample features."` | Syncs all 17 `*-ca-agent` commands and verifies workspace health (`AGENTS.md` Step 0). |
-| `/plan-ca-agent` | `"Plan [FEAT-### / goal] for [stack] in docs/tech-stacks.md; grill ambiguities first."` | Prevents speculative coding; resolves `CRITICAL` ambiguities before specs (`AGENTS.md` Directive 1–2). |
+| `/plan-ca-agent` | `"Plan [FEAT-### / goal] for [stack]; pick spec format (Flat / Modular 2.1 / Modular 2.2) with NNN- prefix & run Post-Planning handoff."` | Prevents speculative coding, honors per-feature format choice, and syncs `docs/*.md` (`AGENTS.md` Directive 1–2 & `plan-ca-agent` Step 5). |
 | `/run-ca-agent` | `"Start local app & verify Stage A UI flows for [FEAT-###]; log to logs/dev.log."` | Verifies visual/interactive behavior on screen before locking backend specs (`docs/phases.md` Stage A). |
 | `/tdd-ca-agent` | `"Write failing tests for AC-FEAT###-01..NN from APPROVED spec, then implement to green."` | Enforces Red-Green-Refactor traceability against `APPROVED` criteria (`docs/code-testing.md`). |
 | `/testing-ca-agent` | `"Run [unit/integration/e2e] suite for [FEAT-###], log to logs/test.log; do not edit app code."` | Isolates test verification from implementation changes (`docs/code-testing.md`). |

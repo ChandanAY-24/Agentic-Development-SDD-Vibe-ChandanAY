@@ -287,9 +287,11 @@ Structured Runtime Logs • Redacted PII`"]:::log
 
 - **Release & Guideline Baseline:** Framework release **`v2.2.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
 - **Feature Lifecycle:** `PROTOTYPE` (Frontend Sensory Demo) → `DRAFT` → `IN REVIEW` → `APPROVED` (Formal Lock for Backend/Auth/Persistence) → `SUPERSEDED` / `DEPRECATED`.
-- **Dual Format Policy:**
+- **Dual Format Policy (Developer Choice Per Feature + `NNN-` Prefix + Post-Planning Handoff):**
   - **Flat Format (`docs/features/NNN-name.md`):** Tier 1 (Easy) and Tier 2 (Intermediate) features.
-  - **Modular Format (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`):** Tier 3 (Complex / Distributed) features.
+  - **Modular 2.1 (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`):** Tier 3 standalone complex features.
+  - **Modular 2.2 (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`):** Multi-feature domain modules.
+  - **Mandatory Post-Planning `docs/*.md` Handoff:** Enforce globally unique `NNN-` prefix on whichever format you choose, register in `docs/INDEX.md` + `docs/spec.md` + `docs/task.md` + `docs/memory.md`, and verify with `check_docs.py` + `manifest.py`.
 - **Traceability Requirement:** All tests must carry `TEST-FEAT###-## / AC-FEAT###-##: <behavior>` in their title.
 - **Development Logging:** All command runs and background test suites must write sanitized output to `logs/*.log`.
 - **Execution Playbooks (`playbooks/`):** Operational `.txt` runbooks (`01-Setup-Project.txt` through `11-Checklist.txt`) govern setup, implementation, feature specs, auth, MCP, integrations, QA, debugging, validation, error handling, and release checklists.

@@ -43,6 +43,7 @@ Expand terse prompts into **Option A (Quick-Fire)** and **Option B (Detailed)** 
 3. If multiple features or agents are bundled, offer to split them into sequential specs (1 spec at a time).
 
 ### 3. Specialized Presets (When Applicable)
+- **Planning & Spec Handoff (`/plan-ca-agent`, `/spec-check-ca-agent`):** Highlight the **Developer's Per-Feature/Agent Format Choice** before scaffolding (`Flat`, `Modular 2.1`, or `Modular 2.2` with globally unique `NNN-` prefix) and include the **Post-Planning `docs/*.md` Handoff** (`docs/INDEX.md`, `docs/spec.md`, `docs/task.md`, `docs/memory.md`, `check_docs.py`, `manifest.py`).
 - **UI / Stage A:** Reference `docs/design.md` & `docs/design-patterns.md` (4-Layer Design Stack).
 - **Debugging / Errors:** Reference `logs/error.log`, `docs/error-tracker.md`, and `debugging-analyst`.
 - **ADLC / Agent Evals:** Reference `AGENT-###` and `EVAL-AGENT###-##` (Golden, Trajectory, Rubric, Red-Team).

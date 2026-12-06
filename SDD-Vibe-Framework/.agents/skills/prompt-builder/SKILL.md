@@ -43,6 +43,7 @@ Expand terse prompts into **Option A (Quick-Fire)** and **Option B (Detailed)** 
 3. If multiple features are bundled, offer to split them into sequential `FEAT-001`, `FEAT-002` prompts (1 spec at a time).
 
 ### 3. Specialized Presets (When Applicable)
+- **Planning & Spec Handoff (`/plan-ca-agent`, `/spec-check-ca-agent`):** Highlight the **Developer's Per-Feature Format Choice** before scaffolding (`1. Flat: docs/features/NNN-name.md`, `2. Modular 2.1: docs/features/NNN-name/{feature,acceptance,test-plan}.md`, `3. Modular 2.2: docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`), enforce globally unique `NNN-`, and include the **Post-Planning `docs/*.md` Handoff** (`docs/INDEX.md`, `docs/spec.md`, `docs/task.md`, `docs/memory.md`, `check_docs.py`, `manifest.py`).
 - **UI / Stage A:** Reference `docs/design.md` & `docs/design-patterns.md` (4-Layer Design Stack).
 - **Debugging / Errors:** Reference `logs/error.log`, `docs/error-tracker.md`, and `debugging-analyst`.
 - **ADLC / Agent Evals (if `ADLC`/`HYBRID`):** Reference `AGENT-###` and `EVAL-AGENT###-##`.
