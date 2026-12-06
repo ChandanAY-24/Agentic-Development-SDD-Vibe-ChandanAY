@@ -307,13 +307,13 @@ describe('project-dashboard API (universal workspace sync)', () => {
     }
   });
 
-  it('scans 17 *-ca-agent workflow commands and resolves skills via /api/v1/workspace/skills', async () => {
+  it('scans 9 *-ca-agent workflow commands and resolves skills via /api/v1/workspace/skills', async () => {
     const bootRes = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
     assert.equal(bootRes.statusCode, 200);
     const cmds = bootRes.json().workspaceContext.commands as Array<{ command: string; category: string }>;
     assert.equal(cmds.some((c) => c.command === '/README'), false);
-    assert.equal(cmds.length, 17);
-    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 17);
+    assert.equal(cmds.length, 9);
+    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 9);
     assert.equal(cmds.filter((c) => c.category === 'team').length, 0);
 
     const repoRoot = path.resolve(process.cwd(), '../..');
@@ -322,15 +322,15 @@ describe('project-dashboard API (universal workspace sync)', () => {
 
     const skillRes = await app.inject({
       method: 'GET',
-      url: '/api/v1/workspace/skills?command=/tdd-ca-agent&track=SDLC',
+      url: '/api/v1/workspace/skills?command=/implement-ca-agent&track=SDLC',
     });
     assert.equal(skillRes.statusCode, 200);
     const skillBody = skillRes.json();
     assert.ok(Array.isArray(skillBody.active));
-    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'tdd-enforcer'));
-    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'spec-validator'));
+    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'prompt-builder'));
+    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'ui-fidelity-review'));
     assert.ok(skillBody.team_context);
-    assert.equal(skillBody.team_context.command, '/tdd-ca-agent');
+    assert.equal(skillBody.team_context.command, '/implement-ca-agent');
     assert.ok(Array.isArray(skillBody.best_git_refs) && skillBody.best_git_refs.length > 0);
   });
 
@@ -399,8 +399,8 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.ok(Array.isArray(boot.workspaceContext.approvals));
     assert.ok(typeof boot.workspaceContext.trackers?.errorsOpen === 'number');
 
-    // Safe doc viewer reads docs/spec.md and blocks traversal
-    const docOk = await app.inject({ method: 'GET', url: '/api/v1/workspace/doc?path=docs/spec.md' });
+    // Safe doc viewer reads docs/features/001-example-feature.md and blocks traversal
+    const docOk = await app.inject({ method: 'GET', url: '/api/v1/workspace/doc?path=docs/features/001-example-feature.md' });
     assert.equal(docOk.statusCode, 200);
     assert.ok(docOk.json().content.length > 0);
 

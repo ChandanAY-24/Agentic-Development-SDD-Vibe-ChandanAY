@@ -1000,7 +1000,7 @@
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "4858a4dd6edf63d8bf728d9cc4c9b4055a6e9e39be151ae22125480b5e1e3965"
+      "sha256": "34b8dc60dfc3b595e00aede65cf86e9a9c617175b5f46a80bf6b2f38d52a1d2d"
     },
     {
       "path": "project-dashboard/backend/tests/chat.test.ts",
