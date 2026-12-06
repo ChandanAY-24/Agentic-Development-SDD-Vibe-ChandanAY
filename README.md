@@ -32,6 +32,8 @@
 
 ### 🎯 Who Should Use Which Framework & Mode?
 
+> **🎒 Portable Unified Skill Suite ([`ca-skills-guide/`](ca-skills-guide/README.md)):** Want all 3 frameworks (`vibe`, `sdlc`, `adlc`) in **one copy-pasteable skill folder** for any repository? Copy `ca-skills-guide/` into `<your-repo>/.agents/skills/ca-skills-guide/` and run `python .agents/skills/ca-skills-guide/scripts/activate.py --mode auto`. See the [Step-by-Step Run & Activation Guide](ca-skills-guide/README.md).
+
 | Framework | Target Developer Profile | Workflow Mode | Custom Commands (`*-ca-agent`) | Production Readiness | Dashboard Ports |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **[`vibe-code-framework/`](vibe-code-framework/README.md)** | **Non-Coder / Basic Coding Knowledge** | **Vibe-Coding Only** *(Stage A: Frontend-First Sensory Demo `:3000`, `PROTOTYPE` → `DRAFT`)* | **Optional** *(`9` default Vibe commands — may or may not be used)* | ⚠️ **Not good for production** *(prototypes, demos & learning only)* | **`:4400`** / **`:4002`** |

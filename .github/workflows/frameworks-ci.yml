@@ -57,6 +57,11 @@ jobs:
         run: python "adlc-framework/scripts/check_aeo.py"
       - name: Universal AI Security check (adlc-framework)
         run: python "adlc-framework/scripts/ai_security_check.py"
+      - name: Portable unified skill suite check (ca-skills-guide)
+        run: |
+          python "ca-skills-guide/scripts/build_bundle.py" --check
+          python "ca-skills-guide/scripts/doctor.py" --self-only --strict
+          python -m unittest discover -s ca-skills-guide/tests -v
 
   tests:
     runs-on: ubuntu-latest
