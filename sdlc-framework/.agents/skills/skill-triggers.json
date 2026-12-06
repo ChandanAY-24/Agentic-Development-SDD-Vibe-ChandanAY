@@ -1,0 +1,641 @@
+{
+  "schema_version": "1.0.0",
+  "phases": [
+    "phase-0-intake",
+    "phase-1-plan",
+    "phase-2-frontend-demo",
+    "phase-3-spec-lock-tdd",
+    "phase-4-audit-ship"
+  ],
+  "skills": {
+    "requirements-analysis": {
+      "mode": "mode-1-auto",
+      "priority": 10,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan"
+      ],
+      "commands": [
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/product.md",
+        "docs/domains/*.md"
+      ],
+      "why_now": "Eliminate critical ambiguities and verify domain constraints before planning or coding."
+    },
+    "workflow-deployment-guider": {
+      "mode": "mode-1-auto",
+      "priority": 15,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/plan-ca-agent",
+        "/release-check-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/phases.md",
+        "docs/deployment.md"
+      ],
+      "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
+    },
+    "prompt-builder": {
+      "mode": "mode-1-auto",
+      "priority": 16,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/plan-ca-agent",
+        "/run-ca-agent",
+        "/tdd-ca-agent",
+        "/testing-ca-agent",
+        "/implement-ca-agent",
+        "/task-ca-agent",
+        "/spec-check-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent",
+        "/security-audit-ca-agent",
+        "/release-check-ca-agent",
+        "/change-request-ca-agent",
+        "/handoff-ca-agent",
+        "/dashboard-ca-agent",
+        "/errorlogs-ca-agent",
+        "/gitlogs-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/prompts.md",
+        ".agents/templates/JIT-PROMPT-BUILDER.md"
+      ],
+      "why_now": "Provide scope-matched JIT prompt suggestions (ChatGPT, Claude XML, Prompt Builder) with step justifications and non-blocking Developer Choice."
+    },
+    "prd-writer": {
+      "mode": "mode-1-auto",
+      "priority": 20,
+      "phases": [
+        "phase-1-plan"
+      ],
+      "commands": [
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/prd.md"
+      ],
+      "why_now": "Derive measurable REQ-### and NFR-### requirements from approved product boundaries."
+    },
+    "architecture-review": {
+      "mode": "mode-1-auto",
+      "priority": 25,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/review-ca-agent",
+        "/change-request-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/system-architecture.md",
+        "docs/adr/*.md"
+      ],
+      "why_now": "Verify HLD/LLD service boundaries, data consistency, and ADR conformance."
+    },
+    "ui-ux-design-expert": {
+      "mode": "mode-1-auto",
+      "priority": 28,
+      "phases": [
+        "phase-1-plan",
+        "phase-2-frontend-demo"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/run-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/design.md",
+        "docs/design-patterns.md",
+        "*.tsx",
+        "*.jsx",
+        "*.css",
+        "*.html"
+      ],
+      "why_now": "Diagnose 5 project signals, predict the #1 best 4-Layer Design Stack, and lock docs/design.md before Stage A coding."
+    },
+    "task-planner": {
+      "mode": "mode-1-auto",
+      "priority": 30,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/task-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/task.md"
+      ],
+      "why_now": "Break down approved scope into atomic, dependency-ordered tasks."
+    },
+    "spec-validator": {
+      "mode": "mode-1-auto",
+      "priority": 35,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/tdd-ca-agent",
+        "/task-ca-agent",
+        "/spec-check-ca-agent",
+        "/verify-ca-agent",
+        "/change-request-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/features/*.md",
+        "docs/features/*/*.md",
+        "docs/spec.md"
+      ],
+      "why_now": "Enforce NNN- naming, lifecycle status, Given/When/Then ACs, and AC-to-TEST traceability."
+    },
+    "ui-fidelity-review": {
+      "mode": "mode-1-auto",
+      "priority": 40,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/implement-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/design.md",
+        "*.tsx",
+        "*.jsx",
+        "*.css",
+        "*.scss",
+        "*.html"
+      ],
+      "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity."
+    },
+    "accessibility-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 45,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/accessibility.md",
+        "*.tsx",
+        "*.jsx",
+        "*.html"
+      ],
+      "why_now": "Audit WCAG compliance, keyboard navigation, semantics, and contrast budgets."
+    },
+    "tdd-enforcer": {
+      "mode": "mode-1-auto",
+      "priority": 50,
+      "phases": [
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/tdd-ca-agent",
+        "/implement-ca-agent",
+        "/testing-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "tests/*",
+        "tests/*/*",
+        "*.test.*",
+        "*.spec.*"
+      ],
+      "why_now": "Enforce Red-Green-Refactor test-first discipline against approved feature specs."
+    },
+    "api-contract-review": {
+      "mode": "mode-1-auto",
+      "priority": 55,
+      "phases": [
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/implement-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/apis.md",
+        "*openapi*",
+        "*swagger*",
+        "*routes*",
+        "*controller*"
+      ],
+      "why_now": "Validate API schemas, error envelopes, versioning, and contract parity."
+    },
+    "database-migration-review": {
+      "mode": "mode-1-auto",
+      "priority": 60,
+      "phases": [
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/implement-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/database.md",
+        "*migration*",
+        "*schema.sql",
+        "*schema.prisma"
+      ],
+      "why_now": "Audit schema changes, indexes, backward compatibility, and rollback safety."
+    },
+    "debugging-analyst": {
+      "mode": "mode-1-auto",
+      "priority": 65,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/errorlogs-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/error-tracker.md",
+        "logs/*.log"
+      ],
+      "why_now": "Diagnose runtime/test failures from real logs and record root cause in error-tracker."
+    },
+    "code-reviewer": {
+      "mode": "mode-1-auto",
+      "priority": 70,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [],
+      "why_now": "Audit diff scope fidelity against approved feature versions, tests, and style."
+    },
+    "security-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 75,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/security-audit-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/security.md",
+        "docs/ai-security.md",
+        "docs/llm-fine-tuning.md",
+        "docs/feature-engineering.md",
+        ".env.example"
+      ],
+      "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs."
+    },
+    "performance-profiler": {
+      "mode": "mode-1-auto",
+      "priority": 80,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/testing-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/performance.md"
+      ],
+      "why_now": "Measure latency, bundle/query budgets, and Core Web Vitals against NFR targets."
+    },
+    "documentation-sync": {
+      "mode": "mode-1-auto",
+      "priority": 88,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/verify-ca-agent",
+        "/spec-check-ca-agent",
+        "/release-check-ca-agent",
+        "/change-request-ca-agent",
+        "/handoff-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/INDEX.md",
+        "docs/memory.md",
+        "docs/CHANGELOG.md",
+        "docs/requirements-traceability.md"
+      ],
+      "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized."
+    },
+    "release-validator": {
+      "mode": "mode-1-auto",
+      "priority": 90,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/release-check-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/release-checklist.md"
+      ],
+      "why_now": "Validate all release gates, traceability, and rollback readiness before ship."
+    }
+  },
+  "command_team_map": {
+    "/activate-ca-agent": {
+      "step": "Step 0",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "anthropics/claude-plugins-official",
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "tier": "Tier 1",
+        "reason": "Official Anthropic plugin & workspace setup reference."
+      }
+    },
+    "/plan-ca-agent": {
+      "step": "Steps 1-2",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "tier": "Tier 2",
+        "reason": "Rank #1 visual plan/spec annotation UI + upstash/context7 for live docs."
+      }
+    },
+    "/spec-check-ca-agent": {
+      "step": "Step 2 / Gate",
+      "playbook": "playbooks/03-Features-Development.txt",
+      "best_git_ref": {
+        "repo": "google/elephant-goldfish-model",
+        "url": "https://github.com/google/elephant-goldfish-model",
+        "tier": "Tier 1",
+        "reason": "Official Google adversarial zero-context spec reviewer pattern."
+      }
+    },
+    "/task-ca-agent": {
+      "step": "Step 4",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "paperclipai/paperclip",
+        "url": "https://github.com/paperclipai/paperclip",
+        "tier": "Tier 2",
+        "reason": "Top-starred open-source multi-agent task & approval control plane."
+      }
+    },
+    "/run-ca-agent": {
+      "step": "Step 3",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred React/Next.js frontend craft skill pack."
+      }
+    },
+    "/tdd-ca-agent": {
+      "step": "Step 5",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "tier": "Tier 2",
+        "reason": "Top-starred composable /tdd and /grill-me engineering skills."
+      }
+    },
+    "/implement-ca-agent": {
+      "step": "Step 5",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "upstash/context7",
+        "url": "https://github.com/upstash/context7",
+        "tier": "Tier 1",
+        "reason": "Highest-adopted MCP for accurate version-specific implementation docs."
+      }
+    },
+    "/testing-ca-agent": {
+      "step": "Step 6a",
+      "playbook": "playbooks/07-Testing-QA.txt",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Highest-starred end-to-end and API/browser testing framework."
+      }
+    },
+    "/security-audit-ca-agent": {
+      "step": "Step 6b",
+      "playbook": "playbooks/04-Authentication-Security.txt",
+      "best_git_ref": {
+        "repo": "semgrep/semgrep",
+        "url": "https://github.com/semgrep/semgrep",
+        "tier": "Tier 1",
+        "reason": "Highest-starred SAST scanner, paired with gitleaks/gitleaks."
+      }
+    },
+    "/review-ca-agent": {
+      "step": "Step 6c",
+      "playbook": "playbooks/09-Validation.txt",
+      "best_git_ref": {
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "tier": "Tier 2",
+        "reason": "Established open-source automated code review reference."
+      }
+    },
+    "/verify-ca-agent": {
+      "step": "Step 6d",
+      "playbook": "playbooks/09-Validation.txt",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Top-starred deterministic AC and accessibility verification runner."
+      }
+    },
+    "/release-check-ca-agent": {
+      "step": "Step 8",
+      "playbook": "playbooks/11-Checklist.txt",
+      "best_git_ref": {
+        "repo": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "tier": "Tier 1",
+        "reason": "Highest-starred CVE, container, and IaC release-gate scanner."
+      }
+    },
+    "/errorlogs-ca-agent": {
+      "step": "Step 9",
+      "playbook": "playbooks/08-Debugging.txt",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred secret-leak and log/commit hygiene scanner."
+      }
+    },
+    "/handoff-ca-agent": {
+      "step": "Step 7 / Gate",
+      "playbook": "playbooks/11-Checklist.txt",
+      "best_git_ref": {
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "tier": "Tier 3",
+        "reason": "Rank #1 editorial HTML+SVG handoff and architecture diagram generator."
+      }
+    },
+    "/change-request-ca-agent": {
+      "step": "Cross-Step CR",
+      "playbook": "playbooks/03-Features-Development.txt",
+      "best_git_ref": {
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "tier": "Tier 2",
+        "reason": "Rank #1 local-first diff and change-request annotation UI."
+      }
+    },
+    "/gitlogs-ca-agent": {
+      "step": "Cross-Step Audit",
+      "playbook": "playbooks/09-Validation.txt",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred git history secret & commit compliance scanner."
+      }
+    },
+    "/dashboard-ca-agent": {
+      "step": "Steps 0-9 Telemetry",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "recharts/recharts",
+        "url": "https://github.com/recharts/recharts",
+        "tier": "Tier 2",
+        "reason": "Highest-starred React charting library for live project telemetry."
+      }
+    }
+  }
+}

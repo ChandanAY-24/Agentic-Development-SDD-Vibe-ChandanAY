@@ -1,0 +1,384 @@
+{
+  "schema_version": "1.0.0",
+  "phases": [
+    "phase-0-intake",
+    "phase-1-plan",
+    "phase-2-frontend-demo",
+    "phase-3-spec-lock-tdd",
+    "phase-4-audit-ship"
+  ],
+  "skills": {
+    "requirements-analysis": {
+      "mode": "mode-1-auto",
+      "priority": 10,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan"
+      ],
+      "commands": [
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/product.md",
+        "docs/domains/*.md"
+      ],
+      "why_now": "Eliminate critical ambiguities and verify domain constraints before planning or coding."
+    },
+    "workflow-deployment-guider": {
+      "mode": "mode-1-auto",
+      "priority": 15,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/phases.md",
+        "docs/environments.md"
+      ],
+      "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
+    },
+    "prompt-builder": {
+      "mode": "mode-1-auto",
+      "priority": 16,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/plan-ca-agent",
+        "/run-ca-agent",
+        "/implement-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent",
+        "/security-audit-ca-agent",
+        "/dashboard-ca-agent",
+        "/errorlogs-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/prompts.md",
+        ".agents/templates/JIT-PROMPT-BUILDER.md"
+      ],
+      "why_now": "Provide scope-matched JIT prompt suggestions (ChatGPT, Claude XML, Prompt Builder) with step justifications and non-blocking Developer Choice."
+    },
+    "prd-writer": {
+      "mode": "mode-1-auto",
+      "priority": 20,
+      "phases": [
+        "phase-1-plan"
+      ],
+      "commands": [
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/prd.md"
+      ],
+      "why_now": "Derive measurable REQ-### and NFR-### requirements from approved product boundaries."
+    },
+    "ui-ux-design-expert": {
+      "mode": "mode-1-auto",
+      "priority": 28,
+      "phases": [
+        "phase-1-plan",
+        "phase-2-frontend-demo"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/run-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/design.md",
+        "docs/design-patterns.md",
+        "*.tsx",
+        "*.jsx",
+        "*.css",
+        "*.html"
+      ],
+      "why_now": "Diagnose 5 project signals, predict the #1 best 4-Layer Design Stack, and lock docs/design.md before Stage A coding."
+    },
+    "task-planner": {
+      "mode": "mode-1-auto",
+      "priority": 30,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/plan-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/task.md"
+      ],
+      "why_now": "Break down approved scope into atomic, dependency-ordered tasks."
+    },
+    "ui-fidelity-review": {
+      "mode": "mode-1-auto",
+      "priority": 40,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/implement-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/design.md",
+        "*.tsx",
+        "*.jsx",
+        "*.css",
+        "*.scss",
+        "*.html"
+      ],
+      "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity."
+    },
+    "accessibility-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 45,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/accessibility.md",
+        "*.tsx",
+        "*.jsx",
+        "*.html"
+      ],
+      "why_now": "Audit WCAG compliance, keyboard navigation, semantics, and contrast budgets."
+    },
+    "debugging-analyst": {
+      "mode": "mode-1-auto",
+      "priority": 65,
+      "phases": [
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/run-ca-agent",
+        "/errorlogs-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/error-tracker.md",
+        "logs/*.log"
+      ],
+      "why_now": "Diagnose runtime/test failures from real logs and record root cause in error-tracker."
+    },
+    "code-reviewer": {
+      "mode": "mode-1-auto",
+      "priority": 70,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [],
+      "why_now": "Audit diff scope fidelity against approved feature versions, tests, and style."
+    },
+    "security-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 75,
+      "phases": [
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/security-audit-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/rules.md",
+        "docs/ai-security.md",
+        "docs/llm-fine-tuning.md",
+        "docs/feature-engineering.md",
+        ".env.example"
+      ],
+      "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs."
+    },
+    "documentation-sync": {
+      "mode": "mode-1-auto",
+      "priority": 88,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/activate-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/INDEX.md",
+        "docs/memory.md",
+        "docs/CHANGELOG.md",
+        "docs/features/README.md"
+      ],
+      "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized."
+    }
+  },
+  "command_team_map": {
+    "/activate-ca-agent": {
+      "step": "Step 0",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "anthropics/claude-plugins-official",
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "tier": "Tier 1",
+        "reason": "Official Anthropic plugin & workspace setup reference."
+      }
+    },
+    "/plan-ca-agent": {
+      "step": "Discovery",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "tier": "Tier 2",
+        "reason": "Rank #1 visual plan/spec annotation UI + upstash/context7 for live docs."
+      }
+    },
+    "/implement-ca-agent": {
+      "step": "Stage A UI",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "upstash/context7",
+        "url": "https://github.com/upstash/context7",
+        "tier": "Tier 1",
+        "reason": "Highest-adopted MCP for accurate version-specific implementation docs."
+      }
+    },
+    "/run-ca-agent": {
+      "step": "Stage A Demo",
+      "playbook": "playbooks/02-Project-Implementation.txt",
+      "best_git_ref": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred React/Next.js frontend craft skill pack."
+      }
+    },
+    "/review-ca-agent": {
+      "step": "Quality",
+      "playbook": "playbooks/09-Validation.txt",
+      "best_git_ref": {
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "tier": "Tier 2",
+        "reason": "Established open-source automated code review reference."
+      }
+    },
+    "/verify-ca-agent": {
+      "step": "Quality",
+      "playbook": "playbooks/09-Validation.txt",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Top-starred deterministic AC and accessibility verification runner."
+      }
+    },
+    "/security-audit-ca-agent": {
+      "step": "Safety",
+      "playbook": "playbooks/04-Authentication-Security.txt",
+      "best_git_ref": {
+        "repo": "semgrep/semgrep",
+        "url": "https://github.com/semgrep/semgrep",
+        "tier": "Tier 1",
+        "reason": "Highest-starred SAST scanner, paired with gitleaks/gitleaks."
+      }
+    },
+    "/errorlogs-ca-agent": {
+      "step": "Debug",
+      "playbook": "playbooks/08-Debugging.txt",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred secret-leak and log/commit hygiene scanner."
+      }
+    },
+    "/dashboard-ca-agent": {
+      "step": "Telemetry",
+      "playbook": "playbooks/01-Setup-Project.txt",
+      "best_git_ref": {
+        "repo": "recharts/recharts",
+        "url": "https://github.com/recharts/recharts",
+        "tier": "Tier 2",
+        "reason": "Highest-starred React charting library for live project telemetry."
+      }
+    }
+  }
+}

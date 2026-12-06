@@ -1,7 +1,7 @@
 # SDD-Vibe Diagram Design Style Guide
 
 > **Skill Reference:** [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)  
-> **Scope:** All SVG and HTML diagrams in `docs/diagrams/` and `SDD-Vibe-Framework/docs/diagrams/`, plus Unicode diagrams in `playbooks/*.txt`.
+> **Scope:** All SVG and HTML diagrams in `docs/diagrams/` and `sdlc-framework/docs/diagrams/`, plus Unicode diagrams in `playbooks/*.txt`.
 
 ---
 
@@ -45,8 +45,8 @@ All diagrams render on a high-contrast dark-slate card canvas (`#090d16` → `#0
 
 ## 4. Dual Output & Playbook `.txt` Rules
 
-- **GitHub Markdown:** Standalone `.svg` files in `docs/diagrams/` and `SDD-Vibe-Framework/docs/diagrams/`.
-- **Interactive Editorial Gallery:** `docs/diagrams/gallery.html` (and `SDD-Vibe-Framework/docs/diagrams/gallery.html`) embedding all SVGs for local browser inspection.
+- **GitHub Markdown:** Standalone `.svg` files in `docs/diagrams/` and `sdlc-framework/docs/diagrams/`.
+- **Interactive Editorial Gallery:** `docs/diagrams/gallery.html` (and `sdlc-framework/docs/diagrams/gallery.html`) embedding all SVGs for local browser inspection.
 - **Playbooks (`playbooks/*.txt`):**
   - Layered/stack playbooks (`04-Authentication-Security.txt`, `07-Testing-QA.txt`) use **3D isometric Unicode box diagrams**.
   - Sequential playbooks (`01`–`03`, `05`–`06`, `08`–`11`) use **aligned 2D Unicode workflow diagrams** with exact box-width padding.

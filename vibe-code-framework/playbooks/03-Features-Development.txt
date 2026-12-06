@@ -1,0 +1,40 @@
+03-Features-Development
+=======================
+
+Purpose: Author and evolve lightweight Flat Mode feature notes in `docs/features/NNN-kebab-name.md` for Stage A sensory UI prototyping.
+Read trigger: MUST read before creating a new feature note or modifying an existing feature.
+Applicability: Vibe-Code Framework (Stage A Frontend-First Sensory Prototyping — Strictly Flat Mode)
+
+Prerequisites:
+- Read `docs/features/README.md`, `docs/granular-feature-workflow.md`, and `docs/design.md`.
+- All features live directly in `docs/features/NNN-kebab-name.md` (Flat Mode only); modular subfolders and repository-level `specs/` are prohibited.
+
+Optional Commands & Skills:
+- Commands (optional): `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/verify-ca-agent`, `/review-ca-agent`
+- Skills: Core Vibe skills (`requirements-analysis`, `prd-writer`, `ui-ux-design-expert`, `ui-fidelity-review`, `documentation-sync`).
+
+Procedure:
+1. Strict Flat Mode Format:
+   - Every feature MUST be created as a single self-contained file: `docs/features/NNN-kebab-name.md`.
+   - Maintain globally unique `NNN` (`FEAT-###`) numbers across `docs/features/`.
+   - Modular Single-Feature or Multi-Feature folders are NOT applicable in `vibe-code-framework/` (graduate to `sdlc-framework/` or `adlc-framework/` if modular specs are needed).
+2. Intake & Authoring:
+   - Copy from `docs/features/FEATURE-TEMPLATE.md`.
+   - Set initial status to `PROTOTYPE` (or `DRAFT`).
+   - Assign IDs: `FEAT-###`, `FR-FEAT###-##`, `NFR-FEAT###-##`, `AC-FEAT###-##`, and `TEST-FEAT###-##`.
+3. Frontend-First Sensory Staging:
+   - Lock `docs/design.md` Section 0 via `ui-ux-design-expert` + `docs/design-patterns.md`.
+   - Implement the UI shell and mock/client-side state (`/implement-ca-agent` or plain-English prompt).
+   - Verify interactively at `http://localhost:3000` (`/run-ca-agent`, `ui-fidelity-review`).
+   - Maintain sanitized logs in `logs/` (`logs/dev.log`, `logs/server.log`, `logs/error.log`), updating `docs/task.md` and `docs/error-tracker.md`.
+4. Validation:
+   - Run `python scripts/check_docs.py` (or `/verify-ca-agent`) to confirm Flat Mode conformance and link integrity.
+
+Required output:
+- Validated Flat Mode feature note in `docs/features/NNN-kebab-name.md`, updated `docs/task.md`.
+
+=== WORKFLOW DIAGRAM (diagram-design) ===
+┌────────────────────┐    ┌──────────────────┐    ┌─────────────────────┐
+│ PROTOTYPE (Flat)   │ ─► │ STAGE A UI (:3000│ ─► │ DRAFT / VERIFIED    │
+│ docs/features/NNN  │    │ Sensory Demo)    │    │ check_docs.py       │
+└────────────────────┘    └──────────────────┘    └─────────────────────┘

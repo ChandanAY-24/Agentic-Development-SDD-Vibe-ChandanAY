@@ -1,0 +1,43 @@
+---
+description: "Bootstrap and verify all SDLC *-ca-agent commands, IDE adapters, logs/ hygiene, and docs after copying or renaming the framework."
+argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-git-hooks]"
+---
+
+# /activate-ca-agent
+
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![SDLC 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+
+**Purpose:** Zero-friction, idempotent workspace activation after copying or renaming `sdlc-framework/` to a new project folder. Also triggered when the Developer prompts **`activate ca agents`** in chat.
+
+## When to run
+
+**MUST** invoke immediately when the Developer types **`activate ca agents`** or **`/activate-ca-agent`** after renaming the codebase, or before starting Step 1 on a newly copied workspace.
+
+## Inputs
+
+- Workspace root containing `AGENTS.md`, `.agents/`, `docs/`, `logs/`, and `scripts/init_project.py`.
+
+## Procedure
+
+1. **Detect Workspace & `logs/` Hygiene:**
+   - Confirm the workspace root name (e.g., `my-project/`) and verify `logs/.gitkeep` exists (creating `logs/` if missing).
+2. **Sync All IDE Adapters (Idempotent `.py` Runner):**
+   - Run `python scripts/init_project.py --ides all` (preserves all existing `docs/` and user files; also supports `--dry-run`, `--clean-samples`, `--install-git-hooks`).
+3. **Validate Docs, Specs & Manifest:**
+   - Run `python scripts/check_docs.py` and `python scripts/manifest.py --check`.
+   - **Skill Trigger:** Load `documentation-sync` (`.agents/skills/documentation-sync/SKILL.md`) if docs need alignment, and optionally `workflow-deployment-guider` (`.agents/skills/workflow-deployment-guider/SKILL.md`) for intake guidance (resolve via `python scripts/resolve_skills.py --command /activate-ca-agent`).
+4. **Optional Sample Cleanup & Git Hook Inquiry:**
+   - If sample specs (`docs/features/001-example-feature`, `002-student-enrollment.md`) are still present, ask the Developer in 1 line whether to clean them (`python scripts/init_project.py --clean-samples --install-git-hooks`).
+5. **Report Activation Ready:**
+   - Confirm all `17` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/plan-ca-agent` as the next step.
+
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
+## Stop conditions
+
+**MUST** stop if `scripts/init_project.py`, `check_docs.py`, or `manifest.py --check` reports errors.

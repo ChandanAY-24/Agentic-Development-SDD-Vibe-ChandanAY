@@ -1,0 +1,52 @@
+---
+description: "Analyze scope, requirements, dependencies and risks; propose a bounded plan; obtain approval before production implementation."
+argument-hint: "[goal or TASK-###]"
+---
+
+# /plan-ca-agent
+
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![Feature Spec Lifecycle & Change Control](../../docs/diagrams/flow-feature-lifecycle.svg)
+
+**Purpose:** Analyze scope, requirements, dependencies and risks; propose a bounded plan; obtain approval before production implementation.
+
+## When to run
+
+**MUST** invoke only for a task whose intent and permissions match this command.
+
+## Inputs
+
+- **MUST** capture task ID, goal, guideline baseline, applicable approved spec/version, acceptance IDs and allowed files.
+- **MUST** identify required tools and human approval for destructive, external or production effects.
+
+## Procedure
+
+1. **MUST** read `AGENTS.md`, `docs/skills.md`, and the relevant `docs/` source of truth (`docs/domains/`, `docs/product.md`, `docs/system-architecture.md`).
+   - **Optional Intent & Pain-Point Mirroring:** When helpful, use `.agents/skills/workflow-deployment-guider/SKILL.md` and `.agents/templates/DEVELOPER-INTENT-BRIEF.md` to mirror the developer's exact vision, core pain points, and ranked architecture/design options before writing specs.
+   - **Intentional UI Design Direction (When UI/Frontend Is In Scope):** Consult `docs/design-patterns.md` and present: (a) the **#1 Best Recommended 4-Layer Design Stack** with rationale for the project concept, (b) **1â€“2 Ranked Alternatives**, and (c) explicit **Designer/Developer Choice** to accept, customize layers, or define a custom direction before locking `docs/design.md` Section 0.
+2. **MUST** execute **Pre-Start Pin-Point Grilling & Domain Research** (via `requirements-analysis`) before proposing any architecture, `docs/prd.md`, or `FEAT-###` spec:
+   - **Research & Domain Verification:** Verify industry vocabulary, business rules, regulatory/compliance baselines (e.g., GDPR, HIPAA, PCI-DSS, WCAG, OWASP), and technical constraints. Tag every claim `[VERIFIED: <source>]` or `[ASSUMPTION â€” NEEDS CONFIRMATION]`.
+   - **Adaptive Pin-Point Grilling:** Challenge vague or missing requirements across 6 dimensions: *(1) Problem & Personas, (2) Core Flows & Edge Cases, (3) Scale / Latency / Cost Budget, (4) Data Ownership, Security & Compliance, (5) Failure Modes & Rollback, (6) Explicit Non-Goals*. Use **1-question-at-a-time** for single critical architectural forks, or a **focused batch (3â€“5 pin-point questions)** for independent baseline dimensions.
+   - **Zero-Confusion Skill Disclosure:** Run `python scripts/resolve_skills.py --command /plan-ca-agent` to trigger Mode 1 planning skills (`requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator`). Consult `docs/skills.md` and `guides/vibe-code-External-Skills-Guide.md` if an external skill is needed; suggest **at most 1 Rank #1** external skill with `Skill | Ecosystem | Why Now | Consent Mode` and never load silently.
+3. **MUST** inspect existing artifacts and identify missing approvals, conflicts, or `[ASSUMPTION]` items.
+4. **MUST** output a **Domain & Ambiguity Scorecard** (`0` unresolved `CRITICAL` blockers required) and propose a bounded plan (optionally including a domain-based time budget from `guides/vibe-code-Time-Estimation-Guide.md`); obtain explicit developer approval before production implementation or Phase 2/3 transition.
+5. **MUST** execute the **Post-Planning `docs/*.md` Handoff** once planning docs are written:
+   > **Developer Choice (Per Feature) â€” Pick Spec Format Before Scaffolding:**
+   > 1. **Flat:** `docs/features/NNN-name.md` *(Recommended for Tier 1â€“2 single-file features)*
+   > 2. **Modular 2.1:** `docs/features/NNN-name/{feature,acceptance,test-plan}.md` *(Tier 3 standalone complex features)*
+   > 3. **Modular 2.2:** `docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md` *(Flat Mode domain modules)*
+   - **Enforce `NNN-` Prefix:** Enforce a globally unique `NNN-` numeric prefix on whichever format the developer chooses per feature.
+   - **Handoff & Sync:** Register new docs in `docs/INDEX.md`, index features in `docs/features/`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
+   - **Verify:** Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
+6. **MUST** run applicable objective checks; never invent execution results.
+7. **MUST** report changed files, actual results, deviations, `[ASSUMPTION]` items, and next authorized action.
+
+## JIT Prompt Suggestion & Reference
+
+- **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
+
+## Stop conditions
+
+**MUST** stop on an unresolved `CRITICAL` ambiguity, unverified domain assumption affecting security/data/architecture, unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

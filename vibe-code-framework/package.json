@@ -1,0 +1,35 @@
+{
+  "name": "vibe-code-framework",
+  "version": "2.2.0",
+  "description": "Vibe-Code Framework: Rapid Frontend-First Sensory Prototyping & Conversational UI Demo for Non-Coders & Basic Coding Knowledge (Not for Production)",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:unit": "node scripts/run-tests.js --filter unit",
+    "test:parser": "node scripts/run-tests.js --filter parser",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check:docs": "python scripts/check_docs.py",
+    "check:manifest": "python scripts/manifest.py --check",
+    "dashboard": "node scripts/run_dashboard.js",
+    "project-dashboard": "node scripts/run_dashboard.js",
+    "dashboard:charts": "node scripts/run_dashboard.js --charts",
+    "dashboard:test": "npm --prefix project-dashboard/backend test",
+    "dashboard:build": "npm --prefix project-dashboard/backend run build && npm --prefix project-dashboard/frontend run build"
+  },
+  "keywords": [
+    "vibe-coding",
+    "prototyping",
+    "frontend-demo",
+    "ai-agents",
+    "framework"
+  ],
+  "author": "Chandan Adhikary",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,508 @@
+import React, { useMemo, useState } from 'react';
+import { Download } from 'lucide-react';
+import { useWorkspace } from '../context/WorkspaceContext';
+import { formatTokens, TierBadge } from '../components/ui/Badges';
+
+export const AnalyticsPage: React.FC = () => {
+  const { snapshot, telemetryTotals } = useWorkspace();
+  const [tab, setTab] = useState<'productivity' | 'time' | 'reports'>('productivity');
+  const [range, setRange] = useState<'daily' | 'week' | 'month' | 'year'>('daily');
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
+
+  const activeScopeProject = useMemo(
+    () => snapshot.projects.find((p) => p.id === selectedProjectId) ?? null,
+    [snapshot.projects, selectedProjectId],
+  );
+  const scopeLabel = activeScopeProject ? activeScopeProject.name : 'All Projects';
+
+  const scopedTasks = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.tasks : snapshot.tasks.filter((t) => t.projectId === selectedProjectId)),
+    [snapshot.tasks, selectedProjectId],
+  );
+  const scopedUpdates = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.updates : snapshot.updates.filter((u) => u.projectId === selectedProjectId)),
+    [snapshot.updates, selectedProjectId],
+  );
+  const scopedTokenEvents = useMemo(
+    () => (selectedProjectId === 'all' ? snapshot.tokenEvents : snapshot.tokenEvents.filter((e) => e.projectId === selectedProjectId)),
+    [snapshot.tokenEvents, selectedProjectId],
+  );
+
+  const commandBreakdown = useMemo(() => {
+    const map = new Map<string, { command: string; tokens: number; costUsd: number; runs: number }>();
+    for (const e of scopedTokenEvents) {
+      const cur = map.get(e.command) ?? { command: e.command, tokens: 0, costUsd: 0, runs: 0 };
+      cur.tokens += e.inputTokens + e.outputTokens;
+      cur.costUsd += e.costUsd;
+      cur.runs += 1;
+      map.set(e.command, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.tokens - a.tokens).slice(0, 6);
+  }, [scopedTokenEvents]);
+
+  const shippedCount = scopedTasks.filter((t) => t.status === 'done').length;
+  const totalTasksCount = scopedTasks.length;
+  const completionRate = totalTasksCount > 0 ? Math.round((shippedCount / totalTasksCount) * 100) : 0;
+  const totalTaskHours = scopedTasks.reduce((s, t) => s + (t.estimatedHours ?? 0), 0);
+
+  const bars = React.useMemo(() => {
+    const now = new Date();
+    const completionBonus = Math.round(completionRate * 0.25);
+    let raw: Array<{ label: string; val: number; events: number }> = [];
+
+    if (range === 'daily') {
+      const todayIso = now.toISOString().slice(0, 10);
+      raw = Array.from({ length: 8 }, (_, i) => {
+        const startHour = i * 3;
+        const endHour = startHour + 3;
+        const label = `${String(startHour).padStart(2, '0')}h`;
+        const inBucket = (isoStr: string) => {
+          if (!isoStr.startsWith(todayIso)) return false;
+          const h = new Date(isoStr).getHours();
+          return h >= startHour && h < endHour;
+        };
+        const updCount = scopedUpdates.filter((u) => inBucket(u.createdAt)).length;
+        const tokCount = scopedTokenEvents.filter((e) => inBucket(e.createdAt)).length;
+        const events = updCount + tokCount;
+        const score = events > 0 ? Math.min(100, events * 22 + completionBonus) : 0;
+        return { label, val: score, events };
+      });
+    } else if (range === 'week') {
+      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      raw = Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(now);
+        d.setDate(now.getDate() - (6 - i));
+        const iso = d.toISOString().slice(0, 10);
+        const dayUpdates = scopedUpdates.filter((u) => u.createdAt.startsWith(iso)).length;
+        const dayEvents = scopedTokenEvents.filter((e) => e.createdAt.startsWith(iso)).length;
+        const events = dayUpdates + dayEvents;
+        const score = events > 0 ? Math.min(100, dayUpdates * 18 + dayEvents * 16 + completionBonus) : 0;
+        return { label: days[d.getDay()], val: score, events };
+      });
+    } else if (range === 'month') {
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const buckets = [
+        { label: '1–5', min: 1, max: 5 },
+        { label: '6–10', min: 6, max: 10 },
+        { label: '11–15', min: 11, max: 15 },
+        { label: '16–20', min: 16, max: 20 },
+        { label: '21–25', min: 21, max: 25 },
+        { label: '26+', min: 26, max: 31 },
+      ];
+      raw = buckets.map((b) => {
+        const inBucket = (isoStr: string) => {
+          if (!isoStr.startsWith(ym)) return false;
+          const day = new Date(isoStr).getDate();
+          return day >= b.min && day <= b.max;
+        };
+        const mUpdates = scopedUpdates.filter((u) => inBucket(u.createdAt)).length;
+        const mEvents = scopedTokenEvents.filter((e) => inBucket(e.createdAt)).length;
+        const events = mUpdates + mEvents;
+        const score = events > 0 ? Math.min(100, events * 14 + completionBonus) : 0;
+        return { label: b.label, val: score, events };
+      });
+    } else {
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      raw = Array.from({ length: 12 }, (_, i) => {
+        const d = new Date(now.getFullYear(), now.getMonth() - (11 - i), 1);
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const mUpdates = scopedUpdates.filter((u) => u.createdAt.startsWith(ym)).length;
+        const mEvents = scopedTokenEvents.filter((e) => e.createdAt.startsWith(ym)).length;
+        const events = mUpdates + mEvents;
+        const score = events > 0 ? Math.min(100, mUpdates * 8 + mEvents * 10 + completionBonus) : 0;
+        return { label: months[d.getMonth()], val: score, events };
+      });
+    }
+
+    return raw.map((item, idx) => {
+      const windowVals = raw.slice(Math.max(0, idx - 1), Math.min(raw.length, idx + 2)).map((x) => x.val);
+      const baseline = Math.round(windowVals.reduce((s, v) => s + v, 0) / Math.max(1, windowVals.length));
+      return { ...item, trend: baseline };
+    });
+  }, [range, scopedUpdates, scopedTokenEvents, completionRate]);
+
+  const peakVelocity = useMemo(() => Math.max(0, ...bars.map((b) => b.events)), [bars]);
+  const totalScopedEvents = scopedUpdates.length + scopedTokenEvents.length;
+
+  const exportCsv = () => {
+    const header = 'Command,Model,Tier,InputTokens,OutputTokens,CachedTokens,CostUSD\n';
+    const rows = snapshot.tokenEvents
+      .map((e) => `${e.command},${e.model},${e.tier},${e.inputTokens},${e.outputTokens},${e.cachedTokens},${e.costUsd}`)
+      .join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'project-dashboard-telemetry-report.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-5">
+      {/* Header Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-full glass-panel !rounded-full">
+          {(['productivity', 'time', 'reports'] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
+                tab === t ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        {/* Project Scope Filter */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setSelectedProjectId('all')}
+            className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+              selectedProjectId === 'all'
+                ? 'tandeo-pill-active'
+                : 'glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            All Projects
+          </button>
+          {snapshot.projects.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setSelectedProjectId(p.id)}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                selectedProjectId === p.id
+                  ? 'tandeo-pill-active'
+                  : 'glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {p.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* PRODUCTIVITY TAB */}
+      {tab === 'productivity' && (
+        <div className="space-y-5">
+          {/* 4 KPI Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div className="glass-panel p-5 space-y-2">
+              <div className="text-xs text-[var(--text-muted)]">Completion rate</div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">{completionRate}%</div>
+              <div className="text-xs text-[var(--text-muted)]">
+                {scopedUpdates.length} git &amp; spec updates ({scopeLabel})
+              </div>
+            </div>
+
+            <div className="glass-panel p-5 space-y-2">
+              <div className="text-xs text-[var(--text-muted)]">Estimated task hours</div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">{totalTaskHours} h</div>
+              <div className="text-xs text-[var(--text-muted)]">
+                across {totalTasksCount} tracked tasks
+              </div>
+            </div>
+
+            <div className="glass-panel p-5 space-y-2">
+              <div className="text-xs text-[var(--text-muted)]">Tasks shipped</div>
+              <div className="font-heading text-3xl font-bold text-[var(--text-primary)]">{shippedCount}</div>
+              <div className="text-xs text-[var(--text-muted)]">of {totalTasksCount} in {scopeLabel}</div>
+            </div>
+
+            <div className="tandeo-dark-card p-5 space-y-2">
+              <div className="text-xs opacity-75">Specs &amp; Commands</div>
+              <div className="font-heading text-3xl font-bold">{snapshot.workspaceContext?.features.length ?? 0}</div>
+              <div className="text-xs opacity-75">{snapshot.workspaceContext?.commands.length ?? 0} active commands</div>
+            </div>
+          </div>
+
+          {/* Dark Productivity + Hours Logged */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div className="lg:col-span-7 tandeo-dark-card p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="font-heading font-semibold text-base">Productivity</div>
+                  <div className="text-xs opacity-70">Score out of 100 · {scopeLabel} ({range})</div>
+                </div>
+                <div className="inline-flex items-center p-1 rounded-full bg-white/10">
+                  {(
+                    [
+                      ['daily', 'Daily'],
+                      ['week', 'Week'],
+                      ['month', 'Month'],
+                      ['year', 'Year'],
+                    ] as const
+                  ).map(([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => setRange(id)}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition ${
+                        range === id ? 'tandeo-warm-card' : 'opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="relative h-52 flex items-end justify-between gap-2 pt-6">
+                <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 500 180" preserveAspectRatio="none">
+                  <path
+                    d={bars
+                      .map((d, i) => `${i === 0 ? 'M' : 'L'} ${24 + (i * 452) / Math.max(1, bars.length - 1)} ${160 - d.trend * 1.35}`)
+                      .join(' ')}
+                    fill="none"
+                    stroke="var(--accent)"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                {bars.map((b, idx) => (
+                  <div key={b.label} className="flex-1 flex flex-col items-center gap-2 z-10">
+                    <div className="w-full max-w-[32px] h-36 flex items-end justify-center">
+                      <div
+                        className={`w-full rounded-full transition-all duration-300 ${
+                          idx === bars.length - 1 ? 'border border-white/30 bg-white/10' : 'bg-[#f4f3ef]'
+                        }`}
+                        style={{ height: `${b.val}%` }}
+                      />
+                    </div>
+                    <span className="text-[10px] opacity-70">{b.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center gap-4 text-[11px] opacity-80">
+                <span>● Activity Score</span>
+                <span className="text-[var(--accent)]">● Rolling Baseline</span>
+              </div>
+            </div>
+
+            {/* Activity & Updates Area Chart */}
+            <div className="lg:col-span-5 glass-panel p-6 flex flex-col justify-between space-y-4">
+              <div>
+                <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">Activity velocity</h3>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {totalScopedEvents} events · Peak {peakVelocity}/bucket ({scopeLabel}, {range})
+                </p>
+              </div>
+              <svg viewBox="0 0 360 150" className="w-full h-44">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="var(--accent-strong)" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="var(--accent-strong)" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {(() => {
+                  const pts = bars.map((b, i) => {
+                    const x = 10 + (i * 340) / Math.max(1, bars.length - 1);
+                    const y = 135 - Math.round((b.val / 100) * 110);
+                    return { x, y, label: b.label, events: b.events };
+                  });
+                  const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+                  const areaPath = `${linePath} L 350 140 L 10 140 Z`;
+                  return (
+                    <>
+                      <path d={areaPath} fill="url(#areaGrad)" />
+                      <path d={linePath} fill="none" stroke="var(--accent-strong)" strokeWidth="2.5" />
+                      {pts.map((p) => (
+                        <circle key={p.label} cx={p.x} cy={p.y} r="3" fill="var(--accent-strong)" />
+                      ))}
+                    </>
+                  );
+                })()}
+              </svg>
+              <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
+                <span>{bars[0]?.label ?? ''}</span>
+                <span>{bars[Math.floor(bars.length / 2)]?.label ?? ''}</span>
+                <span>{bars[bars.length - 1]?.label ?? ''}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Dual-Budget Token Telemetry Hub */}
+          <div className="glass-panel p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                  Dual-Budget Token Telemetry
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">
+                  {formatTokens(telemetryTotals.totalTokens)} total tokens · ${telemetryTotals.totalCostUsd.toFixed(3)} USD
+                </p>
+              </div>
+              <span className="px-3 py-1 rounded-full tandeo-warm-card text-xs font-semibold">
+                {telemetryTotals.leanPct}% Lean-Burn Efficiency
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                { label: 'Lean-Burn (Lite/Fast)', tokens: telemetryTotals.leanTokens, color: '#34d399' },
+                { label: 'Standard (UI & Components)', tokens: telemetryTotals.standardTokens, color: '#a3e635' },
+                { label: 'Full-Potential (Architecture & TDD)', tokens: telemetryTotals.fullTokens, color: '#c084fc' },
+              ].map((tier) => {
+                const pct = telemetryTotals.totalTokens
+                  ? Math.round((tier.tokens / telemetryTotals.totalTokens) * 100)
+                  : 0;
+                return (
+                  <div key={tier.label} className="p-4 rounded-2xl glass-panel-subtle space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[var(--text-primary)]">{tier.label}</span>
+                      <span className="font-mono font-bold">{pct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundColor: tier.color }} />
+                    </div>
+                    <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                      {formatTokens(tier.tokens)} tokens
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TIME TAB */}
+      {tab === 'time' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="glass-panel p-5 space-y-4">
+            <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">Workload &amp; tokens by person</h3>
+            <div className="space-y-3">
+              {snapshot.members.map((m) => {
+                const memberTokens = snapshot.tokenEvents
+                  .filter((e) => e.memberId === m.id)
+                  .reduce((s, e) => s + e.inputTokens + e.outputTokens, 0);
+                const memberTasks = snapshot.tasks.filter((t) => t.assigneeId === m.id).length;
+                const hours = m.loggedHours ?? 0;
+                const barPct =
+                  hours > 0
+                    ? Math.min(100, (hours / 40) * 100)
+                    : Math.min(100, memberTasks * 20 + (memberTokens > 0 ? 25 : 0));
+                return (
+                  <div key={m.id} className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium text-[var(--text-primary)]">{m.name}</span>
+                      <span className="font-mono text-[var(--text-muted)]">
+                        {hours}h · {memberTasks} tasks · {formatTokens(memberTokens)} tok
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{ width: `${barPct}%`, backgroundColor: m.accentColor }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="glass-panel p-5 space-y-4">
+            <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">Progress by project</h3>
+            <div className="space-y-3">
+              {snapshot.projects.map((p) => {
+                const projTokens = snapshot.tokenEvents
+                  .filter((e) => e.projectId === p.id)
+                  .reduce((s, e) => s + e.inputTokens + e.outputTokens, 0);
+                return (
+                  <div key={p.id} className="space-y-1">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium text-[var(--text-primary)]">{p.name}</span>
+                      <span className="font-mono text-[var(--text-muted)]">
+                        {p.progress}% · {formatTokens(projTokens)} tok
+                      </span>
+                    </div>
+                    <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{ width: `${p.progress}%`, backgroundColor: p.color ?? 'var(--accent-strong)' }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* REPORTS TAB */}
+      {tab === 'reports' && (
+        <div className="space-y-5">
+          {commandBreakdown.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {commandBreakdown.map((item) => (
+                <div key={item.command} className="glass-panel p-4 space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono font-bold text-[var(--text-primary)]">{item.command}</span>
+                    <span className="text-[10px] text-[var(--text-muted)]">{item.runs} runs</span>
+                  </div>
+                  <div className="font-heading text-xl font-bold text-[var(--text-primary)]">
+                    {formatTokens(item.tokens)} tok
+                  </div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                    ${item.costUsd.toFixed(4)} USD
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="glass-panel p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                  Studio &amp; Telemetry Reports
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">Per-command model usage and USD cost breakdown</p>
+              </div>
+              <button
+                type="button"
+                onClick={exportCsv}
+                className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Export CSV
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--glass-border)] text-[var(--text-muted)]">
+                    <th className="py-2.5 px-3">Command</th>
+                    <th className="py-2.5 px-3">Model</th>
+                    <th className="py-2.5 px-3">Tier</th>
+                    <th className="py-2.5 px-3 text-right">Input</th>
+                    <th className="py-2.5 px-3 text-right">Output</th>
+                    <th className="py-2.5 px-3 text-right">Cost</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[var(--glass-border)]">
+                  {snapshot.tokenEvents.map((e) => (
+                    <tr key={e.id}>
+                      <td className="py-3 px-3 font-mono font-semibold text-[var(--text-primary)]">{e.command}</td>
+                      <td className="py-3 px-3 text-[var(--text-secondary)]">{e.model}</td>
+                      <td className="py-3 px-3"><TierBadge tier={e.tier} /></td>
+                      <td className="py-3 px-3 text-right font-mono">{formatTokens(e.inputTokens)}</td>
+                      <td className="py-3 px-3 text-right font-mono">{formatTokens(e.outputTokens)}</td>
+                      <td className="py-3 px-3 text-right font-mono font-semibold">${e.costUsd.toFixed(4)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

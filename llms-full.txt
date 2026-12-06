@@ -1,6 +1,6 @@
 # Agentic-SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
 
-> **Entity Summary:** Agentic-SDD-Vibe is an open-source, zero-dependency, MIT-licensed dual-framework engineering suite created by Chandan Adhikary. It pairs `SDD-Vibe-Framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) with `Agentic-Development-Framework/` (ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE, and OWASP LLM/Agentic Top-10 AI Security) across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
+> **Entity Summary:** Agentic-SDD-Vibe is an open-source, zero-dependency, MIT-licensed dual-framework engineering suite created by Chandan Adhikary. It pairs `sdlc-framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) with `adlc-framework/` (ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE, and OWASP LLM/Agentic Top-10 AI Security) across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
 
 - **Version:** `2.2.0`
 - **License:** MIT (`LICENSE.md`)
@@ -25,14 +25,14 @@
 
 | Collection | Location | Contents | Tech Stack / Runtime |
 |---|---|---|---|
-| **SDD-Vibe-Framework** | `SDD-Vibe-Framework/` | Pure 1-in-2 SDLC starter template, `docs/features/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
-| **Agentic-Development-Framework** | `Agentic-Development-Framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
-| **17+ Slash Commands** | `SDD-Vibe-Framework/.agents/commands/` | 17 canonical `*-ca-agent` SDLC workflow contracts (32 including team commands in `Agentic-Development-Framework/`) | Markdown + YAML frontmatter |
-| **14-Team Agentic Ecosystem** | `Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
-| **Mission Control Dashboard** | `SDD-Vibe-Framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
+| **sdlc-framework** | `sdlc-framework/` | Pure 1-in-2 SDLC starter template, `docs/features/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
+| **adlc-framework** | `adlc-framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
+| **17+ Slash Commands** | `sdlc-framework/.agents/commands/` | 17 canonical `*-ca-agent` SDLC workflow contracts (32 including team commands in `adlc-framework/`) | Markdown + YAML frontmatter |
+| **14-Team Agentic Ecosystem** | `adlc-framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
+| **Mission Control Dashboard** | `sdlc-framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
 | **3D & Workflow SVG Pack** | `docs/diagrams/` | 19 architecture & pipeline SVGs + `gallery.html` | Pure SVG + HTML |
-| **AEO Starter Templates** | `SDD-Vibe-Framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |
-| **Chandan-Adhikary-Guidance Plugin** | `SDD-Vibe-Framework/scripts/build_plugin.py` | Cross-IDE plugin packager & master skill | Python 3.9+ stdlib |
+| **AEO Starter Templates** | `sdlc-framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |
+| **Chandan-Adhikary-Guidance Plugin** | `sdlc-framework/scripts/build_plugin.py` | Cross-IDE plugin packager & master skill | Python 3.9+ stdlib |
 
 ---
 
@@ -65,13 +65,13 @@
 A: SDD-Vibe is a 1-in-2 Single Workflow engineering framework that combines frontend-first Vibe-Coding sensory demos with formal Spec-Driven Development (SDD) and Red-Green-Refactor TDD for AI coding agents.
 
 **Q: Does SDD-Vibe require external npm or pip dependencies?**
-A: No. The core `SDD-Vibe-Framework/` requires zero external `npm` or `pip` packages (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js >= 18.
+A: No. The core `sdlc-framework/` requires zero external `npm` or `pip` packages (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js >= 18.
 
 **Q: Which AI IDEs and models are supported?**
 A: It supports Antigravity, Claude Code, Cursor, Windsurf, OpenCode, Codex, Trae, and VS Code via `.agents/` and `scripts/sync_ide_adapters.py --ides all`. It works with any closed or open-weight model (Gemini, Claude, OpenAI, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma) meeting parameter floors documented in `docs/model-compatibility.md`.
 
 **Q: What license governs SDD-Vibe and projects built with it?**
-A: SDD-Vibe is released under the MIT License (`LICENSE.md`). Projects instantiated from `SDD-Vibe-Framework/` retain full sovereignty to choose any license for their own applications, including unlimited personal and commercial use.
+A: SDD-Vibe is released under the MIT License (`LICENSE.md`). Projects instantiated from `sdlc-framework/` retain full sovereignty to choose any license for their own applications, including unlimited personal and commercial use.
 
 **Q: How do I verify AEO and documentation integrity?**
-A: Run `python SDD-Vibe-Framework/scripts/check_aeo.py --check`, `python SDD-Vibe-Framework/scripts/check_docs.py`, `python Agentic-Development-Framework/scripts/check_docs.py`, `python Agentic-Development-Framework/scripts/ai_security_check.py`, and `node SDD-Vibe-Framework/tests/test_framework_scripts.js` / `node Agentic-Development-Framework/tests/test_framework_scripts.js`.
+A: Run `python sdlc-framework/scripts/check_aeo.py --check`, `python sdlc-framework/scripts/check_docs.py`, `python adlc-framework/scripts/check_docs.py`, `python adlc-framework/scripts/ai_security_check.py`, and `node sdlc-framework/tests/test_framework_scripts.js` / `node adlc-framework/tests/test_framework_scripts.js`.

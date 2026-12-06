@@ -1,0 +1,37 @@
+11-Checklist
+============
+
+Purpose: Final end-to-end release, handoff, and governance checklist before shipping or transferring work.
+Read trigger: MUST read before final release sign-off or engineering handoff.
+Applicability: Vibe-Code (1-in-2 Single Workflow)
+
+Prerequisites:
+- Read `docs/acceptance-criteria.md`, `docs/memory.md`, `docs/environments.md`, and `docs/CHANGELOG.md`.
+
+Commands & Skills:
+- Commands: `/verify-ca-agent`, `/security-audit-ca-agent`, `/review-ca-agent`, `/errorlogs-ca-agent`
+- Skills: `code-reviewer`, `documentation-sync`, `security-auditor`
+
+Checklist:
+1. [ ] `python scripts/check_docs.py` exits 0 (0 errors, 0 warnings).
+2. [ ] `python scripts/manifest.py --check` exits 0.
+3. [ ] All target IDE adapters synced (`python scripts/sync_ide_adapters.py --ides ...`) and `.agents/hooks.json` active.
+4. [ ] All implemented `FEAT-###` specs are `APPROVED` in `docs/features/` with `APR-###` in `docs/decision-log.md`.
+5. [ ] Full test suite and `/security-audit-ca-agent` pass with real recorded output.
+6. [ ] `docs/CHANGELOG.md` updated for product changes; `docs/memory.md` and `docs/memory.md` synced via `/review-ca-agent`.
+7. [ ] Rollback plan verified in `docs/environments.md` and `docs/error-tracker.md`.
+8. [ ] Optional pre-launch cross-check against `docs/developer-resources.md` (*103 Things Before Shipping to Production* & *Vibe Coding Performance Checklist*).
+
+Required output:
+- Completed `/verify-ca-agent` + `/review-ca-agent` evidence and human ship approval.
+
+=== WORKFLOW DIAGRAM (diagram-design) ===
+┌────────────────────┐    ┌──────────────────┐
+│ All Specs APPROVED │ ─► │ Tests 100% GREEN │ ─┐
+└────────────────────┘    └──────────────────┘
+    │
+    ▼
+┌──────────────────────┐    ┌──────────────────────┐
+│ SAST & Secrets Clean │ ─► │ APR-### Release Ship │
+└──────────────────────┘    └──────────────────────┘
+Visual SVG: ../docs/diagrams/flow-cicd-devops.svg

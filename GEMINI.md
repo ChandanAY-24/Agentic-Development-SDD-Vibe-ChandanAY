@@ -1,5 +1,5 @@
 # GEMINI.md — Agentic-SDD-Vibe Master Agent Configuration
-### Dual-Framework Governance: `SDD-Vibe-Framework/` (SDLC) & `Agentic-Development-Framework/` (ADLC)
+### Tri-Framework Governance: `vibe-code-framework/` (Vibe) · `sdlc-framework/` (Full SDLC) · `adlc-framework/` (Full Orchestration)
 
 > **Canonical System Instruction:** This document defines the primary behavioral contract for Google Antigravity, Gemini CLI, and autonomous coding agents operating within **`Agentic-SDD-Vibe`**.
 
@@ -8,31 +8,35 @@
 
 ---
 
-## 1. Dual-Framework Architecture (`Agentic-SDD-Vibe`)
+## 1. Tri-Framework Architecture (`Agentic-SDD-Vibe`)
 
-This repository provides two clean, standalone, production-grade engineering frameworks that can be used independently or composed together for `HYBRID` applications:
+This repository provides **3 standalone engineering frameworks** tailored by developer skill level, workflow mode, custom-command discipline, and production readiness:
 
 ```text
 =============================================================================================
-                  AGENTIC-SDD-VIBE DUAL-FRAMEWORK REPOSITORY
+                  AGENTIC-SDD-VIBE TRI-FRAMEWORK REPOSITORY
 ---------------------------------------------------------------------------------------------
-1. SDD-Vibe-Framework/              Pure 1-in-2 SDLC (Vibe-Coding + SDD + TDD)
-   * Pipeline: Phase 1 (Architecture) -> Phase 2 (Frontend Sensory Demo :3000)
-               -> Phase 3 (Formal Spec Lock & TDD Red-Green-Refactor) -> Phase 4 (Ship)
-   * Specs:    docs/features/ (Flat, Modular 2.1 Single-Feature, Modular 2.2 Module Folder)
-   * Best For: Web apps, SaaS MVPs, APIs, databases, auth, deterministic software
+1. vibe-code-framework/             Vibe-Coding Only (Frontend-First Sensory Demo :3000)
+   * Audience: Non-Coder / Basic Coding Knowledge
+   * Commands: Optional (9 default *-ca-agent commands)
+   * Status:   WARNING - Not good for production (prototypes, demos & learning only)
 
-2. Agentic-Development-Framework/   Pure ADLC (Multi-Agent, 14-Team Ecosystem, Evals, FDE)
-   * Pipeline: Phase 1 (Autonomy & Budgets) -> Phase 2 (Trajectory Sandbox)
-               -> Phase 3 (AGENT-### Lock + Golden/Trajectory/Red-Team Evals) -> Phase 4 (AgentOps)
-   * Specs:    docs/agents/ (Flat & Modular AGENT-### contracts + EVAL-AGENT###-##)
-   * Best For: AI agents, RAG, MCP tool loops, LLM fine-tuning, ML/CV, FDE engagements
+2. sdlc-framework/                  Full SDLC (Vibe UI + Formal Spec Lock + TDD + SAST)
+   * Audience: Junior, Intermediate, Senior & Advanced Developers
+   * Commands: Mandatory (17 canonical *-ca-agent commands)
+   * Status:   Great approach for production (web apps, SaaS, APIs, DBs & auth)
+
+3. adlc-framework/                  Full Orchestration (ADLC + 14-Team Ecosystem + Evals + FDE)
+   * Audience: Senior & Advanced Developers
+   * Commands: Mandatory (32 *-ca-agent commands: 17 canonical + 15 team commands)
+   * Status:   Best approach for production (AI agents, RAG, MCP, ML/CV & enterprise)
 =============================================================================================
 ```
 
 When an agent session begins, defer to the canonical framework instructions:
-- Deterministic SDLC projects: `SDD-Vibe-Framework/GEMINI.md` and `SDD-Vibe-Framework/AGENTS.md`
-- Agentic / ADLC / 14-Team projects: `Agentic-Development-Framework/GEMINI.md` and `Agentic-Development-Framework/AGENTS.md`
+- Non-coder / Vibe prototyping (non-production): `vibe-code-framework/GEMINI.md` and `vibe-code-framework/AGENTS.md`
+- Deterministic Full SDLC projects: `sdlc-framework/GEMINI.md` and `sdlc-framework/AGENTS.md`
+- Full Orchestration / ADLC / 14-Team projects: `adlc-framework/GEMINI.md` and `adlc-framework/AGENTS.md`
 
 ---
 
@@ -50,8 +54,8 @@ When an agent session begins, defer to the canonical framework instructions:
 
 ### Directive 2: Mandatory Step 0 Slash Command Activation
 Before creating any application code or directories:
-- **Chat Dropdown:** Verify that all `17` canonical SDLC `*-ca-agent` commands (`SDD-Vibe-Framework/`) or all `32` ADLC+Team commands (`Agentic-Development-Framework/`: `18` canonical + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
-- **Terminal CLI:** Verify command contracts exist via `ls SDD-Vibe-Framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
+- **Chat Dropdown:** Verify that all `9` optional Vibe commands (`vibe-code-framework/`), `17` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `32` ADLC+Team commands (`adlc-framework/`: `17` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
+- **Terminal CLI:** Verify command contracts exist via `ls sdlc-framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
 
 ### Directive 3: Canonical Agent Authority
 - `.agents/` is the sole cross-IDE source of truth for custom slash commands and skills.
@@ -95,7 +99,7 @@ All custom slash commands carry the `-ca-agent` namespace to guarantee zero coll
 
 | Slash Command | File Location | Operational Scope |
 |---|---|---|
-| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `17` SDLC commands (`SDD-Vibe-Framework/`) or `32` ADLC+Team commands (`Agentic-Development-Framework/`), skills, and hooks for the current IDE. |
+| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `17` SDLC commands (`sdlc-framework/`) or `32` ADLC+Team commands (`adlc-framework/`), skills, and hooks for the current IDE. |
 | `/plan-ca-agent` | `.agents/commands/plan-ca-agent.md` | Pre-development research, architecture proposal, and plan artifact generation in read-only mode. |
 | `/run-ca-agent` | `.agents/commands/run-ca-agent.md` | Documented local startup and runtime verification; reports observed URLs. |
 | `/tdd-ca-agent` | `.agents/commands/tdd-ca-agent.md` | Red-Green-Refactor test-driven implementation cycle; requires approved spec version and failing tests. |
@@ -109,7 +113,7 @@ All custom slash commands carry the `-ca-agent` namespace to guarantee zero coll
 | `/release-check-ca-agent` | `.agents/commands/release-check-ca-agent.md` | Final production gate and evidence-based ship/no-ship decision. |
 | `/change-request-ca-agent` | `.agents/commands/change-request-ca-agent.md` | Formal change impact assessment and spec revision before modifying approved code. |
 | `/handoff-ca-agent` | `.agents/commands/handoff-ca-agent.md` | Verifiable engineering handoff report generation for team transfers. |
-| `/dashboard-ca-agent` | `.agents/commands/dashboard-ca-agent.md` | Launches and verifies the live In-IDE Project-Manager-Dashboard (`:4200` / `:4000` for SDLC; `:4300` / `:4100` for ADLC). |
+| `/dashboard-ca-agent` | `.agents/commands/dashboard-ca-agent.md` | Launches and verifies the live In-IDE Project-Manager-Dashboard (`:4400` / `:4002` for Vibe-Code; `:4200` / `:4000` for SDLC; `:4300` / `:4100` for ADLC). |
 | `/errorlogs-ca-agent` | `.agents/commands/errorlogs-ca-agent.md` | Structured runtime error and diagnostic log analysis. |
 | `/gitlogs-ca-agent` | `.agents/commands/gitlogs-ca-agent.md` | Commit history and git traceability validation against authorized task IDs. |
-| `/team-ecosystem-ca-agent` | `.agents/commands/team-ecosystem-ca-agent.md` | *(ADLC / `Agentic-Development-Framework/` only)* Orchestrates the optional 14-team `agentic-team-ecosystem` skill step by step across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds. |
+| `/team-ecosystem-ca-agent` | `.agents/commands/team-ecosystem-ca-agent.md` | *(ADLC / `adlc-framework/` only)* Orchestrates the optional 14-team `agentic-team-ecosystem` skill step by step across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds. |

@@ -1,0 +1,37 @@
+09-Validation
+=============
+
+Purpose: Run objective pre-merge and pre-release validation gates across code, specs, docs, and manifest.
+Read trigger: MUST read before opening a PR, merging, or advancing a release phase.
+Applicability: Vibe-Code (1-in-2 Single Workflow)
+
+Prerequisites:
+- Read `docs/design-patterns.md`, `docs/acceptance-criteria.md`, `docs/phases.md`, and `docs/features/README.md`.
+
+Commands & Skills:
+- Commands: `/verify-ca-agent`, `/verify-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`
+- Skills: `documentation-sync`, `code-reviewer`, `documentation-sync`, `code-reviewer`
+
+Procedure:
+1. Documentation & Manifest Gates:
+   - Run: `python scripts/check_docs.py`
+   - Run: `python scripts/manifest.py --check` (or `generate` if package files changed intentionally).
+2. Spec & Code Gates:
+   - Run `/verify-ca-agent`, `/verify-ca-agent`, and `/review-ca-agent`.
+3. Release Gate (before phase exit or deploy):
+   - Run `/verify-ca-agent` (skill: `code-reviewer`) against `docs/acceptance-criteria.md` and `docs/phases.md`.
+   - Record human phase exit approval (`APR-###`) in `docs/decision-log.md`.
+
+Required output:
+- Zero errors from `check_docs.py` and `manifest.py --check`, passing CI/test evidence, and recorded approval.
+
+=== WORKFLOW DIAGRAM (diagram-design) ===
+┌───────────────┐    ┌────────────────────┐
+│ check_docs.py │ ─► │ manifest.py verify │ ─┐
+└───────────────┘    └────────────────────┘
+    │
+    ▼
+┌──────────────────────┐    ┌──────────────────┐
+│ run-tests.js (10/10) │ ─► │ /verify-ca-agent │
+└──────────────────────┘    └──────────────────┘
+Visual SVG: ../docs/diagrams/flow-cicd-devops.svg

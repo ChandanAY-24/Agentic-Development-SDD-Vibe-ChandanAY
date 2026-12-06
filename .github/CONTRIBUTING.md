@@ -8,9 +8,9 @@ Thank you for your interest in contributing to SDD-Vibe! This guide covers the c
 ## Getting Started
 
 1. **Fork** this repository and clone your fork.
-2. Copy `SDD-Vibe-Framework/` to a test workspace.
+2. Copy `sdlc-framework/` to a test workspace.
 3. Run `python scripts/init_project.py --ides all` to verify the framework bootstraps correctly.
-4. Run the test suite: `node scripts/run-tests.js` (from within `SDD-Vibe-Framework/`).
+4. Run the test suite: `node scripts/run-tests.js` (from within `sdlc-framework/`).
 5. Run the doc checks: `python scripts/check_docs.py`.
 
 ## Development Workflow

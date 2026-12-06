@@ -1,0 +1,40 @@
+# GEMINI.md — Vibe-Code Framework (`vibe-code-framework/`) Agent Instructions
+### Rapid Frontend-First Sensory Prototyping · Strictly Flat Mode · 9 Optional Commands
+
+> **Canonical System Instruction:** This document defines the primary behavioral contract for Google Antigravity, Gemini CLI, and autonomous coding agents operating within **`vibe-code-framework/`**.
+
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![Vibe-Code Sensory Prototyping 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
+
+---
+
+## 1. Prime Directives for Vibe-Coding
+
+1. **Frontend-First Sensory Demo (`:3000`):**
+   - Build the UI first (`docs/design.md`, `docs/design-patterns.md`, `ui-ux-design-expert`), using mock/client-side state, and verify interactively at `http://localhost:3000` (`/run-ca-agent` or standard dev server).
+2. **Strictly Flat Mode (`docs/features/NNN-kebab-name.md`):**
+   - Author prototype feature notes (`PROTOTYPE` → `DRAFT`) as single `.md` files directly inside `docs/features/`. Modular feature subfolders are not permitted (`scripts/check_docs.py` enforces Flat Mode).
+3. **Optional `9` `*-ca-agent` Commands & `12` Vibe Skills:**
+   - `/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent` are available **and optional** — assist naturally with plain-English prompts too.
+   - Resolve active skills and GitHub skill references via `python scripts/resolve_skills.py`.
+4. **Just-In-Time (JIT) Prompt Support:**
+   - Use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to help builders refine vague ideas into clear UI/feature prompts while honoring their own prompt.
+5. **Mandatory Development Logging (`logs/` Folder):**
+   - Write sanitized runtime, server, and error logs inside `logs/*.log` with secrets/PII redacted.
+6. **Mission Control Dashboard (`:4400` / `:4002`):**
+   - Check `docs/dashboard-inbox.md` and `GET http://localhost:4002/api/v1/agent/pending` for `PENDING` dashboard requests.
+7. **Proactive Next-Move & Production Graduation Path:**
+   - End completed steps with a concrete **Best Next Move (Recommended)** or **Developer's Choice** options. Keep production-readiness guidance (`guides/vibe-code-Production-Guide-*.md`) available, and remind the user when formal `APPROVED` spec locks, Red-Green-Refactor TDD, or release gates are needed (`sdlc-framework/` or `adlc-framework/`).
+8. **Strict Terminology Privacy:**
+   - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
+
+---
+
+## 2. Verification Commands
+
+```bash
+python scripts/check_docs.py
+python scripts/manifest.py --check
+python scripts/check_aeo.py
+node scripts/run-tests.js
+```

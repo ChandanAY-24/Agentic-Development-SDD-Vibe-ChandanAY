@@ -3,13 +3,13 @@
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-Need help using **SDD-Vibe** or instantiating `SDD-Vibe-Framework/` in your project?
+Need help using **SDD-Vibe** or instantiating `sdlc-framework/` in your project?
 
 ## Documentation & Guides
 
 - **Quick Start & Architecture:** [README.md](../README.md)
-- **Workspace Activation:** [SDD-Vibe-Activation-Guide.md](../SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)
-- **14-Team Playbook:** [SDD-Vibe-Team-Based-Guide.md](../SDD-Vibe-Framework/guides/SDD-Vibe-Team-Based-Guide.md)
+- **Workspace Activation:** [sdlc-Activation-Guide.md](../sdlc-framework/guides/sdlc-Activation-Guide.md)
+- **14-Team Playbook:** [adlc-Team-Based-Guide.md](../sdlc-framework/guides/adlc-Team-Based-Guide.md)
 - **In-IDE Dashboard:** [PROJECT-MANAGER-DASHBOARD-GUIDE.md](../PROJECT-MANAGER-DASHBOARD-GUIDE.md)
 
 ## Asking Questions & Reporting Issues
