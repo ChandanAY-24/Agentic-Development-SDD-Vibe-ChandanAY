@@ -329,7 +329,9 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.ok(Array.isArray(skillBody.active));
     assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'tdd-enforcer'));
     assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'spec-validator'));
-    assert.equal(skillBody.team_context, null);
+    assert.ok(skillBody.team_context);
+    assert.equal(skillBody.team_context.command, '/tdd-ca-agent');
+    assert.ok(Array.isArray(skillBody.best_git_refs) && skillBody.best_git_refs.length > 0);
   });
 
   it('enforces meetingsEnabled default false, validates/normalizes provider URLs, and provisions system-defined custom rooms', async () => {

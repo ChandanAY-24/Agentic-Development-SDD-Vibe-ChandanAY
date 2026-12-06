@@ -406,12 +406,13 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 ## 📦 Complete Blueprint Collections
 
-Every module in **SDD-Vibe** is packaged as a self-contained, zero-lock-in collection so developers and AI agents can inspect, copy, or verify exact source files without hidden dependencies:
+Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-in collection so developers and AI agents can inspect, copy, or verify exact source files without hidden dependencies:
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` lifecycle templates, `design-patterns.md`, `developer-resources.md`, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `ui-ux-design-expert`, FDE & ML/LLM evals | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `9` optional commands, `12` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `17` commands, `19` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `32` commands (`14`-Team Ecosystem), `23` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
 | **17+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (32 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, AEO/GEO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
@@ -424,27 +425,30 @@ Every module in **SDD-Vibe** is packaged as a self-contained, zero-lock-in colle
 ## ❓ Frequently Asked Questions (FAQ)
 
 <details>
-<summary><strong>What is SDD-Vibe and how does the 1-in-2 Single Workflow work?</strong></summary>
+<summary><strong>What is Agentic-SDD-Vibe and how do its three frameworks work?</strong></summary>
 
-SDD-Vibe combines **Vibe-Coding** (Stage A: architecture discovery + frontend-first sensory demo on `:3000`) with **Spec-Driven Development + TDD** (Stage B: locked `APPROVED` specs in `docs/features/`, Red-Green-Refactor tests, SAST, and release gates) in one unified pipeline.
+**Agentic-SDD-Vibe** is a tri-framework suite organized by workflow rigor and production scope:
+- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `9` optional `*-ca-agent` commands, `12` Vibe skills, and `:4400/:4002` dashboard.
+- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `17` canonical commands, `19` skills, and `:4200/:4000` dashboard.
+- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `23` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
 </details>
 
 <details>
-<summary><strong>Does SDD-Vibe require external npm or pip dependencies?</strong></summary>
+<summary><strong>Does Agentic-SDD-Vibe require external npm or pip dependencies?</strong></summary>
 
-No. The core `sdlc-framework/` requires **zero external `npm` or `pip` packages** (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js ≥ 18.0.0.
+No. All three core frameworks (`vibe-code-framework/`, `sdlc-framework/`, and `adlc-framework/`) require **zero external `npm` or `pip` packages** (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js ≥ 18.0.0.
 </details>
 
 <details>
 <summary><strong>Does the live Mission Control Dashboard and diagram preview match the source code?</strong></summary>
 
-Yes. Both the `:4200` Mission Control Dashboard (`sdlc-framework/project-dashboard/`) and the `docs/diagrams/gallery.html` showcase are built directly from the open-source files in this repository with full source-to-preview parity.
+Yes. The Mission Control Dashboard (`:4400/:4002` for Vibe-Code, `:4200/:4000` for SDLC, `:4300/:4100` for ADLC) and the `docs/diagrams/gallery.html` showcase are built directly from the open-source files in this repository with full source-to-preview parity.
 </details>
 
 <details>
 <summary><strong>What license and usage rights apply?</strong></summary>
 
-SDD-Vibe is distributed under the [MIT License](LICENSE.md). Any project instantiated from `sdlc-framework/` has complete sovereignty to choose its own license for unlimited personal or commercial applications.
+**Agentic-SDD-Vibe** is distributed under the [MIT License](LICENSE.md). Any project instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` has complete sovereignty to choose its own license for unlimited personal or commercial applications.
 </details>
 
 ---
@@ -452,4 +456,4 @@ SDD-Vibe is distributed under the [MIT License](LICENSE.md). Any project instant
 ## 🛡️ License, Releases & Governance
 
 - **Current Release:** **`v2.2.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
-- **License:** This framework and its template are distributed under the [MIT License](LICENSE.md). All projects instantiated from `sdlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.
+- **License:** This repository and all three frameworks are distributed under the [MIT License](LICENSE.md). All projects instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.
