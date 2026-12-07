@@ -223,6 +223,50 @@ Use these starter token sets when instantiating `docs/design.md` Section 1 for a
 
 ---
 
+## 7. Shadow Metaphor, Elevation Physics & Shadow-Mode Preview
+
+The **Shadow Metaphor** capability unifies three complementary design-system layers so interfaces feel physically coherent, domain-authentic, and safely testable before locking `docs/design.md`:
+
+### 7.1 Conceptual UI Metaphor System
+Select one primary spatial/physical metaphor that matches the **4-Layer Design Stack** and governs how surfaces, containers, and interactive controls relate to each other:
+
+| Conceptual Metaphor | Spatial & Material Model | Affordance & Layering Rules | Best-Fit Movements |
+|---|---|---|---|
+| **Tactile Desk & Paper** | Stacked sheets with soft ambient lift | Elevated cards float above canvas; modals cast key+ambient shadows; active items lift slightly on hover | *Material Design*, *Modern Editorial*, *Bento Grid* |
+| **Precision Instrument / Workbench** | Machined chassis, recessed panels, crisp dividers | Depth via tonal luminance steps and `1px` hairline borders rather than heavy drop shadows; clear active-detent states | *Swiss / International Style*, *Neo-Swiss*, *Dark UI* |
+| **Hard-Print Poster / Zine** | Flat ink layers with sharp offset drop-blocks | Zero-blur hard offset shadows (`4px 4px 0 #09090b`), thick `2px` borders, physical press-down offset on `:active` | *Neo-Brutalism*, *Soft Brutalism*, *Bauhaus* |
+| **Architectural Layered Glass** | Frosted translucent planes over depth-field | Subtle backdrop blur, top-edge specular rim (`rgba(255,255,255,0.12)`), restrained ambient shadow only on floating overlays | *Quiet Luxury*, *Glassmorphism (when justified)*, *Fluent Design* |
+| **Editorial Broadsheet** | Single-plane typographic canvas with hairlines | Minimal or zero elevation (`--elevation-0`); hierarchy driven by scale, whitespace, and thin rules rather than shadows | *Minimal Editorial*, *Japandi*, *Quiet Luxury* |
+
+### 7.2 Optical Shadow & Light-Source Physics
+- **Single Consistent Light Source:** Lock one light-source angle per system (default `135deg` top-left or `180deg` overhead). Never mix conflicting shadow directions across sibling components.
+- **Dual-Layer Shadow Synthesis:** For diffused elevation styles, combine a tight **key shadow** (directional, lower blur, crisp contact edge) with a wide **ambient shadow** (soft, omnidirectional, low opacity) rather than a single muddy `box-shadow`.
+- **Dark Mode Luminance & Rim-Light Adaptation:** Dark canvases absorb black drop shadows. In Dark Mode, communicate elevation primarily through **surface luminance step-ups** (canvas -> raised -> overlay), subtle **top-edge rim highlights** (`--surface-rim-dark: rgba(255, 255, 255, 0.08)`), and restrained ambient occlusion.
+- **Movement-Authentic Restraint:** Do not force soft Material shadows onto *Swiss*, *Quiet Luxury*, or *Neo-Brutalist* designs; use hairline borders, tonal shifts, or hard `0px`-blur offsets respectively.
+
+### 7.3 Shadow-Mode Design Preview (Stage A Non-Destructive Exploration)
+During Phase 2 Stage A (`/run-ca-agent`), when the designer or developer wants to evaluate competing visual directions before locking `docs/design.md`:
+1. **Parallel Shadow Variants:** Stage `1–2` non-destructive candidate metaphor/elevation variants (e.g., via an isolated preview route `/preview/design` or a temporary CSS token-override attribute `[data-shadow-preview="variant-a|variant-b"]`) without mutating canonical `docs/design.md` tokens.
+2. **Side-by-Side Comparison:** Inspect both variants across Light/Dark modes and mobile/desktop breakpoints against the 5-signal diagnosis.
+3. **Promote or Discard:** Once the developer selects a winner, promote its tokens and Conceptual Metaphor into `docs/design.md` (Sections 0 and 1.5) and **remove** temporary shadow-preview toggles/routes before Stage B backend integration.
+
+---
+
+## 8. Component, Interaction & Product Pattern Catalog (`references/`)
+
+When designing specific UI surfaces, flows, motion effects, or digital-product formats, consult the progressive-disclosure catalogs in `.agents/skills/ui-ux-design-expert/references/` and align every choice with your locked **4-Layer Design Stack**, **Shadow Metaphor**, and `prefers-reduced-motion` / WCAG AA rules:
+
+| Reference File | Categories & Pattern Scope |
+|---|---|
+| `references/01-forms-search-inputs.md` | **1. Form Inputs** (Floating Label, Password Meter, OTP Code Boxes, Tag Inputs, Range Slider, Search Select, Emoji Rating, Drag & Drop, Date Range, Smart Validation) · **5. Search Bars** (Expanding Icon, Spotlight Glow, Rotating Hint, Live Results, Voice, Filter Chips, Gradient Border, Recent+Trending, Image Results, Ask AI) · **20. Toggle Switches** (iOS, Day/Night, Neon, Squishy, Morph Check, Jelly, Retro, Liquid, Icon Swap, Lamp Pull) · **29. Button Styles** (Magnetic, Liquid Fill, Glow Border, 3D Press, Confetti Pop, Shimmer, Morph, Ripple, Neon Pulse, Glitch) |
+| `references/02-pages-flows-conversion.md` | **2. Checkout Pages** (One-Page, Progress Steps, Live Card, Urgency, One-Click Upsell, Dark Premium, Promo Codes, Plan Toggle, Thank-You) · **4. Coming Soon** (Flip Countdown, Waitlist, Blurred Reveal, Rocket Fuel, Typewriter, Glitch Reveal, Referral Ladder, Gradient Orb, Daily Teasers, Early Price) · **9. Onboarding** (Welcome Swipe, Pick Goals, Progress Setup, Avatar Builder, Checklist, Chat Setup, Spotlight Tour, Plan Picker, Permission Ask, Celebration) · **22. Login** (Split Image, Glass Card, Magic Link, Passkey, Watching Eye, Social, OTP Code, Dark Neon, Minimal, Illustrated) · **24. Pricing** (Classic 3, Yearly Toggle, Popular Glow, Sliders, Comparison Table, Dark Premium, Single Plan, Pay What You Want, Credits Calculator, Lifetime Deal) · **26. 404 Pages** (Lost Astronaut, Unplugged, Glitch, Brick Breaker, Melting, Flashlight, Falling Letters, No Signal, Paper Plane, Treasure Map) · **27. Hero Sections** (Aurora, Split, Big Type, Floating Cards, 3D Phone, Spotlight, Globe, Logo Marquee, Live Demo, Scroll Zoom) |
+| `references/03-dashboards-data-empty-states.md` | **3. Dashboards** (SaaS Revenue, Live Feed, Glass Everything, Health Score, Kanban Board, Donut Charts, Streak Heatmap, Funnel, Live Logs, AI Summary) · **6. Empty States** (Inbox Zero, No Results, Empty Card, No Tasks, Offline, First Project, No Messages, Empty Folder, No Alerts, Drop Zone) · **16. Chart Animations** (Bar Grow, Line Draw, Donut Fill, Bar Race, Area Wave, Radial Bars, Live Ticker, Heatmap, Funnel, Sparkline Cards) |
+| `references/04-motion-3d-scroll-cursor.md` | **14. Image Sliders** · **15. Menu Animations** · **17. 3D Effects** · **19. Card Hover** · **21. Scroll Effects** · **23. Cursor Effects** · **25. Text Animations** · **28. Loading Screens** (10 curated patterns per category with `prefers-reduced-motion` fallbacks) |
+| `references/05-popups-toasts-social-proof.md` | **7. Review Sections** (Marquee Wall, Tweet Card, Big Quote, Video Review, Rating Summary, Stacked Cards, Result Metric, Text Screenshot, Before/After, Avatar Orbit) · **8. Popups** (Cookie Banner, Newsletter, Spin to Win, Exit Intent, Hold to Delete, Paywall, Success Burst, Rate Us, Command Menu, Share Sheet) · **18. Notification Toasts** (Slide In, Stacked, Progress, Confetti, Dynamic Island, Undo, Error Shake, Bubble Pop, Ticker, Achievement Unlock) |
+| `references/06-content-video-ai-digital-products.md` | **10. From One Idea** (Ebook, Paperback, Audiobook, Course, Quizzes, Video Lessons, Kids Storybook, Workbook, Sales Page, Lead Magnet) · **11. Video Styles** (Paper, Chalkboard, Kinetic, Blueprint, Notebook, Magazine, Neon, Flashcards, Terminal, Night Glass) · **12. Made With AI Niches** · **13. Digital Products You Can Sell** (Notion/Canva Templates, Prompt Packs, Mini Courses, Code Starter Kits, Paid Newsletters/Communities, Coaching) |
+
+---
+
 ## Evidence and change control
 
 - **MUST** record the chosen 4-Layer Design Stack (or custom override) in `docs/design.md` Section 0 before Stage A UI implementation.

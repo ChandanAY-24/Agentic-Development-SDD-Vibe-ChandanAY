@@ -125,7 +125,9 @@ def check_skill_integrity() -> tuple[list[str], list[str], list[str]]:
                 for ma in missing_assets:
                     fails.append(f"Bundle integrity error: {ma}")
             else:
-                passes.append("Bundle manifest & all 32 commands / 24 skills verified")
+                adlc_cmds = len(modes.get("adlc", {}).get("commands", []))
+                adlc_skills = len(modes.get("adlc", {}).get("skills", []))
+                passes.append(f"Bundle manifest & all {adlc_cmds} commands / {adlc_skills} skills verified")
         except (OSError, json.JSONDecodeError) as exc:
             fails.append(f"Invalid bundles/bundle-manifest.json: {exc}")
 

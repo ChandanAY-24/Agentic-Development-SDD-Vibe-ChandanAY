@@ -5,7 +5,7 @@
 ### One Portable Folder · Three Engineering Modes (`Vibe` · `SDLC` · `ADLC`) · Zero External Dependencies
 
 [![Modes](https://img.shields.io/badge/Modes-Vibe_%7C_SDLC_%7C_ADLC-7c3aed?style=for-the-badge)](references/tri-framework-matrix.md)
-[![Bundle](https://img.shields.io/badge/Bundle-76_Unique_Files-0284c7?style=for-the-badge)](bundles/bundle-manifest.json)
+[![Bundle](https://img.shields.io/badge/Bundle-85_Unique_Files-0284c7?style=for-the-badge)](bundles/bundle-manifest.json)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_Stdlib_Only-16a34a?style=for-the-badge)](scripts/activate.py)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-0d9488?style=for-the-badge)](SKILL.md)
 [![Tests](https://img.shields.io/badge/Health_Check-doctor.py_Verified-2563eb?style=for-the-badge)](scripts/doctor.py)
@@ -44,18 +44,18 @@ Choose a mode explicitly or pass `--mode auto` to let `activate.py` inspect repo
 
 | Mode | Target Developer & Project | Workflow Scope & Spec Discipline | Commands (`*-ca-agent`) | Bundled Skills | Dashboard Ports | Production Ready? |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **`vibe`** | Non-coders, founders, rapid UI/UX demos | **Stage A Sensory Demo** (`:3000`), `PROTOTYPE` → `DRAFT`, no spec lock required | `9` *(optional)* | `13` | `:4400` / `:4002` | ⚠️ **No** *(prototypes & learning only)* |
-| **`sdlc`** | Junior–Senior devs, Web/SaaS, APIs, DBs, CLI, Mobile | **1-in-2 Single Workflow**: Architecture → UI Demo → `APPROVED` Spec Lock → Red-Green-Refactor TDD (`AC-*` → `TEST-*`) → SAST & Release Gate | `17` *(mandatory)* | `20` | `:4200` / `:4000` | ✅ **Yes** *(recommended for production apps)* |
-| **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `32` *(17 + 15 team)* | `24` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
+| **`vibe`** | Non-coders, founders, rapid UI/UX demos | **Stage A Sensory Demo** (`:3000`), `PROTOTYPE` → `DRAFT`, no spec lock required | `9` *(optional)* | `15` | `:4400` / `:4002` | ⚠️ **No** *(prototypes & learning only)* |
+| **`sdlc`** | Junior–Senior devs, Web/SaaS, APIs, DBs, CLI, Mobile | **1-in-2 Single Workflow**: Architecture → UI Demo → `APPROVED` Spec Lock → Red-Green-Refactor TDD (`AC-*` → `TEST-*`) → SAST & Release Gate | `17` *(mandatory)* | `22` | `:4200` / `:4000` | ✅ **Yes** *(recommended for production apps)* |
+| **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `32` *(17 + 15 team)* | `26` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
 | **`auto`** | Any repository | Inspects `.sdd-vibe.json` first, then AI/ML signals → `adlc`, backend/test signals → `sdlc`, UI-only → `vibe` (defaults to `sdlc`) | Auto-matched | Auto-matched | Matches mode | Matches detected scope |
 
 ```mermaid
 flowchart LR
     Repo["Target Repository"] --> Auto{"activate.py --mode auto"}
     Auto -->|"Existing .sdd-vibe.json"| State["Reuse Recorded Mode"]
-    Auto -->|"AI/ML Signals (langchain, openai, mcp, torch...)"| ADLC["ADLC Mode (32 cmds · 24 skills)"]
-    Auto -->|"Backend/Test Signals (pytest, jest, fastapi, prisma...)"| SDLC["SDLC Mode (17 cmds · 20 skills)"]
-    Auto -->|"UI-Only Signals (no backend/tests)"| Vibe["Vibe Mode (9 cmds · 13 skills)"]
+    Auto -->|"AI/ML Signals (langchain, openai, mcp, torch...)"| ADLC["ADLC Mode (32 cmds · 26 skills)"]
+    Auto -->|"Backend/Test Signals (pytest, jest, fastapi, prisma...)"| SDLC["SDLC Mode (17 cmds · 22 skills)"]
+    Auto -->|"UI-Only Signals (no backend/tests)"| Vibe["Vibe Mode (9 cmds · 15 skills)"]
     Vibe -->|"Upgrade: --mode sdlc"| SDLC
     SDLC -->|"Upgrade: --mode adlc"| ADLC
 ```
@@ -108,8 +108,8 @@ Existing user files are **never overwritten** unless you pass `--force` (`.sdd-v
 - `AGENTS.md` — mode-specific agent governance rules (from [templates/AGENTS.md.tmpl](templates/AGENTS.md.tmpl)).
 - `docs/plan.md` — living project plan (from [templates/docs-plan.md.tmpl](templates/docs-plan.md.tmpl)).
 - `docs/spec.md` & `docs/features/FEAT-001-example.md` — created for `sdlc` and `adlc` modes (from [templates/docs-spec.md.tmpl](templates/docs-spec.md.tmpl) and [templates/feature-spec.md.tmpl](templates/feature-spec.md.tmpl)).
-- `.agents/templates/` & `.agents/hooks.json` — framework templates (`DEVELOPER-INTENT-BRIEF.md`, `AGENT-SPEC-TEMPLATE.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `JIT-PROMPT-BUILDER.md`, `aeo/*`) and hook definitions.
-- Mode-matched `*-ca-agent` commands (`9` / `17` / `32`) and skills (`13` / `20` / `24`) synced to selected IDEs via `sync_ide.py`.
+- `.agents/templates/` & `.agents/hooks.json` — framework templates (`DEVELOPER-INTENT-BRIEF.md`, `AGENT-SPEC-TEMPLATE.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `FRONTEND-DESIGN-BLUEPRINT.md`, `JIT-PROMPT-BUILDER.md`, `aeo/*`) and hook definitions.
+- Mode-matched `*-ca-agent` commands (`9` / `17` / `32`) and skills (`15` / `22` / `26`) synced to selected IDEs via `sync_ide.py`.
 
 ### Step 4 — Verify Zero-Error Health (`doctor.py`)
 ```bash
@@ -194,13 +194,13 @@ Used by `Agentic-SDD-Vibe` maintainers to regenerate `bundles/` from `vibe-code-
 ca-skills-guide/
 ├── SKILL.md                         # Canonical agent skill entrypoint & scope router
 ├── README.md                        # This comprehensive human & operator guide
-├── bundles/                         # 76 unique deduplicated assets across Vibe/SDLC/ADLC
+├── bundles/                         # 85 unique deduplicated assets across Vibe/SDLC/ADLC
 │   ├── bundle-manifest.json         # Authoritative mode → commands/skills manifest
 │   ├── hooks.json                   # Pre/post tool & workflow hook configuration
 │   ├── commands/                    # 32 *-ca-agent.md command definitions
 │   ├── hooks/                       # Hook scripts
-│   ├── skills/                      # 24 specialized skill folders (each with SKILL.md)
-│   └── templates/                   # 6 governance templates + 4 AEO templates (aeo/)
+│   ├── skills/                      # 26 specialized skill folders (each with SKILL.md)
+│   └── templates/                   # 7 governance templates + 4 AEO templates (aeo/)
 ├── references/                      # Context-lean reference docs loaded on demand
 │   ├── tri-framework-matrix.md      # Mode comparison, 4 directives & upgrade path
 │   ├── vibe-scope.md                # Vibe-Coding rules & Stage A demo playbook
@@ -227,8 +227,8 @@ ca-skills-guide/
   - **Vibe (`9`):** `activate-ca-agent`, `dashboard-ca-agent`, `errorlogs-ca-agent`, `implement-ca-agent`, `plan-ca-agent`, `review-ca-agent`, `run-ca-agent`, `security-audit-ca-agent`, `verify-ca-agent`.
   - **SDLC (`17` = Vibe + `8`):** `change-request-ca-agent`, `gitlogs-ca-agent`, `handoff-ca-agent`, `release-check-ca-agent`, `spec-check-ca-agent`, `task-ca-agent`, `tdd-ca-agent`, `testing-ca-agent`.
   - **ADLC (`32` = SDLC + `15`):** `team-ecosystem-ca-agent` + `team-1-ca-agent` through `team-14-ca-agent`.
-- **Skills (`24` total unique):** `13` in Vibe, `20` in SDLC, `24` in ADLC (adds `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`).
-- **Templates (`10` total):** `DEVELOPER-INTENT-BRIEF.md`, `AGENT-SPEC-TEMPLATE.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `JIT-PROMPT-BUILDER.md`, plus `aeo/` (`llms.txt.template`, `robots.txt.template`, `schema-jsonld.json.template`, `sitemap.xml.template`).
+- **Skills (`26` total unique):** `15` in Vibe, `22` in SDLC, `26` in ADLC (adds `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`).
+- **Templates (`11` total):** `DEVELOPER-INTENT-BRIEF.md`, `AGENT-SPEC-TEMPLATE.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `FRONTEND-DESIGN-BLUEPRINT.md`, `JIT-PROMPT-BUILDER.md`, plus `aeo/` (`llms.txt.template`, `robots.txt.template`, `schema-jsonld.json.template`, `sitemap.xml.template`).
 
 ---
 

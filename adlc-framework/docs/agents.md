@@ -63,6 +63,11 @@ Multi-agent execution and delegation governance.
 
 - **MUST** — Merge outputs of parallel agents only after conflict review and a full test run on the combined result.
 
+### 12. Cognitive Verification, Thinking Budgets & Multi-Provider Routing
+
+- **MUST** — Consult `docs/agent-capabilities.md` to route thinking budgets (`low` / `medium` / `high` / `deep-think`) and modalities (`NLP` / `LLM` / `VLM` / `MLLM` / `VVLM`) across closed-weight and open-weight providers.
+- **MUST** — Apply Tree-of-Thought hypothesis branching (`>= 2` options) for high-risk planning, Actor-Critic separation before claiming completion, and `[VERIFIED: <source>]` grounding for domain/business research.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

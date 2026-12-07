@@ -230,4 +230,42 @@ const PYTHON = resolvePython();
   }
 }
 
+// Multi-provider agent capabilities and skill registration
+{
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'agent-capabilities.md')), 'Missing docs/agent-capabilities.md');
+  assert.ok(
+    fs.existsSync(path.join(ROOT, '.agents', 'skills', 'deepmind-agent-capabilities', 'SKILL.md')),
+    'Missing deepmind-agent-capabilities/SKILL.md'
+  );
+  const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
+  assert.ok(triggers.skills['deepmind-agent-capabilities'], 'deepmind-agent-capabilities missing from skill-triggers.json');
+  assert.ok(
+    fs.existsSync(path.join(ROOT, '.agents', 'skills', 'clean-room-bla', 'SKILL.md')),
+    'Missing clean-room-bla/SKILL.md'
+  );
+  assert.ok(triggers.skills['clean-room-bla'], 'clean-room-bla missing from skill-triggers.json');
+}
+
+// BLA clean-room & anti-bypass checks
+{
+  const blaOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'check_bla.py'), '--json'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  const blaRes = JSON.parse(blaOut);
+  assert.equal(blaRes.count, 0, `Expected 0 BLA findings, got ${blaRes.count}`);
+
+  let blocked = 0;
+  try {
+    execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'hooks', 'pre_tool_guard.py')], {
+      cwd: ROOT,
+      input: JSON.stringify({ command: 'chromium --disable-web-security https://example.com' }),
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+  } catch (err) {
+    blocked = err.status;
+  }
+  assert.equal(blocked, 2, 'pre_tool_guard should exit 2 on --disable-web-security');
+}
+
 console.log('test_framework_scripts: all assertions passed');

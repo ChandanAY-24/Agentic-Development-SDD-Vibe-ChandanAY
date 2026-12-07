@@ -44,9 +44,9 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 
 ## 2. Core Skills Included in the Tri-Framework Suite
 
-- **Vibe (`13`):** `accessibility-auditor`, `andrej-karpathy-skill`, `code-reviewer`, `debugging-analyst`, `documentation-sync`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
-- **SDLC (`20` = Vibe 13 + `7`):** `api-contract-review`, `architecture-review`, `database-migration-review`, `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
-- **ADLC (`24` = SDLC 20 + `4`):** `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`.
+- **Vibe (`15`):** `accessibility-auditor`, `andrej-karpathy-skill`, `clean-room-bla`, `code-reviewer`, `debugging-analyst`, `deepmind-agent-capabilities`, `documentation-sync`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
+- **SDLC (`22` = Vibe 15 + `7`):** `api-contract-review`, `architecture-review`, `database-migration-review`, `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
+- **ADLC (`26` = SDLC 22 + `4`):** `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`.
 
 ---
 

@@ -38,8 +38,8 @@ Registry of portable agent skills and third-party skills installation policy.
 | `spec-validator` | `.agents/skills/spec-validator/` | Validates `docs/features/` against canonical AC IDs and Given/When/Then contracts. |
 | `api-contract-review` | `.agents/skills/api-contract-review/` | Validates API schemas, versioning, error envelopes, and `docs/apis.md` conformance. |
 | `database-migration-review` | `.agents/skills/database-migration-review/` | Audits schema changes, rollbacks, indexing, and `docs/database.md` safety. |
-| `ui-ux-design-expert` | `.agents/skills/ui-ux-design-expert/` | Principal UI/UX Designer: diagnoses 5 project signals, predicts the #1 best 4-Layer Design Stack, and locks `docs/design.md`. |
-| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Phase 2 sensory demo layout, responsiveness, and `docs/design.md` fidelity. |
+| `ui-ux-design-expert` | `.agents/skills/ui-ux-design-expert/` | Principal UI/UX Designer: diagnoses 5 project signals, predicts the #1 best 4-Layer Design Stack + Shadow Metaphor (elevation physics, conceptual metaphor, Shadow-Mode preview), and locks `docs/design.md`. |
+| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Phase 2 sensory demo layout, responsiveness, elevation/shadow token parity, and `docs/design.md` fidelity. |
 | `accessibility-auditor` | `.agents/skills/accessibility-auditor/` | Audits WCAG compliance, keyboard navigation, contrast, and `docs/accessibility.md`. |
 | `tdd-enforcer` | `.agents/skills/tdd-enforcer/` | Enforces the Red-Green-Refactor cycle and verifies failing tests before implementation. |
 | `debugging-analyst` | `.agents/skills/debugging-analyst/` | Performs root-cause analysis on runtime failures, `logs/`, and `docs/error-tracker.md`. |

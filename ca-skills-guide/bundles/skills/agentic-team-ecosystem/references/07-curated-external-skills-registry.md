@@ -91,7 +91,7 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **Verification Ledger** | **#2** | `100x-engineer-skill` (`DeadInternetStudios/100x-engineer-skill`) | Tier 3 | Domain-Intuition | **Team 4, Team 5, Team 7:** Formal state/invariant mapping (`verify/ledger.tsv`) and multi-model review rounds |
 | **Agent Control Plane** | **#1** | `paperclip` (`paperclipai/paperclip`) | Tier 2 | Domain-Intuition | **Team 1 & Team 14:** Open-source multi-agent control plane (virtual org charts, BYOA adapters, token budgets, heartbeats, approval gates) |
 | **Skill Observation** | **#2** | [`task-observer`](https://github.com/rebelytics/one-skill-to-rule-them-all) (`rebelytics/one-skill-to-rule-them-all`) | Tier 3 | Domain-Intuition | **Team 11 & Team 14:** Observes multi-step sessions for friction/patterns and proposes human-approved skill improvements (`npx skills add rebelytics/one-skill-to-rule-them-all --skill task-observer`) |
-| **Meta-Orchestration** | **#3** | `ponytail` / `i-have-adhd` / `bla` / `hallmark` / `godmod` / `openclaw` / `ruflo` / `claude-octopus` | Tier 3 | Domain-Intuition | Specialized workflow/orchestration helpers; adapt `.agents/` contracts for all harnesses |
+| **Meta-Orchestration** | **#3** | `ponytail` / `i-have-adhd` / `bla` / `hallmark` / `godmod` / `openclaw` / `ruflo` / `claude-octopus` | Tier 3 | Domain-Intuition | Specialized workflow/orchestration helpers; adapt `.agents/` contracts for all harnesses (obey `clean-room-bla` gates when extracting external features) |
 
 ---
 
@@ -103,7 +103,7 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **#1** | `serena` | Tier 2 | Every-Project Core | Semantic symbol-level code retrieval & editing for large codebases |
 | **#1** | `Context7` (`upstash/context7` / `@upstash/context7-mcp`) | Tier 1 | Every-Project Core | **Team 2 & Team 4:** Live, version-specific library docs & code examples via MCP (`resolve-library-id`, `query-docs`) |
 | **#2** | `graphify` | Tier 2 | Domain-Intuition | Knowledge/dependency graph visualization & architectural mapping |
-| **#1** | `REA` (Reverse Engineering Anything) | Tier 3 | Domain-Intuition | **Team 2 (REA Agent):** Reverse-engineer legacy apps, APIs, or binaries |
+| **#1** | `REA` (Reverse Engineering Anything) | Tier 3 | Domain-Intuition | **Team 2 (REA Agent):** Reverse-engineer legacy apps, APIs, or binaries into clean-room specs via `clean-room-bla` (never mix with `craft-anything` in the same context) |
 | **#2** | `cli-anything` / `EEC` | Tier 3 | Domain-Intuition | Wrap workflows/APIs into deterministic CLIs |
 | **#1** | `dify` / `openhands` | Tier 2 | Domain-Intuition | **Team 4 (AI Stack):** Trigger only when building LLM agent pipelines or autonomous workflows |
 | **#2** | `OpenManus` (`FoundationAgents/OpenManus`) | Tier 2 | Domain-Intuition | **Team 4 (AI Stack):** Open-source general AI agent framework for autonomous multi-step task execution & tool use |
@@ -114,7 +114,9 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **#2** | `treesitter-mcp` (`pwno-io/treesitter-mcp` / `wrale/mcp-server-tree-sitter`) | Tier 2 | Domain-Intuition | **Team 2 & Team 4:** Incremental AST & call-graph code intelligence via Tree-sitter MCP (Never mix with `serena`) |
 | **#3** | `learnharness` (`amosblomqvist/learnharness`) | Tier 3 | Domain-Intuition | **Team 2 & Team 14:** Structured agent harness for learning difficult technical subjects |
 | **#3** | `understand-anything` | Tier 3 | Domain-Intuition | **Team 2 & Team 11:** Deep codebase exploration & comprehension (Never mix with `graphify`) |
-| **#3** | `craft-anything` | Tier 3 | Domain-Intuition | **Team 2 (REA) & Team 4:** Deep inspection & clean-room software recreation (Never mix with `REA`) |
+| **#3** | `craft-anything` | Tier 3 | Domain-Intuition | **Team 2 (REA) & Team 4:** Clean-room software recreation from approved `docs/features/` + `docs/provenance.md` specs via `clean-room-bla` (Never mix with `REA`) |
+
+> **BLA Clean-Room & External Extraction Gate (`clean-room-bla`):** Whenever `REA`, `craft-anything`, `bla`, `Agent-Reach`, or `obscura` is used to extract features from external projects, websites, or apps, agents **MUST** pass all 4 `clean-room-bla` gates: (1) public/authorized targets only (never bypass auth, paywalls, CAPTCHAs, or `robots.txt`), (2) license/IP check against `LICENSE-DECISION.md` (zero verbatim proprietary code/assets/branding), (3) two-stage clean-room spec barrier (`REA` extracts specs → `craft-anything` builds from specs), and (4) `docs/provenance.md` + `python scripts/check_bla.py` verification.
 | **#3** | `AI-Research-SKILLs` (`Orchestra-Research/AI-Research-SKILLs`) | Tier 2/3 | Domain-Intuition | **Team 2:** 98+ research skills for literature surveys, hypothesis brainstorming, and experiment design |
 | **#3** | `last30days` (`mvanhorn/last30days-skill`) | Tier 3 | Domain-Intuition | **Team 2 & Team 13:** Parallel 30-day engagement-ranked research across Reddit, X, YouTube, HN & GitHub (Never mix with `Agent-Reach`) |
 | **#3** | `career-ops` (`santifer/career-ops`) | Tier 3 | Domain-Intuition | **Personal / Opt-in:** Local AI job-search scoring, tailored ATS resume & interview prep agent |
@@ -186,8 +188,8 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 |---|---|---|---|---|
 | **#1** | `ppt-master` / `ppt-maker` | Tier 3 | Phase-Gate (Step 7) | **Team 11:** Client pitch decks, architecture slides, and executive PPTs (pair with `diagram-design` for editorial architecture visuals; pick 1 PPT skill) |
 | **#2** | `github-profile-readme-maker` | Tier 3 | Domain-Intuition | Polished repository/org `README.md` presentation |
-| **#1** | `claude-seo` | Tier 3 | Domain-Intuition | **Team 13:** Technical SEO, AEO, and GEO audits for SaaS/E-commerce (Never mix with `open-seo`) |
-| **#2** | `open-seo` (`every-app/open-seo` / `Ryze-AI-Adgent/open-seo-mcp-skills`) | Tier 3 | Domain-Intuition | **Team 13:** Open-source SEO MCP & GEO skills for keyword research, rank tracking, and audits (Never mix with `claude-seo`) |
+| **#1** | `claude-seo` | Tier 3 | Domain-Intuition | **Team 13:** Technical SEO, AEO, GEO, AIO, and SXO audits for SaaS/E-commerce (Never mix with `open-seo`) |
+| **#2** | `open-seo` (`every-app/open-seo` / `Ryze-AI-Adgent/open-seo-mcp-skills`) | Tier 3 | Domain-Intuition | **Team 13:** Open-source SEO MCP, GEO, AIO & SXO skills for keyword research, rank tracking, and audits (Never mix with `claude-seo`) |
 | **#1** | `geo-optimizer` (`Auriti-Labs/geo-optimizer-skill`) | Tier 3 | Phase-Gate (Steps 7 & 9) | **Team 13:** Generative Engine Optimization (GEO) 0–100 AI-answer readiness audit CLI & MCP |
 | **#2** | `search-console-mcp` (`saurabhsharma2u/search-console-mcp` / `FlorianBruniaux/google-search-console-mcp`) | Tier 3 | Domain-Intuition (Step 9) | **Team 13 & Team 12:** Google Search Console, Bing, GA4 & CrUX diagnostics via MCP |
 | **#2** | `humanizer` (`skills/humanizer/SKILL.md`) | Tier 3 | Phase-Gate (Step 7) | **Team 11 & Team 13:** Strips AI writing clichés and enforces authentic human voice profiles |

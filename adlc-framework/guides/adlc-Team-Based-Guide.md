@@ -88,7 +88,7 @@ flowchart TB
     subgraph Group4 ["Group 4: Docs, Business & Growth"]
         T12["📊 Team 12: BI / ROI / Finance\n(Step 1 & Step 9)"]:::g4
         T11["📑 Team 11: Docs / PRD / PPT\n(Step 7)"]:::g4
-        T13["📣 Team 13: Brand / SEO / GEO\n(Steps 1, 7 & 9)"]:::g4
+        T13["📣 Team 13: Brand / SEO / AEO / GEO / AIO / SXO\n(Steps 1, 7 & 9)"]:::g4
     end
 
     Dev <-->|"Step Gates"| T14
@@ -144,7 +144,7 @@ flowchart TB
 | **Team 10** *(24×7 Maintenance)* | Group 3 | **Step 9:** Post-launch production monitoring & incident triage | Monitors `logs/error.log`, triages runtime bugs/CVEs, and escalates fixes back to Team 4 | `/errorlogs-ca-agent`, `/gitlogs-ca-agent` | **🔥 Pro (Hard RCA)** / **🟢 Lite (Log Tail)** · `debugging-analyst` |
 | **Team 11** *(Documentation)* | Group 4 | **Step 7:** After Step 6 QA passes | Writes PRDs, engineering handoff dossiers (`docs/handoff.md`), release notes, & stakeholder PPT decks | `/handoff-ca-agent` | **⚡ Standard** · `documentation-sync`, `prd-writer`, `ppt-master` |
 | **Team 12** *(Business / Data / Finance)* | Group 4 | **Step 1** (ROI/Budget) & **Step 9** (Growth Analytics) | Evaluates ROI, pricing/budget, risk register, unit economics, and post-launch BI metrics | `/plan-ca-agent` | **🔥 Full-Potential Pro** · `ml-evaluation` |
-| **Team 13** *(Marketing / Brand / GEO)* | Group 4 | **Step 1** (if Brand/GTM), **Step 7** (Launch), **Step 9** (Growth) | Brand guidelines, SEO/AEO/GEO (`llms.txt`), Google Play ASO, CRM/social/ad proposals | `/team-ecosystem-ca-agent` | **⚡ Standard** · `claude-seo`, `postiz-app` |
+| **Team 13** *(Marketing / Brand / GEO)* | Group 4 | **Step 1** (if Brand/GTM), **Step 7** (Launch), **Step 9** (Growth) | Brand guidelines, SEO/AEO/GEO/AIO/SXO (`llms.txt`), Google Play ASO, CRM/social/ad proposals | `/team-ecosystem-ca-agent` | **⚡ Standard** · `claude-seo`, `postiz-app` |
 | **Team 14** *(Manual Workflow Guider)* | Orchestrator | **Always-On (Steps 0–9):** From first command to final release | Tracks current step/gate, prevents skipped steps, tells you the exact next command & decision | `/team-ecosystem-ca-agent` | **🟢 Lite/Fast** *(Lightweight Coach)* |
 
 > **Full External Skills Reference:** See **[adlc-External-Skills-Guide.md](adlc-External-Skills-Guide.md)** for all parameters (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership tables).
@@ -158,7 +158,7 @@ You never need all 14 teams for every project. Use this domain map:
 | Project Type | Start Command | Active Teams (Triggered JIT Step-by-Step) | Teams Usually Skipped |
 | :--- | :--- | :--- | :--- |
 | **SaaS / Multi-Tenant Web App** | `/team-ecosystem-ca-agent saas` | **All 14 Teams** (especially Team 2 RLS, Team 3 UI, Team 4 API/Auth, Team 6 Security, Team 9 Ops) | None (Team 13 optional if internal-only) |
-| **E-commerce / Brand / Product** | `/team-ecosystem-ca-agent ecommerce` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14** (heavy Team 3, 12, 13 for brand, pricing, SEO/GEO) | None |
+| **E-commerce / Brand / Product** | `/team-ecosystem-ca-agent ecommerce` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14** (heavy Team 3, 12, 13 for brand, pricing, SEO/AEO/GEO/AIO/SXO) | None |
 | **Software / Desktop / Mobile App** | `/team-ecosystem-ca-agent app` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14** | Team 12 & 13 (unless commercial launch) |
 | **ML / Deep Learning / Data Science** | `/team-ecosystem-ca-agent ml` | **Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14** | Team 3 (unless dashboard UI), Team 13 |
 | **Agents Creations** | `/team-ecosystem-ca-agent agents` | **Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14** (+ADLC evals, MCP/tool contracts) | Team 3 (unless studio UI), Team 13 |

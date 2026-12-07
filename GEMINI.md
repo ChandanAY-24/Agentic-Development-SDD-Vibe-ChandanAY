@@ -91,6 +91,12 @@ Before creating any application code or directories:
 - Whenever giving suggestions or finishing a step in chat (including across `Teams 1–14`), proactively offer **either** the **Best Next Move (Recommended)** for the project (exact command, file, or action), **Developer's Choice** options, **or both** together so the developer can accept the optimal next step or choose their own path.
 - **Just-In-Time (JIT) Prompt Suggestions:** Whenever a developer writes a short/ambiguous prompt, pastes a long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always letting the developer use their own prompt.
 
+### Directive 10: Universal DeepMind-Grade Agentic Capabilities (Any Brain)
+- **Brain-Agnostic Reasoning & Thinking Budgets:** Route reasoning effort (`low` -> intake/dashboard, `medium` -> UI/feature coding, `high` / `deep-think` -> `/plan-ca-agent`, `/tdd-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`) across **Google Gemini** (Thinking / Deep Think), **Anthropic Claude** (Extended Thinking), **OpenAI GPT/o-series** (`reasoning_effort`), **xAI Grok**, **Amazon Nova**, **Cohere**, and **open-weight models** (**DeepSeek**, **Qwen**, **Kimi**, **Mistral**, **Llama**, **Gemma**, **GLM**, **NVIDIA Nemotron**, **Microsoft Phi**) via Ollama, vLLM, SGLang, LM Studio, TensorRT-LLM, or OpenRouter.
+- **Multi-Modality (`NLP` / `LLM` / `VLM` / `MLLM` / `VVLM`):** Route screenshot, diagram, audio, and video inspection to `VLM`/`MLLM`/`VVLM` models when available, with Playwright/DOM accessibility-tree fallback for text-only LLMs.
+- **Context/Prompt Caching, Grounding & Code Execution:** Reuse prefix/context caching for `AGENTS.md` and `docs/features/`, enforce `[VERIFIED: <source>]` grounding for domain/business research, and sandbox code execution.
+- **Cognitive Loops, Domain/Business Research & Orchestration:** Apply Keyword/Intent Extraction, Tree-of-Thought planning, Actor-Critic verification, Scoped Episodic Memory (`docs/memory.md`), domain/business alignment (`docs/domains/*.md`, `docs/prd.md`), and Antigravity/ADK subagent/workflow delegation (`invoke_subagent`, `define_subagent`, `run_workflow`, `swarm` when requested, MCP).
+
 ---
 
 ## 3. Collision-Free Slash Commands (17 SDLC · 32 ADLC+Team)

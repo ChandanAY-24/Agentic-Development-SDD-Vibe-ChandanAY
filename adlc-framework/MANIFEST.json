@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 569,
+  "file_count_excluding_manifest": 600,
   "files": [
     {
       "path": ".agents/README.md",
@@ -92,7 +92,7 @@
     },
     {
       "path": ".agents/commands/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".agents/commands/team-14-ca-agent.md",
@@ -160,15 +160,15 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "bdbca5c2a1cbc2295071b940bf1eeb2b1c5cf712f88c017013d00d932e76952b"
+      "sha256": "b8d841e85c939905f8482a305523ff470691d1bb402f10a9a8fd597a811a22d2"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
+      "sha256": "5e0671c2ddbea1933546d4bd6938117e810cba217d0d53b5256569d2733345b2"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "6abf99e4cfe0fd97f735a55b4544bfd5d996823d49d940de338196ff3a67cdb5"
+      "sha256": "177ad15adf55ad5a5a3a5c67def72da979db0d348c594878ce62f0ae0e983c5a"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -176,11 +176,11 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
-      "sha256": "942495e15aafde41fc1c08771f0f27df34f1b1373afe84c697f294db51518e2b"
+      "sha256": "f952dc92522a64e24c983b1c38cb7f1bbc8c9661df5f39457ed30bd2650f762f"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/05-brand-marketing-proposals.md",
-      "sha256": "2cefde86711183179c3020a29e506e01aea5e47291e81576ea7b1b22732a3cd9"
+      "sha256": "1680aba7e3f1e3aad884c560d66ddb56940f33f82072495e4ac2d5e01ee9ad3a"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
@@ -188,7 +188,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "bdfcc2acd8c61f7f3e9aec9c916009c81b2921a21ae4b477ae67241d4ff04546"
+      "sha256": "4283ae640b026cebb0ee5c223dad201e3f3ec1fad9818183f0a89446945abad8"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -207,6 +207,10 @@
       "sha256": "cbbef17e7d1371da056bf12f30e348dd712bdc5686770bec217a9c42be0f538f"
     },
     {
+      "path": ".agents/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".agents/skills/code-reviewer/SKILL.md",
       "sha256": "f1424f59333d491c26955672b3ca7f33488d8c66459a2c34b43d94324a6218f9"
     },
@@ -217,6 +221,10 @@
     {
       "path": ".agents/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".agents/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "cfa5ca0919a5324f0aa1c5ebada2c1b64892902aacf7d614a31f88fbd0d92492"
     },
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
@@ -256,7 +264,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "c3146f784edea432cf3f3df9e6436fe4c0b60ea6f7d2e9750ffc8c3a8834fcf8"
+      "sha256": "9dc88bead9e7994ae19b2c85e7aa7f72013d1b3bba6491c97b44ef5808932398"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -272,11 +280,35 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".agents/skills/workflow-deployment-guider/SKILL.md",
@@ -288,7 +320,7 @@
     },
     {
       "path": ".agents/templates/AGENT-SPEC-TEMPLATE.md",
-      "sha256": "34edd752888efc2cfd8423e9091a6273c7a1546e4eba045fb5c59260fb6e03a1"
+      "sha256": "035e1fd47aa9f0f603e5a33eade4d392de53618411ead2c9caca88c346a66b01"
     },
     {
       "path": ".agents/templates/AGENT-TASK-CONTRACT.md",
@@ -301,6 +333,10 @@
     {
       "path": ".agents/templates/FDE-ENGAGEMENT-TEMPLATE.md",
       "sha256": "07e64791872f29ad7da629e678858489ca6b4721628c7d1e231e29eabbee6831"
+    },
+    {
+      "path": ".agents/templates/FRONTEND-DESIGN-BLUEPRINT.md",
+      "sha256": "f646b4c599596078c4787a19a7f2b1b678e796d02fc385c411fb86a65c66140f"
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
@@ -400,7 +436,7 @@
     },
     {
       "path": ".agents/workflows/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".agents/workflows/team-14-ca-agent.md",
@@ -528,7 +564,7 @@
     },
     {
       "path": ".claude/commands/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".claude/commands/team-14-ca-agent.md",
@@ -592,15 +628,15 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "bdbca5c2a1cbc2295071b940bf1eeb2b1c5cf712f88c017013d00d932e76952b"
+      "sha256": "b8d841e85c939905f8482a305523ff470691d1bb402f10a9a8fd597a811a22d2"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
+      "sha256": "5e0671c2ddbea1933546d4bd6938117e810cba217d0d53b5256569d2733345b2"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "6abf99e4cfe0fd97f735a55b4544bfd5d996823d49d940de338196ff3a67cdb5"
+      "sha256": "177ad15adf55ad5a5a3a5c67def72da979db0d348c594878ce62f0ae0e983c5a"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -608,11 +644,11 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
-      "sha256": "942495e15aafde41fc1c08771f0f27df34f1b1373afe84c697f294db51518e2b"
+      "sha256": "f952dc92522a64e24c983b1c38cb7f1bbc8c9661df5f39457ed30bd2650f762f"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/05-brand-marketing-proposals.md",
-      "sha256": "2cefde86711183179c3020a29e506e01aea5e47291e81576ea7b1b22732a3cd9"
+      "sha256": "1680aba7e3f1e3aad884c560d66ddb56940f33f82072495e4ac2d5e01ee9ad3a"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
@@ -620,7 +656,7 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "bdfcc2acd8c61f7f3e9aec9c916009c81b2921a21ae4b477ae67241d4ff04546"
+      "sha256": "4283ae640b026cebb0ee5c223dad201e3f3ec1fad9818183f0a89446945abad8"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -639,6 +675,10 @@
       "sha256": "cbbef17e7d1371da056bf12f30e348dd712bdc5686770bec217a9c42be0f538f"
     },
     {
+      "path": ".claude/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".claude/skills/code-reviewer/SKILL.md",
       "sha256": "f1424f59333d491c26955672b3ca7f33488d8c66459a2c34b43d94324a6218f9"
     },
@@ -649,6 +689,10 @@
     {
       "path": ".claude/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".claude/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "cfa5ca0919a5324f0aa1c5ebada2c1b64892902aacf7d614a31f88fbd0d92492"
     },
     {
       "path": ".claude/skills/documentation-sync/SKILL.md",
@@ -700,11 +744,35 @@
     },
     {
       "path": ".claude/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".claude/skills/workflow-deployment-guider/SKILL.md",
@@ -788,7 +856,7 @@
     },
     {
       "path": ".codex/prompts/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".codex/prompts/team-14-ca-agent.md",
@@ -848,15 +916,15 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "bdbca5c2a1cbc2295071b940bf1eeb2b1c5cf712f88c017013d00d932e76952b"
+      "sha256": "b8d841e85c939905f8482a305523ff470691d1bb402f10a9a8fd597a811a22d2"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
+      "sha256": "5e0671c2ddbea1933546d4bd6938117e810cba217d0d53b5256569d2733345b2"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "6abf99e4cfe0fd97f735a55b4544bfd5d996823d49d940de338196ff3a67cdb5"
+      "sha256": "177ad15adf55ad5a5a3a5c67def72da979db0d348c594878ce62f0ae0e983c5a"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -864,11 +932,11 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
-      "sha256": "942495e15aafde41fc1c08771f0f27df34f1b1373afe84c697f294db51518e2b"
+      "sha256": "f952dc92522a64e24c983b1c38cb7f1bbc8c9661df5f39457ed30bd2650f762f"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/05-brand-marketing-proposals.md",
-      "sha256": "2cefde86711183179c3020a29e506e01aea5e47291e81576ea7b1b22732a3cd9"
+      "sha256": "1680aba7e3f1e3aad884c560d66ddb56940f33f82072495e4ac2d5e01ee9ad3a"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
@@ -876,7 +944,7 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "bdfcc2acd8c61f7f3e9aec9c916009c81b2921a21ae4b477ae67241d4ff04546"
+      "sha256": "4283ae640b026cebb0ee5c223dad201e3f3ec1fad9818183f0a89446945abad8"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -895,6 +963,10 @@
       "sha256": "cbbef17e7d1371da056bf12f30e348dd712bdc5686770bec217a9c42be0f538f"
     },
     {
+      "path": ".codex/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".codex/skills/code-reviewer/SKILL.md",
       "sha256": "f1424f59333d491c26955672b3ca7f33488d8c66459a2c34b43d94324a6218f9"
     },
@@ -905,6 +977,10 @@
     {
       "path": ".codex/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".codex/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "cfa5ca0919a5324f0aa1c5ebada2c1b64892902aacf7d614a31f88fbd0d92492"
     },
     {
       "path": ".codex/skills/documentation-sync/SKILL.md",
@@ -956,11 +1032,35 @@
     },
     {
       "path": ".codex/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".codex/skills/workflow-deployment-guider/SKILL.md",
@@ -1044,7 +1144,7 @@
     },
     {
       "path": ".cursor/commands/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".cursor/commands/team-14-ca-agent.md",
@@ -1220,7 +1320,7 @@
     },
     {
       "path": ".github/prompts/team-13-ca-agent.prompt.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".github/prompts/team-14-ca-agent.prompt.md",
@@ -1376,7 +1476,7 @@
     },
     {
       "path": ".windsurf/workflows/team-13-ca-agent.md",
-      "sha256": "bc579de673b3fe1cf93fc529a5766f00f56516ab07980323aa36486d7fcf7ef2"
+      "sha256": "0dfcf6c3ab14bfffb25001e2c3ad15b58e4b3d98f41ea0a05d5ed903d13e5d54"
     },
     {
       "path": ".windsurf/workflows/team-14-ca-agent.md",
@@ -1436,7 +1536,7 @@
     },
     {
       "path": "GEMINI.md",
-      "sha256": "985a4e948a15265f747e56be7980b81234e13b087470271e44efae92e057c21e"
+      "sha256": "df6686e63cea075195b528bad0ba7014b15d680f9ab9d6dbcddf8dcae61c7be4"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -1464,7 +1564,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "9d43d9e6ff67200476015550dfbd645e578f72b19d6d33fd72345dbc94a64725"
+      "sha256": "333516fca66650ffa04c457a65185c3624e3411d093dc38acade7e619e512b82"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -1491,8 +1591,12 @@
       "sha256": "a89300f547a3617ac213876517da0a3b2d1a50816bd6a1c13655a4b305f2f3fe"
     },
     {
+      "path": "docs/agent-capabilities.md",
+      "sha256": "aa166d72ae8376451bdfd1b59a48f06682e2603464f42d2d4bd9826298e45568"
+    },
+    {
       "path": "docs/agents.md",
-      "sha256": "0dc800d4004a7a4342dcd568079aa284f27ea0ebf06af20a661fdb93389b510a"
+      "sha256": "6baec1d1a5e391ef70b5b0050ba49d12cdfa0bacbc8045d9b166c154cc699274"
     },
     {
       "path": "docs/agents/001-example-agent.md",
@@ -1500,7 +1604,7 @@
     },
     {
       "path": "docs/agents/AGENT-TEMPLATE.md",
-      "sha256": "89ba6daf2451d7c473638c20f026271b04daaae2703aa7de137c37911b60bc51"
+      "sha256": "4e263a7eebaf0eb6061f23aa73c1a180d69c82f0ae3cce9978ad511a111efe02"
     },
     {
       "path": "docs/agents/README.md",
@@ -1568,11 +1672,11 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "fdcbe3f86656a2f65946a2d196033bef4f83005ee0aff5c93d77b67276bd1a6d"
+      "sha256": "a17bc658d9cbfb85032136ea36d66d3b3d3fc06e86cd8fba44c0546dd2efc12a"
     },
     {
       "path": "docs/design.md",
-      "sha256": "6e041c5fb158113420e913430eaee35e320f6b6b70f01dabe7241d994ebaf446"
+      "sha256": "62ff499b8171d68306395476c981bab098a83798a001e4f19ed2c216e4fa1b21"
     },
     {
       "path": "docs/developer-resources.md",
@@ -1704,7 +1808,7 @@
     },
     {
       "path": "docs/model-compatibility.md",
-      "sha256": "778fd225df7fbb369f12252072f22c09a7d37b86f9e4a6efdcfd157eb6f49ad5"
+      "sha256": "1745da71285d6fbf2946104e1405506783aa2cf8760accc94fe2698630663211"
     },
     {
       "path": "docs/observability.md",
@@ -1764,7 +1868,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "cc5d2c830adfc3162fe453e2cf3acf0f012a2e593928696a903c38ee0d24e48d"
+      "sha256": "4dd32a325854d3770d84c6e9a6d1d3ce7284f7667352820f55f53707604a0e8f"
     },
     {
       "path": "docs/spec.md",
@@ -1781,6 +1885,18 @@
     {
       "path": "docs/tech-stacks.md",
       "sha256": "47927fba2e2058bbd86d1b29ef0c602f19e95eaa87284f9e2096d7e9c9b8e144"
+    },
+    {
+      "path": "evals/golden/triage_v1.jsonl",
+      "sha256": "546558d79a7fa4586184d2f1f4193c0e2dbe127f7eeda781c4f669c93b873a67"
+    },
+    {
+      "path": "evals/redteam/injection_v1.jsonl",
+      "sha256": "aa69ee2476f0e0adc77a3a3dd7b13ed8cf741a1f50d90ac1a72e6fa98dc90d32"
+    },
+    {
+      "path": "evals/trajectory/cognitive_planning_v1.jsonl",
+      "sha256": "ccc761ebed73daa163abbc2c1ba0be35d173e2b80b0ee26eaf734f3d76b4e306"
     },
     {
       "path": "guides/adlc-ADLC-vs-SDLC-and-FDE-Guide.md",
@@ -1804,7 +1920,7 @@
     },
     {
       "path": "guides/adlc-External-Skills-Guide.md",
-      "sha256": "ebfdeb0989f03c1373b7772bd873d05362c5be559e6c2a7d0b757d4727021a65"
+      "sha256": "74690edc4212621c28089bee73096f87cd471a2ad9248550e4bb8b61949fd6d9"
     },
     {
       "path": "guides/adlc-Production-Guide-SMS.md",
@@ -1820,7 +1936,7 @@
     },
     {
       "path": "guides/adlc-Team-Based-Guide.md",
-      "sha256": "59a7e1fc211955584587263c498c4d512e368fea7f0d35e526cbeb45d07af782"
+      "sha256": "77f813d4a5f0ba8c12418442ba744870dbb9a997a4c6d84e537f8d73b5eeef35"
     },
     {
       "path": "guides/adlc-Time-Estimation-Guide.md",
@@ -2144,7 +2260,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/HomePage.tsx",
-      "sha256": "51df95f1c6ae154d3463bd763fb3572b97faa264f78346b9ff05dc42bbfa7b30"
+      "sha256": "107727489179dc982befaae4886930f6487e1a28262191ecd7873c9fad48ec86"
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
@@ -2168,7 +2284,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/styles/tokens.css",
-      "sha256": "089ef58b8b4c7cca43c990378462aec5b7f80c62f5fd941e24cda4d2e5688520"
+      "sha256": "03c7dac4c03c08905aabac4474c728c7da5e247ab5042884419daf08f37056a2"
     },
     {
       "path": "project-dashboard/frontend/src/types/index.ts",
@@ -2200,7 +2316,7 @@
     },
     {
       "path": "scripts/ai_security_check.py",
-      "sha256": "0cb158b974e8ac3777c35fc39dd7e661ab0212b62bc0cb0759f1e1320f991ddc"
+      "sha256": "7ae45fbfe3e02bafd314acf124b01bc3120fe3800035d9492e198573a4ac0039"
     },
     {
       "path": "scripts/build_plugin.py",
@@ -2209,6 +2325,10 @@
     {
       "path": "scripts/check_aeo.py",
       "sha256": "3d12ffca87ad523c9606c34e197f538aa7a49974a8e41c4a948323995162dba6"
+    },
+    {
+      "path": "scripts/check_bla.py",
+      "sha256": "cb502d819d327e297eb5ced638890d8ddb5ca8e72ed61bba22c6954ed8f91e1f"
     },
     {
       "path": "scripts/check_docs.py",
@@ -2228,7 +2348,7 @@
     },
     {
       "path": "scripts/hooks/pre_tool_guard.py",
-      "sha256": "4f836c50aa3782d28b110909e815cd27d6ceb635396cbb7b7301991a727bde88"
+      "sha256": "0fd1fe3c88a88baa0fb84ade1c27cdbc37ae1568ede59e3bcde998dc1d600641"
     },
     {
       "path": "scripts/hooks/session_start.py",
@@ -2240,7 +2360,7 @@
     },
     {
       "path": "scripts/log_telemetry.py",
-      "sha256": "657ea95a5135718f0bf34f8060b0b848d03bf70bac0879c57708d44e87b9db64"
+      "sha256": "063ef8be63b69d3a0e8903041f90e5510b7f77b5a216680a9a80fdba20163166"
     },
     {
       "path": "scripts/manifest.py",
@@ -2255,12 +2375,16 @@
       "sha256": "e58c4d84f044167aa0e23ee90184cfe414e076a0ba4fb49ae9c08466710b2a54"
     },
     {
+      "path": "scripts/run_agent_evals.py",
+      "sha256": "a29be5cc5f843d65803d00a593d6e01b0b2a84dde0eb783c81d1c23a92f577ae"
+    },
+    {
       "path": "scripts/run_dashboard.js",
       "sha256": "dbb89da5f72fe66c7877ed704e026c82e5c048d3572833570b853898bec2a285"
     },
     {
       "path": "scripts/sync_ide_adapters.py",
-      "sha256": "81d36cf437bf38261c21c60e48eb6032cf0a6e0126004af244745099deffcc06"
+      "sha256": "07308e3f666f2107c0dafdeaaf1c437672687913a0d794f94460c48a4ccd8413"
     },
     {
       "path": "tests/README.md",
@@ -2280,7 +2404,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "3cb7dc3c87b658f739ce207da82b08ad5d4915d8781b36bd045f91cd55ab9d57"
+      "sha256": "b18264b2d4a6996a7ea6e382b50fa260ada4be0a9beb4d74a758271d270f0c4a"
     }
   ]
 }

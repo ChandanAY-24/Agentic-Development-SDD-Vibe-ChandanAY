@@ -13,6 +13,8 @@ BLOCKED_PATTERNS = [
     (re.compile(r"\brm\s+-rf\s+(/|~|\.\.)\b"), "Blocked: unsafe recursive delete target."),
     (re.compile(r"\b(?:curl|wget)\b[^|]*\|\s*(?:sh|bash|zsh)\b"), "Blocked: piping remote scripts directly to shell is unsafe."),
     (re.compile(r"NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['\"]?0\b"), "Blocked: disabling TLS certificate verification is prohibited."),
+    (re.compile(r"--disable-web-security\b"), "Blocked: disabling browser web security / CORS is prohibited under BLA."),
+    (re.compile(r"\b(?:2captcha|anti-captcha|capsolver)\b", re.IGNORECASE), "Blocked: CAPTCHA-solving bypass services are prohibited under BLA."),
 ]
 
 

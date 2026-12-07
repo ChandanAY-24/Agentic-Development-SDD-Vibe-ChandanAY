@@ -17,6 +17,7 @@ FRAMEWORKS = {
 SHARED_SCRIPTS = [
     "build_plugin.py",
     "check_aeo.py",
+    "check_bla.py",
     "embed_3d_diagrams.py",
     "generate_3d_diagrams.py",
     "log_telemetry.py",

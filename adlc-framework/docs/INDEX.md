@@ -39,7 +39,8 @@
 - [`code-review.md`](code-review.md) — PR and design review acceptance standard.
 - [`error-tracker.md`](error-tracker.md) — Recurring defect prevention and failure history.
 - [`agents.md`](agents.md) — Multi-agent execution and delegation governance.
-- [`model-compatibility.md`](model-compatibility.md) — Universal closed-weight & open-weight NLP/LLM/VLM/VVLM compatibility matrix, parameter & quantization floors, and minimum model versions.
+- [`agent-capabilities.md`](agent-capabilities.md) — Universal DeepMind-grade reasoning, multimodal (`NLP`/`LLM`/`VLM`/`MLLM`/`VVLM`), domain-research, business, and orchestration capability matrix across closed-weight and open-weight models.
+- [`model-compatibility.md`](model-compatibility.md) — Universal closed-weight & open-weight NLP/LLM/VLM/MLLM/VVLM compatibility matrix, parameter & quantization floors, and minimum model versions.
 - [`adlc.md`](adlc.md) — Agent Development Lifecycle (ADLC) standard for probabilistic/agentic AI systems (`SDLC | ADLC | HYBRID`).
 - [`llm-fine-tuning.md`](llm-fine-tuning.md) — Dedicated specification for LLM model making, fine-tuning (`SFT`/`LoRA`/`QLoRA`/`DPO`/`RLHF`), tokenization, and eval gates.
 - [`feature-engineering.md`](feature-engineering.md) — Dedicated specification for feature engineering catalogs, source-to-model feature mapping, and leakage/drift guards.

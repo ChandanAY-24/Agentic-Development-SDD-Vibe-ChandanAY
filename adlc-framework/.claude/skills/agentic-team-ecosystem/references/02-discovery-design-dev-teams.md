@@ -24,7 +24,7 @@
 2. **Adaptive Pin-Point Developer Grilling Protocol:** Challenge every assumption across 6 dimensions—*(1) Problem & Personas, (2) Core Flows & Edge Cases, (3) Scale / Latency / Cost Budget, (4) Data Ownership, Security & Compliance, (5) Failure Modes & Rollback, (6) Explicit Non-Goals*—until `0` `CRITICAL` ambiguities remain. Use **1-question-at-a-time** for single blocking architectural forks, or a **focused batch (3–5 pin-point questions)** for independent baseline parameters.
 3. **Engineering Modes:**
    - **Forward Engineering:** Problem → Requirements (FRs & NFRs) → Architecture → Spec.
-   - **Reverse Engineering (REA Agent):** Existing codebase/product/binary → Dependency & API extraction → Architecture & Gap recovery.
+   - **Reverse Engineering (REA Agent):** Existing codebase/product/binary → Dependency & API extraction → Architecture & Gap recovery (MUST enforce `clean-room-bla` 4-gate protocol: public/authorized targets only, no auth/CAPTCHA/bot bypass, `docs/provenance.md` + `LICENSE-DECISION.md` check, and clean-room spec barrier before `craft-anything` rebuild).
 4. **Architecture & Diagrams (Mermaid/Markdown in `docs/system-architecture.md` + optional `diagram-design` HTML+SVG):**
    - HLD (High-Level Design) & LLD (Low-Level Design)
    - DFD (Data Flow Diagram), Use Case Diagram, Workflow Diagram, UML (Class/Sequence), Control Flow Diagram
@@ -42,7 +42,7 @@
 
 **Scope:** Research-backed UI/UX, brand-aligned visual systems, copywriting, and interactive sensory demos.
 
-- **Design Philosophy Prediction (`ui-ux-design-expert`):** Before building Stage A UI, invoke `ui-ux-design-expert` to diagnose the 5 project signals, predict the **#1 Best Recommended 4-Layer Design Stack** from `docs/design-patterns.md` (with Hallmark benchmarks & Designer/Developer Choice), and lock `docs/design.md` Section 0.
+- **Design Philosophy Prediction & Shadow Metaphor (`ui-ux-design-expert`):** Before building Stage A UI, invoke `ui-ux-design-expert` to diagnose the 5 project signals, predict the **#1 Best Recommended 4-Layer Design Stack** + **Shadow Metaphor** (Conceptual UI Metaphor, optical light/elevation physics, and optional Stage A Shadow-Mode Design Preview) from `docs/design-patterns.md` (with Hallmark benchmarks & Designer/Developer Choice), and lock `docs/design.md` Sections 0 and 1.5. When selecting concrete components, forms, dashboards, onboarding, checkout, or motion patterns, consult `.agents/skills/ui-ux-design-expert/references/01-*.md`..`05-*.md` as applicable.
 - **Design Motivation & UI/UX Research:** User flows, wireframes, information architecture, accessibility (WCAG).
 - **Visual System:** Logo, typography, font pairing, color palette (semantic tokens via optional `Realtime-color`), spacing scale, alignment, grid, restraint & white space, visual hierarchy, texture, imagery, SVG waves/blobs/patterns (via optional `Haikei`), illustrations, graphic language, motion/animations (via optional `motion-primitives`), glassmorphism surfaces (via optional `glass-ui` when brand-appropriate), data visualizations.
 - **Conversion & Layout Principles:** Hero sections, social proof, clear CTAs, responsive breakpoints (mobile → 4K), reusable component patterns, design templates, and UX copywriting.

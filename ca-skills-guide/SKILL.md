@@ -40,7 +40,7 @@ When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any
 
 Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/skills/ca-skills-guide` or `./ca-skills-guide`):
 
-- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `13`/`20`/`24` skills, templates & `hooks.json`):**
+- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `15`/`22`/`26` skills, templates & `hooks.json`):**
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
 - **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides all`
 - **Verify Zero-Error Health:** `python <skill-dir>/scripts/doctor.py`

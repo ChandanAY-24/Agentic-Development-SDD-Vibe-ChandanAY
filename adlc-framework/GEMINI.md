@@ -29,6 +29,9 @@
    - End completed steps with a concrete **Best Next Move (Recommended)** and/or **Developer's Choice** options, plus JIT prompt suggestions when helpful.
 7. **Strict Terminology Privacy:**
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
+8. **Universal DeepMind-Grade Agent Capabilities & Eval Gate:**
+   - Consult `docs/agent-capabilities.md` and `docs/model-compatibility.md` for cross-provider thinking budgets (`low`/`medium`/`high`/`deep-think`), `NLP`/`LLM`/`VLM`/`MLLM`/`VVLM` modality routing, context/prompt caching, domain-research grounding (`docs/domains/*.md`), business/KPI alignment, Tree-of-Thought planning, Actor-Critic verification, and Antigravity/ADK orchestration.
+   - Validate `AGENT-###` capability profiles and eval suites via `python scripts/run_agent_evals.py`.
 
 ---
 
@@ -39,5 +42,6 @@ python scripts/check_docs.py
 python scripts/manifest.py --check
 python scripts/check_aeo.py
 python scripts/ai_security_check.py
+python scripts/run_agent_evals.py
 node scripts/run-tests.js
 ```

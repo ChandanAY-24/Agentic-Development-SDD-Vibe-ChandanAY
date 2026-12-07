@@ -47,11 +47,31 @@ def command_files() -> list[Path]:
     return sorted(p for p in COMMANDS_DIR.glob("*-ca-agent.md") if p.is_file())
 
 
+def validate_skill_frontmatter(skill_md: Path) -> bool:
+    text = skill_md.read_text(encoding="utf-8")
+    if not text.startswith("---"):
+        return False
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return False
+    fm = parts[1]
+    return "name:" in fm and "description:" in fm
+
+
 def sync_antigravity(cmds: list[Path], dry_run: bool) -> int:
     wf_dir = AGENTS / "workflows"
+    count = 0
     for cmd in cmds:
         write_text(wf_dir / cmd.name, cmd.read_text(encoding="utf-8"), dry_run)
-    return len(cmds)
+        count += 1
+    if SKILLS_DIR.exists():
+        for skill_dir in sorted(d for d in SKILLS_DIR.iterdir() if d.is_dir() and (d / "SKILL.md").exists()):
+            skill_md = skill_dir / "SKILL.md"
+            if not validate_skill_frontmatter(skill_md):
+                print(f"ERROR: invalid SKILL.md frontmatter in {skill_md.relative_to(ROOT).as_posix()}", file=sys.stderr)
+                sys.exit(1)
+            count += 1
+    return count
 
 
 def sync_claude(cmds: list[Path], dry_run: bool) -> int:

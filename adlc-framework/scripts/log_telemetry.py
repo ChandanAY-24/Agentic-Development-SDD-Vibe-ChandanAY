@@ -72,6 +72,11 @@ def resolve_effort_and_tier(command: str, tier: str, effort: str) -> tuple[str, 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Record real AI token telemetry for Project Dashboard.")
     parser.add_argument(
+        "--provider",
+        default=os.environ.get("SDD_PROVIDER", "auto"),
+        help="Model provider (e.g. gemini, anthropic, openai, xai, nova, cohere, openweight)",
+    )
+    parser.add_argument(
         "--model",
         default=os.environ.get("SDD_MODEL", "gemini-3.0-flash"),
         help="Model ID (or set SDD_MODEL)",
@@ -92,13 +97,22 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--input", type=int, default=0, help="Input tokens")
     parser.add_argument("--output", type=int, default=0, help="Output tokens")
     parser.add_argument("--cached", type=int, default=0, help="Cached tokens")
+    parser.add_argument("--thinking-tokens", type=int, default=0, help="Reasoning / thinking tokens")
+    parser.add_argument("--deep-think", action="store_true", help="Flag Deep Think / extended thinking mode")
     parser.add_argument("--task-id", default=None, help="Optional TASK-### ID")
     parser.add_argument("--allow-empty", action="store_true", help="Log even if all token counts are 0")
     parser.add_argument("--dry-run", action="store_true", help="Print resolved telemetry payload without sending")
     parser.add_argument("--url", default="http://localhost:4000/api/v1/telemetry/events", help="Backend telemetry endpoint")
     args = parser.parse_args(argv)
 
-    if not args.allow_empty and not args.dry_run and args.input <= 0 and args.output <= 0 and args.cached <= 0:
+    if (
+        not args.allow_empty
+        and not args.dry_run
+        and args.input <= 0
+        and args.output <= 0
+        and args.cached <= 0
+        and args.thinking_tokens <= 0
+    ):
         print("Skipped empty telemetry event (0 tokens). Pass --allow-empty to force.")
         return 0
 
@@ -106,14 +120,17 @@ def main(argv: list[str]) -> int:
 
     payload = {
         "id": f"tok-{int(datetime.now(timezone.utc).timestamp() * 1000)}",
+        "provider": args.provider,
         "model": args.model,
         "tier": tier,
         "effort": effort,
+        "deepThink": bool(args.deep_think),
         "autoAdjusted": auto_adjusted,
         "command": args.command,
         "inputTokens": args.input,
         "outputTokens": args.output,
         "cachedTokens": args.cached,
+        "thinkingTokens": args.thinking_tokens,
         "taskId": args.task_id,
         "createdAt": datetime.now(timezone.utc).isoformat(),
     }

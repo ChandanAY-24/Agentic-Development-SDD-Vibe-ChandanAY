@@ -1,17 +1,28 @@
 # Changelog
 
-All notable changes to **Agentic-SDD-Vibe** (`SDD-Vibe-Framework/` & `Agentic-Development-Framework/`) are documented in this file.
+All notable changes to **Agentic-SDD-Vibe** (`vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/`) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- **Portable Unified Skill Suite (`ca-skills-guide/`):**
+  - Self-contained, zero-dependency Python `3.9+` skill suite (`activate.py`, `sync_ide.py`, `doctor.py`, `build_bundle.py`) supporting `auto`, `vibe`, `sdlc`, and `adlc` modes across Antigravity, Claude Code, Cursor, Windsurf, Codex, and GitHub Copilot.
+  - Deduplicated `ca-skills-guide/bundles/` (`85` unique assets: `9`/`17`/`32` commands, `15`/`22`/`26` skills, `11` templates, and `hooks.json`) with `unittest` coverage (`ca-skills-guide/tests/test_ca_skills_guide.py`).
+- **Agent Capabilities, Clean-Room BLA, Design Blueprints & Evals:**
+  - Added `clean-room-bla` skill and `scripts/check_bla.py` across all three frameworks.
+  - Added `deepmind-agent-capabilities` skill and `docs/agent-capabilities.md` across all three frameworks.
+  - Added `.agents/templates/FRONTEND-DESIGN-BLUEPRINT.md` and `ui-ux-design-expert/references/` (`01`–`06`) across all three frameworks, plus dashboard theme token and `HomePage.tsx` refinements.
+  - Added `adlc-framework/evals/` and `adlc-framework/scripts/run_agent_evals.py` for automated agent evaluation.
+
 ### Changed
-- **Dual-Framework Separation (`Agentic-SDD-Vibe`):**
-  - **`SDD-Vibe-Framework/` (Pure 1-in-2 SDLC):** Focused exclusively on deterministic software development (`docs/features/`, Vibe-Coding Stage A `:3000` + SDD/TDD Stage B, 17 canonical `*-ca-agent` commands, 17 skills). Removed ADLC, 14-team ecosystem, FDE, and ML/LLM fine-tuning bloat.
-  - **`Agentic-Development-Framework/` (Pure ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`/team-ecosystem-ca-agent` + `/team-1-ca-agent`..`/team-14-ca-agent`, 32 commands, 21 skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), ML/LLM fine-tuning, and OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`).
-  - **Root & AEO Sync:** Updated `README.md`, `GEMINI.md`, `docs/index.html`, `docs/llms.txt`, `llms.txt`, and `llms-full.txt` to document both frameworks and their independent or `HYBRID` composition.
+- **Tri-Framework Separation (`Agentic-SDD-Vibe`):**
+  - **`vibe-code-framework/` (Vibe-Coding Only):** Lightweight Stage A Frontend-First Sensory Demo (`:3000`, `9` optional `*-ca-agent` commands, `15` skills, `:4400`/`:4002` dashboard; prototypes & learning only).
+  - **`sdlc-framework/` (Full SDLC — 1-in-2 Workflow):** Deterministic software development (`docs/features/`, Stage A `:3000` + `APPROVED` spec lock + Red-Green-Refactor TDD, `17` mandatory `*-ca-agent` commands, `22` skills, `:4200`/`:4000` dashboard).
+  - **`adlc-framework/` (Full Orchestration ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`32` commands, `26` skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`), and `:4300`/`:4100` dashboard.
+  - **Root, CI & AEO Sync:** Updated `README.md`, `GEMINI.md`, `docs/index.html`, `llms.txt`, `llms-full.txt`, `.github/scripts/check_framework_parity.py`, `.github/scripts/sync_frameworks.py`, and `.github/workflows/frameworks-ci.yml`.
 
 ## [2.2.0] - 2026-12-03
 

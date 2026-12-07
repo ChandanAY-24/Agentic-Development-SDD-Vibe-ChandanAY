@@ -34,8 +34,8 @@ Registry of portable agent skills and third-party skills installation policy.
 | `requirements-analysis` | `.agents/skills/requirements-analysis/` | Pre-start pin-point developer grilling, domain research, and ambiguity elimination (`0` blockers gate). |
 | `prd-writer` | `.agents/skills/prd-writer/` | Authors/updates `docs/prd.md` with measurable outcomes and technical requirements. |
 | `task-planner` | `.agents/skills/task-planner/` | Synthesizes lightweight architecture (`docs/system-architecture.md`) and granular tasks (`docs/task.md`). |
-| `ui-ux-design-expert` | `.agents/skills/ui-ux-design-expert/` | Principal UI/UX Designer: diagnoses 5 project signals, predicts the #1 best 4-Layer Design Stack, and locks `docs/design.md`. |
-| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Stage A sensory demo layout, responsiveness, and `docs/design.md` fidelity. |
+| `ui-ux-design-expert` | `.agents/skills/ui-ux-design-expert/` | Principal UI/UX Designer: diagnoses 5 project signals, predicts the #1 best 4-Layer Design Stack + Shadow Metaphor (elevation physics, conceptual metaphor, Shadow-Mode preview), and locks `docs/design.md`. |
+| `ui-fidelity-review` | `.agents/skills/ui-fidelity-review/` | Verifies Stage A sensory demo layout, responsiveness, elevation/shadow token parity, and `docs/design.md` fidelity. |
 | `accessibility-auditor` | `.agents/skills/accessibility-auditor/` | Audits WCAG compliance, keyboard navigation, contrast, and `docs/accessibility.md`. |
 | `debugging-analyst` | `.agents/skills/debugging-analyst/` | Performs root-cause analysis on runtime failures, `logs/`, and `docs/error-tracker.md`. |
 | `code-reviewer` | `.agents/skills/code-reviewer/` | Reviews code changes for clarity, architectural integrity, and `docs/design-patterns.md` conformance. |

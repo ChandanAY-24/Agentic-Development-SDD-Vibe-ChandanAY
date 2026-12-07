@@ -9,7 +9,14 @@
 | Owner | [NAME, role] |
 | Approver | [NAME, role] |
 | Approval reference | [APR-### in docs/approvals/] |
-| Primary model & fallback | [e.g. model-id-primary -> model-id-fallback] |
+| Primary model & fallback | [e.g. gemini-2.5-pro -> claude-sonnet-4 -> qwen3-32b] |
+| Thinking budget | [low \| medium \| high \| deep-think + max thinking tokens] |
+| Modalities | [nlp, llm, vlm, mllm, vvlm] |
+| Context / Prompt caching | [enabled \| disabled + cache TTL] |
+| Grounding | [repo-only \| web-search \| none] |
+| Orchestration runtime | [antigravity-subagent \| adk-loop \| run_workflow \| standalone] |
+| Cognitive pattern | [single-shot \| tree-of-thought \| actor-critic] |
+| Domain & business scope | [docs/domains/*.md, KPI/unit-economics cap, compliance posture] |
 | Guideline baseline | 1.0.0 |
 
 ## 1. Mission, Scope & Autonomy Boundaries

@@ -200,7 +200,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Command | Category | Operational Purpose |
 | :--- | :--- | :--- |
-| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 20 skills, and hooks for the current IDE. |
+| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 21 skills, and hooks for the current IDE. |
 | `/plan-ca-agent` | Planning | Scoped, read-only system design and architectural alignment. |
 | `/task-ca-agent` | Planning | Atomic task harness initialization and contract tracking. |
 | `/spec-check-ca-agent` | Specs | Validates feature spec compliance against acceptance criteria. |
@@ -238,7 +238,7 @@ flowchart LR
         AGENTS["`**🤖 Agent Master Directives**
 AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
         AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-17 Commands • 19 Skills • Hooks`"]:::agent
+17 Commands • 21 Skills • Hooks`"]:::agent
         DocsDir["`**📑 docs/ Living Specs & Architecture**
 Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
         TestsDir["`**🧪 tests/ Automated Test Harness**

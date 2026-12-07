@@ -39,7 +39,7 @@ class TestCaSkillsGuide(unittest.TestCase):
         self.assertEqual(rc, 0)
 
     def test_activate_greenfield_vibe_sdlc_adlc(self) -> None:
-        expected = {"vibe": (9, 13), "sdlc": (17, 20), "adlc": (32, 24)}
+        expected = {"vibe": (9, 15), "sdlc": (17, 22), "adlc": (32, 26)}
         for mode, (cmd_count, skill_count) in expected.items():
             with self.subTest(mode=mode):
                 with tempfile.TemporaryDirectory() as tmp:
@@ -120,11 +120,11 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             counts = sync_ide.sync(root, mode="sdlc", ides_arg="all")
-            self.assertEqual(counts["antigravity"], {"commands": 17, "skills": 21})
-            self.assertEqual(counts["claude"], {"commands": 17, "skills": 21})
+            self.assertEqual(counts["antigravity"], {"commands": 17, "skills": 23})
+            self.assertEqual(counts["claude"], {"commands": 17, "skills": 23})
             self.assertEqual(counts["cursor"], {"commands": 17, "skills": 0})
             self.assertEqual(counts["windsurf"], {"commands": 17, "skills": 0})
-            self.assertEqual(counts["codex"], {"commands": 0, "skills": 21})
+            self.assertEqual(counts["codex"], {"commands": 0, "skills": 23})
             self.assertEqual(counts["copilot"], {"commands": 17, "skills": 0})
             self.assertTrue((root / ".claude" / "skills" / "ca-skills-guide" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "tdd-enforcer" / "SKILL.md").is_file())

@@ -60,6 +60,12 @@ RULES: list[tuple[str, str, re.Pattern[str], str]] = [
         re.compile(r"(?:\bverify\s*=\s*False\b|NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['\"]?0\b)"),
         "TLS certificate verification disabled; restore strict certificate validation.",
     ),
+    (
+        "AISEC-007",
+        "CRITICAL",
+        re.compile(r"(?:--disable-web-security\b|\b(?:2captcha|anti-captcha|capsolver)\b)", re.IGNORECASE),
+        "Anti-bot/CORS bypass pattern detected; prohibited under BLA clean-room boundaries.",
+    ),
 ]
 
 
@@ -76,7 +82,7 @@ def scan_path(target: Path) -> list[dict[str, Any]]:
             if p.is_file()
             and not (set(p.parts) & SKIP_DIRS)
             and p.suffix.lower() in CODE_EXTS
-            and p.name != "ai_security_check.py"
+            and p.name not in {"ai_security_check.py", "check_bla.py", "pre_tool_guard.py"}
         ]
 
     for file_path in files:

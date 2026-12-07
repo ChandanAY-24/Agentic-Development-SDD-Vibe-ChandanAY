@@ -46,7 +46,7 @@
   - Discovery & research, strategy & concept building, identity development (optionally using `Realtime-color` for palette/typography tokens and `Haikei` for SVG brand assets), brand applications & presentations, brand guideline revisions.
   - Customer psychology & emotional impression, brand voice/communications, consistent brand identity, market value, **packaging**, client feedback loops, and **terms & conditions**.
 - **Search & Content Engine:**
-  - Keyword research across **SEO** (Search Engine Optimization), **AEO** (Answer Engine Optimization), and **GEO** (Generative Engine Optimization).
+  - Keyword research and discoverability across **SEO** (Search Engine Optimization), **AEO** (Answer Engine Optimization), **GEO** (Generative Engine Optimization), **AIO** (AI Optimization / AI Overview & LLM Visibility), and **SXO** (Search Experience Optimization — aligning search intent with Core Web Vitals, UX, and conversion).
   - Content Writer, poster/ad creative briefs, landing page & campaign copy.
 - **CRM, Outreach & Sales Generation:**
   - Lead management & CRM workflows.

@@ -52,3 +52,13 @@ Use these canonical templates whenever **Team 13 (Marketing & Brand)** and **Tea
 - **Brand Problem:** The core perception, trust, or differentiation gap being solved.
 - **Brand Concept:** The central creative/strategic idea unifying visuals and messaging.
 - **Brand Insight:** The human/customer truth that drives emotional resonance and loyalty.
+
+---
+
+## 5. Content, Video & Digital-Product Pattern Catalog (When Applicable)
+
+When Team 12/13 or Team 3 builds creator platforms, AI-assisted publishing flows, video-style generators, or digital-product storefronts, consult `.agents/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md` for:
+- **From One Idea (Content Repurposing):** Ebook, Paperback, Audiobook, Online Course, Quizzes, Video Lessons, Kids Storybook, Workbook, Sales Page, Lead Magnet.
+- **Video Styles:** Paper, Chalkboard, Kinetic, Blueprint, Notebook, Magazine, Neon, Flashcards, Terminal, Night Glass.
+- **Made With AI Niches:** Self-Help, Romance, Kids Book, Fantasy, Business, Thriller, Fitness, Finance, Faith, Wellness.
+- **Digital Products You Can Sell:** Notion Templates, Prompt Packs, Mini Course, Ebook, Paid Newsletter, Canva Templates, Code Starter Kits, Stock Images, Coaching Calls, Paid Community.

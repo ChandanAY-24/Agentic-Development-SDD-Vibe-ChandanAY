@@ -29,6 +29,7 @@
 - [`developer-resources.md`](developer-resources.md) — Curated UI/UX and developer references.
 - [`error-tracker.md`](error-tracker.md) — Prototype bug and failure log.
 - [`memory.md`](memory.md) — Verified project-state recap.
+- [`agent-capabilities.md`](agent-capabilities.md) — Multi-provider `VLM`/`MLLM`/`VVLM`/`LLM` prototyping, domain-research, and business-value discovery guide.
 - [`skills.md`](skills.md) — Registry of portable reusable agent skills.
 - [`hooks.md`](hooks.md) — Event-driven agent automation controls.
 - [`plugins.md`](plugins.md) — Governance for code-agent plugins.

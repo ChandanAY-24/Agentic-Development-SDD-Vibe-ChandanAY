@@ -25,7 +25,7 @@ Developer (Human Authority & Final Sign-Off)
       └── Group 4 Main Agent: Documentation, Business & Marketing
            ├── Team 11 Coordinator & Sub-Agents (Documentation: PPT / DOCS / PRD)
            ├── Team 12 Coordinator & Sub-Agents (Business & Data Analyst + Finance Management Agent: ROI / Budget / Cost / Risk)
-           └── Team 13 Coordinator & Sub-Agents (Marketing / Brand / SEO-AEO-GEO / CRM)
+           └── Team 13 Coordinator & Sub-Agents (Marketing / Brand / SEO-AEO-GEO-AIO-SXO / CRM)
 ```
 
 ### Cross-Harness Granularity (Claude, Codex, Antigravity, Cursor, Windsurf, Copilot)
@@ -51,7 +51,7 @@ Developer (Human Authority & Final Sign-Off)
 | **Step 4** | **Immediately after Step 3 UI Demo approval** + confirmation | **Team 1** (PM / Kanban & GSheet CSV export) | Triggered right after Frontend/Interface Demo approval |
 | **Step 5** | After `FEAT-###` is `APPROVED` + `APR-###` locked + confirmation | **Team 4** (Core Backend / AI / CV / OS under TDD) | Strictly one `FEAT-###` at a time (`Red -> Green -> Refactor`) |
 | **Step 6** | After Step 5 unit tests pass (notify between each gate) | **Team 5** (Test) → **Team 6** (Security) → **Team 7** (Review) → **Team 8** (QA) | **Sequential** (one team at a time); **Team 6** mandatory if auth/PII/OS/web |
-| **Step 7** | After Step 6 QA gate passes + confirmation | **Team 11** (Docs/PPT/PRD) + **Team 13** (SEO/AEO/GEO/Ads) | **Team 13** only if public-facing Brand/E-commerce/SaaS |
+| **Step 7** | After Step 6 QA gate passes + confirmation | **Team 11** (Docs/PPT/PRD) + **Team 13** (SEO/AEO/GEO/AIO/SXO/Ads) | **Team 13** only if public-facing Brand/E-commerce/SaaS |
 | **Step 8** | After Step 7 docs/release checklist ready + confirmation | **Team 9** (Deployment Ops: Docker/Cloud/Scaling) | Triggered only when deploying to staging/production |
 | **Step 9** | After Step 8 production deploy is live + confirmation | **Team 10** (24×7 Maintenance) + **Team 12/13** (Growth) | Optional post-launch; escalates CVEs/bugs back to Team 4 |
 
@@ -60,7 +60,7 @@ Developer (Human Authority & Final Sign-Off)
 | Project Type | Eligible Teams (Activated JIT Only) | Domain-Specific Deliverables |
 |---|---|---|
 | **SaaS** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Multi-tenancy, billing/subscriptions, RBAC, API gateway, onboarding, SaaS metrics |
-| **E-commerce** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Catalog/cart/checkout, payment gateways, inventory, SEO/AEO/GEO, CRM/WhatsApp/social |
+| **E-commerce** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Catalog/cart/checkout, payment gateways, inventory, SEO/AEO/GEO/AIO/SXO, CRM/WhatsApp/social |
 | **Brand / Product / Service** | Teams 1, 2, 3, 11, 12, 13, 14 (+4/9 if web) | Brand discovery, identity system, packaging, proposal & payment breakdown, ads/posters |
 | **Software Development** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 | Clean modular architecture, CLI/GUI/API contracts, CI/CD, release packaging |
 | **App Development (Mobile/Desktop)** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14 | Responsive/native UI, offline/sync, store compliance, device/E2E testing |

@@ -82,3 +82,7 @@ Both checks must report **0 errors** before any release.
 ## 6. Just-In-Time (JIT) Prompt Suggestions & Developer Choice
 
 - When a developer provides a short/ambiguous or long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always honoring the developer's choice to use their own prompt.
+
+## 7. Multi-Provider Reasoning, Multimodal & Domain/Business Alignment
+
+- Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to route thinking budgets (`high`/`deep-think` for Phase 1/3 specs & TDD), `VLM`/`MLLM` inspection for Phase 2 Sensory Demos, domain-research grounding (`docs/domains/<domain>.md`), business/PRD traceability (`REQ-###`, `CAP-###`, `AC-FEAT###-##`), and Actor-Critic verification before `/verify-ca-agent`.

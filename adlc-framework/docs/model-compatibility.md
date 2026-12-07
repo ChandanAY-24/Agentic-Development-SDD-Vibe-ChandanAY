@@ -10,7 +10,7 @@
 
 ## Purpose
 
-Defines universal **closed-weight and open-weight AI brain compatibility** across **NLP**, **LLM**, **VLM**, and **VVLM** frontier models (Gemini, Claude, OpenAI, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma, GLM, and peers), including **minimum model versions**, **parameter & quantization floors**, and **tier routing** for `ADLC`.
+Defines universal **closed-weight and open-weight AI brain compatibility** across **NLP**, **LLM**, **VLM**, **MLLM**, and **VVLM** frontier models (Gemini, Claude, OpenAI, Grok, Amazon Nova, Cohere, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma, GLM, NVIDIA Nemotron, Microsoft Phi, and peers), including **minimum model versions**, **parameter & quantization floors (`Q4_K_M`/`FP8`/`AWQ`/`GPTQ`)**, **reasoning/thinking modes**, and **tier routing** for `ADLC`.
 
 ## Agent read trigger
 
@@ -36,37 +36,42 @@ Before running `ADLC` autonomously, verify that the chosen model meets **all fiv
    - **Below Floor (`< 7B–14B`):** Use only for local autocomplete, embeddings, or isolated snippets—never autonomous SDD-TDD or multi-file refactors.
 2. **Context Window Floor:** `>= 32K` tokens minimum (`128K+` recommended) to hold `AGENTS.md`, the active `docs/features/FEAT-###.md` contract, `docs/task.md`, and code diffs simultaneously.
 3. **Structured Tool-Calling & File Editing:** Reliable JSON/function-calling and clean diff/patch generation without corrupting YAML frontmatter or Markdown tables.
-4. **Quantization Floor (Local / Self-Hosted Open-Weight):** `>= Q4_K_M` (4-bit) or `FP8` minimum. Avoid `Q2`/`Q3` quantizations for SDD-TDD contract compliance.
-5. **Modality & Brain-Type Routing (NLP vs. LLM vs. VLM vs. VVLM):**
-   - **NLP (Natural Language Processing / Embeddings / Rerankers / Instruction-Tuned Text):** Handles natural-language prompt & chat trigger parsing (`activate ca agents`, `/dashboard`, `project dashboard`), domain/requirement extraction, spec summarization, and semantic retrieval (`BGE-M3`, `Qwen3-Embedding`, `text-embedding-3-small`, `gemini-embedding-001`).
+4. **Quantization Floor (Local / Self-Hosted Open-Weight):** `>= Q4_K_M` (4-bit), `FP8`, `AWQ`, or `GPTQ` minimum (`SDD_MIN_QUANT` configurable). Avoid `Q2`/`Q3` quantizations for SDD-TDD contract compliance.
+5. **Modality & Brain-Type Routing (NLP vs. LLM vs. VLM vs. MLLM vs. VVLM):**
+   - **NLP (Natural Language Processing / Embeddings / Rerankers / Instruction-Tuned Text):** Handles natural-language prompt & chat trigger parsing (`activate ca agents`, `/dashboard`, `project dashboard`), keyword/intent extraction, domain/requirement extraction, spec summarization, and semantic retrieval (`BGE-M3`, `Qwen3-Embedding`, `text-embedding-3-small`, `gemini-embedding-001`, `Cohere Embed v4`).
    - **LLM (Text-Only Reasoning & Coding):** Full support for SDD, Red-Green-Refactor TDD, backend APIs, and Playwright/DOM accessibility-tree UI verification.
    - **VLM (Vision-Language Models):** Enables screenshot, SVG diagram, and visual layout inspection during Stage A Frontend Sensory Demo (`/run-ca-agent`).
+   - **MLLM (Unified Multimodal LLMs):** Handles combined text + image + document/PDF + audio/video inputs for end-to-end product, domain-research, and UI verification.
    - **VVLM (Video/Voice/Realtime Multimodal):** Optional for live screen-recording review, voice-driven Vibe-Coding, and real-time UI walkthroughs.
 
 ---
 
 ## 3. Closed-Weight Frontier Models (Minimum Versions)
 
-| Family / Provider | Modality | Minimum (Lean / Quick) | Minimum (Standard / Coding) | Minimum (Full / Arch & TDD) | Recommended Frontier |
-|---|---|---|---|---|---|
-| **Google Gemini** | NLP / LLM / VLM / VVLM | `Gemini 2.5 Flash-Lite` / `2.5 Flash` | `Gemini 2.5 Flash` | `Gemini 2.5 Pro` | `Gemini 3.0 Flash` / `3.1 Pro`+ |
-| **Anthropic Claude** | NLP / LLM / VLM | `Claude 3.5 Haiku` | `Claude 3.7 Sonnet` | `Claude 3.7 Sonnet` / `Sonnet 4` | `Claude Sonnet 4.5` / `Opus 4`+ |
-| **OpenAI** | NLP / LLM / VLM / VVLM | `GPT-4o-mini` / `GPT-4.1-mini` | `GPT-4o` (2024-08+) / `GPT-4.1` | `o3-mini` / `GPT-4.1` | `o3` / `GPT-5`+ |
-| **xAI Grok** | NLP / LLM / VLM | `Grok 3 Mini` | `Grok 3` | `Grok 3` | `Grok 4`+ |
+| Family / Provider | Modality | Minimum (Lean / Quick) | Minimum (Standard / Coding) | Minimum (Full / Arch & TDD) | Recommended Frontier | Thinking & Caching |
+|---|---|---|---|---|---|---|
+| **Google Gemini** | NLP / LLM / VLM / MLLM / VVLM | `Gemini 2.5 Flash-Lite` / `2.5 Flash` | `Gemini 2.5 Flash` | `Gemini 2.5 Pro` | `Gemini 3.0 Flash` / `3.1 Pro`+ | `thinking_budget` / Deep Think + Context Caching |
+| **Anthropic Claude** | NLP / LLM / VLM / MLLM | `Claude 3.5 Haiku` | `Claude 3.7 Sonnet` | `Claude 3.7 Sonnet` / `Sonnet 4` | `Claude Sonnet 4.5` / `Opus 4`+ | Extended Thinking (`budget_tokens`) + Ephemeral Cache |
+| **OpenAI** | NLP / LLM / VLM / MLLM / VVLM | `GPT-4o-mini` / `GPT-4.1-mini` | `GPT-4o` (2024-08+) / `GPT-4.1` | `o3-mini` / `GPT-4.1` | `o3` / `GPT-5`+ | `reasoning_effort` (`low`/`medium`/`high`) + Prompt Cache |
+| **xAI Grok** | NLP / LLM / VLM / MLLM | `Grok 3 Mini` | `Grok 3` | `Grok 3` | `Grok 4`+ | Reasoning / Think Mode + Prefix Cache |
+| **Amazon Nova** | NLP / LLM / VLM / MLLM / VVLM | `Nova Lite` | `Nova Pro` | `Nova Pro` / `Premier` | `Nova Premier` / `Sonic` | Extended Reasoning + Bedrock Prompt Cache |
+| **Cohere** | NLP / LLM / VLM | `Command R` | `Command R+` | `Command A` | `Command A` / `Aya Vision` | Enterprise CoT + Native RAG Citations |
 
 ---
 
 ## 4. Open-Weight Frontier Models (Minimum Versions)
 
-| Family / Provider | Modality | Minimum (Lean / UI) | Minimum (Standard / Coding) | Minimum (Full / Arch & TDD) | VLM / VVLM Companion |
+| Family / Provider | Modality | Minimum (Lean / UI) | Minimum (Standard / Coding) | Minimum (Full / Arch & TDD) | VLM / MLLM / VVLM Companion |
 |---|---|---|---|---|---|
 | **DeepSeek** | NLP / LLM / VLM | `DeepSeek-V3` | `DeepSeek-V3` | `DeepSeek-R1` | `DeepSeek-VL2` (VLM) |
-| **Alibaba Qwen** | NLP / LLM / VLM / VVLM | `Qwen2.5-Coder-14B` / `Qwen3-14B` | `Qwen2.5-Coder-32B` / `Qwen3-32B` | `Qwen2.5-72B` / `QwQ-32B` / `Qwen3-235B-A22B` | `Qwen2.5-VL-7B+` / `Qwen2.5-Omni` (VVLM) |
-| **Moonshot Kimi** | NLP / LLM / VLM | `Kimi k1.5` | `Kimi k1.5` / `Kimi-Dev` | `Kimi K2` | `Kimi-VL` (VLM) |
+| **Alibaba Qwen** | NLP / LLM / VLM / MLLM / VVLM | `Qwen2.5-Coder-14B` / `Qwen3-14B` | `Qwen2.5-Coder-32B` / `Qwen3-32B` | `Qwen2.5-72B` / `QwQ-32B` / `Qwen3-235B-A22B` | `Qwen2.5-VL-7B+` / `Qwen2.5-Omni` (MLLM/VVLM) |
+| **Moonshot Kimi** | NLP / LLM / VLM / MLLM | `Kimi k1.5` | `Kimi k1.5` / `Kimi-Dev` | `Kimi K2` | `Kimi-VL` (VLM/MLLM) |
 | **Mistral AI** | NLP / LLM / VLM | `Mistral Small 3 (24B)` | `Codestral 25.01` / `Devstral` | `Mistral Large 2 (2411)` | `Pixtral 12B` / `Pixtral Large` (VLM) |
-| **Meta Llama** | NLP / LLM / VLM | `Llama 3.1 8B` *(Lean only)* / `Llama 4 Scout` | `Llama 3.3 70B` / `Llama 4 Scout` | `Llama 3.3 70B` / `Llama 4 Maverick` | `Llama 3.2 11B/90B Vision` / `Llama 4` |
+| **Meta Llama** | NLP / LLM / VLM / MLLM | `Llama 3.1 8B` *(Lean only)* / `Llama 4 Scout` | `Llama 3.3 70B` / `Llama 4 Scout` | `Llama 3.3 70B` / `Llama 4 Maverick` | `Llama 3.2 11B/90B Vision` / `Llama 4` (MLLM) |
 | **Google Gemma** | NLP / LLM / VLM | `Gemma 3 12B` | `Gemma 3 27B` | `Gemma 3 27B` *(with human spec review)* | `Gemma 3 12B/27B` (native VLM) |
 | **Zhipu GLM** | NLP / LLM / VLM | `GLM-4-9B` *(Lean only)* | `GLM-4.5-Air` | `GLM-4.5` | `GLM-4V` (VLM) |
+| **NVIDIA Nemotron** | NLP / LLM / VLM | `Nemotron-Nano` | `Llama-3.1-Nemotron-70B` | `Nemotron-Ultra-253B` | Nemotron VL / Guardrails |
+| **Microsoft Phi** | NLP / LLM / VLM / MLLM | `Phi-4 14B` / `Phi-4-reasoning` | `Phi-4-reasoning-plus` *(UI/single-module)* | *(Escalate to >= 32B/70B for Arch/TDD)* | `Phi-4-multimodal` (MLLM) |
 
 ---
 

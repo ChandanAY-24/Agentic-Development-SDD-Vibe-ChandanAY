@@ -82,28 +82,28 @@ export const HomePage: React.FC = () => {
     <div className="space-y-5">
       {/* Live Agentic-Development Workspace Sync Banner */}
       {workspaceContext && (
-        <div className="glass-panel px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold">
+        <div className="glass-panel px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs min-w-0 w-full xl:w-auto">
+            <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold max-w-full">
               Live Sync · Agentic-Development v{workspaceContext.frameworkVersion}
             </span>
             {workspaceContext.projectTopic && (
-              <span className="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 font-medium">
+              <span className="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 font-medium max-w-full break-words">
                 {workspaceContext.projectTopic}
               </span>
             )}
-            <span className="font-mono text-[var(--text-secondary)] truncate max-w-md" title={workspaceContext.workspaceRoot}>
+            <span className="font-mono text-[var(--text-secondary)] truncate max-w-full sm:max-w-md min-w-0" title={workspaceContext.workspaceRoot}>
               {workspaceContext.workspaceRoot}
             </span>
-            <span className="inline-flex items-center gap-1 font-mono text-[var(--text-primary)]">
-              <GitBranch className="w-3.5 h-3.5" />
-              {workspaceContext.gitBranch}
+            <span className="inline-flex items-center gap-1 font-mono text-[var(--text-primary)] max-w-full">
+              <GitBranch className="w-3.5 h-3.5 shrink-0" />
+              <span className="truncate">{workspaceContext.gitBranch}</span>
               {workspaceContext.gitDirtyCount > 0 && (
-                <span className="text-amber-500">({workspaceContext.gitDirtyCount} modified)</span>
+                <span className="text-amber-500 shrink-0">({workspaceContext.gitDirtyCount} modified)</span>
               )}
             </span>
             {workspaceContext.gitUserName && (
-              <span className="text-[var(--text-secondary)]" title={workspaceContext.gitUserEmail || ''}>
+              <span className="text-[var(--text-secondary)] max-w-full break-all sm:break-normal" title={workspaceContext.gitUserEmail || ''}>
                 {workspaceContext.gitUserName}
                 {workspaceContext.gitUserEmail ? ` (${workspaceContext.gitUserEmail})` : ''}
               </span>
@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
                 href={workspaceContext.gitRemoteOrigin}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-[var(--accent-strong)] hover:underline font-mono"
+                className="inline-flex items-center gap-1.5 text-[var(--accent-strong)] hover:underline font-mono shrink-0"
               >
                 <GitHubIcon className="w-3.5 h-3.5" />
                 <span>Origin</span>
@@ -127,7 +127,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => void syncWorkspace()}
-            className="px-3 py-1.5 rounded-full glass-panel-subtle text-xs font-semibold flex items-center gap-1.5 hover:border-[var(--glass-border-hover)]"
+            className="min-h-[44px] sm:min-h-[32px] px-3.5 py-1.5 rounded-full glass-panel-subtle text-xs font-semibold flex items-center gap-1.5 hover:border-[var(--glass-border-hover)] shrink-0"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Sync Workspace

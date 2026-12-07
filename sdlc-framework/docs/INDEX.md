@@ -38,6 +38,7 @@
 - [`code-review.md`](code-review.md) — PR and design review acceptance standard.
 - [`error-tracker.md`](error-tracker.md) — Recurring defect prevention and failure history.
 - [`memory.md`](memory.md) — Verified project-state recap, never source of new requirements.
+- [`agent-capabilities.md`](agent-capabilities.md) — Multi-provider reasoning, multimodal (`VLM`/`MLLM`/`VVLM`), domain-research, and business-traceability guide.
 - [`skills.md`](skills.md) — Registry of portable reusable agent skills.
 - [`hooks.md`](hooks.md) — Event-driven agent and Git automation controls.
 - [`plugins.md`](plugins.md) — Governance for code-agent plugins and extensions.

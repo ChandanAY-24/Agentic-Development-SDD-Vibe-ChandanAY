@@ -16,8 +16,10 @@
       "skills": [
         "accessibility-auditor",
         "andrej-karpathy-skill",
+        "clean-room-bla",
         "code-reviewer",
         "debugging-analyst",
+        "deepmind-agent-capabilities",
         "documentation-sync",
         "prd-writer",
         "prompt-builder",
@@ -54,9 +56,11 @@
         "andrej-karpathy-skill",
         "api-contract-review",
         "architecture-review",
+        "clean-room-bla",
         "code-reviewer",
         "database-migration-review",
         "debugging-analyst",
+        "deepmind-agent-capabilities",
         "documentation-sync",
         "performance-profiler",
         "prd-writer",
@@ -114,9 +118,11 @@
         "andrej-karpathy-skill",
         "api-contract-review",
         "architecture-review",
+        "clean-room-bla",
         "code-reviewer",
         "database-migration-review",
         "debugging-analyst",
+        "deepmind-agent-capabilities",
         "documentation-sync",
         "fde-engagement",
         "ml-evaluation",
@@ -138,16 +144,16 @@
   "counts": {
     "vibe": {
       "commands": 9,
-      "skills": 13
+      "skills": 15
     },
     "sdlc": {
       "commands": 17,
-      "skills": 20
+      "skills": 22
     },
     "adlc": {
       "commands": 32,
-      "skills": 24
+      "skills": 26
     }
   },
-  "total_unique_files": 76
+  "total_unique_files": 85
 }

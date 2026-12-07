@@ -55,6 +55,31 @@
       ],
       "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
     },
+    "clean-room-bla": {
+      "mode": "mode-2-suggest",
+      "priority": 18,
+      "phases": [
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/spec-check-ca-agent",
+        "/team-2-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/provenance.md",
+        "LICENSE-DECISION.md"
+      ],
+      "why_now": "Enforce BLA (Boundary/Legal/Attribution & Bot/Login/Anti-scraping) gates during REA, craft-anything, or external feature extraction."
+    },
     "prompt-builder": {
       "mode": "mode-1-auto",
       "priority": 16,
@@ -584,6 +609,35 @@
         "docs/agents/**"
       ],
       "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification."
+    },
+    "deepmind-agent-capabilities": {
+      "mode": "mode-1-auto",
+      "priority": 18,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/tdd-ca-agent",
+        "/verify-ca-agent",
+        "/team-ecosystem-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/agents/*.md",
+        "docs/agent-capabilities.md",
+        "docs/model-compatibility.md",
+        "docs/domains/*.md"
+      ],
+      "why_now": "Route thinking budgets, VLM/MLLM modalities, domain/business grounding, Tree-of-Thought, and Actor-Critic verification across any model provider."
     }
   },
   "team_mapping": {
@@ -818,7 +872,7 @@
       }
     },
     "team-13": {
-      "team_name": "Marketing, Brand, SEO/AEO/GEO & CRM",
+      "team_name": "Marketing, Brand, SEO/AEO/GEO/AIO/SXO & CRM",
       "group": "Group 4: Documentation, Business & Marketing",
       "steps": [
         "Step 1",

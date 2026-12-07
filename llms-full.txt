@@ -29,7 +29,7 @@
 | **sdlc-framework** | `sdlc-framework/` | Pure 1-in-2 SDLC starter template, `docs/features/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
 | **adlc-framework** | `adlc-framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
 | **17+ Slash Commands** | `sdlc-framework/.agents/commands/` | 17 canonical `*-ca-agent` SDLC workflow contracts (32 including team commands in `adlc-framework/`) | Markdown + YAML frontmatter |
-| **14-Team Agentic Ecosystem** | `adlc-framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
+| **14-Team Agentic Ecosystem** | `adlc-framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/SEO/AEO/GEO/AIO/SXO) | Agent Skills Standard |
 | **Mission Control Dashboard** | `sdlc-framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
 | **3D & Workflow SVG Pack** | `docs/diagrams/` | 19 architecture & pipeline SVGs + `gallery.html` | Pure SVG + HTML |
 | **AEO Starter Templates** | `sdlc-framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |

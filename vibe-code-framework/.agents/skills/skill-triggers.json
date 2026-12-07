@@ -53,6 +53,28 @@
       ],
       "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
     },
+    "clean-room-bla": {
+      "mode": "mode-2-suggest",
+      "priority": 18,
+      "phases": [
+        "phase-1-plan",
+        "phase-2-frontend-demo"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent"
+      ],
+      "tracks": [
+        "VIBE",
+        "SDLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/provenance.md",
+        "LICENSE-DECISION.md"
+      ],
+      "why_now": "Enforce BLA (Boundary/Legal/Attribution & Bot/Login/Anti-scraping) gates during REA, craft-anything, or external feature extraction."
+    },
     "prompt-builder": {
       "mode": "mode-1-auto",
       "priority": 16,
@@ -315,6 +337,29 @@
         "docs/features/**"
       ],
       "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification."
+    },
+    "deepmind-agent-capabilities": {
+      "mode": "mode-1-auto",
+      "priority": 18,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-2-frontend-demo"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/run-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "tracks": [
+        "VIBE"
+      ],
+      "file_globs": [
+        "docs/agent-capabilities.md",
+        "docs/product.md",
+        "docs/domains/*.md"
+      ],
+      "why_now": "Enable multimodal VLM/MLLM UI verification and rapid domain/business discovery across any model provider."
     }
   },
   "command_team_map": {

@@ -292,4 +292,48 @@ const PYTHON = resolvePython();
   assert.ok(secResolve.active.some((s) => s.name === 'security-auditor'), 'Expected security-auditor active on agents domain');
 }
 
+// 10. Multi-provider agent capabilities, skill registration, telemetry thinking flags, and run_agent_evals.py
+{
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'agent-capabilities.md')), 'Missing docs/agent-capabilities.md');
+  assert.ok(
+    fs.existsSync(path.join(ROOT, '.agents', 'skills', 'deepmind-agent-capabilities', 'SKILL.md')),
+    'Missing deepmind-agent-capabilities/SKILL.md'
+  );
+  const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
+  assert.ok(triggers.skills['deepmind-agent-capabilities'], 'deepmind-agent-capabilities missing from skill-triggers.json');
+
+  const evalOut = JSON.parse(
+    execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'run_agent_evals.py'), '--json', '--no-log'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    })
+  );
+  assert.equal(evalOut.ok, true, 'run_agent_evals.py should pass');
+  assert.ok(evalOut.agentsChecked >= 1, 'Expected at least 1 agent checked');
+  assert.ok(evalOut.evalCases.golden >= 2, 'Expected golden eval cases');
+  assert.ok(evalOut.evalCases.trajectory >= 2, 'Expected trajectory eval cases');
+  assert.ok(evalOut.evalCases.redteam >= 2, 'Expected redteam eval cases');
+
+  const telOut = JSON.parse(
+    execFileSync(
+      PYTHON,
+      [
+        path.join(ROOT, 'scripts', 'log_telemetry.py'),
+        '--provider',
+        'openai',
+        '--model',
+        'o3',
+        '--thinking-tokens',
+        '500',
+        '--deep-think',
+        '--dry-run',
+      ],
+      { cwd: ROOT, encoding: 'utf8' }
+    )
+  );
+  assert.equal(telOut.provider, 'openai');
+  assert.equal(telOut.thinkingTokens, 500);
+  assert.equal(telOut.deepThink, true);
+}
+
 console.log('test_framework_scripts: all assertions passed');

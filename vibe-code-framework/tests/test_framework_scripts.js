@@ -223,4 +223,15 @@ const PYTHON = resolvePython();
   assert.ok(Array.isArray(parsed.best_git_refs) && parsed.best_git_refs.length > 0, 'Expected best_git_refs for /implement-ca-agent');
 }
 
+// Multi-provider agent capabilities and skill registration
+{
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'agent-capabilities.md')), 'Missing docs/agent-capabilities.md');
+  assert.ok(
+    fs.existsSync(path.join(ROOT, '.agents', 'skills', 'deepmind-agent-capabilities', 'SKILL.md')),
+    'Missing deepmind-agent-capabilities/SKILL.md'
+  );
+  const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
+  assert.ok(triggers.skills['deepmind-agent-capabilities'], 'deepmind-agent-capabilities missing from skill-triggers.json');
+}
+
 console.log('test_framework_scripts: all assertions passed');

@@ -28,6 +28,7 @@ Before writing Stage A UI components, consult [`design-patterns.md`](design-patt
 | **2. Interface Language** | `[TBD: e.g., Bento Grid + Flat Design, Dark UI]` | Defines surface depth, borders, and elevation |
 | **3. Layout & Typography** | `[TBD: e.g., Modular Grid + Neo-Grotesque / Monospace]` | Establishes hierarchy and scannability |
 | **4. Motion System** | `[TBD: e.g., Microinteraction Design (150ms ease-out)]` | Functional feedback without decorative bloat |
+| **5. Conceptual Metaphor & Shadow Posture** | `[TBD: e.g., Precision Instrument (180deg light, hairline + tonal step)]` | Coherent spatial depth, light-source physics & dark-mode parity |
 
 ---
 
@@ -93,6 +94,19 @@ All imagery, illustrations, raster thumbnails, video embeds, and diagram wrapper
 1. **Explicit Dimensions:** All `<img>` tags and Next.js `<Image />` components MUST specify explicit `width` and `height` attributes (or `fill` with an aspect-ratio container) to reserve layout space prior to asset load.
 2. **Skeleton Shimmer Loading:** Every dynamic image MUST render a background skeleton placeholder matching the exact aspect ratio during loading state to prevent jarring content reflow.
 3. **Corner Radii Tokens:** Imagery inherits consistent border radii: `--radius-sm` (`4px` for avatars), `--radius-md` (`8px` for thumbnails/cards), and `--radius-lg` (`12px` for dialogs/hero media).
+
+### 1.5 Elevation, Shadow & Light-Source Tokens
+All surface layering MUST reference semantic elevation tokens aligned with the locked **Conceptual Metaphor** in Section 0 (never hardcoded ad-hoc `box-shadow` literals):
+
+| Token Name | Light Mode | Dark Mode | Elevation / Metaphor Role |
+|---|---|---|---|
+| `--light-angle` | `180deg` (Overhead) | `180deg` (Overhead) | Consistent directional light source across components |
+| `--elevation-0` | `none` | `none` | Base canvas, flat editorial surfaces |
+| `--elevation-1` | `0 1px 2px rgba(15,23,42,0.06), 0 1px 1px rgba(15,23,42,0.04)` | `inset 0 1px 0 rgba(255,255,255,0.06)` | Raised cards, interactive tiles, subtle surface lift |
+| `--elevation-2` | `0 4px 12px rgba(15,23,42,0.08), 0 2px 4px rgba(15,23,42,0.04)` | `0 4px 12px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.08)` | Sticky headers, dropdowns, floating toolbars |
+| `--elevation-3` | `0 12px 28px rgba(15,23,42,0.12), 0 4px 8px rgba(15,23,42,0.06)` | `0 12px 28px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.10)` | Popovers, command palettes, drawers |
+| `--elevation-4` | `0 24px 48px rgba(15,23,42,0.16), 0 8px 16px rgba(15,23,42,0.08)` | `0 24px 48px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12)` | Modal dialogs, top-layer overlays |
+| `--surface-rim-dark` | `transparent` | `rgba(255, 255, 255, 0.08)` | Top-edge specular rim highlight for dark-mode depth |
 
 ---
 

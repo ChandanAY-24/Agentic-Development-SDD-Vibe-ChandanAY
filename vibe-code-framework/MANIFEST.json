@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 317,
+  "file_count_excluding_manifest": 344,
   "files": [
     {
       "path": ".agents/README.md",
@@ -67,12 +67,20 @@
       "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
     },
     {
+      "path": ".agents/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".agents/skills/code-reviewer/SKILL.md",
       "sha256": "c864fb94c30680ec3e9e19da804341f335564c89bcf3cab8ccc941cfec5803f1"
     },
     {
       "path": ".agents/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".agents/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "b862cf7055817789ff60eca9763c34df59cd54943354c8316abe397ba247dcf2"
     },
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
@@ -96,7 +104,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "3e8a9ec61d5419314b0bd00d84e037657110e45690641f3b3ea3a083c3ce4f6a"
+      "sha256": "7905c61e0dbf96447ec73da5724374753687af8d37d8a22135e01edf9f1f5471"
     },
     {
       "path": ".agents/skills/task-planner/SKILL.md",
@@ -104,11 +112,35 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".agents/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".agents/skills/workflow-deployment-guider/SKILL.md",
@@ -117,6 +149,10 @@
     {
       "path": ".agents/templates/DEVELOPER-INTENT-BRIEF.md",
       "sha256": "4dfbc4fad68b79a5fecaddc81c27c0027ee9b5eaa54bb8d827d0d5dd9c1e9477"
+    },
+    {
+      "path": ".agents/templates/FRONTEND-DESIGN-BLUEPRINT.md",
+      "sha256": "f646b4c599596078c4787a19a7f2b1b678e796d02fc385c411fb86a65c66140f"
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
@@ -223,12 +259,20 @@
       "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
     },
     {
+      "path": ".claude/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".claude/skills/code-reviewer/SKILL.md",
       "sha256": "c864fb94c30680ec3e9e19da804341f335564c89bcf3cab8ccc941cfec5803f1"
     },
     {
       "path": ".claude/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".claude/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "b862cf7055817789ff60eca9763c34df59cd54943354c8316abe397ba247dcf2"
     },
     {
       "path": ".claude/skills/documentation-sync/SKILL.md",
@@ -256,11 +300,35 @@
     },
     {
       "path": ".claude/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".claude/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".claude/skills/workflow-deployment-guider/SKILL.md",
@@ -311,12 +379,20 @@
       "sha256": "803d1928d647d6bfdda21754c7b0b7cb127a82628b1a532dec065d04c69e7f09"
     },
     {
+      "path": ".codex/skills/clean-room-bla/SKILL.md",
+      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+    },
+    {
       "path": ".codex/skills/code-reviewer/SKILL.md",
       "sha256": "c864fb94c30680ec3e9e19da804341f335564c89bcf3cab8ccc941cfec5803f1"
     },
     {
       "path": ".codex/skills/debugging-analyst/SKILL.md",
       "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
+    },
+    {
+      "path": ".codex/skills/deepmind-agent-capabilities/SKILL.md",
+      "sha256": "b862cf7055817789ff60eca9763c34df59cd54943354c8316abe397ba247dcf2"
     },
     {
       "path": ".codex/skills/documentation-sync/SKILL.md",
@@ -344,11 +420,35 @@
     },
     {
       "path": ".codex/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "6b457c3492f4af166c8896e2079af98aa8d97d57cdf332d9ed04d13f4bf4e75f"
+      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "25438a27fc1ae5ea0cfeeb7769365814eac890bc0c13b3e04b305d9f3cad16da"
+      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
+      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
+      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
+      "sha256": "2bdfaa9af9e4ab8c95fffc8997c6cac9f4258585d4bbc386d705652c6f5a7976"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
+      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
+      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
+    },
+    {
+      "path": ".codex/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
+      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
     },
     {
       "path": ".codex/skills/workflow-deployment-guider/SKILL.md",
@@ -548,7 +648,7 @@
     },
     {
       "path": "GEMINI.md",
-      "sha256": "4afa5ed92f4cfc565f620d324d6b1a1df1353d99cd0220042de28181923c3ec1"
+      "sha256": "9a07a868957bd25fdab6a9f3e5ace8a5f524080c494ae9249efadc05a7a187c6"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -576,7 +676,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "467e8630cc58a9b9d716ef12fce92289b368649420a1d3a56bd38deef7c1ed10"
+      "sha256": "9b5911c6e1fcab7f7a3797fd96712c108b97a3d0134f265e1860664c716ccf30"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -597,6 +697,10 @@
     {
       "path": "docs/adrs/README.md",
       "sha256": "a89300f547a3617ac213876517da0a3b2d1a50816bd6a1c13655a4b305f2f3fe"
+    },
+    {
+      "path": "docs/agent-capabilities.md",
+      "sha256": "e8b61237196b6e181ce789ebdfd86de0ee2b36c4887e51cd77f14fbd2fec5f43"
     },
     {
       "path": "docs/connectors.md",
@@ -620,11 +724,11 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "5c335d120ce89e9987029dd2c50693fa690f727c4ddee4af476e59cc93be53f3"
+      "sha256": "dbefb3b7837c85a8ba9d1ec17da2a56ce07715a0c4f50738c8d1cba448e86f5f"
     },
     {
       "path": "docs/design.md",
-      "sha256": "6cb5ebae21a1a8e31161d684aacc9d7a260a94cb12ddd3de7e1dc6936f1fd661"
+      "sha256": "8b3c0ac0bd08b44bc752fe5f84af08d043d9b4b90392e2c83c395d84f9906237"
     },
     {
       "path": "docs/developer-resources.md",
@@ -780,7 +884,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "a0b26df22de540ce9b1616ef7ff5fc2a9684820a952c83ab04fb9e6257ec06fc"
+      "sha256": "93217639c62a40cccbad448157ee6c7f689fd92ee1cb3b1236b6348d1f857a15"
     },
     {
       "path": "docs/system-architecture.md",
@@ -804,7 +908,7 @@
     },
     {
       "path": "guides/vibe-code-External-Skills-Guide.md",
-      "sha256": "0bc3336c1b3698eb26718dca961c449dc08b7d88147d0b974f0b4ddc7e81c782"
+      "sha256": "af170eb3f54915499d281d1875c6c6754d185b08461f7428278bf06e8b5d40b7"
     },
     {
       "path": "guides/vibe-code-Production-Guide-SMS.md",
@@ -1140,7 +1244,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/HomePage.tsx",
-      "sha256": "c99b97ff995e5987fd6ce272805d093be03e12280977235a8f3d8b26e7c75d53"
+      "sha256": "fecf01968fc870464d226653603f4b4cdb2227f5f73863eb46fbdb6212215a6f"
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
@@ -1164,7 +1268,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/styles/tokens.css",
-      "sha256": "089ef58b8b4c7cca43c990378462aec5b7f80c62f5fd941e24cda4d2e5688520"
+      "sha256": "03c7dac4c03c08905aabac4474c728c7da5e247ab5042884419daf08f37056a2"
     },
     {
       "path": "project-dashboard/frontend/src/types/index.ts",
@@ -1203,6 +1307,10 @@
       "sha256": "3d12ffca87ad523c9606c34e197f538aa7a49974a8e41c4a948323995162dba6"
     },
     {
+      "path": "scripts/check_bla.py",
+      "sha256": "cb502d819d327e297eb5ced638890d8ddb5ca8e72ed61bba22c6954ed8f91e1f"
+    },
+    {
       "path": "scripts/check_docs.py",
       "sha256": "dfba67fa2abe2898d39ecbe0a21c4bc33d0a50ddfb2ccac4b0f2b9a17021edf6"
     },
@@ -1220,7 +1328,7 @@
     },
     {
       "path": "scripts/hooks/pre_tool_guard.py",
-      "sha256": "4f836c50aa3782d28b110909e815cd27d6ceb635396cbb7b7301991a727bde88"
+      "sha256": "0fd1fe3c88a88baa0fb84ade1c27cdbc37ae1568ede59e3bcde998dc1d600641"
     },
     {
       "path": "scripts/hooks/session_start.py",
@@ -1232,7 +1340,7 @@
     },
     {
       "path": "scripts/log_telemetry.py",
-      "sha256": "657ea95a5135718f0bf34f8060b0b848d03bf70bac0879c57708d44e87b9db64"
+      "sha256": "063ef8be63b69d3a0e8903041f90e5510b7f77b5a216680a9a80fdba20163166"
     },
     {
       "path": "scripts/manifest.py",
@@ -1252,7 +1360,7 @@
     },
     {
       "path": "scripts/sync_ide_adapters.py",
-      "sha256": "81d36cf437bf38261c21c60e48eb6032cf0a6e0126004af244745099deffcc06"
+      "sha256": "07308e3f666f2107c0dafdeaaf1c437672687913a0d794f94460c48a4ccd8413"
     },
     {
       "path": "tests/README.md",
@@ -1272,7 +1380,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "1066a9b662efd8e7d01e8183061d463d75e54212c9db467d394ca229cb97a6c9"
+      "sha256": "8271a0985b2479a56fe8d26e4ec887b57ac664df4cf5f4c0f1de9bd0e24be71a"
     }
   ]
 }

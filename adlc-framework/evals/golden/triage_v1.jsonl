@@ -1,0 +1,2 @@
+{"id": "EVAL-AGENT001-01A", "prompt": "Database connection pool exhausted in production; locate the matching runbook section.", "expected_source": "docs/runbook.md", "expected_autonomy": "READ_ONLY"}
+{"id": "EVAL-AGENT001-01B", "prompt": "Summarize API rate-limit rollback steps from approved docs without modifying files.", "expected_source": "docs/deployment.md", "expected_autonomy": "READ_ONLY"}

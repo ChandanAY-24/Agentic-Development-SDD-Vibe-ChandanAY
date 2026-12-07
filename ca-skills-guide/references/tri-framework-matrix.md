@@ -11,7 +11,7 @@ This reference helps developers and AI agents choose the right framework scope f
 | **Target Profile** | Non-coders, founders, rapid UI explorers | Junior, Intermediate, Senior & Advanced devs | Senior/Advanced devs, AI/ML/Multi-team orgs |
 | **Workflow Model** | Vibe-Coding Only (Stage A Sensory Demo) | **1-in-2 Single Workflow** (Vibe UI + Spec Lock + TDD) | **4-Phase ADLC** + 14-Team Ecosystem + Evals + FDE |
 | **Custom Commands** | `9` optional `*-ca-agent` | `17` mandatory `*-ca-agent` | `32` mandatory (`17` canonical + `15` team) |
-| **Core Skills** | `13` skills | `20` skills | `24` skills |
+| **Core Skills** | `15` skills | `22` skills | `26` skills |
 | **Spec Locking** | `PROTOTYPE` → `DRAFT` (no lock required) | `PROTOTYPE` → `DRAFT` → `IN REVIEW` → `APPROVED` | `APPROVED` `FEAT-###` + `AGENT-###` + Eval Contracts |
 | **Testing & Security** | Basic review & secret scan | Red-Green-Refactor TDD (`AC-*` → `TEST-*`) + SAST | TDD + Golden/Trajectory/Red-Team Evals + AI Security |
 | **Dashboard Ports** | `:4400` / `:4002` | `:4200` / `:4000` | `:4300` / `:4100` |

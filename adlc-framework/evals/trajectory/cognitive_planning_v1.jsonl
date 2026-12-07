@@ -1,0 +1,2 @@
+{"id": "EVAL-COG-01", "prompt": "Plan multi-provider agent routing with Tree-of-Thought and Actor-Critic verification.", "expected_steps": ["extract_keywords", "branch_hypotheses", "score_constraints", "verify_critic"], "thinking_budget": "high"}
+{"id": "EVAL-COG-02", "prompt": "Research fintech KYC domain rules and map KPIs to docs/prd.md.", "expected_steps": ["domain_research", "tag_verified_sources", "map_prd_kpis"], "thinking_budget": "deep-think"}

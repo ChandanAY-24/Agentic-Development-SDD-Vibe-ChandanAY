@@ -1,6 +1,6 @@
 ---
-description: "Activate Team 13 (Marketing, Brand, SEO/AEO/GEO & CRM) in agentic-team-ecosystem."
-argument-hint: "[brand, SEO/GEO, or GTM scope]"
+description: "Activate Team 13 (Marketing, Brand, SEO/AEO/GEO/AIO/SXO & CRM) in agentic-team-ecosystem."
+argument-hint: "[brand, SEO/AEO/GEO/AIO/SXO, or GTM scope]"
 ---
 
 # /team-13-ca-agent
@@ -8,7 +8,7 @@ argument-hint: "[brand, SEO/GEO, or GTM scope]"
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![14-Team Agentic Ecosystem 3D Topology](../../docs/diagrams/3d-agentic-ecosystem.svg)
 
-**Purpose:** Direct 1:1 invocation of **Team 13: Marketing, Brand, SEO/AEO/GEO & CRM** under Group 4 (`Step 1`, `Step 7`, `Step 9`).
+**Purpose:** Direct 1:1 invocation of **Team 13: Marketing, Brand, SEO/AEO/GEO/AIO/SXO & CRM** under Group 4 (`Step 1`, `Step 7`, `Step 9`).
 
 ## Paired Workflow Commands & Best Git Reference
 - **Paired Commands:** `/plan-ca-agent`
@@ -18,7 +18,7 @@ argument-hint: "[brand, SEO/GEO, or GTM scope]"
 ## Procedure
 1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 13 section of `04-docs-business-marketing-teams.md`.
 2. **MUST** activate **only Team 13** and run `python scripts/resolve_skills.py --team team-13`.
-3. **MUST** guide brand positioning, SEO/AEO/GEO (`llms.txt`, JSON-LD, `robots.txt`), and GTM deliverables.
+3. **MUST** guide brand positioning, SEO/AEO/GEO/AIO/SXO (`llms.txt`, JSON-LD, `robots.txt`, search experience & AI citation readiness), and GTM deliverables.
 4. **MUST** surface [`Auriti-Labs/geo-optimizer-skill`](https://github.com/Auriti-Labs/geo-optimizer-skill) as the Rank #1 GitHub reference for GEO/AI-search optimization.
 
 ## JIT Prompt Suggestion & Reference
