@@ -43,11 +43,10 @@ const PYTHON = resolvePython();
 
 // 3. sync_ide_adapters.py --ides all --dry-run succeeds
 {
-  const out = execFileSync(
-    PYTHON,
-    [path.join(ROOT, 'scripts', 'sync_ide_adapters.py'), '--ides', 'all', '--dry-run'],
-    { cwd: ROOT, encoding: 'utf8' }
-  );
+  const out = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'sync_ide_adapters.py'), '--ides', 'all', '--dry-run'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
   assert.match(out, /\[dry-run\]/);
 }
 
@@ -122,11 +121,10 @@ const PYTHON = resolvePython();
 
 // 8. check_aeo.py --check passes and validates templates + repo AEO artifacts
 {
-  const aeoOut = execFileSync(
-    PYTHON,
-    [path.join(ROOT, 'scripts', 'check_aeo.py'), '--check'],
-    { cwd: ROOT, encoding: 'utf8' }
-  );
+  const aeoOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'check_aeo.py'), '--check'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
   assert.match(aeoOut, /check_aeo: OK - 0 error\(s\)/);
 }
 
@@ -285,11 +283,21 @@ const PYTHON = resolvePython();
   const secResolve = JSON.parse(
     execFileSync(
       PYTHON,
-      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--domain', 'agents', '--command', '/security-audit-ca-agent', '--json'],
+      [
+        path.join(ROOT, 'scripts', 'resolve_skills.py'),
+        '--domain',
+        'agents',
+        '--command',
+        '/security-audit-ca-agent',
+        '--json',
+      ],
       { cwd: ROOT, encoding: 'utf8' }
     )
   );
-  assert.ok(secResolve.active.some((s) => s.name === 'security-auditor'), 'Expected security-auditor active on agents domain');
+  assert.ok(
+    secResolve.active.some((s) => s.name === 'security-auditor'),
+    'Expected security-auditor active on agents domain'
+  );
 }
 
 // 10. Multi-provider agent capabilities, skill registration, telemetry thinking flags, and run_agent_evals.py
@@ -300,7 +308,10 @@ const PYTHON = resolvePython();
     'Missing deepmind-agent-capabilities/SKILL.md'
   );
   const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
-  assert.ok(triggers.skills['deepmind-agent-capabilities'], 'deepmind-agent-capabilities missing from skill-triggers.json');
+  assert.ok(
+    triggers.skills['deepmind-agent-capabilities'],
+    'deepmind-agent-capabilities missing from skill-triggers.json'
+  );
 
   const evalOut = JSON.parse(
     execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'run_agent_evals.py'), '--json', '--no-log'], {

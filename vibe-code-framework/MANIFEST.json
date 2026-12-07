@@ -504,7 +504,7 @@
     },
     {
       "path": ".eslintrc.json",
-      "sha256": "9693723f23b7226abcef5504138f5d41fc2b8f56ac1970f7d4cce17d209d0c51"
+      "sha256": "dc42689f9368502946681e7503090605808527c816be9a8156799838c263730e"
     },
     {
       "path": ".gitattributes",
@@ -1400,7 +1400,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "8271a0985b2479a56fe8d26e4ec887b57ac664df4cf5f4c0f1de9bd0e24be71a"
+      "sha256": "5594760c9bff0451d1e58f1cdc5a649b5a21ce8136ba729822bd232318a2b9a8"
     }
   ]
 }

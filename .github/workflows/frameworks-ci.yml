@@ -119,7 +119,9 @@ jobs:
             echo "⚠️ Potential secrets found above"
             FOUND=1
           fi
-          if find vibe-code-framework/logs sdlc-framework/logs adlc-framework/logs -name "*.log" -exec grep -ln -E "(password|secret|token|api.key)" {} \; 2>/dev/null | head -5; then
+          PII_LOGS=$(find vibe-code-framework/logs sdlc-framework/logs adlc-framework/logs -name "*.log" -exec grep -ln -E "(password|secret|token|api.key)" {} \; 2>/dev/null | head -5)
+          if [ -n "$PII_LOGS" ]; then
+            echo "$PII_LOGS"
             echo "⚠️ Potential PII in log files"
             FOUND=1
           fi

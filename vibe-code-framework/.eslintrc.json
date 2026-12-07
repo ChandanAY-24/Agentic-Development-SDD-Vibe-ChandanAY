@@ -19,8 +19,5 @@
     "no-shadow": "warn",
     "curly": ["warn", "multi-line"]
   },
-  "ignorePatterns": [
-    "node_modules/",
-    "coverage/"
-  ]
+  "ignorePatterns": ["node_modules/", "coverage/"]
 }
