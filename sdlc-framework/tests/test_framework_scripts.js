@@ -238,7 +238,10 @@ const PYTHON = resolvePython();
     'Missing deepmind-agent-capabilities/SKILL.md'
   );
   const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
-  assert.ok(triggers.skills['deepmind-agent-capabilities'], 'deepmind-agent-capabilities missing from skill-triggers.json');
+  assert.ok(
+    triggers.skills['deepmind-agent-capabilities'],
+    'deepmind-agent-capabilities missing from skill-triggers.json'
+  );
   assert.ok(
     fs.existsSync(path.join(ROOT, '.agents', 'skills', 'clean-room-bla', 'SKILL.md')),
     'Missing clean-room-bla/SKILL.md'
