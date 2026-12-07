@@ -35,6 +35,11 @@ Enables rapid, brain-agnostic **VLM/MLLM/VVLM/LLM** prototyping across **Gemini*
 
 - When a prototype needs `APPROVED` spec locks, Red-Green-Refactor TDD, auth/DB hardening, or `AGENT-###` probabilistic evals (`run_agent_evals.py`), graduate to `sdlc-framework/` or `adlc-framework/`.
 
+### 4. Granular JIT Auto-Switching & Reasoning Verification (`route_model.py` + `check_reasoning.py`)
+
+- **Quality-First Token Optimization:** Use `python scripts/route_model.py --command <cmd> --job <job> [--modality vision]` to save tokens on mechanical/intake tasks (`low` / `lean`) while enforcing hard quality floors on `architecture-plan`, `error-rca`, and `security-audit`, and routing UI visual QA to `VLM`/`MLLM` (or Playwright DOM fallback).
+- **Reasoning Adequacy Check:** Run `python scripts/check_reasoning.py --job <job> --effort-used <effort>` to verify reasoning depth and log audits to `logs/reasoning-audit.jsonl`.
+
 ## Evidence and change control
 
 - **MUST** keep `docs/features/` strictly in Flat Mode (`NNN-kebab-name.md`) and register any new `docs/*.md` in `docs/INDEX.md`.

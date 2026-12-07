@@ -114,13 +114,35 @@ def ensure_universal_runtime(dry_run: bool) -> None:
             print("created project-dashboard/backend/.env from .env.example")
 
 
+def run_wizard() -> tuple[str, bool]:
+    """Interactive 3-question onboarding wizard returning (ides, minimal)."""
+    print("\n=== Agentic-SDD-Vibe Onboarding Wizard ===")
+    ide_ans = input("1. Target IDEs [antigravity/claude/cursor/windsurf/codex/copilot/all] (default: all): ").strip()
+    ides = ide_ans or "all"
+    mode_ans = input("2. Onboarding profile? [1] Minimal Core Commands (Recommended)  [2] Full Command Suite (default: 1): ").strip()
+    minimal = mode_ans != "2"
+    clean_ans = input("3. Print first starter prompt after setup? [Y/n] (default: Y): ").strip().lower()
+    if clean_ans in ("", "y", "yes"):
+        print("\nStarter Prompt to paste in your AI chat:")
+        print('  "/plan-ca-agent Design the domain model, HLD/LLD, and Stage-A UI shell for <your app>."')
+    print("==========================================\n")
+    return ides, minimal
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Initialize framework in a target project.")
     parser.add_argument("--ides", default="antigravity", help="Comma-separated IDEs for sync_ide_adapters.py")
+    parser.add_argument("--minimal", action="store_true", help="Sync only Core onboarding commands")
+    parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--clean-samples", action="store_true", help="Remove sample features and sample approvals")
     parser.add_argument("--install-git-hooks", action="store_true", help="Install .git/hooks/pre-commit runner")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files")
     args = parser.parse_args(argv)
+
+    if args.wizard:
+        args.ides, wiz_minimal = run_wizard()
+        if wiz_minimal:
+            args.minimal = True
 
     git_root = find_git_root(ROOT)
     if git_root and git_root != ROOT:
@@ -131,6 +153,8 @@ def main(argv: list[str]) -> int:
         )
 
     sync_cmd = [sys.executable, str(ROOT / "scripts" / "sync_ide_adapters.py"), "--ides", args.ides]
+    if args.minimal:
+        sync_cmd.append("--minimal")
     if args.dry_run:
         sync_cmd.append("--dry-run")
     subprocess.run(sync_cmd, cwd=ROOT, check=True)

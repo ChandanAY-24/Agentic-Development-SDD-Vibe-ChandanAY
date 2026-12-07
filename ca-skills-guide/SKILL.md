@@ -40,10 +40,16 @@ When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any
 
 Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/skills/ca-skills-guide` or `./ca-skills-guide`):
 
-- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `15`/`22`/`26` skills, templates & `hooks.json`):**
+- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `16`/`23`/`27` skills, templates & `hooks.json`):**
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
 - **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides all`
 - **Verify Zero-Error Health:** `python <skill-dir>/scripts/doctor.py`
+- **JIT Model/Effort Router (Quality-First Token Optimization):** `python <skill-dir>/scripts/route_model.py --command <cmd> --job <job> [--files ...] [--diff-lines N]`
+- **Reasoning Adequacy Gate:** `python <skill-dir>/scripts/check_reasoning.py --job <job> --effort-used <effort> [--artifact <path>] --strict`
+- **Local `task-tracker/Task-Tracking.xlsx` (Post-Planning / Pre-Design Developer Verification Gate):**
+  `python <skill-dir>/scripts/task_tracker.py --root . init` *(created after planning/research, before Design; gitignored; supports Flat, Modular 2.1 & 2.2)*
+  `python <skill-dir>/scripts/task_tracker.py --root . verify --task TASK-001 --verdict APPROVED --by "<name>"`
+  `python <skill-dir>/scripts/task_tracker.py --root . check-gate --next-step Design --strict`
 - **Bundled Assets:** Full deduplicated commands, skills, templates, and hooks live in [bundles/bundle-manifest.json](bundles/bundle-manifest.json).
 
 ---

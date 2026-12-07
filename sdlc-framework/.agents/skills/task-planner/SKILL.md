@@ -27,8 +27,9 @@ description: "Break an approved feature version into TASK-### entries in docs/ta
    - Ensure no two concurrent tasks own overlapping files without a declared dependency.
 3. **Definition of Done & TDD Checklist:**
    - Populate each `TASK-###` block with failing test step (`TEST-FEAT###-##`), minimal implementation step, and verification gate (`check_docs.py` + test suite).
-4. **Document Update:**
+4. **Document & Local `task-tracker/Task-Tracking.xlsx` Update:**
    - Write the structured `TASK-###` entries into `docs/task.md` (status `READY` or `BACKLOG`) and verify `DashboardParser.parseTasks()` parses them cleanly.
+   - After planning/research completes and **before starting Design**, run `python scripts/task_tracker.py init` (and `task_tracker.py sync` / `add` / `update` over time) to maintain the local `task-tracker/Task-Tracking.xlsx` workbook (supports Flat, Modular 2.1, and Modular 2.2) for **developer manual verification before each next step** (`task_tracker.py check-gate --next-step <Stage> --strict`).
 
 ## Restrictions
 

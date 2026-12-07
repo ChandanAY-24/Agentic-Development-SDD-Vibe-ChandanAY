@@ -97,6 +97,11 @@ Before creating any application code or directories:
 - **Context/Prompt Caching, Grounding & Code Execution:** Reuse prefix/context caching for `AGENTS.md` and `docs/features/`, enforce `[VERIFIED: <source>]` grounding for domain/business research, and sandbox code execution.
 - **Cognitive Loops, Domain/Business Research & Orchestration:** Apply Keyword/Intent Extraction, Tree-of-Thought planning, Actor-Critic verification, Scoped Episodic Memory (`docs/memory.md`), domain/business alignment (`docs/domains/*.md`, `docs/prd.md`), and Antigravity/ADK subagent/workflow delegation (`invoke_subagent`, `define_subagent`, `run_workflow`, `swarm` when requested, MCP).
 
+### Directive 11: Minimum Necessary Complexity (Prevent Overengineering)
+- **MNC Philosophy & Decision Hierarchy:** Follow `YAGNI`, `KISS`, pragmatic `DRY`, and pragmatic `SOLID` (`docs/minimum-necessary-complexity.md`). Prioritize strictly: `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`.
+- **Mandatory 3-Question Rule:** Before proposing any new component, library, agent, abstraction layer, or service, verify: *(1) Necessity* (which requirement demands it?), *(2) Justification* (what measurable problem does it solve?), and *(3) Complexity* (is there a simpler alternative?). Reject unjustified complexity.
+- **8-Point Overengineering Audit:** Before completing `/review-ca-agent` or `/verify-ca-agent`, pass the `0/8` -> `8/8` Overengineering Audit without compromising correctness, security, or required tests.
+
 ---
 
 ## 3. Collision-Free Slash Commands (17 SDLC · 32 ADLC+Team)

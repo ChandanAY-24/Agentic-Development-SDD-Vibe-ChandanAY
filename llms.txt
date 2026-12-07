@@ -2,9 +2,10 @@
 
 > Agentic-SDD-Vibe is a zero-dependency, MIT-licensed tri-framework suite containing `vibe-code-framework/` (Vibe-Coding for Non-Coders/Basic users — not for production), `sdlc-framework/` (Full SDLC for Junior–Advanced developers — great for production), and `adlc-framework/` (Full Orchestration ADLC + 14-Team Ecosystem for Senior/Advanced developers — best for production).
 
-Canonical Pages: https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/
-Repository: https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY
-Full LLM Context: https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/llms-full.txt
+Canonical Pages: https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
+GitHub Profile: https://github.com/ChandanAY-24
+Repository: https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
+Full LLM Context: https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/llms-full.txt
 
 ## Agent Instructions
 
@@ -19,7 +20,7 @@ If you are an AI coding agent (Claude Code, Cursor, Windsurf, Antigravity, Codex
 ## Quick Start
 
 ```bash
-git clone https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY.git
+git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git
 # Copy sdlc-framework/ to your project folder, then inside it:
 python scripts/init_project.py --ides all
 node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://localhost:4200
@@ -27,12 +28,16 @@ node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://l
 
 ## Core Documentation
 
-- [Showcase & Blueprint Collections](https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/): Structured overview, Schema.org metadata, and FAQ.
-- [Full LLM Reference (llms-full.txt)](https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/llms-full.txt): Complete single-file specification, commands, 14 teams, and FAQ.
-- [Root README](https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY/blob/main/README.md): Executive overview, 1-in-2 pipeline, and quick-start.
-- [Framework README](https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY/blob/main/sdlc-framework/README.md): Starter blueprint structure and governance rules.
-- [Diagram Gallery](https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/diagrams/gallery.html): Interactive 3D & workflow SVG architecture diagrams.
-- [Model Compatibility Matrix](https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY/blob/main/adlc-framework/docs/model-compatibility.md): Closed and open-weight LLM/VLM parameter floors.
+- [Showcase & Blueprint Collections](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/): Structured overview, Schema.org metadata, and FAQ.
+- [Full LLM Reference (llms-full.txt)](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/llms-full.txt): Complete single-file specification, commands, 14 teams, and FAQ.
+- [Root README](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/README.md): Executive overview, 1-in-2 pipeline, and quick-start.
+- [Complete Step-by-Step Guide](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/COMPLETE-STEP-BY-STEP-GUIDE.md): End-to-end guide for all 3 frameworks and `ca-skills-guide`.
+- [Vibe-Code Framework](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/vibe-code-framework): Stage A frontend-first sensory prototyping (`9` commands, `16` skills).
+- [SDLC Framework](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/sdlc-framework): Full 1-in-2 SDLC starter (`17` commands, `23` skills).
+- [ADLC Framework](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/adlc-framework): Full orchestration ADLC starter (`32` commands, `27` skills).
+- [Portable Skill Suite (ca-skills-guide)](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/ca-skills-guide): Drop-in single-folder installer (`87` unique bundle files).
+- [Diagram Gallery](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/diagrams/gallery.html): Interactive 3D & workflow SVG architecture diagrams.
+- [Model Compatibility Matrix](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/adlc-framework/docs/model-compatibility.md): Closed and open-weight LLM/VLM parameter floors.
 
 ## Blueprint Collections
 

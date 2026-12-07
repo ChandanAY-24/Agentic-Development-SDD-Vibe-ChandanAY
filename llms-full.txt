@@ -4,6 +4,7 @@
 
 - **Version:** `2.2.0`
 - **License:** MIT (`LICENSE.md`)
+- **Author / GitHub Profile:** [Chandan Adhikary](https://github.com/ChandanAY-24)
 - **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
 - **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
 - **Dependencies:** Zero external `npm` or `pip` dependencies for the core framework (`Python 3.9+` stdlib & `Node.js >= 18.0.0`).
@@ -18,6 +19,8 @@
 4. **Staged Web Development (Frontend-First Verification):**
    - **Stage A (Phase 1–2):** Architecture & Vibe Discovery -> Frontend-First Sensory Demo (`PROTOTYPE` -> `DRAFT` on `http://localhost:3000`).
    - **Stage B (Phase 3–4):** Formal Spec Lock (`APPROVED`) -> Red-Green-Refactor TDD (`RED` failing tests -> `GREEN` minimal backend/DB/auth -> `REFACTOR`) -> Quality Audit, SAST, and Release Gate.
+5. **Minimum Necessary Complexity (MNC — Directive 11):**
+   - Apply the 3-Question Rule (*Necessity*, *Justification*, *Complexity*) before adding new layers/dependencies and pass the 8-Point Overengineering Audit (`mnc-guardrail` & `docs/minimum-necessary-complexity.md`) before completion.
 
 ---
 
@@ -25,9 +28,10 @@
 
 | Collection | Location | Contents | Tech Stack / Runtime |
 |---|---|---|---|
-| **vibe-code-framework** | `vibe-code-framework/` | Stage A frontend-first sensory prototyping, Flat Mode `docs/features/`, `9` optional commands, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js >= 18 |
-| **sdlc-framework** | `sdlc-framework/` | Pure 1-in-2 SDLC starter template, `docs/features/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
-| **adlc-framework** | `adlc-framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
+| **vibe-code-framework** | [`vibe-code-framework/`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/vibe-code-framework) | Stage A frontend-first sensory prototyping, Flat Mode `docs/features/`, `9` optional commands, `16` skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js >= 18 |
+| **sdlc-framework** | [`sdlc-framework/`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/sdlc-framework) | Pure 1-in-2 SDLC starter template, `docs/features/`, `17` mandatory commands, `23` skills, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
+| **adlc-framework** | [`adlc-framework/`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/adlc-framework) | Pure ADLC starter template, `docs/agents/`, `32` commands, `27` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
+| **ca-skills-guide** | [`ca-skills-guide/`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/tree/main/ca-skills-guide) | Portable drop-in skill suite (`87` unique bundle assets) supporting `auto`/`vibe`/`sdlc`/`adlc` modes | Python 3.9+ stdlib |
 | **17+ Slash Commands** | `sdlc-framework/.agents/commands/` | 17 canonical `*-ca-agent` SDLC workflow contracts (32 including team commands in `adlc-framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | `adlc-framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/SEO/AEO/GEO/AIO/SXO) | Agent Skills Standard |
 | **Mission Control Dashboard** | `sdlc-framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |

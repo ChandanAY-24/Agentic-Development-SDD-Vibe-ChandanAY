@@ -46,13 +46,29 @@ EFFORT_TO_TIER = {"low": "lean", "medium": "standard", "high": "full"}
 TIER_TO_EFFORT = {"lean": "low", "standard": "medium", "full": "high"}
 
 
-def resolve_effort_and_tier(command: str, tier: str, effort: str) -> tuple[str, str, bool]:
-    """Resolve (effort, tier, auto_adjusted) from explicit args, env, or command defaults."""
+def resolve_effort_and_tier(
+    command: str,
+    tier: str,
+    effort: str,
+    job: str | None = None,
+    budget_mode: str = "balanced",
+) -> tuple[str, str, bool]:
+    """Resolve (effort, tier, auto_adjusted) from explicit args, env, or JIT router."""
     env_tier = os.environ.get("SDD_TIER", "").strip().lower()
     env_effort = os.environ.get("SDD_EFFORT", "").strip().lower()
 
-    cmd_key = command.strip().split()[0].lower() if command.strip() else ""
-    default_effort, default_tier = COMMAND_EFFORT_MAP.get(cmd_key, ("medium", "standard"))
+    if job:
+        try:
+            from route_model import resolve_route  # type: ignore[import-not-found]
+            route = resolve_route(command=command, job=job, budget_mode=budget_mode)
+            default_effort = "high" if route["effort"] == "deep-think" else route["effort"]
+            default_tier = route["telemetry_tier"]
+        except ImportError:
+            cmd_key = command.strip().split()[0].lower() if command.strip() else ""
+            default_effort, default_tier = COMMAND_EFFORT_MAP.get(cmd_key, ("medium", "standard"))
+    else:
+        cmd_key = command.strip().split()[0].lower() if command.strip() else ""
+        default_effort, default_tier = COMMAND_EFFORT_MAP.get(cmd_key, ("medium", "standard"))
 
     resolved_tier = tier if tier != "auto" else (env_tier if env_tier in TIER_TO_EFFORT else "")
     resolved_effort = effort if effort != "auto" else (env_effort if env_effort in EFFORT_TO_TIER else "")
@@ -94,6 +110,8 @@ def main(argv: list[str]) -> int:
         help="Model reasoning effort (default: auto-adjusted by command)",
     )
     parser.add_argument("--command", default="/implement-ca-agent", help="Slash command or workflow step")
+    parser.add_argument("--job", default=None, help="Granular JIT job type (delegates to route_model.py)")
+    parser.add_argument("--budget-mode", default="balanced", choices=["lean", "balanced", "max-quality"])
     parser.add_argument("--input", type=int, default=0, help="Input tokens")
     parser.add_argument("--output", type=int, default=0, help="Output tokens")
     parser.add_argument("--cached", type=int, default=0, help="Cached tokens")
@@ -116,7 +134,9 @@ def main(argv: list[str]) -> int:
         print("Skipped empty telemetry event (0 tokens). Pass --allow-empty to force.")
         return 0
 
-    effort, tier, auto_adjusted = resolve_effort_and_tier(args.command, args.tier, args.effort)
+    effort, tier, auto_adjusted = resolve_effort_and_tier(
+        args.command, args.tier, args.effort, job=args.job, budget_mode=args.budget_mode
+    )
 
     payload = {
         "id": f"tok-{int(datetime.now(timezone.utc).timestamp() * 1000)}",

@@ -101,6 +101,8 @@ export interface WorkspaceScanResult {
   trackers: WorkspaceTrackerSummary;
   logs: WorkspaceLogSummary[];
   inbox: DashboardInboxItem[];
+  frameworkTrack: 'vibe-code' | 'sdlc' | 'adlc';
+  frameworkLabel: string;
   frameworkVersion: string;
   projectTopic: string;
   hasProjectDashboard: boolean;
@@ -608,7 +610,9 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     trackers,
     logs,
     inbox,
-    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.1.0',
+    frameworkTrack: 'adlc',
+    frameworkLabel: 'ADLC',
+    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.2.0',
     projectTopic: process.env.PROJECT_TOPIC || 'ADLC · Multi-Agent, 14-Team Ecosystem & FDE',
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,

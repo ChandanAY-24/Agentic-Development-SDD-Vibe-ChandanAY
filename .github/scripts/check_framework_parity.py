@@ -18,13 +18,16 @@ SHARED_SCRIPTS = [
     "build_plugin.py",
     "check_aeo.py",
     "check_bla.py",
+    "check_reasoning.py",
     "embed_3d_diagrams.py",
     "generate_3d_diagrams.py",
     "log_telemetry.py",
     "manifest.py",
     "resolve_skills.py",
+    "route_model.py",
     "run-tests.js",
     "sync_ide_adapters.py",
+    "task_tracker.py",
 ]
 
 DASHBOARD_IGNORE = {"node_modules", "dist", ".dashboard-state.json", "local-dashboard-logs"}

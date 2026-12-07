@@ -148,8 +148,8 @@ export const AppShell: React.FC = () => {
       : ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/home'];
   const codebaseName = useMemo(() => {
     const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);
-    return parts[parts.length - 1] || 'sdlc-framework';
-  }, [snapshot.settings.workspaceRoot]);
+    return parts[parts.length - 1] || snapshot.workspaceContext?.frameworkLabel || 'Agentic-SDD-Vibe';
+  }, [snapshot.settings.workspaceRoot, snapshot.workspaceContext?.frameworkLabel]);
 
   const codebaseInitials = useMemo(() => {
     const words = codebaseName.split(/[-_\s]+/).filter(Boolean);

@@ -233,12 +233,12 @@ flowchart LR
     classDef test fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#ecfdf5;
     classDef log fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
 
-    subgraph RepoRoot ["🧭 SDD-VIBE-FRAMEWORK /"]
+    subgraph RepoRoot ["🧭 SDLC-FRAMEWORK /"]
         direction LR
         AGENTS["`**🤖 Agent Master Directives**
 AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
         AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-17 Commands • 21 Skills • Hooks`"]:::agent
+17 Commands • 23 Skills • Hooks`"]:::agent
         DocsDir["`**📑 docs/ Living Specs & Architecture**
 Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
         TestsDir["`**🧪 tests/ Automated Test Harness**

@@ -14,6 +14,7 @@
 - **Logging:** **MUST** keep sanitized runtime, server, and error logs inside `logs/*.log` (never in the repository root).
 - **Dashboard (`:4400` / `:4002`):** **SHOULD** check `docs/dashboard-inbox.md` (and `GET http://localhost:4002/api/v1/agent/pending` if running) for `PENDING` dashboard requests.
 - **Zero-Confusion Skill Routing:** Consult `docs/skills.md`, `guides/vibe-code-External-Skills-Guide.md`, and `scripts/resolve_skills.py` before activating external skills; never silently load Mode 2/3 skills.
+- **Minimum Necessary Complexity (MNC):** Follow `docs/minimum-necessary-complexity.md` (`YAGNI`, `KISS`, 3-Question Rule, and 8-Point Overengineering Audit) to avoid speculative abstractions and dependency bloat.
 
 ## Agent–Developer Transparency Contract
 

@@ -82,6 +82,10 @@ Enforceable engineering and AI-agent process baseline.
 
 - **SHOULD** — Whenever offering suggestions or concluding a task in chat (including across `Teams 1–14`), proactively provide **either** the **Best Next Move** for the project (concrete action/command and rationale), **Developer's Choice** alternatives, **or both** together so the developer retains full decision control.
 
+### 16. Minimum Necessary Complexity (Prevent overengineering)
+
+- **SHOULD** — Follow `docs/minimum-necessary-complexity.md`: prioritize `Correctness > Simplicity > Maintainability`, apply the 3-Question Rule before adding new libraries or abstractions, and run the 8-Point Overengineering Audit before finishing a milestone.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

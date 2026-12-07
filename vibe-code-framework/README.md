@@ -15,7 +15,7 @@
 [![Framework](https://img.shields.io/badge/Framework-Vibe--Code_Prototyping-9333ea?style=for-the-badge&logo=sparkles)](.)
 [![Release](https://img.shields.io/badge/Version-2.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Commands-9_Optional_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
-[![Skills](https://img.shields.io/badge/Skills-13_Vibe_Skills-purple?style=for-the-badge)](docs/skills.md)
+[![Skills](https://img.shields.io/badge/Skills-16_Vibe_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![Features](https://img.shields.io/badge/Features-Flat_Mode_Only-teal?style=for-the-badge)](docs/features/README.md)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4400_%2F_4002-0ea5e9?style=for-the-badge)](project-dashboard/README.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
@@ -36,7 +36,7 @@
    - Helps builders turn short ideas into structured, high-clarity UI and feature prompts.
 3. **Strictly Flat Mode Feature Notes ([`docs/features/`](docs/features/README.md)):**
    - Lightweight `PROTOTYPE` → `DRAFT` feature files (`docs/features/NNN-kebab-name.md` only; no modular subfolders).
-4. **9 Optional Custom Commands ([`.agents/commands/`](.agents/commands/README.md)) & 13 Core Skills ([`docs/skills.md`](docs/skills.md)):**
+4. **9 Optional Custom Commands ([`.agents/commands/`](.agents/commands/README.md)) & 16 Core Skills ([`docs/skills.md`](docs/skills.md)):**
    - Full IDE sync across Claude Code, Cursor, Windsurf, Antigravity, Codex, and Copilot, plus GitHub skill resolution (`scripts/resolve_skills.py`).
 5. **Mission Control Dashboard ([`project-dashboard/`](project-dashboard/README.md)):**
    - Local workspace & token telemetry tracker (Frontend **`:4400`** · Backend **`:4002`**).

@@ -22,6 +22,15 @@ SKILLS_DIR = AGENTS / "skills"
 HOOKS_FILE = AGENTS / "hooks.json"
 
 ALL_IDES = ("antigravity", "claude", "codex", "windsurf", "cursor", "copilot")
+CORE_MINIMAL_COMMANDS = {
+    "activate-ca-agent.md",
+    "plan-ca-agent.md",
+    "run-ca-agent.md",
+    "tdd-ca-agent.md",
+    "implement-ca-agent.md",
+    "verify-ca-agent.md",
+    "release-check-ca-agent.md",
+}
 
 
 def write_text(target: Path, content: str, dry_run: bool) -> None:
@@ -134,6 +143,7 @@ def sync_codex(cmds: list[Path], dry_run: bool) -> int:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Sync .agents/ commands, skills, and hooks to IDE-native directories.")
     parser.add_argument("--ides", default="antigravity", help="Comma-separated IDEs: antigravity,claude,windsurf,cursor,copilot,all")
+    parser.add_argument("--minimal", action="store_true", help="Sync only the Core onboarding commands instead of all commands")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")
     args = parser.parse_args(argv)
 
@@ -146,6 +156,8 @@ def main(argv: list[str]) -> int:
         return 1
 
     cmds = command_files()
+    if args.minimal:
+        cmds = [c for c in cmds if c.name in CORE_MINIMAL_COMMANDS]
     if not cmds:
         print("ERROR: no *-ca-agent.md files found in .agents/commands/", file=sys.stderr)
         return 1

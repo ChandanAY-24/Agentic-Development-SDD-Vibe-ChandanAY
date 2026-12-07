@@ -27,6 +27,7 @@
 - [`requirements-traceability.md`](requirements-traceability.md) — Requirement-to-task-to-test-to-evidence traceability.
 - [`acceptance-criteria.md`](acceptance-criteria.md) — Standards for objective verification.
 - [`system-architecture.md`](system-architecture.md) — High- and low-level designs, boundaries and decisions.
+- [`minimum-necessary-complexity.md`](minimum-necessary-complexity.md) — Minimum Necessary Complexity (MNC) philosophy, 3-Question Rule, decision hierarchy, and 8-Point Overengineering Audit.
 - [`tech-stacks.md`](tech-stacks.md) — Approved technology inventory and decision rationale.
 - [`design.md`](design.md) — UI, interaction and visual design contract.
 - [`design-patterns.md`](design-patterns.md) — Intentional 4-layer design pattern taxonomy, project-concept recommendations, and anti-AI-slop guardrails.

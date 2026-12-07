@@ -299,6 +299,8 @@ export interface WorkspaceContextInfo {
   gitUserEmail?: string;
   gitRemoteOrigin?: string | null;
   pushedCommits?: string[];
+  frameworkTrack?: 'vibe-code' | 'sdlc' | 'adlc';
+  frameworkLabel?: string;
   frameworkVersion: string;
   projectTopic?: string;
   features: WorkspaceFeature[];

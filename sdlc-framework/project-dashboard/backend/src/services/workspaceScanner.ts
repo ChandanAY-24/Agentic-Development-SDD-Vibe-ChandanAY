@@ -101,12 +101,57 @@ export interface WorkspaceScanResult {
   trackers: WorkspaceTrackerSummary;
   logs: WorkspaceLogSummary[];
   inbox: DashboardInboxItem[];
+  frameworkTrack: 'vibe-code' | 'sdlc' | 'adlc';
+  frameworkLabel: string;
   frameworkVersion: string;
   projectTopic: string;
   hasProjectDashboard: boolean;
   skillTriggersAvailable: boolean;
   aeoReady: boolean;
   lastSyncedAt: string;
+}
+
+function detectFrameworkTrack(
+  workspaceRoot: string,
+  pkgName?: string
+): { track: 'vibe-code' | 'sdlc' | 'adlc'; label: string; defaultTopic: string } {
+  const sddVibeConfig = safeReadJson<{ mode?: string }>(path.join(workspaceRoot, '.sdd-vibe.json'));
+  const baseName = path.basename(workspaceRoot).toLowerCase();
+  const mode = (sddVibeConfig?.mode || '').toLowerCase();
+  const nameHint = (pkgName || '').toLowerCase();
+
+  if (
+    mode === 'adlc' ||
+    fs.existsSync(path.join(workspaceRoot, 'docs', 'adlc.md')) ||
+    fs.existsSync(path.join(workspaceRoot, 'docs', 'agents')) ||
+    baseName.includes('adlc') ||
+    nameHint.includes('adlc')
+  ) {
+    return {
+      track: 'adlc',
+      label: 'ADLC',
+      defaultTopic: 'Full Orchestration · 4-Phase ADLC + 14-Team Ecosystem + Evals',
+    };
+  }
+  if (
+    mode === 'vibe' ||
+    mode === 'vibe-code' ||
+    baseName.includes('vibe-code') ||
+    nameHint.includes('vibe-code') ||
+    (!fs.existsSync(path.join(workspaceRoot, 'docs', 'spec.md')) &&
+      !fs.existsSync(path.join(workspaceRoot, '.agents', 'commands', 'tdd-ca-agent.md')))
+  ) {
+    return {
+      track: 'vibe-code',
+      label: 'Vibe-Code',
+      defaultTopic: 'Stage A · Frontend-First Sensory Prototyping (:3000)',
+    };
+  }
+  return {
+    track: 'sdlc',
+    label: 'SDLC',
+    defaultTopic: '1-in-2 SDLC · Vibe-Coding + SDD + TDD',
+  };
 }
 
 function normalizePosix(p: string): string {
@@ -504,10 +549,11 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     path.join(workspaceRoot, 'package.json')
   );
   const manifest = safeReadJson<{ version?: string }>(path.join(workspaceRoot, 'MANIFEST.json'));
+  const detectedFramework = detectFrameworkTrack(workspaceRoot, pkg?.name);
 
-  const projectName = pkg?.name || path.basename(workspaceRoot) || 'sdd-vibe-project';
+  const projectName = pkg?.name || path.basename(workspaceRoot) || 'agentic-project';
   const description =
-    pkg?.description || 'Universal sdlc-framework workspace connected to Project Dashboard';
+    pkg?.description || `Universal ${detectedFramework.label} workspace connected to Project Dashboard`;
 
   const gitBranch = runGit(workspaceRoot, ['rev-parse', '--abbrev-ref', 'HEAD']) || 'main';
   const gitStatusRaw = runGit(workspaceRoot, ['status', '--porcelain']) ?? '';
@@ -599,8 +645,10 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     trackers,
     logs,
     inbox,
-    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.1.0',
-    projectTopic: process.env.PROJECT_TOPIC || '1-in-2 SDLC · Vibe-Coding + SDD + TDD',
+    frameworkTrack: detectedFramework.track,
+    frameworkLabel: detectedFramework.label,
+    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.2.0',
+    projectTopic: process.env.PROJECT_TOPIC || detectedFramework.defaultTopic,
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,
     aeoReady,

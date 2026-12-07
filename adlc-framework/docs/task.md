@@ -50,6 +50,11 @@ Scoped, traceable units of work.
 
 - **MUST** — Agents start only `READY` tasks whose dependencies are `DONE` and whose acceptance criteria are linked.
 
+### 9. Local `task-tracker/Task-Tracking.xlsx` (Post-Planning / Pre-Design Developer Verification Gate)
+
+- **MUST** — After planning and domain research complete and **before starting the Design phase**, create `task-tracker/Task-Tracking.xlsx` at the project root via `python scripts/task_tracker.py init` (local to the developer codebase only; gitignored via `task-tracker/`).
+- **MUST** — Track `Spec_Mode` (`FLAT` | `MODULAR_2_1` | `MODULAR_2_2`), `Module_Name`, `Feature_ID`, `Spec_Path`, `TASK-###` IDs, JIT `Recommended_Model` / `Effort_Level`, `Reasoning_Check`, `Manual_Verification_Step`, `Developer_Verified`, and `Next_Step_Gate`, updating continuously via `task_tracker.py update` / `verify` / `sync`.
+
 ## Instantiation template
 
 Copy into the project instantiation (below this section or into a dedicated file) and replace every placeholder. Keep IDs from `docs/requirements-traceability.md`.

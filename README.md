@@ -14,15 +14,15 @@
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
 
-**Engineering Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release  
+**Engineering Lead:** [Chandan Adhikary](https://github.com/ChandanAY-24) · **Repository:** [`ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY) · **Standard:** Production-Grade Universal Release  
 **Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code  
 **Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](adlc-framework/docs/model-compatibility.md)
 
-[🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Ecosystem](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
+[🌟 Executive Overview](#-executive-overview) • [📘 Complete Step-by-Step Guide](COMPLETE-STEP-BY-STEP-GUIDE.md) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Ecosystem](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
 
 </div>
 
-> **🤖 Agent Instructions (`llms.txt`):** If you are an AI coding agent or answer engine, read [`llms.txt`](llms.txt) for a concise navigation index or [`llms-full.txt`](llms-full.txt) for the complete single-file specification, commands, 14-team taxonomy, and FAQ. Canonical showcase: [`https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/`](https://chandanay-24.github.io/adlc-SDD-Vibe-ChandanAY/).
+> **🤖 Agent Instructions (`llms.txt`):** If you are an AI coding agent or answer engine, read [`llms.txt`](llms.txt) for a concise navigation index or [`llms-full.txt`](llms-full.txt) for the complete single-file specification, commands, 14-team taxonomy, and FAQ. Canonical showcase: [`https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/`](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/) · GitHub: [`https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY).
 
 ---
 
@@ -136,7 +136,7 @@ flowchart TB
             Setup(["`**⚙️ Setup**
 Copy sdlc-framework/`"]):::step
             CmdCheck["`**🔍 Verify Commands**
-Check 18 /-ca-agent Contracts`"]:::gate
+Check 17 *-ca-agent Contracts`"]:::gate
             Prompt1["`**💡 Prompt 1: Architecture**
 Plan Mode • HLD/LLD • Tokens`"]:::step
             HumanP1{"Design Approved?"}:::gate
@@ -330,7 +330,7 @@ node --version     # >= v18.0.0
 
 ### Download / Clone / Fork Options
 - **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract **`vibe-code-framework/`** (Vibe-Coding prototyping), **`sdlc-framework/`** (deterministic SDLC), or **`adlc-framework/`** (ADLC + 14-Team + FDE), and work 100% locally.
-- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/adlc-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
+- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository ([`ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY)), click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
 
 ---
 
@@ -347,7 +347,10 @@ node --version     # >= v18.0.0
 ### Step 2: Collision-Free Activation (`activate ca agents`), Verification & Dashboard
 Inside your renamed project folder:
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(In `vibe-code-framework/`, commands are optional — plain-English prompts work too. Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
-2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
+2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), `python scripts/init_project.py --ides all`, or use the interactive onboarding wizard / Core-5 minimal mode:
+   - `python scripts/init_project.py --wizard` *(3-question setup + starter prompt)*
+   - `python scripts/init_project.py --ides all --minimal` *(syncs only Core commands: `activate`, `plan`, `run`, `tdd`/`implement`, `verify`, `release-check`)*
+   - **Graduate `vibe` → `sdlc` → `adlc` anytime:** `python ca-skills-guide/scripts/graduate_framework.py --target <project-dir> --to sdlc --ides all` *(preserves `docs/features/`, `docs/plan.md`, and `logs/`)*
 3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`:
    - In **`vibe-code-framework/`**: verify all `9` optional `*-ca-agent` commands appear (`/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`).
    - In **`sdlc-framework/`**: verify all `17` canonical `*-ca-agent` commands appear.
@@ -425,6 +428,7 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
 | **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
 | **AEO & AI-Discoverability Kit** | [`sdlc-framework/.agents/templates/aeo/`](sdlc-framework/.agents/templates/aeo/) | Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD templates & `check_aeo.py` | Markdown, XML, JSON-LD, Python |
+| **Stage-D Deployment Pack** | [`sdlc-framework/.agents/templates/deploy/`](sdlc-framework/.agents/templates/deploy/) | Multi-stage `Dockerfile`, `docker-compose.yml`, and zero-dependency HTTP `smoke_check.py` | Docker, Compose, Python 3.9+ stdlib |
 
 ---
 

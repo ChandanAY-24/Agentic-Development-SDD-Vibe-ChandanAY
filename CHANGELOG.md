@@ -10,7 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Portable Unified Skill Suite (`ca-skills-guide/`):**
   - Self-contained, zero-dependency Python `3.9+` skill suite (`activate.py`, `sync_ide.py`, `doctor.py`, `build_bundle.py`) supporting `auto`, `vibe`, `sdlc`, and `adlc` modes across Antigravity, Claude Code, Cursor, Windsurf, Codex, and GitHub Copilot.
-  - Deduplicated `ca-skills-guide/bundles/` (`85` unique assets: `9`/`17`/`32` commands, `15`/`22`/`26` skills, `11` templates, and `hooks.json`) with `unittest` coverage (`ca-skills-guide/tests/test_ca_skills_guide.py`).
+  - Deduplicated `ca-skills-guide/bundles/` (`87` unique assets: `9`/`17`/`32` commands, `16`/`23`/`27` skills, `11` templates, and `hooks.json`) with `unittest` coverage (`ca-skills-guide/tests/test_ca_skills_guide.py`).
+- **Minimum Necessary Complexity (MNC), Reasoning, Routing & Task Tracking:**
+  - Added `mnc-guardrail` skill and `docs/minimum-necessary-complexity.md` (3-Question Rule & 8-Point Overengineering Audit) across all three frameworks and `ca-skills-guide`.
+  - Added `scripts/check_reasoning.py`, `scripts/route_model.py`, and `scripts/task_tracker.py` across all three frameworks and `ca-skills-guide`.
+  - Added `COMPLETE-STEP-BY-STEP-GUIDE.md` covering all 3 frameworks and `ca-skills-guide` end-to-end.
 - **Agent Capabilities, Clean-Room BLA, Design Blueprints & Evals:**
   - Added `clean-room-bla` skill and `scripts/check_bla.py` across all three frameworks.
   - Added `deepmind-agent-capabilities` skill and `docs/agent-capabilities.md` across all three frameworks.
@@ -19,9 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Tri-Framework Separation (`Agentic-SDD-Vibe`):**
-  - **`vibe-code-framework/` (Vibe-Coding Only):** Lightweight Stage A Frontend-First Sensory Demo (`:3000`, `9` optional `*-ca-agent` commands, `15` skills, `:4400`/`:4002` dashboard; prototypes & learning only).
-  - **`sdlc-framework/` (Full SDLC — 1-in-2 Workflow):** Deterministic software development (`docs/features/`, Stage A `:3000` + `APPROVED` spec lock + Red-Green-Refactor TDD, `17` mandatory `*-ca-agent` commands, `22` skills, `:4200`/`:4000` dashboard).
-  - **`adlc-framework/` (Full Orchestration ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`32` commands, `26` skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`), and `:4300`/`:4100` dashboard.
+  - **`vibe-code-framework/` (Vibe-Coding Only):** Lightweight Stage A Frontend-First Sensory Demo (`:3000`, `9` optional `*-ca-agent` commands, `16` skills, `:4400`/`:4002` dashboard; prototypes & learning only).
+  - **`sdlc-framework/` (Full SDLC — 1-in-2 Workflow):** Deterministic software development (`docs/features/`, Stage A `:3000` + `APPROVED` spec lock + Red-Green-Refactor TDD, `17` mandatory `*-ca-agent` commands, `23` skills, `:4200`/`:4000` dashboard).
+  - **`adlc-framework/` (Full Orchestration ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`32` commands, `27` skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`), and `:4300`/`:4100` dashboard.
   - **Root, CI & AEO Sync:** Updated `README.md`, `GEMINI.md`, `docs/index.html`, `llms.txt`, `llms-full.txt`, `.github/scripts/check_framework_parity.py`, `.github/scripts/sync_frameworks.py`, and `.github/workflows/frameworks-ci.yml`.
 
 ## [2.2.0] - 2026-12-03

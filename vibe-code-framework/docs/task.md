@@ -50,6 +50,11 @@ Scoped, traceable units of work.
 
 - **MUST** — Agents start only `READY` tasks whose dependencies are `DONE` and whose acceptance criteria are linked.
 
+### 9. Local `task-tracker/Task-Tracking.xlsx` (Post-Planning / Pre-Design Developer Verification Gate)
+
+- **MUST** — After planning and domain research complete and **before starting the Design part**, create `task-tracker/Task-Tracking.xlsx` at the project root via `python scripts/task_tracker.py init` (local to the developer codebase only; gitignored via `task-tracker/`).
+- **MUST** — Use `Task-Tracking.xlsx` (`Summary`, `Task-Tracker`, `Activity-Log`) as the developer's manual verification To-Do gate before starting each next step (`task_tracker.py verify` / `check-gate` / `sync`).
+
 ## Instantiation template
 
 Copy into the project instantiation (below this section or into a dedicated file) and replace every placeholder. Keep IDs from `docs/features/README.md`.

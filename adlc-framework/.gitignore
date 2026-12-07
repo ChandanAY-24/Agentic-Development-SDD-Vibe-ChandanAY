@@ -26,3 +26,6 @@ logs/*.log
 
 # Dashboard-generated draft approval records (local only until a human completes them)
 docs/approvals/approval-phase-*.md
+
+# Local developer task-tracker workbook (never pushed to GitHub)
+task-tracker/

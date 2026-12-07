@@ -27,3 +27,7 @@ description: "Essential coding discipline: think before coding, simplicity first
 4. **Goal-Driven Execution & Verification:**
    - Define verifiable success criteria first (`AC-FEAT###-##` / failing test `RED` → `GREEN`) and loop until verified green.
    - Never claim completion without directly observed command/test output.
+5. **Minimum Necessary Complexity (MNC — `docs/minimum-necessary-complexity.md`):**
+   - Follow the Decision Hierarchy: `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`.
+   - Apply the **3-Question Rule** (`Necessity`, `Justification`, `Complexity`) before adding any new dependency, abstraction, or layer.
+   - Run the **8-Point Overengineering Audit** before marking work complete.

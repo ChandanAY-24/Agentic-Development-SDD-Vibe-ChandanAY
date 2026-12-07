@@ -22,6 +22,7 @@ Canonical `.agents/` contracts (`.agents/commands/`, `.agents/skills/`) serve as
 - **MUST** check `docs/dashboard-inbox.md` (and `GET http://localhost:4000/api/v1/agent/pending` if running) for `PENDING` dashboard updates/requests before starting work or when running `/implement-ca-agent` or `/task-ca-agent`, develop them per SDLC rules, and mark them `DONE`.
 - **MUST** preserve canonical project guidelines, approved specifications, and repository standards.
 - **MUST** rely on canonical `AGENTS.md` and `.agents/` as the single source of truth across all coding platforms.
+- **MUST** enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`): apply the 3-Question Rule before adding new layers/dependencies and pass the 8-Point Overengineering Audit (`8/8`) before completion.
 - **MUST NOT** assume external tools or uninstalled third-party skills exist.
 - **MUST** request approval before modifying process guidelines or enabling external integrations.
 - **SHOULD** maintain portability across Claude Code, Cursor, Windsurf, Antigravity, OpenCode, Trae, Codex, and terminal agents.

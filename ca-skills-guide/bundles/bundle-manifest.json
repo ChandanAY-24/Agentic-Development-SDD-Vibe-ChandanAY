@@ -21,6 +21,7 @@
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
+        "mnc-guardrail",
         "prd-writer",
         "prompt-builder",
         "requirements-analysis",
@@ -62,6 +63,7 @@
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
+        "mnc-guardrail",
         "performance-profiler",
         "prd-writer",
         "prompt-builder",
@@ -126,6 +128,7 @@
         "documentation-sync",
         "fde-engagement",
         "ml-evaluation",
+        "mnc-guardrail",
         "performance-profiler",
         "prd-writer",
         "prompt-builder",
@@ -144,16 +147,16 @@
   "counts": {
     "vibe": {
       "commands": 9,
-      "skills": 15
+      "skills": 16
     },
     "sdlc": {
       "commands": 17,
-      "skills": 22
+      "skills": 23
     },
     "adlc": {
       "commands": 32,
-      "skills": 26
+      "skills": 27
     }
   },
-  "total_unique_files": 85
+  "total_unique_files": 89
 }

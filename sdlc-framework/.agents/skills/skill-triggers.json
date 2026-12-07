@@ -489,6 +489,33 @@
       ],
       "why_now": "Validate all release gates, traceability, and rollback readiness before ship."
     },
+    "mnc-guardrail": {
+      "mode": "mode-2-suggest",
+      "priority": 19,
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "phases": [
+        "phase-1-plan",
+        "phase-2-vibe-ui",
+        "phase-3-spec-tdd",
+        "phase-4-audit"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/tdd-ca-agent",
+        "/review-ca-agent",
+        "/verify-ca-agent"
+      ],
+      "file_globs": [
+        "docs/minimum-necessary-complexity.md",
+        "docs/system-architecture.md"
+      ],
+      "why_now": "Optional dedicated Minimum Necessary Complexity (MNC) guardrail: 3-Question Rule, 6-Level Decision Hierarchy, and 8-Point Overengineering Audit."
+    },
     "andrej-karpathy-skill": {
       "mode": "mode-1-auto",
       "priority": 18,

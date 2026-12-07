@@ -18,7 +18,7 @@
    - **Phase 2 (Sandbox):** Validate prompts, tool loops, and trajectories (`PROTOTYPE` → `DRAFT`) with masked fixtures.
    - **Phase 3 (Contract Lock & Evals):** Lock `AGENT-###` contracts (`docs/approvals/`) and pass Golden, Trajectory, Rubric, and Red-Team evals (`adlc-evals`).
    - **Phase 4 (AgentOps & Release):** Enforce `ai_security_check.py` (OWASP LLM/Agentic Top-10), span tracing, and `/release-check-ca-agent`.
-3. **Mandatory `32` `*-ca-agent` Commands & `23` Skills:**
+3. **Mandatory `32` `*-ca-agent` Commands & `27` Skills:**
    - Support all `17` canonical commands + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands.
    - Resolve active skills and GitHub skill references deterministically via `python scripts/resolve_skills.py`.
 4. **Mandatory Development Logging (`logs/` Folder):**
@@ -29,8 +29,9 @@
    - End completed steps with a concrete **Best Next Move (Recommended)** and/or **Developer's Choice** options, plus JIT prompt suggestions when helpful.
 7. **Strict Terminology Privacy:**
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
-8. **Universal DeepMind-Grade Agent Capabilities & Eval Gate:**
+8. **Universal DeepMind-Grade Agent Capabilities, MNC & Eval Gate:**
    - Consult `docs/agent-capabilities.md` and `docs/model-compatibility.md` for cross-provider thinking budgets (`low`/`medium`/`high`/`deep-think`), `NLP`/`LLM`/`VLM`/`MLLM`/`VVLM` modality routing, context/prompt caching, domain-research grounding (`docs/domains/*.md`), business/KPI alignment, Tree-of-Thought planning, Actor-Critic verification, and Antigravity/ADK orchestration.
+   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`): apply the 3-Question Rule before adding new agents, layers, or dependencies and pass the 8-Point Overengineering Audit (`8/8`).
    - Validate `AGENT-###` capability profiles and eval suites via `python scripts/run_agent_evals.py`.
 
 ---

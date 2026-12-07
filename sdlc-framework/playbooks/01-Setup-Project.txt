@@ -8,7 +8,7 @@ Applicability: SDLC (1-in-2 Single Workflow)
 Prerequisites:
 - Copy framework files to the **workspace/git root** (IDEs discover `.agents/` at the repo root, not nested subfolders).
 - Read `AGENTS.md`, `docs/INDEX.md`, and `LICENSE.md`.
-- **MANDATORY PRE-CODEBASE GATE:** Verify and activate custom slash commands in both the AI Chat dropdown (type `/` to see all 18 `*-ca-agent` commands) and Terminal CLI (`ls .agents/commands/*-ca-agent.md`) BEFORE creating any application directories.
+- **MANDATORY PRE-CODEBASE GATE:** Verify and activate custom slash commands in both the AI Chat dropdown (type `/` to see all 17 `*-ca-agent` commands) and Terminal CLI (`ls .agents/commands/*-ca-agent.md`) BEFORE creating any application directories.
 - **COLLISION-FREE ACTIVATION:** After copying/renaming `sdlc-framework/`, type **`activate ca agents`** (or `/activate-ca-agent`) in chat, OR run `.\activate-ca-agents.bat` (Windows) / `./activate-ca-agents` (macOS/Linux), OR run `python scripts/init_project.py --ides all` directly. (Uses `activate ca agents` instead of bare `activate`/`start`/`run` to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)
 - **MANDATORY LOGS DIRECTORY:** Ensure `logs/` folder exists with `logs/.gitkeep` for development logs (`*.log`). Verify `logs/*.log` is ignored in `.gitignore`.
 - **PRE-STEP 5 DOMAIN & SYSTEM DESIGN GATE:** Establish thorough domain knowledge and system design before issuing Prompt 1. If not manually prepared, ask the AI agent to explain and formulate system design during planning, and integrate it into Prompt 1.

@@ -16,7 +16,7 @@ export const SignInPage: React.FC = () => {
   };
 
   const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);
-  const codebaseName = parts[parts.length - 1] || 'sdlc-framework';
+  const codebaseName = parts[parts.length - 1] || snapshot.workspaceContext?.frameworkLabel || 'Agentic-SDD-Vibe';
   const words = codebaseName.split(/[-_\s]+/).filter(Boolean);
   const codebaseInitials = words.length >= 2 ? (words[0][0] + words[1][0]).toUpperCase() : codebaseName.slice(0, 2).toUpperCase();
 
@@ -118,7 +118,7 @@ export const SignInPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent-strong)]" />
             Local-first SQLite / Postgres
           </span>
-          <span>Universal SDD-Vibe Live Sync</span>
+          <span>Universal {snapshot.workspaceContext?.frameworkLabel || 'Agentic'} Live Sync</span>
         </div>
       </div>
     </div>

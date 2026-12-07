@@ -3,7 +3,7 @@
 
 > **Canonical System Instruction:** This document defines the operational directives for Google Antigravity, Gemini CLI, and autonomous coding agents operating within **`sdlc-framework/`** (**Full SDLC** — **great approach for production**).
 >
-> **Mandatory Custom Commands (`17` `*-ca-agent`):** Developers using `sdlc-framework/` **MUST** execute the `17` canonical `*-ca-agent` custom commands (`/plan-ca-agent`, `/run-ca-agent`, `/spec-check-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent`, etc.). For non-coder Vibe-only prototyping (not for production), direct users to `vibe-code-framework/`.
+> **Mandatory Custom Commands (`17` `*-ca-agent`, `23` Skills):** Developers using `sdlc-framework/` **MUST** execute the `17` canonical `*-ca-agent` custom commands (`/plan-ca-agent`, `/run-ca-agent`, `/spec-check-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent`, etc.). For non-coder Vibe-only prototyping (not for production), direct users to `vibe-code-framework/`.
 >
 > **Collision-Free Activation:** When the developer prompts **`activate ca agents`** or **`/activate-ca-agent`** after renaming the codebase, immediately execute `.agents/commands/activate-ca-agent.md` (`python scripts/init_project.py --ides all`, `check_docs.py`, `manifest.py --check`, verify `logs/`). Never use bare `activate`, `start`, or `run` as shell/chat aliases to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.
 
@@ -70,8 +70,10 @@ Run the verification suite before any commit:
 ```bash
 python scripts/check_docs.py
 python scripts/manifest.py --check
+python scripts/check_aeo.py
+node scripts/run-tests.js
 ```
-Both checks must report **0 errors** before any release.
+All checks must report **0 errors** before any release.
 
 ---
 
@@ -83,6 +85,7 @@ Both checks must report **0 errors** before any release.
 
 - When a developer provides a short/ambiguous or long/unstructured prompt, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always honoring the developer's choice to use their own prompt.
 
-## 7. Multi-Provider Reasoning, Multimodal & Domain/Business Alignment
+## 7. Multi-Provider Reasoning, MNC, Multimodal & Domain/Business Alignment
 
-- Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to route thinking budgets (`high`/`deep-think` for Phase 1/3 specs & TDD), `VLM`/`MLLM` inspection for Phase 2 Sensory Demos, domain-research grounding (`docs/domains/<domain>.md`), business/PRD traceability (`REQ-###`, `CAP-###`, `AC-FEAT###-##`), and Actor-Critic verification before `/verify-ca-agent`.
+- Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to route thinking budgets (`high`/`deep-think` for Phase 1/3 specs & TDD via `scripts/route_model.py`), `VLM`/`MLLM` inspection for Phase 2 Sensory Demos, domain-research grounding (`docs/domains/<domain>.md`), business/PRD traceability (`REQ-###`, `CAP-###`, `AC-FEAT###-##`), and Actor-Critic verification (`scripts/check_reasoning.py`) before `/verify-ca-agent`.
+- Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`): apply the 3-Question Rule before adding new layers/dependencies and pass the 8-Point Overengineering Audit (`8/8`).

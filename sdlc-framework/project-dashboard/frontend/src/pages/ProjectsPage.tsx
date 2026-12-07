@@ -469,14 +469,14 @@ export const ProjectsPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-heading font-semibold text-base text-[var(--text-primary)]">
-                  SDD-Vibe Living Specs &amp; Quality Gate
+                  {snapshot.workspaceContext?.frameworkLabel || 'SDLC'} Living Specs &amp; Quality Gate
                 </h2>
                 <p className="text-xs text-[var(--text-muted)]">
                   Live data parsed from docs/spec.md, docs/decision-log.md, git status, and logs/
                 </p>
                 <div className="flex flex-wrap gap-1.5 mt-2">
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
-                    Track: SDLC
+                    Track: {snapshot.workspaceContext?.frameworkLabel || 'SDLC'}
                   </span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-mono glass-panel-subtle text-[var(--text-primary)]">
                     Spec: {snapshot.projects[0]?.specStatus ?? 'PROTOTYPE'}

@@ -25,6 +25,7 @@ argument-hint: "[FEAT-### version or TASK-###]"
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Compare actual results to approved acceptance criteria and record deviations without claiming guaranteed 100% fidelity.
    - **Skill Trigger:** Invoke `spec-validator` (`.agents/skills/spec-validator/SKILL.md`), `accessibility-auditor` (`.agents/skills/accessibility-auditor/SKILL.md`), `performance-profiler` (`.agents/skills/performance-profiler/SKILL.md`), and `documentation-sync` (`.agents/skills/documentation-sync/SKILL.md`).
+   - **MNC Audit Gate:** Confirm `8/8` on the **8-Point Overengineering Audit** (`docs/minimum-necessary-complexity.md`) before sign-off.
    - For `ADLC` / `HYBRID`: invoke `adlc-evals` (`.agents/skills/adlc-evals/SKILL.md`) and `ml-evaluation` (`.agents/skills/ml-evaluation/SKILL.md`) to verify probabilistic eval thresholds (`EVAL-AGENT###-##`, `pass@k`, groundedness, p95 latency, token cost) against the `APPROVED` `AGENT-###` contract.
    - For `FDE` engagements: verify customer KPI targets (`KPI-FDE###-##`) and environment-hardening checklist items (`FDE-###`).
 4. **MUST** run applicable objective checks; never invent execution results.

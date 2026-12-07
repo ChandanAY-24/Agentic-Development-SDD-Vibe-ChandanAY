@@ -80,12 +80,12 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="space-y-5">
-      {/* Live Agentic-Development Workspace Sync Banner */}
+      {/* Live ADLC Workspace Sync Banner */}
       {workspaceContext && (
         <div className="glass-panel px-4 py-3.5 sm:px-5 flex flex-wrap items-center justify-between gap-3 min-w-0">
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs min-w-0 w-full xl:w-auto">
             <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold max-w-full">
-              Live Sync · Agentic-Development v{workspaceContext.frameworkVersion}
+              Live Sync · {workspaceContext.frameworkLabel || 'ADLC'} v{workspaceContext.frameworkVersion}
             </span>
             {workspaceContext.projectTopic && (
               <span className="px-2.5 py-1 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-300 font-medium max-w-full break-words">

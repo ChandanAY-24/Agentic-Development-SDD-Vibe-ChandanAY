@@ -26,7 +26,7 @@ Registry of portable agent skills and third-party skills installation policy.
 
 ---
 
-## 2. Core Repository Skills Matrix (13 Portable Vibe Skills)
+## 2. Core Repository Skills Matrix (16 Portable Vibe Skills)
 
 | Skill Name | Location | Primary Operational Scope |
 |---|---|---|
@@ -43,6 +43,9 @@ Registry of portable agent skills and third-party skills installation policy.
 | `workflow-deployment-guider` | `.agents/skills/workflow-deployment-guider/` | Single-Voice Suggestion & Deployment Guidance Agent across Research, Design, Build, and Deployment. |
 | `prompt-builder` | `.agents/skills/prompt-builder/` | Just-In-Time (JIT) Prompt Suggestion & Distiller engine matching active project scope using ChatGPT, Claude XML, and Prompt Builder patterns. |
 | `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, Flat Mode `docs/features/`, and `CHANGELOG.md` synchronized. |
+| `clean-room-bla` | `.agents/skills/clean-room-bla/` | Enforces clean-room Behavioral/Logic/Architecture verification (`scripts/check_bla.py`). |
+| `deepmind-agent-capabilities` | `.agents/skills/deepmind-agent-capabilities/` | Multi-provider thinking-budget routing, `VLM`/`MLLM` UI inspection, and domain/business alignment (`docs/agent-capabilities.md`). |
+| `mnc-guardrail` | `.agents/skills/mnc-guardrail/` | Enforces Minimum Necessary Complexity (3-Question Rule & 8-Point Overengineering Audit per `docs/minimum-necessary-complexity.md`). |
 
 ### 2.1 Deterministic Phase, Command & File-Event Skill Trigger Matrix
 

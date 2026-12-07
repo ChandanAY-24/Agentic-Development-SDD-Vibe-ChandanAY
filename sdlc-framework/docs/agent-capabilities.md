@@ -44,6 +44,12 @@ Equips `SDLC` agents (across **Gemini**, **Claude**, **OpenAI GPT/o-series**, **
 - **Tree-of-Thought & Actor-Critic:** Evaluate `>= 2` architectural options in `/plan-ca-agent`, and verify every implementation with real failing-then-passing test output (`logs/test.log`) before claiming completion.
 - **Subagent Isolation:** Pass exact `FEAT-###` spec version, allowed files, and stop conditions when delegating (`invoke_subagent` / `run_workflow`).
 
+### 4. Granular JIT Auto-Switching & Reasoning Verification (`route_model.py` + `check_reasoning.py`)
+
+- **Quality-First Token Optimization Invariant:** Use `python scripts/route_model.py --command <cmd> --job <job> [--files ...] [--diff-lines N] [--budget-mode lean|balanced|max-quality]` to optimize token usage on mechanical/low-risk jobs (`intake`, `dashboard`, `git-summary`, `docs-sync`, `single-file-format` -> `low` / `lean`) while **never** downgrading critical jobs (`architecture-plan`, `domain-research`, `tdd-red-green`, `code-review`, `error-rca`, `security-audit`, `release-gate`) below their hard quality floor (`high` or `deep-think`).
+- **Dynamic Escalation:** Automatically escalates effort/model class when `--diff-lines > 150`, `--files > 3`, sensitive paths (`auth`, `security`, `migration`, `.sql`, `firestore.rules`) are touched, or `--retry-count >= 1`.
+- **Objective Reasoning Verification:** Run `python scripts/check_reasoning.py --job <job> --effort-used <effort> [--artifact <path>] [--strict]` to verify effort-to-job alignment, context/quantization floors (`>= 32K`, `>= Q4_K_M`), and evidence artifacts (`>= 2` Tree-of-Thought options + `[VERIFIED:]` tags for planning; `logs/test.log` + `AC-*` for TDD). Logs every audit to `logs/reasoning-audit.jsonl` and emits `PASS`, `WARN_UNDER_REASONED`, or `BLOCK_ESCALATE`.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, and traceable evidence when updating model/runner thresholds or capability rules.

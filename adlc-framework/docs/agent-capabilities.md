@@ -64,6 +64,11 @@ All `ADLC` agents **MUST** map `thinking_budget` (`low` | `medium` | `high` | `d
 - **Actor-Critic Self-Verification:** Separate generation from verification; require real command, test, and eval output (`logs/test.log`) before claiming completion.
 - **Scoped Episodic Memory:** Read/write `Related-Agent Memory Lanes` in `docs/memory.md` with `Do-Not-Repeat` lessons, `source:` links, and `DD-MM-YYYY` dates.
 
+### 5. Granular JIT Auto-Switching & Reasoning Verification (`route_model.py` + `check_reasoning.py`)
+
+- **Quality-First Token Optimization Invariant:** Run `python scripts/route_model.py --command <cmd> --job <job> [--files ...] [--diff-lines N] [--budget-mode lean|balanced|max-quality]` to save tokens on mechanical/low-risk jobs (`intake`, `dashboard`, `git-summary`, `docs-sync` -> `low` / `lean`) while **never** downgrading critical ADLC/SDLC jobs (`architecture-plan`, `domain-research`, `tdd-red-green`, `code-review`, `security-audit`, `adlc-redteam-eval`, `release-gate`) below their hard quality floor.
+- **Objective Reasoning Verification:** Run `python scripts/check_reasoning.py --job <job> --effort-used <effort> --adlc-multi-agent [--artifact <path>] [--strict]` to enforce `>= 128K` ADLC multi-agent context, `>= Q4_K_M`/`FP8` quantization, and job-specific reasoning evidence (`PASS` | `WARN_UNDER_REASONED` | `BLOCK_ESCALATE`), logged to `logs/reasoning-audit.jsonl`.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, and traceable evidence when updating provider mappings, thresholds, or cognitive rules.

@@ -26,6 +26,7 @@ argument-hint: "[FEAT-### version and task summary]"
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Create a task linked to an approved spec version with clear file ownership, tests and Definition of Done.
    - **Skill Trigger:** Invoke `task-planner` (`.agents/skills/task-planner/SKILL.md`) and `spec-validator` (`.agents/skills/spec-validator/SKILL.md`).
+   - **JIT Task-Tracker Sync & Gate:** Run `python scripts/task_tracker.py sync` (or `task_tracker.py add` with Flat / Modular 2.1 / Modular 2.2 metadata) and `python scripts/task_tracker.py check-gate --next-step <Stage>` to keep `task-tracker/Task-Tracking.xlsx` current for developer manual verification.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

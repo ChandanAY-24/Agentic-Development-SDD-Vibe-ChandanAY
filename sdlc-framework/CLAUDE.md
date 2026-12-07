@@ -22,6 +22,7 @@ Load only the documents, commands, and memory lane needed for the active phase:
 ## Transparency & Universal Skill Rule (0-Confusion)
 
 - **Pin-Point Grilling First:** Never draft `docs/prd.md` or `FEAT-###` while any `CRITICAL` ambiguity or `[ASSUMPTION]` remains unresolved.
-- **Zero-Confusion Skill Routing:** Consult `docs/skills.md` (§3) and `guides/sdlc-External-Skills-Guide.md` across Core, Antigravity, Vercel, Claude, and GitHub skills. Disclose `Skill | Ecosystem | Why Now | Mode` before activating; never silently load Mode 2/3 skills.
+- **Zero-Confusion Skill Routing:** Consult `docs/skills.md` (§3) and `guides/sdlc-External-Skills-Guide.md` across Core (`23` skills), Antigravity, Vercel, Claude, and GitHub skills. Disclose `Skill | Ecosystem | Why Now | Mode` before activating; never silently load Mode 2/3 skills.
+- **Minimum Necessary Complexity & Utilities:** Enforce `docs/minimum-necessary-complexity.md` (`mnc-guardrail`: 3-Question Rule & 8-Point Overengineering Audit) and use `scripts/route_model.py`, `scripts/check_reasoning.py`, and `scripts/task_tracker.py` where applicable.
 - **Proactive Next Move / Developer Choice:** Always close suggestions or completed turns with **either** a concrete **Best Next Move (Recommended)** (e.g., exact `/...-ca-agent` command or next edit), **Developer's Choice** options, **or both** together.
 - **Just-In-Time (JIT) Prompt Suggestions:** Whenever a developer prompt is short/ambiguous, long/unstructured, or invokes any `/*-ca-agent` command, use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to offer scope-matched prompt suggestions (ChatGPT, Claude XML, Prompt Builder patterns) with step justifications while always letting the developer use their own prompt.

@@ -14,7 +14,7 @@
    - Build the UI first (`docs/design.md`, `docs/design-patterns.md`, `ui-ux-design-expert`), using mock/client-side state, and verify interactively at `http://localhost:3000` (`/run-ca-agent` or standard dev server).
 2. **Strictly Flat Mode (`docs/features/NNN-kebab-name.md`):**
    - Author prototype feature notes (`PROTOTYPE` → `DRAFT`) as single `.md` files directly inside `docs/features/`. Modular feature subfolders are not permitted (`scripts/check_docs.py` enforces Flat Mode).
-3. **Optional `9` `*-ca-agent` Commands & `12` Vibe Skills:**
+3. **Optional `9` `*-ca-agent` Commands & `16` Vibe Skills:**
    - `/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent` are available **and optional** — assist naturally with plain-English prompts too.
    - Resolve active skills and GitHub skill references via `python scripts/resolve_skills.py`.
 4. **Just-In-Time (JIT) Prompt Support:**
@@ -27,8 +27,9 @@
    - End completed steps with a concrete **Best Next Move (Recommended)** or **Developer's Choice** options. Keep production-readiness guidance (`guides/vibe-code-Production-Guide-*.md`) available, and remind the user when formal `APPROVED` spec locks, Red-Green-Refactor TDD, or release gates are needed (`sdlc-framework/` or `adlc-framework/`).
 8. **Strict Terminology Privacy:**
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
-9. **Multimodal Vibe & Domain/Business Discovery (Any Brain):**
+9. **Multimodal Vibe, MNC & Domain/Business Discovery (Any Brain):**
    - Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to leverage `VLM`/`MLLM`/`VVLM` UI inspection at `:3000`, fast thinking-budget iteration across Gemini, Claude, GPT, or open-weight models, and rapid domain/business-value alignment before graduating to `sdlc-framework/` or `adlc-framework/`.
+   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`): apply the 3-Question Rule before adding new libraries or layers and pass the 8-Point Overengineering Audit (`8/8`).
 
 ---
 

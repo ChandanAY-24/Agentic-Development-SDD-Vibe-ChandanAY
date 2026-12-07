@@ -3,7 +3,7 @@
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
 
-A local-first, full-stack **Pure Read-Only Live Project Tracker & Dual-Budget Token Telemetry Dashboard** (`Universal Project -> project-dashboard` only, never vice versa) shared across `sdlc-framework/project-dashboard` and `adlc-framework/project-dashboard`.
+A local-first, full-stack **Pure Read-Only Live Project Tracker & Dual-Budget Token Telemetry Dashboard** (`Universal Project -> project-dashboard` only, never vice versa) shared across `vibe-code-framework/project-dashboard`, `sdlc-framework/project-dashboard`, and `adlc-framework/project-dashboard` with automatic framework track detection (`Vibe-Code`, `SDLC`, `ADLC`).
 
 ## Features
 
@@ -41,7 +41,7 @@ project-dashboard/
 
 ### 1. One-Command Launch (Recommended)
 ```bash
-# From sdlc-framework/ or adlc-framework/
+# From vibe-code-framework/, sdlc-framework/, or adlc-framework/
 node scripts/run_dashboard.js --install
 ```
 

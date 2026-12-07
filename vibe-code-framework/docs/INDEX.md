@@ -23,6 +23,7 @@
 - [`prd.md`](prd.md) — Lightweight product requirements.
 - [`acceptance-criteria.md`](acceptance-criteria.md) — Basic acceptance checks for prototype demos.
 - [`system-architecture.md`](system-architecture.md) — Lightweight component overview.
+- [`minimum-necessary-complexity.md`](minimum-necessary-complexity.md) — Minimum Necessary Complexity (MNC) philosophy, 3-Question Rule, and 8-Point Overengineering Audit.
 - [`tech-stacks.md`](tech-stacks.md) — Chosen frontend/prototype stack.
 - [`design.md`](design.md) — UI, interaction and visual design contract.
 - [`design-patterns.md`](design-patterns.md) — Intentional 4-layer design pattern taxonomy and anti-AI-slop guardrails.

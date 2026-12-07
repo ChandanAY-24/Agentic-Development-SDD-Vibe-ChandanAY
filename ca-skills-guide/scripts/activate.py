@@ -150,18 +150,20 @@ def copy_bundle_assets(host_root: Path, force: bool, dry_run: bool) -> dict[str,
 
 def ensure_gitignore(host_root: Path, dry_run: bool) -> str:
     gitignore = host_root / ".gitignore"
-    entry = "logs/*.log"
+    entries = ("logs/*.log", "task-tracker/")
     if gitignore.is_file():
         existing = gitignore.read_text(encoding="utf-8", errors="ignore")
-        lines = [line.strip() for line in existing.splitlines()]
-        if entry in lines:
+        lines = {line.strip() for line in existing.splitlines()}
+        missing = [e for e in entries if e not in lines]
+        if not missing:
             return "kept"
-        new_content = existing.rstrip("\r\n") + f"\n\n# Agentic-SDD-Vibe logs\n{entry}\n"
+        addition = "\n".join(missing)
+        new_content = existing.rstrip("\r\n") + f"\n\n# Agentic-SDD-Vibe local runtime & task-tracker\n{addition}\n"
     else:
-        new_content = f"# Agentic-SDD-Vibe logs\n{entry}\n"
+        new_content = "# Agentic-SDD-Vibe local runtime & task-tracker\nlogs/*.log\ntask-tracker/\n"
 
     if dry_run:
-        print(f"[dry-run] update {gitignore} (+ {entry})")
+        print(f"[dry-run] update {gitignore} (+ {', '.join(entries)})")
         return "dry-run"
     gitignore.write_text(new_content.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
     return "updated"
@@ -240,20 +242,46 @@ def activate(
     return actions
 
 
+def run_wizard() -> tuple[str, str, bool]:
+    """Interactive 3-question onboarding wizard returning (mode, ides, minimal)."""
+    print("\n=== ca-skills-guide Onboarding Wizard ===")
+    print("1. What are you building?")
+    print("   [1] Prototype / UI Demo (vibe)")
+    print("   [2] Production Web App / SaaS / API (sdlc) [Recommended]")
+    print("   [3] AI Agent / RAG / Multi-Team System (adlc)")
+    kind = input("Choose [1/2/3] (default: 2): ").strip()
+    mode_map = {"1": "vibe", "2": "sdlc", "3": "adlc"}
+    mode = mode_map.get(kind, "sdlc")
+    ides = input("2. Target IDEs [auto/all/antigravity/claude/cursor/windsurf] (default: auto): ").strip() or "auto"
+    profile = input("3. Command profile? [1] Minimal Core (Recommended)  [2] Full Suite (default: 1): ").strip()
+    minimal = profile != "2"
+    print("=========================================\n")
+    return mode, ides, minimal
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Activate ca-skills-guide (Vibe / SDLC / ADLC) in any repository.")
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
     parser.add_argument("--mode", default="auto", choices=["auto", "vibe", "sdlc", "adlc"], help="Framework scope")
     parser.add_argument("--ides", default="auto", help="IDEs to sync: auto, all, none, or comma-separated list")
+    parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .sdd-vibe.json")
+    parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--force", action="store_true", help="Overwrite existing AGENTS.md and starter docs/")
     parser.add_argument("--dry-run", action="store_true", help="Preview actions without modifying files")
     args = parser.parse_args(argv)
+
+    if args.wizard:
+        args.mode, args.ides, wiz_minimal = run_wizard()
+        if wiz_minimal:
+            args.minimal = True
 
     host_root = sync_ide.resolve_host_root(args.target)
     result = activate(host_root, mode=args.mode, ides=args.ides, force=args.force, dry_run=args.dry_run)
     print(f"Activated ca-skills-guide in {host_root}")
     print(f"  Mode:     {result['mode']} ({result['commands_count']} commands, {result['skills_count']} skills)")
     print(f"  IDEs:     {result['ide_sync']}")
+    if args.minimal:
+        print("  Profile:  minimal (Core loop: /plan-ca-agent -> /run-ca-agent -> /tdd-ca-agent -> /verify-ca-agent -> /release-check-ca-agent)")
     print(f"  Next:     python {SKILL_DIR / 'scripts' / 'doctor.py'} --target \"{host_root}\"")
     return 0
 

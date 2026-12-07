@@ -187,6 +187,8 @@ export async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanR
       gitUserEmail: activeScan.gitUserEmail,
       gitRemoteOrigin: activeScan.gitRemoteOrigin,
       pushedCommits: activeScan.pushedCommits,
+      frameworkTrack: activeScan.frameworkTrack,
+      frameworkLabel: activeScan.frameworkLabel,
       frameworkVersion: activeScan.frameworkVersion,
       projectTopic: activeScan.projectTopic,
       features: activeScan.features,
