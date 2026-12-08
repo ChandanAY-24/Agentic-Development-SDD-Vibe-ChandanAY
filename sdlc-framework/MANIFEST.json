@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 452,
+  "file_count_excluding_manifest": 454,
   "files": [
     {
       "path": ".agents/README.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "0de9a4a886644c1402c00b7c328ef68802f7d63817ba1d50c3b0c31e3ff119c1"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
@@ -96,7 +96,7 @@
     },
     {
       "path": ".agents/skills/andrej-karpathy-skill/SKILL.md",
-      "sha256": "0d5c5918eafc7d091e11d452aaf2ff3d739512710e282393d5389bdbfc8e786f"
+      "sha256": "cf3099a52a238e75ff87e591e42fdb631889e607cf1e364047c7120a412235c1"
     },
     {
       "path": ".agents/skills/api-contract-review/SKILL.md",
@@ -180,7 +180,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -280,7 +280,7 @@
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
@@ -288,7 +288,7 @@
     },
     {
       "path": ".agents/workflows/review-ca-agent.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".agents/workflows/run-ca-agent.md",
@@ -304,7 +304,7 @@
     },
     {
       "path": ".agents/workflows/task-ca-agent.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".agents/workflows/tdd-ca-agent.md",
@@ -316,7 +316,7 @@
     },
     {
       "path": ".agents/workflows/verify-ca-agent.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".claude/commands/activate-ca-agent.md",
@@ -348,7 +348,7 @@
     },
     {
       "path": ".claude/commands/plan-ca-agent.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".claude/commands/release-check-ca-agent.md",
@@ -356,7 +356,7 @@
     },
     {
       "path": ".claude/commands/review-ca-agent.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".claude/commands/run-ca-agent.md",
@@ -372,7 +372,7 @@
     },
     {
       "path": ".claude/commands/task-ca-agent.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".claude/commands/tdd-ca-agent.md",
@@ -384,7 +384,7 @@
     },
     {
       "path": ".claude/commands/verify-ca-agent.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".claude/settings.json",
@@ -396,7 +396,7 @@
     },
     {
       "path": ".claude/skills/andrej-karpathy-skill/SKILL.md",
-      "sha256": "1bea9d3e7216a45434b3b33e9b12fe6f05c3ee24788fa1980eb1512a24080e46"
+      "sha256": "cf3099a52a238e75ff87e591e42fdb631889e607cf1e364047c7120a412235c1"
     },
     {
       "path": ".claude/skills/api-contract-review/SKILL.md",
@@ -404,7 +404,7 @@
     },
     {
       "path": ".claude/skills/architecture-review/SKILL.md",
-      "sha256": "cbbef17e7d1371da056bf12f30e348dd712bdc5686770bec217a9c42be0f538f"
+      "sha256": "b3df01413d15a27f93b75d986e05f5a8da68129dad995df91a7bfa69ba61e790"
     },
     {
       "path": ".claude/skills/clean-room-bla/SKILL.md",
@@ -412,7 +412,7 @@
     },
     {
       "path": ".claude/skills/code-reviewer/SKILL.md",
-      "sha256": "09886aab915dd37be44c67e4718c05df23a39a51a88db3092140b6aabb833768"
+      "sha256": "c4ffd46613a60e4b5a5623b18d5912c877fb79290d75bdac856c546cb6a3205b"
     },
     {
       "path": ".claude/skills/database-migration-review/SKILL.md",
@@ -424,11 +424,15 @@
     },
     {
       "path": ".claude/skills/deepmind-agent-capabilities/SKILL.md",
-      "sha256": "23db6dc322e4a4a364f7a816feaf1149585e79563ae07a3704da0d2b79595b3b"
+      "sha256": "3d16e2ea085f6a7712e2fbfd25ac1c45b5c7e791afef609166ffeb87d112167c"
     },
     {
       "path": ".claude/skills/documentation-sync/SKILL.md",
       "sha256": "9b227fa0eac489e452eaf548f0d1540fdab526495bcae3323cc2128316b5ddac"
+    },
+    {
+      "path": ".claude/skills/mnc-guardrail/SKILL.md",
+      "sha256": "4b6ac3ecd601c057aa084473184521cef335255f1abcfbd92ff1cca1c38fdd34"
     },
     {
       "path": ".claude/skills/performance-profiler/SKILL.md",
@@ -460,7 +464,7 @@
     },
     {
       "path": ".claude/skills/task-planner/SKILL.md",
-      "sha256": "208eacc758457d60cfb05deae9738dabb50276f0fcd18cdeef8f197326746185"
+      "sha256": "cca315eeab5c6ca80a4cf7af23eeaba848e79e89292d32970712a7dd50797fa6"
     },
     {
       "path": ".claude/skills/tdd-enforcer/SKILL.md",
@@ -472,7 +476,7 @@
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -532,7 +536,7 @@
     },
     {
       "path": ".codex/prompts/plan-ca-agent.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".codex/prompts/release-check-ca-agent.md",
@@ -540,7 +544,7 @@
     },
     {
       "path": ".codex/prompts/review-ca-agent.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".codex/prompts/run-ca-agent.md",
@@ -556,7 +560,7 @@
     },
     {
       "path": ".codex/prompts/task-ca-agent.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".codex/prompts/tdd-ca-agent.md",
@@ -568,7 +572,7 @@
     },
     {
       "path": ".codex/prompts/verify-ca-agent.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".codex/skills/accessibility-auditor/SKILL.md",
@@ -576,7 +580,7 @@
     },
     {
       "path": ".codex/skills/andrej-karpathy-skill/SKILL.md",
-      "sha256": "1bea9d3e7216a45434b3b33e9b12fe6f05c3ee24788fa1980eb1512a24080e46"
+      "sha256": "cf3099a52a238e75ff87e591e42fdb631889e607cf1e364047c7120a412235c1"
     },
     {
       "path": ".codex/skills/api-contract-review/SKILL.md",
@@ -584,7 +588,7 @@
     },
     {
       "path": ".codex/skills/architecture-review/SKILL.md",
-      "sha256": "cbbef17e7d1371da056bf12f30e348dd712bdc5686770bec217a9c42be0f538f"
+      "sha256": "b3df01413d15a27f93b75d986e05f5a8da68129dad995df91a7bfa69ba61e790"
     },
     {
       "path": ".codex/skills/clean-room-bla/SKILL.md",
@@ -592,7 +596,7 @@
     },
     {
       "path": ".codex/skills/code-reviewer/SKILL.md",
-      "sha256": "09886aab915dd37be44c67e4718c05df23a39a51a88db3092140b6aabb833768"
+      "sha256": "c4ffd46613a60e4b5a5623b18d5912c877fb79290d75bdac856c546cb6a3205b"
     },
     {
       "path": ".codex/skills/database-migration-review/SKILL.md",
@@ -604,11 +608,15 @@
     },
     {
       "path": ".codex/skills/deepmind-agent-capabilities/SKILL.md",
-      "sha256": "23db6dc322e4a4a364f7a816feaf1149585e79563ae07a3704da0d2b79595b3b"
+      "sha256": "3d16e2ea085f6a7712e2fbfd25ac1c45b5c7e791afef609166ffeb87d112167c"
     },
     {
       "path": ".codex/skills/documentation-sync/SKILL.md",
       "sha256": "9b227fa0eac489e452eaf548f0d1540fdab526495bcae3323cc2128316b5ddac"
+    },
+    {
+      "path": ".codex/skills/mnc-guardrail/SKILL.md",
+      "sha256": "4b6ac3ecd601c057aa084473184521cef335255f1abcfbd92ff1cca1c38fdd34"
     },
     {
       "path": ".codex/skills/performance-profiler/SKILL.md",
@@ -640,7 +648,7 @@
     },
     {
       "path": ".codex/skills/task-planner/SKILL.md",
-      "sha256": "208eacc758457d60cfb05deae9738dabb50276f0fcd18cdeef8f197326746185"
+      "sha256": "cca315eeab5c6ca80a4cf7af23eeaba848e79e89292d32970712a7dd50797fa6"
     },
     {
       "path": ".codex/skills/tdd-enforcer/SKILL.md",
@@ -652,7 +660,7 @@
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "8b265f447bfabbcc69d2ac8171f131114908b6248207b8cc8b7a6d667b78e174"
+      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -712,7 +720,7 @@
     },
     {
       "path": ".cursor/commands/plan-ca-agent.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".cursor/commands/release-check-ca-agent.md",
@@ -720,7 +728,7 @@
     },
     {
       "path": ".cursor/commands/review-ca-agent.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".cursor/commands/run-ca-agent.md",
@@ -736,7 +744,7 @@
     },
     {
       "path": ".cursor/commands/task-ca-agent.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".cursor/commands/tdd-ca-agent.md",
@@ -748,7 +756,7 @@
     },
     {
       "path": ".cursor/commands/verify-ca-agent.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".editorconfig",
@@ -828,7 +836,7 @@
     },
     {
       "path": ".github/prompts/plan-ca-agent.prompt.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".github/prompts/release-check-ca-agent.prompt.md",
@@ -836,7 +844,7 @@
     },
     {
       "path": ".github/prompts/review-ca-agent.prompt.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".github/prompts/run-ca-agent.prompt.md",
@@ -852,7 +860,7 @@
     },
     {
       "path": ".github/prompts/task-ca-agent.prompt.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".github/prompts/tdd-ca-agent.prompt.md",
@@ -864,7 +872,7 @@
     },
     {
       "path": ".github/prompts/verify-ca-agent.prompt.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".github/workflows/README.md",
@@ -924,7 +932,7 @@
     },
     {
       "path": ".windsurf/workflows/plan-ca-agent.md",
-      "sha256": "917263fc30c138ea4f54965cfbc5b12eee7bc7cac0ff542f00e3ff48daa4c99e"
+      "sha256": "794a130cec60c8acf77a3cd4e8f1c35143f26e01ee6fdc7e125edca50e6d2cea"
     },
     {
       "path": ".windsurf/workflows/release-check-ca-agent.md",
@@ -932,7 +940,7 @@
     },
     {
       "path": ".windsurf/workflows/review-ca-agent.md",
-      "sha256": "3f8fa3ca302f353b392a28162ce52c8370c8699267451d6dd4769389bfa07eb4"
+      "sha256": "8bde8c60e7522c7c33d1b8eb54bf1dfaf56792dbceff4e7feaba8e681c9dfa19"
     },
     {
       "path": ".windsurf/workflows/run-ca-agent.md",
@@ -948,7 +956,7 @@
     },
     {
       "path": ".windsurf/workflows/task-ca-agent.md",
-      "sha256": "70afb662c2f63d90e16cda635f2052d82cdc0ca158378dc1039d655aeae5160b"
+      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
     {
       "path": ".windsurf/workflows/tdd-ca-agent.md",
@@ -960,11 +968,11 @@
     },
     {
       "path": ".windsurf/workflows/verify-ca-agent.md",
-      "sha256": "00e05047b189dc9dc78189a32fddcadfb53560e45047657f37eb9218adc3064f"
+      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "2dacfc2bdc0b823d787f58ebb4b01e371f6d9d4416353708f6ee3259045e0db4"
+      "sha256": "3f0cc4c0d48bfe24159a45b05dab67062c908081d53914635ccc00fb418a9bf5"
     },
     {
       "path": "CLAUDE.md",
@@ -972,7 +980,7 @@
     },
     {
       "path": "GEMINI.md",
-      "sha256": "b55fc461c8c0df0788130414878e0bdc4b969f5d5e87e81d5ee43977b48fb449"
+      "sha256": "f197ba334db2892c8fa5d7b1f276c0c979018aa7149ffd5ee3e9e16aa57f9f45"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -1084,7 +1092,7 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "dde9d9b1b10d806f87034ea21fed3d1cde7feeb3a6f9968d7da0f88f7dd3d8b4"
+      "sha256": "62f973994ace691a83a1db5030bdff9f28ffdf6b826c78b27240ec449a10193b"
     },
     {
       "path": "docs/design.md",
@@ -1216,7 +1224,7 @@
     },
     {
       "path": "docs/guideline-CHANGELOG.md",
-      "sha256": "a82738344d05c1a4501098bcc9659a5d2bdf982ab8d825e9911b353347e3f0d9"
+      "sha256": "d856421484d09cb0da128954d91fac0b166aba388b232295acf23c99edaed8bb"
     },
     {
       "path": "docs/handoff.md",
@@ -1280,7 +1288,7 @@
     },
     {
       "path": "docs/rules.md",
-      "sha256": "23318389b1379336391c2e6896dd91b065f343a96216e3fc59244d3b05aeab1d"
+      "sha256": "3e5500940aa15594085b1ed0997421ff54b212b3dfece0810855f96ff593b9ff"
     },
     {
       "path": "docs/runbook.md",
@@ -1292,7 +1300,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "2f363d145a83164741d16ca2ca75ec8da978c143621866270c163350fd9294e2"
+      "sha256": "94897d05fd9c90a30e5c8b5ca6c6393efc2ce776b371d7db385f8d3ef55c1423"
     },
     {
       "path": "docs/spec.md",
@@ -1328,7 +1336,7 @@
     },
     {
       "path": "guides/sdlc-External-Skills-Guide.md",
-      "sha256": "be4f9a98e776ee98998cb2995371b6b05d588d0baeb381ea6086001bc1690929"
+      "sha256": "03ffb621988b4caf9bfc36e0fa051bb6766b4af0801aee785fa243d0229f1379"
     },
     {
       "path": "guides/sdlc-Production-Guide-SMS.md",

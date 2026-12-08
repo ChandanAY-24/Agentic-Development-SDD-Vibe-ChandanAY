@@ -86,6 +86,13 @@ Enforceable engineering and AI-agent process baseline.
 
 - **SHOULD** — Follow `docs/minimum-necessary-complexity.md`: prioritize `Correctness > Simplicity > Maintainability`, apply the 3-Question Rule before adding new libraries or abstractions, and run the 8-Point Overengineering Audit before finishing a milestone.
 
+### 17. Anti-AI-Slop, Evidence-Based Reasoning & Engineering Quality
+
+- **MUST** — Prioritize substance over presentation: avoid generic AI intros/conclusions, filler, buzzwords, or repeating user requirements; adapt depth and structure to the actual problem.
+- **MUST** — Never fabricate research findings, benchmarks, APIs, capabilities, technical constraints, or references; state uncertainty, limitations, and trade-offs explicitly.
+- **SHOULD** — Challenge weak requirements or unsound approaches rather than agreeing blindly; distinguish prototype/MVP vs. production needs and justify recommended tools or patterns with concrete trade-offs.
+- **MUST** — Pass the **6-Question Final Quality Gate** before delivering output: (1) answers the actual problem, (2) every recommendation is technically justified, (3) nothing is generic, repetitive, or exaggerated, (4) no complexity lacks measurable benefit, (5) usable by an experienced engineer, and (6) uncertainties, limitations, and trade-offs are clear.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

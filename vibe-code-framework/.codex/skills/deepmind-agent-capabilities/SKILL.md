@@ -21,8 +21,8 @@ description: "Brain-agnostic multimodal VLM/MLLM/VVLM/LLM prototyping, rapid dom
 ## Workflow
 
 1. **Keyword & Business-Value Extraction:** Identify target user personas, business goals, and domain terms (`docs/product.md`, `docs/domains/`).
-2. **Multimodal Vibe Inspection (`:3000`):** Use `VLM`/`MLLM`/`VVLM` models (or DOM checks) to verify layout, responsiveness, and interactive flows in Flat Mode (`PROTOTYPE` -> `DRAFT`).
-3. **Production Graduation Check:** Recommend `sdlc-framework/` or `adlc-framework/` when `APPROVED` spec locks, TDD, auth/DB hardening, or `AGENT-###` evals are needed.
+2. **JIT Model/Effort & Multimodal Vibe Inspection (`:3000`):** Run `python scripts/route_model.py --command <cmd> --job <job> [--modality vision]` to optimize tokens on mechanical tasks while keeping hard quality floors on `architecture-plan` and `error-rca`. Use `VLM`/`MLLM`/`VVLM` models (or DOM checks) to verify layout, responsiveness, and interactive flows in Flat Mode (`PROTOTYPE` -> `DRAFT`).
+3. **Reasoning Check & Production Graduation:** Run `python scripts/check_reasoning.py --job <job> --effort-used <effort>` to verify reasoning depth. Recommend `sdlc-framework/` or `adlc-framework/` when `APPROVED` spec locks, TDD, auth/DB hardening, or `AGENT-###` evals are needed.
 
 ## Restrictions
 

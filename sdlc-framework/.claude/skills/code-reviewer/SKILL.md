@@ -31,8 +31,10 @@ description: "Review diffs for scope fidelity to the approved feature version, t
    - Confirm every new/changed behavior has corresponding `TEST-FEAT###-##` coverage and real pass output in `logs/test.log`.
 4. **Secret & Hygiene Scan:**
    - Scan diffs for hardcoded API keys, tokens, passwords, PII, or leftover debug statements (`console.log`, `print`).
-5. **Verdict Output:**
-   - Emit structured findings grouped by severity (`BLOCKER`, `MAJOR`, `MINOR`), evidence file/line links, and an explicit `APPROVE` or `REQUEST_CHANGES` decision.
+5. **8-Point Overengineering Audit (`docs/minimum-necessary-complexity.md`):**
+   - Score `0/8` -> `8/8`: every component serves a documented requirement, no unnecessary abstractions/layers, no unjustified dependencies, no duplicate utilities, shallow feature-based folders, no hypothetical problem-solving, simplest viable implementation, and security/correctness/tests preserved.
+6. **Verdict Output:**
+   - Emit structured findings grouped by severity (`BLOCKER`, `MAJOR`, `MINOR`), the `X/8` Overengineering Audit score, evidence file/line links, and an explicit `APPROVE` or `REQUEST_CHANGES` decision.
 
 ## Restrictions
 

@@ -58,7 +58,7 @@ Output a structured **Design Direction Proposal**:
      - [`emilkowalski/skills`](https://github.com/emilkowalski/skills) (`Tier 3` — `emil-design-eng`, `animate`, and `review-animations` rules for easing, durations, and layout physics).
      - [`microsoft/playwright-mcp`](https://github.com/microsoft/playwright-mcp) (`Tier 1` — Browser automation MCP and `@playwright/cli` skills for live accessibility-tree & visual UI verification).
      - [`bergside/awesome-design-skills`](https://github.com/bergside/awesome-design-skills) (`Tier 3` — Curated collection of `DESIGN.md` and `SKILL.md` design-system references).
-     - [`wasp-lang/open-saas`](https://github.com/wasp-lang/open-saas) (`Tier 2` — Full-stack SaaS + Shadcn UI boilerplate reference) and `docs/design-patterns.md` inspiration links (Awwwards, Behance, Dribbble, Land-book, Godly).
+     - [`wasp-lang/open-saas`](https://github.com/wasp-lang/open-saas) (`Tier 2` — Full-stack SaaS + Shadcn UI boilerplate reference), [`payloadcms/payload`](https://github.com/payloadcms/payload) (`Tier 2` — Full-stack Next.js App Router CMS, Admin Panel & TypeScript backend), and `docs/design-patterns.md` inspiration links (Awwwards, Behance, Dribbble, Land-book, Godly).
 4. **Designer/Developer Choice:** Explicitly invite the designer/developer to accept the #1 prediction, mix layers, or supply their own custom 4-Layer Stack.
 5. **Shadow-Mode Design Preview (Optional Stage A Exploration):** When comparing competing metaphor or elevation directions, stage `1–2` non-destructive parallel variants (via an isolated preview route or `[data-shadow-preview]` token override) without mutating `docs/design.md` until the developer selects a winner.
 

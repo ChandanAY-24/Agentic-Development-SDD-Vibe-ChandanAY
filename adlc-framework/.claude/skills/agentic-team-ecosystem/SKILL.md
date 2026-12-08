@@ -68,7 +68,7 @@ Never skip steps. Each step ends with a **Developer Report & Gate Check** (and *
 - **Step 0 — Intake & Domain Classification:** Main Agent + Team 14 classify domain track and select active teams.
 - **Step 1 — Discovery, Grilling & Business Viability:** Team 2 (Research) + Team 12 (Business) + Team 13 (Marketing, if Brand/Product).
 - **Step 2 — Architecture, Diagrams & Spec Planning:** Team 2 produces HLD, LLD, DFD, UML, Use-Case, Workflow, Control-Flow, DB schema, tech stack, and token/model plan.
-- **Step 3 — Frontend / Interface Design & Sensory Demo:** Team 3 (Design) + Team 4 (Dev UI) build interactive demo (`:3000` or CLI/VM/app preview).
+- **Step 3 — Frontend / Interface Design & Sensory Demo:** Team 3 (Design) + Team 4 (Dev UI) build interactive demo (`:3000` or CLI/VM/app preview), consulting `ui-ux-design-expert` and its progressive-disclosure SaaS/CRM/business pattern catalog (`../ui-ux-design-expert/references/01-forms-search-inputs.md`..`06-content-video-ai-digital-products.md`).
 - **Step 4 — Post-Design Kanban & Google Sheet Sync:** Team 1 initializes Kanban board + Google Sheet export (`task_id`, `start_date`, `stop_date`, `status`, `sign_off`) synced with `docs/task.md`.
 - **Step 5 — Formal Spec Lock & Core Engineering (TDD):** Team 4 implements core/backend/AI/CV/OS under Red-Green-Refactor TDD and `logs/`.
 - **Step 6 — Testing, Security, Review & QA Gates:** Team 5 (Testing) → Team 6 (Security) → Team 7 (Review) → Team 8 (QA).

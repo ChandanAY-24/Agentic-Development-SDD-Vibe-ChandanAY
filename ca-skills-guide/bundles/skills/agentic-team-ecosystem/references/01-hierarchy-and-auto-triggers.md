@@ -59,7 +59,7 @@ Developer (Human Authority & Final Sign-Off)
 
 | Project Type | Eligible Teams (Activated JIT Only) | Domain-Specific Deliverables |
 |---|---|---|
-| **SaaS** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Multi-tenancy, billing/subscriptions, RBAC, API gateway, onboarding, SaaS metrics |
+| **SaaS / CRM / Business** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Multi-tenancy, billing/subscriptions, RBAC, API gateway, onboarding, SaaS/CRM dashboards & `ui-ux-design-expert/references/01..06` |
 | **E-commerce** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 | Catalog/cart/checkout, payment gateways, inventory, SEO/AEO/GEO/AIO/SXO, CRM/WhatsApp/social |
 | **Brand / Product / Service** | Teams 1, 2, 3, 11, 12, 13, 14 (+4/9 if web) | Brand discovery, identity system, packaging, proposal & payment breakdown, ads/posters |
 | **Software Development** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 | Clean modular architecture, CLI/GUI/API contracts, CI/CD, release packaging |

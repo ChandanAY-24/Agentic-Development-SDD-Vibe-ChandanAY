@@ -25,6 +25,7 @@ argument-hint: "[file(s) or git diff range]"
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Review for scope fidelity, architecture, tests, privacy, security, accessibility and maintainability.
    - **Skill Trigger:** Invoke `code-reviewer` (`.agents/skills/code-reviewer/SKILL.md`), and conditionally trigger `architecture-review` (`.agents/skills/architecture-review/SKILL.md`), `api-contract-review` (`.agents/skills/api-contract-review/SKILL.md`), and `database-migration-review` (`.agents/skills/database-migration-review/SKILL.md`) matching changed files.
+   - **MNC Audit Gate:** Report the **8-Point Overengineering Audit** (`X/8 passed`) per `docs/minimum-necessary-complexity.md` (or via optional `mnc-guardrail`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

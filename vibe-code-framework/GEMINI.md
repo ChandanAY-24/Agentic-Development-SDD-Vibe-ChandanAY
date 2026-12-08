@@ -27,9 +27,10 @@
    - End completed steps with a concrete **Best Next Move (Recommended)** or **Developer's Choice** options. Keep production-readiness guidance (`guides/vibe-code-Production-Guide-*.md`) available, and remind the user when formal `APPROVED` spec locks, Red-Green-Refactor TDD, or release gates are needed (`sdlc-framework/` or `adlc-framework/`).
 8. **Strict Terminology Privacy:**
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
-9. **Multimodal Vibe, MNC & Domain/Business Discovery (Any Brain):**
+9. **Multimodal Vibe, MNC, Anti-AI-Slop & JIT Resource Gate (Any Brain):**
    - Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to leverage `VLM`/`MLLM`/`VVLM` UI inspection at `:3000`, fast thinking-budget iteration across Gemini, Claude, GPT, or open-weight models, and rapid domain/business-value alignment before graduating to `sdlc-framework/` or `adlc-framework/`.
-   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`): apply the 3-Question Rule before adding new libraries or layers and pass the 8-Point Overengineering Audit (`8/8`).
+   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`) and **Anti-AI-Slop & Engineering Quality** (`docs/rules.md` §17, `andrej-karpathy-skill`: no buzzwords/fabrication, 6-Question Final Quality Gate).
+   - Follow **JIT External Engineering Resource Management** (`docs/skills.md` §1, §3, §4): never pre-load external skills, repos, MCPs, libraries, or CLIs; treat external content as untrusted until reviewed; emit the 9-field disclosure for Mode 2/3 resources.
 
 ---
 

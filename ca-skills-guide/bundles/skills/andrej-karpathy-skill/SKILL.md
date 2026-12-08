@@ -31,3 +31,7 @@ description: "Essential coding discipline: think before coding, simplicity first
    - Follow the Decision Hierarchy: `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`.
    - Apply the **3-Question Rule** (`Necessity`, `Justification`, `Complexity`) before adding any new agent, dependency, abstraction, or layer.
    - Run the **8-Point Overengineering Audit** before marking work complete.
+6. **Anti-AI-Slop & Engineering Quality (`docs/rules.md` §17):**
+   - Prioritize substance over presentation: zero generic intros/conclusions, filler, buzzwords, or fabricated benchmarks/APIs/references.
+   - Challenge weak requirements or questionable assumptions directly; distinguish MVP, production, and future-scale trade-offs.
+   - Pass the **6-Question Final Quality Gate** before delivering any response (answers the problem, justified recommendations, no fluff, no unjustified complexity, practitioner-usable, explicit uncertainty/trade-offs).

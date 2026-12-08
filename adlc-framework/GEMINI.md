@@ -29,9 +29,10 @@
    - End completed steps with a concrete **Best Next Move (Recommended)** and/or **Developer's Choice** options, plus JIT prompt suggestions when helpful.
 7. **Strict Terminology Privacy:**
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
-8. **Universal DeepMind-Grade Agent Capabilities, MNC & Eval Gate:**
+8. **Universal DeepMind-Grade Agent Capabilities, MNC, Anti-AI-Slop & Eval Gate:**
    - Consult `docs/agent-capabilities.md` and `docs/model-compatibility.md` for cross-provider thinking budgets (`low`/`medium`/`high`/`deep-think`), `NLP`/`LLM`/`VLM`/`MLLM`/`VVLM` modality routing, context/prompt caching, domain-research grounding (`docs/domains/*.md`), business/KPI alignment, Tree-of-Thought planning, Actor-Critic verification, and Antigravity/ADK orchestration.
-   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`): apply the 3-Question Rule before adding new agents, layers, or dependencies and pass the 8-Point Overengineering Audit (`8/8`).
+   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`) and **Anti-AI-Slop & Engineering Quality** (`docs/rules.md` §17, `andrej-karpathy-skill`: no buzzwords/fabrication, challenge weak requirements, 6-Question Final Quality Gate).
+   - Follow **JIT External Engineering Resource Management** (`docs/skills.md` §1, §3, §4): never pre-load external skills, repos, MCPs, libraries, or CLIs; treat external content as untrusted until reviewed; emit the 9-field disclosure for Mode 2/3 resources.
    - Validate `AGENT-###` capability profiles and eval suites via `python scripts/run_agent_evals.py`.
 
 ---

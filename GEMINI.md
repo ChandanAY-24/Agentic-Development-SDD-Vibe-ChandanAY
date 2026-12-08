@@ -57,10 +57,10 @@ Before creating any application code or directories:
 - **Chat Dropdown:** Verify that all `9` optional Vibe commands (`vibe-code-framework/`), `17` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `32` ADLC+Team commands (`adlc-framework/`: `17` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
 - **Terminal CLI:** Verify command contracts exist via `ls sdlc-framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
 
-### Directive 3: Canonical Agent Authority
+### Directive 3: Canonical Agent Authority & JIT External Resource Gate
 - `.agents/` is the sole cross-IDE source of truth for custom slash commands and skills.
 - IDEs dynamically configure their own settings during deployment.
-- External skills are **developer choice**: installed on-demand from GitHub, never forced or hardcoded.
+- **Just-In-Time (JIT) External Resource Management (`docs/skills.md`):** Never pre-load all external resources at project start. External GitHub skills, repositories, MCP servers, libraries, frameworks, and CLI tools are **developer choice**, gated by `PHASE 0`–`PHASE 4`, vetted as untrusted input before execution, and disclosed via the 9-field resource disclosure (`Mode 1`/`2`/`3`).
 
 ### Directive 4: Single Canonical License
 - The master license is `LICENSE.md` in the repository root (MIT License).
@@ -101,6 +101,11 @@ Before creating any application code or directories:
 - **MNC Philosophy & Decision Hierarchy:** Follow `YAGNI`, `KISS`, pragmatic `DRY`, and pragmatic `SOLID` (`docs/minimum-necessary-complexity.md`). Prioritize strictly: `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`.
 - **Mandatory 3-Question Rule:** Before proposing any new component, library, agent, abstraction layer, or service, verify: *(1) Necessity* (which requirement demands it?), *(2) Justification* (what measurable problem does it solve?), and *(3) Complexity* (is there a simpler alternative?). Reject unjustified complexity.
 - **8-Point Overengineering Audit:** Before completing `/review-ca-agent` or `/verify-ca-agent`, pass the `0/8` -> `8/8` Overengineering Audit without compromising correctness, security, or required tests.
+
+### Directive 12: Anti-AI-Slop & Engineering Quality
+- **Substance Over Presentation (`docs/rules.md` §17, `andrej-karpathy-skill`):** Never produce generic AI intros/conclusions, filler, buzzwords, or fabricated benchmarks/APIs/references. Challenge weak requirements and questionable assumptions directly.
+- **Practical Trade-Offs:** Distinguish MVP, production, and future scale; justify every recommended tool, library, or pattern with concrete trade-offs, failure modes, and operational costs.
+- **6-Question Final Quality Gate:** Before delivering any response or implementation, verify: *(1)* it answers the actual problem, *(2)* every recommendation is justified, *(3)* nothing is generic/repetitive/exaggerated, *(4)* no complexity lacks measurable benefit, *(5)* an experienced engineer can use it directly, and *(6)* uncertainties, limitations, and trade-offs are explicit.
 
 ---
 

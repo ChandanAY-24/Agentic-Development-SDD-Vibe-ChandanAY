@@ -24,7 +24,7 @@ argument-hint: "[TASK-### and FEAT-### version]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Implement only explicitly approved task behavior; in SDD require test-first frontend-first sensory demo evidence.
-   - **Skill Trigger:** Invoke `ui-ux-design-expert` (`.agents/skills/ui-ux-design-expert/SKILL.md`) and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes.
+   - **Skill Trigger:** Invoke `ui-ux-design-expert` (`.agents/skills/ui-ux-design-expert/SKILL.md`) and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes; for **SaaS, CRM, or business-oriented products**, consult only the matching `.agents/skills/ui-ux-design-expert/references/01-*.md`..`06-*.md` catalog files.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

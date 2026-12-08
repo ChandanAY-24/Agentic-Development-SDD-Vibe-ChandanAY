@@ -28,7 +28,9 @@ description: "Review designs against docs/system-architecture.md and accepted AD
    - Identify god modules, circular dependencies, or tight coupling between bounded contexts.
 4. **Scalability & Resilience Check:**
    - Verify statelessness, caching boundaries, circuit breakers/timeouts for external calls, and async queuing for heavy/long-running tasks.
-5. **Verdict & ADR Action:**
+5. **Minimum Necessary Complexity (MNC) & 3-Question Rule Check (`docs/minimum-necessary-complexity.md`):**
+   - Reject microservices-by-default, premature caching, redundant abstraction layers, or speculative infrastructure unless justified by *(1) Necessity*, *(2) Justification*, and *(3) Complexity* (no simpler alternative).
+6. **Verdict & ADR Action:**
    - Report boundary violations, trade-offs, and required `ADR-####` updates before implementation proceeds.
 
 ## Restrictions
