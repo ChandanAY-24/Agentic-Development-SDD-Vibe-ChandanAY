@@ -116,11 +116,11 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -136,7 +136,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+      "sha256": "ece67a7b6e38be43e7fb8187f16d96080205fb3f366cb034d22863bc96b99c10"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
@@ -308,11 +308,11 @@
     },
     {
       "path": ".claude/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -432,11 +432,11 @@
     },
     {
       "path": ".codex/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -736,7 +736,7 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "776bd90802c307959ceae398a6cdaa5131ec86687223e85b79ce2beedc7f97a1"
+      "sha256": "e0f6f00ef0d92a3d2b4945d46c4e08420632f24ee38e7acd76f9a32359da676e"
     },
     {
       "path": "docs/design.md",
@@ -744,7 +744,7 @@
     },
     {
       "path": "docs/developer-resources.md",
-      "sha256": "b1a9eebf84bb01a80ff3cf279f8f76fbefac9c17218380c4246a0cefc2618784"
+      "sha256": "8cd58e5b0dca1b8f28db04535349d3c8e505d8e2e974d7d03ace4c011f3b0253"
     },
     {
       "path": "docs/diagrams/3d-agentic-ecosystem.svg",
@@ -924,7 +924,7 @@
     },
     {
       "path": "guides/vibe-code-External-Skills-Guide.md",
-      "sha256": "eb539ac2b1afe17a42f091cfd1e8a222819fd21635e588059be4e8919298267a"
+      "sha256": "dd49dc989e4384fa5266adaf743377b960dc36632648b71ec0b19b33187e0f8b"
     },
     {
       "path": "guides/vibe-code-Production-Guide-SMS.md",

@@ -168,7 +168,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "5153e2e821ae49dc84e88223197a7785c9c2f80824ba078a798d4cb2268d9f81"
+      "sha256": "16ff090e87d4df8b7f3eb498d62ddd5ebc09b07069d83d96fa612de19a4f1a0e"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -188,7 +188,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "18f9431f3efda78be925ea83f3d687834564a87843d96335b076fba5c9b87b8c"
+      "sha256": "b87890381d138e4e74f5f1774225a41ea5ae905f633730aed12f599232033f94"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -284,11 +284,11 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -304,7 +304,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "9463a1d1c96df895e548f101a13049054f9f392702f117959215bfeef57df390"
+      "sha256": "ece67a7b6e38be43e7fb8187f16d96080205fb3f366cb034d22863bc96b99c10"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
@@ -640,7 +640,7 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "5153e2e821ae49dc84e88223197a7785c9c2f80824ba078a798d4cb2268d9f81"
+      "sha256": "16ff090e87d4df8b7f3eb498d62ddd5ebc09b07069d83d96fa612de19a4f1a0e"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -660,7 +660,7 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "18f9431f3efda78be925ea83f3d687834564a87843d96335b076fba5c9b87b8c"
+      "sha256": "40f44db73f346e7b14772b0c14d67be62f17e5ed7f149ddac1ae67708c686bec"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -752,11 +752,11 @@
     },
     {
       "path": ".claude/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -932,7 +932,7 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "5153e2e821ae49dc84e88223197a7785c9c2f80824ba078a798d4cb2268d9f81"
+      "sha256": "16ff090e87d4df8b7f3eb498d62ddd5ebc09b07069d83d96fa612de19a4f1a0e"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -952,7 +952,7 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "18f9431f3efda78be925ea83f3d687834564a87843d96335b076fba5c9b87b8c"
+      "sha256": "40f44db73f346e7b14772b0c14d67be62f17e5ed7f149ddac1ae67708c686bec"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -1044,11 +1044,11 @@
     },
     {
       "path": ".codex/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "0c8e1aff086a2267188451a7cd72b4dcfbb493d3197291086b0c2983acbd5516"
+      "sha256": "ab55bb0bd8b066ff36b34aa8a859d1bc9c339a6f5556361e6fc0d188b7a2a419"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b44803a69e0bdb5ddef271f449abed91128ddb26bb476da7dc98e328d3f9baa3"
+      "sha256": "261c618d4a0979b2738093f3193b9700a0a21300f512a89c60294f6e41a4152d"
     },
     {
       "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -1684,7 +1684,7 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "e5761197cf5830745a1ca27ae0f34be5e5411f23e22e9431caf5cb42524c0098"
+      "sha256": "522a0efc5021289c70a4287102938f5378a31ed4e43f7437b8fbbe88909a3fc2"
     },
     {
       "path": "docs/design.md",
@@ -1692,7 +1692,7 @@
     },
     {
       "path": "docs/developer-resources.md",
-      "sha256": "ad195be10ab2c1a0bc4e694652f5371ae3a77184245d53249c28adb6527083e2"
+      "sha256": "9a28144577f24abfe6d6b4d4241237ff087c0937ad7d66047f7d6ab7257a8361"
     },
     {
       "path": "docs/devops.md",
@@ -1936,7 +1936,7 @@
     },
     {
       "path": "guides/adlc-External-Skills-Guide.md",
-      "sha256": "3d3ad43156d50084327927f953a67dca70bf625fbea37fc788db9a223198094b"
+      "sha256": "f8eaf0665b658876a1ee226c39597bcabd00c6c83f0a53c6d2f57c5af635ca42"
     },
     {
       "path": "guides/adlc-Production-Guide-SMS.md",
