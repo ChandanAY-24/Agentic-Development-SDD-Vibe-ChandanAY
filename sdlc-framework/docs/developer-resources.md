@@ -33,6 +33,64 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 
 ---
 
+## 1B. Creative Frontend, Motion, 3D & Designer Stack (GitHub References)
+
+> **Stage A & JIT Guardrail:** External libraries, registries, and skills below are **Developer Choice** (`docs/skills.md` Mode 2 / Mode 3). Every motion, scroll, cursor, or 3D effect **MUST** respect `prefers-reduced-motion: reduce`, provide keyboard/static fallbacks, and meet WCAG 2.1/2.2 AA contrast & focus standards.
+
+### 1B.1 AI Design & Anti-Slop Agent Skills
+
+| Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
+|---|---|---|---|---|
+| **UI/UX Pro Max (`nextlevelbuilder/ui-ux-pro-max-skill`)** | AI Design Skill | Searchable UI/UX design intelligence (~80 styles, ~200 palettes, 70+ font pairings, 22+ tech stacks) | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | Mode 2 |
+| **Modern Web Guidance (`GoogleChrome/modern-web-guidance`)** | AI Web Skill | Chrome/Edge/Firefox/MDN native web-platform best practices (popovers, view transitions, container queries, `:has()`) | https://github.com/GoogleChrome/modern-web-guidance | Mode 2 |
+| **Hallmark (`Nutlope/hallmark`)** | Anti-Slop Skill | Distinct design themes, structured layout anatomy, real assets & `sloplint` browser checks | https://github.com/Nutlope/hallmark | Mode 2 |
+| **Impeccable Design (`pbakaus/impeccable`)** | AI Design Skill | `PRODUCT.md`/`DESIGN.md` direction, heuristic UX/a11y `critique`/`audit` & `polish`/`bolder`/`quieter` | https://github.com/pbakaus/impeccable | Mode 2 |
+| **Emil Kowalski Skills (`emilkowalski/skills`)** | Motion Craft Skill | `emil-design-eng`, `animate`, and `review-animations` rules for easing curves, snappy durations & physics | https://github.com/emilkowalski/skills | Mode 2 |
+| **Motionsites.ai (`Motionsites-AI/claude-skill`)** | AI Motion Prompts | Cinematic landing-page motion prompts & scroll-scrubbed web experience skills | https://github.com/Motionsites-AI/claude-skill · https://motionsites.ai/ | Mode 3 |
+
+### 1B.2 UI Component Systems, Registries & Bundles
+
+| Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
+|---|---|---|---|---|
+| **shadcn/ui (`shadcn-ui/ui`)** | UI Primitives | Copy-paste accessible Radix + Tailwind CSS components (`npx shadcn`) | https://github.com/shadcn-ui/ui | Mode 2 |
+| **Mantine (`mantinedev/mantine`)** | React UI Suite | Full-featured React components & hooks library (100+ accessible components) | https://github.com/mantinedev/mantine | Mode 2 |
+| **Kokonut UI (`kokonut-labs/kokonutui`)** | Animated UI Kit | 100+ animated Tailwind + Motion + shadcn/ui components & AI chat/agent blocks | https://github.com/kokonut-labs/kokonutui | Mode 3 |
+| **21st.dev (`21st-dev`)** | Registry & MCP | Community React/Tailwind component registry (`21st-dev/registry` & `21st-dev/magic-mcp`) | https://github.com/21st-dev · https://21st.dev/ | Mode 3 |
+| **Glass-UI (`AndreyBegma/glass-ui`)** | Liquid Glass UI | Frosted/Liquid Glass design system for React 19 + Tailwind 4 (alt: `artyhoo/shadcn-glass-ui-library`) | https://github.com/AndreyBegma/glass-ui | Mode 3 |
+| **CodeXr UI** | Component Library | Production-ready React & Tailwind CSS UI components | https://codexrui.com/ | Mode 3 |
+| **Code and Chill Bundles** | Template Bundles | Curated sets of frontend templates and UI component bundles | https://codeandchill.store/collections | Mode 3 |
+
+### 1B.3 Motion & Animation Engines
+
+| Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
+|---|---|---|---|---|
+| **Motion.dev (`motiondivision/motion`)** | Motion Engine | Modern React/JS/Vue animation engine (successor to Framer Motion) | https://github.com/motiondivision/motion · https://motion.dev/ | Mode 2 |
+| **Framer Motion (`motiondivision/motion`)** | React Motion | Declarative React gestures, layout animations & `AnimatePresence` (now unified under Motion) | https://github.com/motiondivision/motion | Mode 2 |
+| **GSAP (`greensock/GSAP`)** | Timeline / Scroll | High-precision timelines, `ScrollTrigger`, morphing & SVG/DOM animation | https://github.com/greensock/GSAP | Mode 3 |
+| **Anime.js (`juliangarnier/anime`)** | Lightweight Engine | Fast, lightweight JS animation engine for CSS, SVG, DOM & JS objects | https://github.com/juliangarnier/anime | Mode 3 |
+| **Motion-Primitives (`ibelick/motion-primitives`)** | Motion UI Blocks | Copy-paste animated React blocks & micro-interactions built on Motion + Tailwind | https://github.com/ibelick/motion-primitives | Mode 3 |
+
+### 1B.4 3D, Spatial & Generative Visuals
+
+| Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
+|---|---|---|---|---|
+| **Three.js (`mrdoob/three.js`)** | 3D / WebGL / WebGPU | Industry-standard WebGL/WebGPU 3D scenes, shaders, particles & spatial canvases | https://github.com/mrdoob/three.js | Mode 3 |
+| **Spline (`splinetool/spline-viewer`)** | 3D Scene Editor | Interactive 3D web design tool & lightweight embeddable runtime | https://spline.design/ · https://github.com/splinetool/spline-viewer | Mode 3 |
+| **react-spline (`splinetool/react-spline`)** | 3D React Wrapper | Official React wrapper (`@splinetool/react-spline`) for embedding interactive Spline scenes *(2D skeletal alt: `esotericsoftware/spine-runtimes`)* | https://github.com/splinetool/react-spline | Mode 3 |
+| **Haikei** | SVG Generator | Procedural SVG generator for organic blobs, waves, grids & layered gradients | https://haikei.app/ | Mode 3 |
+
+### 1B.5 Design Inspiration & Pattern Libraries (Active When Required)
+
+| Resource | Category | Focus & Key Checks | URL | Usage |
+|---|---|---|---|---|
+| **Mobbin** | Product UX Flows | Real-world iOS, Android & web UI screen flows and interaction patterns | https://mobbin.com/ | Active Inspiration (When Required — Stage A) |
+| **Dribbble** | Visual Showcase | UI concepts, micro-interaction showcases & visual direction | https://dribbble.com/ | Active Inspiration (When Required — Stage A) |
+| **Pinterest** | Moodboards & Grids | Visual moodboards, typography, editorial layouts & color-palette exploration | https://www.pinterest.com/ | Active Inspiration (When Required — Stage A) |
+
+> **Active Inspiration Policy:** Do not treat Mobbin, Dribbble, and Pinterest as passive links only—actively consult them during Stage A / Step 3 whenever UX screen flows, UI concepts, or moodboards are needed, and synthesize patterns cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
+
+---
+
 ## 2. Backend, Email & Production Shipping (Stage B & Stage D)
 
 | Resource | Category | Focus & Key Checks | URL |

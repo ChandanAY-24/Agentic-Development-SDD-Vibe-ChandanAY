@@ -140,3 +140,9 @@
 | **Text Scramble** | Monospace character decode settling into status message | *Developer Tool*, *Cyberpunk* | Static status text under `prefers-reduced-motion` |
 | **Orbit** | Minimalist planetary/electron ring rotation | *Science*, *AI*, *SaaS* | Smooth 60fps CSS `transform` only |
 | **Curtain Reveal** | Full-screen intro wipe transitioning into loaded hero | *Luxury*, *Portfolio* | Keep `<= 500ms` and skip completely on repeat visits / reduced motion |
+
+---
+
+## Recommended Motion & 3D Implementation Stack
+
+For verified GitHub repositories and JIT activation rules (`Mode 2` / `Mode 3`) covering **Motion.dev / Framer Motion**, **GSAP**, **Anime.js**, **Motion-Primitives**, **Three.js**, **Spline**, **react-spline**, and **Haikei**, see `docs/developer-resources.md` (§1B: *Creative Frontend, Motion, 3D & Designer Stack*).

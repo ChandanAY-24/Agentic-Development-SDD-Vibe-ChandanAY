@@ -56,3 +56,14 @@ When a developer writes a short/ambiguous prompt or pastes a long/unstructured p
 1. Clarify **Goal**, **Scope/Files**, **Constraints**, and **Done Criteria**.
 2. Offer a concise structured prompt option alongside letting the developer proceed with their own prompt.
 3. Close with **Best Next Move (Recommended)** and/or **Developer's Choice**.
+
+---
+
+## 4. Creative Frontend, Motion, 3D & Designer Reference Stack (25 Curated Resources)
+
+All instantiated `vibe`, `sdlc`, and `adlc` projects include the curated 25-resource creative frontend stack in `docs/developer-resources.md` (§1B) and `guides/*-External-Skills-Guide.md` (Category C):
+- **AI Design & Anti-Slop Skills:** `nextlevelbuilder/ui-ux-pro-max-skill`, `GoogleChrome/modern-web-guidance`, `Nutlope/hallmark`, `pbakaus/impeccable`, `emilkowalski/skills`, `heydamir/unslop`, `Motionsites-AI/claude-skill`
+- **UI Component Systems & Bundles:** `shadcn-ui/ui`, `mantinedev/mantine`, `kokonut-labs/kokonutui`, `21st-dev` (`magic-mcp` & `registry`), `AndreyBegma/glass-ui` / `artyhoo/shadcn-glass-ui-library`, `CodeXr UI` (`codexrui.com`), `Code and Chill Bundles` (`codeandchill.store/collections`)
+- **Motion & Animation Engines:** `motiondivision/motion` (`Motion.dev` & `Framer Motion`), `greensock/GSAP`, `juliangarnier/anime`, `ibelick/motion-primitives`
+- **3D, Spatial & SVG:** `mrdoob/three.js`, `Spline` (`splinetool/spline-viewer`), `splinetool/react-spline`, `Haikei` (`haikei.app`)
+- **Design Inspiration (Active When Required):** `Mobbin` (`mobbin.com` — UX flows), `Dribbble` (`dribbble.com` — UI concepts), `Pinterest` (`pinterest.com` — moodboards & layouts) — actively consulted during Stage A / Step 3 when visual/UX inspiration is required (clean-room synthesis, no verbatim copying).

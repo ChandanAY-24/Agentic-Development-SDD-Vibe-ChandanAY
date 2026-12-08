@@ -22,6 +22,7 @@ description: "Compare implemented UI against docs/design.md and feature acceptan
 
 0. **Design Direction & Anti-AI-Slop Check:**
    - Verify `docs/design.md` Section 0 has a locked **4-Layer Design Stack** (Philosophy, Interface Language, Layout/Typography, Motion) and **Conceptual Metaphor & Shadow Posture** from `docs/design-patterns.md` (or a documented Designer/Developer custom choice), and confirm the rendered UI does not fall back to unprompted generic AI defaults (e.g., gratuitous purple/cyan glassmorphism or cookie-cutter 3-card hero grids).
+   - When reviewing a vibecoded or AI-looking UI, apply [`heydamir/unslop`](https://github.com/heydamir/unslop) (`Mode 2` — redline UI & copy review; never mix with `taste-skill`) to scrub generic AI defaults and turn it into an intentional designed interface.
 1. **Design Token, Elevation & Typography Audit:**
    - Verify colors, spacing, radii, `--elevation-0`..`--elevation-4` shadow tokens, `--light-angle` consistency, dark-mode `--surface-rim-dark` parity, and font scales match `docs/design.md` CSS custom properties / theme tokens (zero hardcoded off-palette hex values or ad-hoc `box-shadow` literals).
    - Confirm any temporary Stage A **Shadow-Mode Design Preview** routes or `[data-shadow-preview]` toggles have been cleanly promoted or removed before Stage B sign-off.
