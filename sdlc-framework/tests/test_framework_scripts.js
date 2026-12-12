@@ -251,10 +251,7 @@ const PYTHON = resolvePython();
     fs.existsSync(path.join(ROOT, '.agents', 'skills', 'harness2-self-improving', 'SKILL.md')),
     'Missing harness2-self-improving/SKILL.md'
   );
-  assert.ok(
-    triggers.skills['harness2-self-improving'],
-    'harness2-self-improving missing from skill-triggers.json'
-  );
+  assert.ok(triggers.skills['harness2-self-improving'], 'harness2-self-improving missing from skill-triggers.json');
 }
 
 // BLA clean-room & anti-bypass checks
@@ -281,10 +278,14 @@ const PYTHON = resolvePython();
 
 // Post-activation pruning & source-monorepo guard
 {
-  const dryOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'init_project.py'), '--ides', 'antigravity', '--dry-run'], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  });
+  const dryOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'init_project.py'), '--ides', 'antigravity', '--dry-run'],
+    {
+      cwd: ROOT,
+      encoding: 'utf8',
+    }
+  );
   assert.match(dryOut, /\[prune\] skipped inside source Agentic-SDD-Vibe repository/);
 
   const pruneCheck = [
@@ -329,12 +330,23 @@ const PYTHON = resolvePython();
 
   const demandOut = execFileSync(
     PYTHON,
-    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--query', 'distributed redis cache and postgres migration', '--json'],
+    [
+      path.join(ROOT, 'scripts', 'resolve_skills.py'),
+      '--query',
+      'distributed redis cache and postgres migration',
+      '--json',
+    ],
     { cwd: ROOT, encoding: 'utf8' }
   );
   const demandActive = JSON.parse(demandOut).active.map((s) => s.name);
-  assert.ok(demandActive.includes('system-design-architect'), 'Expected system-design-architect for distributed cache demand');
-  assert.ok(demandActive.includes('database-migration-review'), 'Expected database-migration-review for postgres migration demand');
+  assert.ok(
+    demandActive.includes('system-design-architect'),
+    'Expected system-design-architect for distributed cache demand'
+  );
+  assert.ok(
+    demandActive.includes('database-migration-review'),
+    'Expected database-migration-review for postgres migration demand'
+  );
 
   const vueOut = execFileSync(
     PYTHON,
@@ -349,7 +361,10 @@ const PYTHON = resolvePython();
     encoding: 'utf8',
   });
   const sessionJson = JSON.parse(sessionOut);
-  assert.ok(Array.isArray(sessionJson.phase_0_skills) && sessionJson.phase_0_skills.length > 0, 'session_start should resolve phase_0_skills');
+  assert.ok(
+    Array.isArray(sessionJson.phase_0_skills) && sessionJson.phase_0_skills.length > 0,
+    'session_start should resolve phase_0_skills'
+  );
 }
 
 console.log('test_framework_scripts: all assertions passed');
