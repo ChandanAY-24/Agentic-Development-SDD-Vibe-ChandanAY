@@ -24,7 +24,7 @@ argument-hint: "[file(s) or git diff range]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Review for scope fidelity, architecture, tests, privacy, security, accessibility and maintainability.
-   - **Skill Trigger:** Invoke `code-reviewer` (`.agents/skills/code-reviewer/SKILL.md`) and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`).
+   - **Skill Trigger:** Invoke `code-reviewer` (`.agents/skills/code-reviewer/SKILL.md`), `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`), and conditionally trigger `domain-driven-design` and `system-design-architect` for boundary/resilience checks.
    - **MNC Audit Gate:** Report the **8-Point Overengineering Audit** (`X/8 passed`) per `docs/minimum-necessary-complexity.md` (or via optional `mnc-guardrail`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.

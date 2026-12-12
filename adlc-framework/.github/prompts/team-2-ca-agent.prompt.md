@@ -18,7 +18,7 @@ argument-hint: "[domain, HLD/LLD, or FEAT-###]"
 ## Procedure
 1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 2 section of `02-discovery-design-dev-teams.md`.
 2. **MUST** activate **only Team 2** and run `python scripts/resolve_skills.py --team team-2`.
-3. **MUST** complete domain research, `requirements-analysis` grilling (`0` `CRITICAL` ambiguities), HLD/LLD/DB architecture, and `FEAT-###` spec planning.
+3. **MUST** complete domain research, `requirements-analysis` grilling (`0` `CRITICAL` ambiguities), **Strategic DDD** (`domain-driven-design`: Subdomains, Event Storming, Ubiquitous Language, Bounded Contexts, Context Map), **17-Pillar System Design** (`system-design-architect` under MNC: topology, gateway/rate-limiting, CDN/caching, LB/consistent hashing, scaling, replication/partitioning/sharding, MQ/EDA, circuit breakers/fault tolerance), and `FEAT-###` spec planning.
 4. **MUST** surface `upstash/context7` (live docs) or `backnotprop/plannotator` (visual plan review) as Rank #1 GitHub references when external tooling is needed.
 
 ## JIT Prompt Suggestion & Reference

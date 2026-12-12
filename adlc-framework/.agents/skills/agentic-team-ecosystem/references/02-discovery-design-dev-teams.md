@@ -25,13 +25,13 @@
 3. **Engineering Modes:**
    - **Forward Engineering:** Problem → Requirements (FRs & NFRs) → Architecture → Spec.
    - **Reverse Engineering (REA Agent):** Existing codebase/product/binary → Dependency & API extraction → Architecture & Gap recovery (MUST enforce `clean-room-bla` 4-gate protocol: public/authorized targets only, no auth/CAPTCHA/bot bypass, `docs/provenance.md` + `LICENSE-DECISION.md` check, and clean-room spec barrier before `craft-anything` rebuild).
-4. **Architecture & Diagrams (Mermaid/Markdown in `docs/system-architecture.md` + optional `diagram-design` HTML+SVG):**
-   - HLD (High-Level Design) & LLD (Low-Level Design)
-   - DFD (Data Flow Diagram), Use Case Diagram, Workflow Diagram, UML (Class/Sequence), Control Flow Diagram
-   - Coupling & Cohesion analysis, Anti-Hardcoding rules, Risk Management register
+4. **Architecture, Strategic DDD & 17-Pillar System Design (Mermaid/Markdown in `docs/system-architecture.md` + `docs/domains/` + optional `diagram-design` HTML+SVG):**
+   - **Strategic DDD (`domain-driven-design`):** Subdomains (Core/Supporting/Generic), Event Storming, Ubiquitous Language, Bounded Contexts, and Context Mapping (ACL, OHS, Published Language).
+   - **HLD / LLD & 17 System Design Pillars (`system-design-architect` under MNC):** Monolith / Modular Monolith / Microservices, API Gateway, Rate Limiting, Load Balancing & Consistent Hashing, Vertical & Horizontal Scaling, CDN & Multi-Layer Caching (stampede protection), Replication, Partitioning & Sharding, Message Queues & EDA (Outbox/DLQ), Circuit Breakers & Fault Tolerance.
+   - DFD, Use Case Diagram, Workflow Diagram, UML (Class/Sequence), Coupling & Cohesion analysis, Anti-Hardcoding rules, Risk Management register.
    - *Optional Visual Upgrade:* Use `diagram-design` (`cathrynlavery/diagram-design`) for publication-grade HTML+SVG editorial architecture diagrams, and `plannotator` (`backnotprop/plannotator`) for interactive Step 2 Plan & Spec gate review.
 5. **Technical Deep-Dive:** Tech stack selection, Algorithms & Data Structures, Mathematical/logical problem solving, Database design (schema, indexing, storage), Resource Gathering (vetted skills, MCPs, plugins).
-6. **AI/Agent Governance & Evals:** Token optimization planning, context window switching, model switching, agent guidelines, **Model Evals** & **Project Evals** (accuracy, latency, cost, hallucination rate).
+6. **AI/Agent Governance & Evals:** Token optimization planning, context window switching, model switching, agent guidelines, **Model Evals** & **Project Evals** (accuracy, latency, cost, hallucination rate), and **Harness²** (`harness2-self-improving`) 8-component harness architecture.
 7. **Domain-Specific Research Extensions:**
    - *ML / DL / Data Science / CV:* Dataset licensing, class balance, baseline metrics (mAP, F1, ROC-AUC, BLEU), compute/GPU budget.
    - *Operating Systems / Systems:* Bootloader/kernel/scheduler/memory/filesystem/driver boundaries, ISA target, interrupt & privilege rings.
@@ -44,7 +44,7 @@
 
 - **Design Philosophy Prediction & Shadow Metaphor (`ui-ux-design-expert`):** Before building Stage A UI, invoke `ui-ux-design-expert` to diagnose the 5 project signals, predict the **#1 Best Recommended 4-Layer Design Stack** + **Shadow Metaphor** (Conceptual UI Metaphor, optical light/elevation physics, and optional Stage A Shadow-Mode Design Preview) from `docs/design-patterns.md` (with Hallmark benchmarks & Designer/Developer Choice), and lock `docs/design.md` Sections 0 and 1.5. When selecting concrete components, forms, dashboards, onboarding, checkout, motion, toasts, or digital-product flows (especially for **SaaS, CRM, and business-oriented production products**), consult `.agents/skills/ui-ux-design-expert/references/01-*.md`..`06-*.md` as applicable (see [07-curated-external-skills-registry.md](07-curated-external-skills-registry.md)).
 - **Design Motivation & UI/UX Research:** User flows, wireframes, information architecture, accessibility (WCAG). When visual or UX inspiration is required, actively consult **Mobbin** (`mobbin.com` for real-world screen flows), **Dribbble** (`dribbble.com` for UI concepts & micro-interactions), and **Pinterest** (`pinterest.com` for moodboards & editorial layouts) — synthesizing patterns cleanly without verbatim copying or bypassing auth/CAPTCHAs.
-- **Visual System:** Logo, typography, font pairing, color palette (semantic tokens via optional `Realtime-color`), spacing scale, alignment, grid, restraint & white space, visual hierarchy, texture, imagery, SVG waves/blobs/patterns (via optional `Haikei`), illustrations, graphic language, motion/animations (via optional `motion-primitives`), glassmorphism surfaces (via optional `glass-ui` when brand-appropriate), data visualizations.
+- **Visual System:** Logo, typography, font pairing, color palette (semantic tokens via optional `Realtime-color`), spacing scale, alignment, grid, restraint & white space, visual hierarchy, texture, imagery, SVG waves/blobs/patterns (via optional `Haikei`), illustrations, graphic language, motion/animations (via optional `motion-primitives`), glassmorphism surfaces (via optional `glass-ui` when brand-appropriate), data visualizations & dashboards (select chart types via `From Data to Viz` [`data-to-viz.com`] and implement with `Bklit UI` [`bklit/bklit-ui`] or `Recharts` [`recharts/recharts`]).
 - **Conversion & Layout Principles:** Hero sections, social proof, clear CTAs, responsive breakpoints (mobile → 4K), reusable component patterns, design templates, and UX copywriting.
 - **Domain Adaptation:**
   - *SaaS / E-commerce / Brand:* Landing/storefront, pricing, checkout, brand mockups.
@@ -66,11 +66,11 @@
   - *CV / DL:* PyTorch/ONNX/TensorRT inference, preprocessing, batching.
   - *OS / Systems:* Memory-safe kernel/driver/HAL modules, deterministic builds, QEMU/hardware test targets.
 - **Agent Ops & Security-First Rule:**
-  - Apply token optimization, context window switching, model switching, slash command triggers, agent context memory, and agent rules/constitutions.
+  - Apply token optimization, context window switching, model switching, slash command triggers, agent context memory, `harness2-self-improving` (`Propose → Probe → Compose` on the 8 harness components without bypassing `APPROVED` specs), and agent rules/constitutions.
   - **NEVER blindly install skills, MCPs, or plugins from GitHub/external sources:** Inspect source code, permissions, network calls, and license/CVEs with Team 6 before enabling.
 
 ### 5-Point External GitHub Skill / MCP Security Vetting Checklist (Team 4 + Team 6)
-1. **Source & Diff Inspection:** Read all `SKILL.md`, `scripts/`, and hooks before cloning/enabling; reject obfuscated or minified payloads.
+1. **Source & Diff Inspection:** Read all `SKILL.md`, `scripts/`, and hooks before cloning/enabling; reject obfuscated or minified payloads. Optionally run [`NVIDIA/SkillSpector`](https://github.com/nvidia/skillspector) to scan for prompt injection, data exfiltration, and supply-chain risks.
 2. **Permission & Shell Scope:** Verify no unprompted `curl | sh`, reverse shells, or writes outside workspace/`logs/`.
 3. **Credential Isolation:** Confirm zero exfiltration of `.env`, SSH keys, browser cookies, or API tokens.
 4. **License & Maintenance Check:** Confirm permissive/compatible license and check for known CVEs in dependencies.

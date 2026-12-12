@@ -14,8 +14,9 @@
    - **Full-Potential (`full`)**: Pro/High-Reasoning models for `/plan-ca-agent`, HLD/LLD, TDD core logic, and security audits.
 
 ## 2. Architecture & Stack
-- **`frontend/`**: React 18 + Vite + TypeScript + Tailwind CSS (Frosted Glass + Lime Accent `#A3E635` design system).
-- **`backend/`**: Node.js + Fastify + TypeScript with a pluggable `DbAdapter` supporting **SQLite** (zero-config local default via `better-sqlite3`) and **PostgreSQL** (`DB_PROVIDER=postgres` + `DATABASE_URL`).
+- **`frontend/`**: React 18 + Vite + TypeScript + Tailwind CSS (Frosted Glass + Lime Accent `#A3E635` design system, default port `:4400`).
+- **`backend/`**: Node.js + Fastify + TypeScript with a pluggable `DbAdapter` supporting **SQLite** (zero-config local default via `node:sqlite`, default port `:4002`) and **PostgreSQL** (`DB_PROVIDER=postgres` + `DATABASE_URL`).
+- **Vibe-Code Integration**: Pure read-only tracker (`Universal Project -> project-dashboard` only) scanning `9 *-ca-agent` commands, flat `docs/features/*.md`, `docs/spec.md`, `scripts/resolve_skills.py`, `scripts/check_docs.py`, and `scripts/manifest.py --check`.
 - **`docs/architecture/`**: HLD, LLD, DFD, Use Cases, Workflow, UML, Control Flow, and Coupling & Cohesion.
 - **`logs/`**: Sanitized runtime logs (`dev.log`, `server.log`, `test.log`, `error.log`). Never commit `*.log` files; keep `logs/.gitkeep`.
 

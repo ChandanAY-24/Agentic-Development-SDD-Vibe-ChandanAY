@@ -47,3 +47,11 @@ Works with any closed-weight or open-weight model meeting capability floors (`>=
     `python .agents/skills/ca-skills-guide/scripts/graduate_framework.py --target . --to sdlc --ides all`
 - **Stage-D Runnable Deployment Templates (`sdlc-framework/.agents/templates/deploy/`):**
   - Starter multi-stage `Dockerfile` (non-root user + `HEALTHCHECK`), `docker-compose.yml`, and zero-dependency `smoke_check.py` (`python smoke_check.py --url http://127.0.0.1:3000/health`).
+
+---
+
+## 5. Post-Activation JIT Prompt Suggestion & Reference (Universal Scope & `/plan`)
+
+1. **Start Immediately After Activation:** Right after `/activate-ca-agent` or `activate.py` finishes, start `## JIT Prompt Suggestion & Reference` (`prompt-builder/SKILL.md`).
+2. **Understand the Project Topic & Process References First:** Detect or ask 1 concise question for the project topic first, and inspect any developer-provided references (links/URLs, images/mockups, files, documents, or web search references) before generating prompts.
+3. **Check/Install `grill-me` & Trigger During `/plan` / `/plan-ca-agent`:** Verify if `grill-me` (or `grilling`) is installed; if missing or not installed, offer `npx skills add mattpocock/skills --skill grill-me` (with `requirements-analysis` fallback). Trigger `grill-me` automatically during `/plan` and `/plan-ca-agent`.

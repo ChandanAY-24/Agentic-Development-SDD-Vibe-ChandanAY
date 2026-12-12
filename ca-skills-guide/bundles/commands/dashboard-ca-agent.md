@@ -33,7 +33,7 @@ argument-hint: "[charts | analytics | open]"
 
 ## Ecosystem Team Mapping (Optional JIT)
 - **Step & Teams:** `Steps 0–9 Telemetry` → **Team 1** (`/team-1-ca-agent`) + **Team 12** (`/team-12-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md`
-- **Best Git Reference (Rank #1):** [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2`)
+- **Best Git Reference (Rank #1):** [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2`) · **Dashboard/Chart Stack:** [`bklit/bklit-ui`](https://github.com/bklit/bklit-ui) (`Bklit UI`) + [`data-to-viz.com`](https://www.data-to-viz.com) ([`holtzy/data_to_viz`](https://github.com/holtzy/data_to_viz))
 
 ## JIT Prompt Suggestion & Reference
 

@@ -35,6 +35,7 @@
 ## Phase 05 — Design System & Device Responsiveness Matrix
 - **Fluid Typography (`clamp()`):** Display, H1, H2, Body, Caption, Mono.
 - **4px/8px Spacing Scale:** `--size-1` (`4px`) to `--size-16` (`64px`).
+- **CSS Micro-Craft Tokens (`docs/design.md` §1.6 & `references/07-css-craft-hacks.md`):** Alpha borders, paired SVG `stroke-width`, `oklch` gradients, `object-fit`/`object-position`, `mix-blend-mode` + `isolation: isolate`, `text-underline-offset`, `100dvh`/`100svh`, `filter: drop-shadow()` vs `box-shadow`, `inset` avatar rings, and native `accent-color`.
 - **Device Breakpoint Architecture (Zero Horizontal Overflow):**
   - **Mobile (`375px–639px`):** Single-column / tabbed views, `>= 44px × 44px` touch targets (`--size-11`), drawer/bottom nav.
   - **Tablet (`768px–1023px`):** 2-column adaptive grid, collapsible rail/sidebar.
@@ -50,5 +51,5 @@
 ## Phases 07–10 — Execution & Verification Checklist
 - [ ] Phase 07: Incremental implementation using design tokens & reusable primitives (no ad-hoc hex/shadow literals)
 - [ ] Phase 08: API/auth integration & `loading`/`empty`/`error`/`success` states verified
-- [ ] Phase 09: `375px`, `768px`, `1280px`, `1920px+` responsiveness (`scrollWidth <= innerWidth`), WCAG AA contrast, `prefers-reduced-motion`, zero console errors
+- [ ] Phase 09: `375px`, `768px`, `1280px`, `1920px+` responsiveness (`scrollWidth <= innerWidth`), CSS Micro-Craft audit (`100dvh`/`100svh`, `object-fit`, `accent-color`, alpha borders, avatar rings, `oklch`), WCAG AA contrast, `prefers-reduced-motion`, zero console errors
 - [ ] Phase 10: Passing build/test suite logged in `logs/test.log` + `walkthrough.md`

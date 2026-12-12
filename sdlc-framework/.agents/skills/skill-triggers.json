@@ -27,7 +27,18 @@
         "docs/product.md",
         "docs/domains/*.md"
       ],
-      "why_now": "Eliminate critical ambiguities and verify domain constraints before planning or coding."
+      "why_now": "Eliminate critical ambiguities and verify domain constraints before planning or coding.",
+      "demand_keywords": [
+        "requirements",
+        "ambiguity",
+        "scope",
+        "intake",
+        "discovery",
+        "stakeholder",
+        "constraints",
+        "domain"
+      ],
+      "stack_signals": []
     },
     "workflow-deployment-guider": {
       "mode": "mode-1-auto",
@@ -52,7 +63,25 @@
         "docs/phases.md",
         "docs/deployment.md"
       ],
-      "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
+      "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance.",
+      "demand_keywords": [
+        "deploy",
+        "deployment",
+        "workflow",
+        "phase",
+        "hosting",
+        "ci/cd",
+        "docker",
+        "vercel",
+        "cloudflare",
+        "aws"
+      ],
+      "stack_signals": [
+        "dockerfile",
+        "docker-compose",
+        "vercel.json",
+        ".github/workflows"
+      ]
     },
     "clean-room-bla": {
       "mode": "mode-2-suggest",
@@ -76,7 +105,19 @@
         "docs/provenance.md",
         "LICENSE-DECISION.md"
       ],
-      "why_now": "Enforce BLA (Boundary/Legal/Attribution & Bot/Login/Anti-scraping) gates during REA, craft-anything, or external feature extraction."
+      "why_now": "Enforce BLA (Boundary/Legal/Attribution & Bot/Login/Anti-scraping) gates during REA, craft-anything, or external feature extraction.",
+      "demand_keywords": [
+        "license",
+        "attribution",
+        "scraping",
+        "reverse",
+        "clone",
+        "provenance",
+        "copyright",
+        "clean-room",
+        "bla"
+      ],
+      "stack_signals": []
     },
     "prompt-builder": {
       "mode": "mode-1-auto",
@@ -116,7 +157,17 @@
         "docs/prompts.md",
         ".agents/templates/JIT-PROMPT-BUILDER.md"
       ],
-      "why_now": "Provide scope-matched JIT prompt suggestions (ChatGPT, Claude XML, Prompt Builder) with step justifications and non-blocking Developer Choice."
+      "why_now": "Provide scope-matched JIT prompt suggestions (ChatGPT, Claude XML, Prompt Builder) with step justifications and non-blocking Developer Choice.",
+      "demand_keywords": [
+        "prompt",
+        "plan",
+        "brainstorm",
+        "clarify",
+        "onboard",
+        "start",
+        "scope"
+      ],
+      "stack_signals": []
     },
     "prd-writer": {
       "mode": "mode-1-auto",
@@ -135,7 +186,16 @@
       "file_globs": [
         "docs/prd.md"
       ],
-      "why_now": "Derive measurable REQ-### and NFR-### requirements from approved product boundaries."
+      "why_now": "Derive measurable REQ-### and NFR-### requirements from approved product boundaries.",
+      "demand_keywords": [
+        "prd",
+        "product requirements",
+        "req-",
+        "nfr-",
+        "user story",
+        "acceptance"
+      ],
+      "stack_signals": []
     },
     "architecture-review": {
       "mode": "mode-1-auto",
@@ -156,9 +216,21 @@
       ],
       "file_globs": [
         "docs/system-architecture.md",
-        "docs/adr/*.md"
+        "docs/adr/*.md",
+        "docs/adrs/*.md"
       ],
-      "why_now": "Verify HLD/LLD service boundaries, data consistency, and ADR conformance."
+      "why_now": "Verify HLD/LLD service boundaries, data consistency, and ADR conformance.",
+      "demand_keywords": [
+        "architecture",
+        "adr",
+        "hld",
+        "lld",
+        "microservice",
+        "monolith",
+        "service boundary",
+        "consistency"
+      ],
+      "stack_signals": []
     },
     "ui-ux-design-expert": {
       "mode": "mode-1-auto",
@@ -182,9 +254,39 @@
         "*.tsx",
         "*.jsx",
         "*.css",
-        "*.html"
+        "*.html",
+        "*.vue",
+        "*.svelte",
+        "*.astro",
+        "*.scss",
+        "tailwind.config.*"
       ],
-      "why_now": "Diagnose 5 project signals, predict the #1 best 4-Layer Design Stack, and lock docs/design.md before Stage A coding."
+      "why_now": "Diagnose 5 project signals, predict the #1 best 4-Layer Design Stack, and lock docs/design.md before Stage A coding.",
+      "demand_keywords": [
+        "ui",
+        "ux",
+        "design",
+        "layout",
+        "theme",
+        "typography",
+        "color",
+        "tailwind",
+        "shadcn",
+        "motion",
+        "3d",
+        "landing",
+        "dashboard",
+        "css"
+      ],
+      "stack_signals": [
+        "react",
+        "next",
+        "vue",
+        "svelte",
+        "astro",
+        "tailwindcss",
+        "index.html"
+      ]
     },
     "task-planner": {
       "mode": "mode-1-auto",
@@ -205,7 +307,17 @@
       "file_globs": [
         "docs/task.md"
       ],
-      "why_now": "Break down approved scope into atomic, dependency-ordered tasks."
+      "why_now": "Break down approved scope into atomic, dependency-ordered tasks.",
+      "demand_keywords": [
+        "task",
+        "breakdown",
+        "sprint",
+        "kanban",
+        "milestone",
+        "dependency",
+        "roadmap"
+      ],
+      "stack_signals": []
     },
     "spec-validator": {
       "mode": "mode-1-auto",
@@ -233,7 +345,16 @@
         "docs/features/*/*.md",
         "docs/spec.md"
       ],
-      "why_now": "Enforce NNN- naming, lifecycle status, Given/When/Then ACs, and AC-to-TEST traceability."
+      "why_now": "Enforce NNN- naming, lifecycle status, Given/When/Then ACs, and AC-to-TEST traceability.",
+      "demand_keywords": [
+        "spec",
+        "specification",
+        "given/when/then",
+        "traceability",
+        "acceptance criteria",
+        "feature spec"
+      ],
+      "stack_signals": []
     },
     "ui-fidelity-review": {
       "mode": "mode-1-auto",
@@ -257,9 +378,35 @@
         "*.jsx",
         "*.css",
         "*.scss",
-        "*.html"
+        "*.html",
+        "*.vue",
+        "*.svelte",
+        "*.astro",
+        "*.sass",
+        "*.less",
+        "tailwind.config.*"
       ],
-      "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity."
+      "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity.",
+      "demand_keywords": [
+        "ui",
+        "responsive",
+        "visual",
+        "fidelity",
+        "screenshot",
+        "component",
+        "frontend",
+        "demo",
+        "pixel"
+      ],
+      "stack_signals": [
+        "react",
+        "next",
+        "vue",
+        "svelte",
+        "astro",
+        "tailwindcss",
+        "index.html"
+      ]
     },
     "accessibility-auditor": {
       "mode": "mode-1-auto",
@@ -281,9 +428,29 @@
         "docs/accessibility.md",
         "*.tsx",
         "*.jsx",
-        "*.html"
+        "*.html",
+        "*.vue",
+        "*.svelte"
       ],
-      "why_now": "Audit WCAG compliance, keyboard navigation, semantics, and contrast budgets."
+      "why_now": "Audit WCAG compliance, keyboard navigation, semantics, and contrast budgets.",
+      "demand_keywords": [
+        "a11y",
+        "accessibility",
+        "wcag",
+        "aria",
+        "keyboard",
+        "screen reader",
+        "contrast",
+        "focus"
+      ],
+      "stack_signals": [
+        "react",
+        "next",
+        "vue",
+        "svelte",
+        "astro",
+        "index.html"
+      ]
     },
     "tdd-enforcer": {
       "mode": "mode-1-auto",
@@ -305,9 +472,40 @@
         "tests/*",
         "tests/*/*",
         "*.test.*",
-        "*.spec.*"
+        "*.spec.*",
+        "tests/**",
+        "__tests__/**",
+        "test_*.py",
+        "*_test.py",
+        "*_test.go",
+        "*_test.rs",
+        "pytest.ini",
+        "vitest.config.*",
+        "jest.config.*",
+        "playwright.config.*"
       ],
-      "why_now": "Enforce Red-Green-Refactor test-first discipline against approved feature specs."
+      "why_now": "Enforce Red-Green-Refactor test-first discipline against approved feature specs.",
+      "demand_keywords": [
+        "tdd",
+        "test",
+        "unit test",
+        "integration test",
+        "e2e",
+        "pytest",
+        "jest",
+        "vitest",
+        "playwright",
+        "coverage",
+        "red-green-refactor"
+      ],
+      "stack_signals": [
+        "pytest",
+        "jest",
+        "vitest",
+        "playwright",
+        "cypress",
+        "tests/"
+      ]
     },
     "api-contract-review": {
       "mode": "mode-1-auto",
@@ -330,9 +528,39 @@
         "*openapi*",
         "*swagger*",
         "*routes*",
-        "*controller*"
+        "*controller*",
+        "*router*",
+        "*endpoint*",
+        "*.graphql",
+        "*.gql",
+        "*.proto",
+        "*trpc*"
       ],
-      "why_now": "Validate API schemas, error envelopes, versioning, and contract parity."
+      "why_now": "Validate API schemas, error envelopes, versioning, and contract parity.",
+      "demand_keywords": [
+        "api",
+        "rest",
+        "graphql",
+        "grpc",
+        "openapi",
+        "swagger",
+        "endpoint",
+        "route",
+        "webhook",
+        "trpc",
+        "schema",
+        "payload"
+      ],
+      "stack_signals": [
+        "fastapi",
+        "express",
+        "nestjs",
+        "django",
+        "flask",
+        "gin",
+        "axum",
+        "trpc"
+      ]
     },
     "database-migration-review": {
       "mode": "mode-1-auto",
@@ -354,9 +582,39 @@
         "docs/database.md",
         "*migration*",
         "*schema.sql",
-        "*schema.prisma"
+        "*schema.prisma",
+        "*.sql",
+        "drizzle*",
+        "alembic/**",
+        "supabase/migrations/**"
       ],
-      "why_now": "Audit schema changes, indexes, backward compatibility, and rollback safety."
+      "why_now": "Audit schema changes, indexes, backward compatibility, and rollback safety.",
+      "demand_keywords": [
+        "database",
+        "db",
+        "sql",
+        "postgres",
+        "mysql",
+        "sqlite",
+        "mongodb",
+        "prisma",
+        "drizzle",
+        "alembic",
+        "migration",
+        "schema",
+        "index",
+        "query"
+      ],
+      "stack_signals": [
+        "prisma",
+        "drizzle",
+        "sqlalchemy",
+        "alembic",
+        "typeorm",
+        "sequelize",
+        "mongoose",
+        "supabase"
+      ]
     },
     "debugging-analyst": {
       "mode": "mode-1-auto",
@@ -379,7 +637,20 @@
         "docs/error-tracker.md",
         "logs/*.log"
       ],
-      "why_now": "Diagnose runtime/test failures from real logs and record root cause in error-tracker."
+      "why_now": "Diagnose runtime/test failures from real logs and record root cause in error-tracker.",
+      "demand_keywords": [
+        "bug",
+        "error",
+        "fix",
+        "debug",
+        "crash",
+        "exception",
+        "traceback",
+        "stack trace",
+        "log",
+        "failing"
+      ],
+      "stack_signals": []
     },
     "code-reviewer": {
       "mode": "mode-1-auto",
@@ -395,8 +666,25 @@
         "ADLC",
         "HYBRID"
       ],
-      "file_globs": [],
-      "why_now": "Audit diff scope fidelity against approved feature versions, tests, and style."
+      "file_globs": [
+        "src/**",
+        "app/**",
+        "lib/**",
+        "pkg/**",
+        "internal/**",
+        "cmd/**"
+      ],
+      "why_now": "Audit diff scope fidelity against approved feature versions, tests, and style.",
+      "demand_keywords": [
+        "review",
+        "diff",
+        "refactor",
+        "clean code",
+        "lint",
+        "pr",
+        "pull request"
+      ],
+      "stack_signals": []
     },
     "security-auditor": {
       "mode": "mode-1-auto",
@@ -417,9 +705,48 @@
         "docs/ai-security.md",
         "docs/llm-fine-tuning.md",
         "docs/feature-engineering.md",
-        ".env.example"
+        ".env.example",
+        ".env.*",
+        "*auth*",
+        "*jwt*",
+        "*oauth*",
+        "*rbac*",
+        "*permission*",
+        "Dockerfile",
+        "*.tf"
       ],
-      "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs."
+      "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs.",
+      "demand_keywords": [
+        "security",
+        "auth",
+        "authentication",
+        "authorization",
+        "jwt",
+        "oauth",
+        "rbac",
+        "rls",
+        "xss",
+        "csrf",
+        "sql injection",
+        "secret",
+        "sast",
+        "cve",
+        "owasp",
+        "encryption",
+        "payment",
+        "stripe"
+      ],
+      "stack_signals": [
+        "passport",
+        "next-auth",
+        "clerk",
+        "auth0",
+        "supabase",
+        "firebase",
+        "stripe",
+        "bcrypt",
+        "jsonwebtoken"
+      ]
     },
     "performance-profiler": {
       "mode": "mode-1-auto",
@@ -437,9 +764,33 @@
         "HYBRID"
       ],
       "file_globs": [
-        "docs/performance.md"
+        "docs/performance.md",
+        "*cache*",
+        "*worker*",
+        "*queue*",
+        "vite.config.*",
+        "next.config.*",
+        "webpack.config.*"
       ],
-      "why_now": "Measure latency, bundle/query budgets, and Core Web Vitals against NFR targets."
+      "why_now": "Measure latency, bundle/query budgets, and Core Web Vitals against NFR targets.",
+      "demand_keywords": [
+        "performance",
+        "latency",
+        "slow",
+        "lcp",
+        "cwv",
+        "core web vitals",
+        "bundle",
+        "memory",
+        "profiling",
+        "optimize",
+        "throughput"
+      ],
+      "stack_signals": [
+        "vite",
+        "next",
+        "webpack"
+      ]
     },
     "documentation-sync": {
       "mode": "mode-1-auto",
@@ -468,7 +819,17 @@
         "docs/CHANGELOG.md",
         "docs/requirements-traceability.md"
       ],
-      "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized."
+      "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized.",
+      "demand_keywords": [
+        "docs",
+        "documentation",
+        "readme",
+        "changelog",
+        "index",
+        "traceability",
+        "handoff"
+      ],
+      "stack_signals": []
     },
     "release-validator": {
       "mode": "mode-1-auto",
@@ -485,9 +846,27 @@
         "HYBRID"
       ],
       "file_globs": [
-        "docs/release-checklist.md"
+        "docs/release-checklist.md",
+        ".github/workflows/**",
+        "Dockerfile",
+        "docker-compose*"
       ],
-      "why_now": "Validate all release gates, traceability, and rollback readiness before ship."
+      "why_now": "Validate all release gates, traceability, and rollback readiness before ship.",
+      "demand_keywords": [
+        "release",
+        "ship",
+        "production",
+        "prod",
+        "checklist",
+        "rollback",
+        "go-live",
+        "launch"
+      ],
+      "stack_signals": [
+        "dockerfile",
+        "docker-compose",
+        ".github/workflows"
+      ]
     },
     "mnc-guardrail": {
       "mode": "mode-2-suggest",
@@ -499,9 +878,9 @@
       ],
       "phases": [
         "phase-1-plan",
-        "phase-2-vibe-ui",
-        "phase-3-spec-tdd",
-        "phase-4-audit"
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
       ],
       "commands": [
         "/plan-ca-agent",
@@ -514,7 +893,17 @@
         "docs/minimum-necessary-complexity.md",
         "docs/system-architecture.md"
       ],
-      "why_now": "Optional dedicated Minimum Necessary Complexity (MNC) guardrail: 3-Question Rule, 6-Level Decision Hierarchy, and 8-Point Overengineering Audit."
+      "why_now": "Optional dedicated Minimum Necessary Complexity (MNC) guardrail: 3-Question Rule, 6-Level Decision Hierarchy, and 8-Point Overengineering Audit.",
+      "demand_keywords": [
+        "complexity",
+        "overengineering",
+        "simplify",
+        "yagni",
+        "kiss",
+        "mnc",
+        "minimal"
+      ],
+      "stack_signals": []
     },
     "andrej-karpathy-skill": {
       "mode": "mode-1-auto",
@@ -526,9 +915,9 @@
       ],
       "phases": [
         "phase-1-plan",
-        "phase-2-vibe-ui",
-        "phase-3-spec-tdd",
-        "phase-4-audit"
+        "phase-2-frontend-demo",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
       ],
       "commands": [
         "/plan-ca-agent",
@@ -543,9 +932,20 @@
         "frontend/**",
         "backend/**",
         "tests/**",
-        "docs/features/**"
+        "docs/features/**",
+        "lib/**",
+        "docs/agents/**"
       ],
-      "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification."
+      "why_now": "Enforce think-before-coding, simplicity first, surgical diffs, and goal-driven verification.",
+      "demand_keywords": [
+        "surgical",
+        "simple",
+        "refactor",
+        "clean",
+        "coding",
+        "implement"
+      ],
+      "stack_signals": []
     },
     "deepmind-agent-capabilities": {
       "mode": "mode-1-auto",
@@ -571,7 +971,170 @@
         "docs/domains/*.md",
         "docs/features/**/*.md"
       ],
-      "why_now": "Route thinking budgets, VLM/MLLM UI inspection, domain-research grounding, and business/PRD traceability across any model provider."
+      "why_now": "Route thinking budgets, VLM/MLLM UI inspection, domain-research grounding, and business/PRD traceability across any model provider.",
+      "demand_keywords": [
+        "reasoning",
+        "thinking",
+        "vlm",
+        "mllm",
+        "multimodal",
+        "tree-of-thought",
+        "actor-critic",
+        "model routing",
+        "gemini",
+        "claude",
+        "ollama",
+        "deepseek"
+      ],
+      "stack_signals": [
+        "openai",
+        "anthropic",
+        "google-genai",
+        "langchain",
+        "langgraph",
+        "agents/"
+      ]
+    },
+    "harness2-self-improving": {
+      "mode": "mode-2-suggest",
+      "priority": 18,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/errorlogs-ca-agent",
+        "/verify-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/memory.md",
+        "docs/error-tracker.md",
+        "logs/error.log"
+      ],
+      "why_now": "Apply spec-locked Harness\u00b2 Propose-Probe-Compose tuning across the 8 harness components and persist verified lessons to docs/memory.md.",
+      "demand_keywords": [
+        "self-improving",
+        "harness",
+        "memory",
+        "experience library",
+        "retrospective",
+        "learn",
+        "regression",
+        "probe"
+      ],
+      "stack_signals": [
+        "agents/"
+      ]
+    },
+    "domain-driven-design": {
+      "mode": "mode-1-auto",
+      "priority": 19,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/review-ca-agent",
+        "/spec-check-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/domains/*.md",
+        "src/modules/**",
+        "src/domain/**",
+        "domain/**",
+        "app/domain/**",
+        "internal/**"
+      ],
+      "why_now": "Enforce granular Strategic & Tactical DDD (Subdomains, Bounded Contexts, Context Maps, Aggregates, Value Objects, Domain Events, ACLs).",
+      "demand_keywords": [
+        "ddd",
+        "domain-driven",
+        "bounded context",
+        "aggregate",
+        "value object",
+        "domain event",
+        "ubiquitous language",
+        "anti-corruption",
+        "subdomain",
+        "modular monolith"
+      ],
+      "stack_signals": []
+    },
+    "system-design-architect": {
+      "mode": "mode-1-auto",
+      "priority": 20,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/implement-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/system-architecture.md",
+        "docs/adrs/*.md",
+        "docs/adr/*.md",
+        "docker-compose*",
+        "Dockerfile",
+        "k8s/**",
+        "kubernetes/**",
+        "*.tf"
+      ],
+      "why_now": "Design and audit the 17 distributed-system & resilience pillars (caching, LB, scaling, CDN, rate limiting, gateway, queues, EDA, replication, sharding, consistent hashing, circuit breakers, fault tolerance) under MNC.",
+      "demand_keywords": [
+        "system design",
+        "distributed",
+        "cache",
+        "redis",
+        "load balancer",
+        "scaling",
+        "sharding",
+        "replication",
+        "cdn",
+        "rate limit",
+        "api gateway",
+        "queue",
+        "kafka",
+        "rabbitmq",
+        "event-driven",
+        "circuit breaker",
+        "fault tolerance",
+        "consistent hashing"
+      ],
+      "stack_signals": [
+        "redis",
+        "kafka",
+        "rabbitmq",
+        "bullmq",
+        "celery",
+        "docker-compose",
+        "k8s",
+        "kubernetes",
+        "terraform"
+      ]
     }
   },
   "command_team_map": {

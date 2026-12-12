@@ -24,7 +24,7 @@ argument-hint: "[TASK-### and FEAT-### version]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence.
-   - **Skill Trigger:** Invoke `tdd-enforcer` (`.agents/skills/tdd-enforcer/SKILL.md`); also trigger `api-contract-review` (`.agents/skills/api-contract-review/SKILL.md`) on API changes, `database-migration-review` (`.agents/skills/database-migration-review/SKILL.md`) on schema/migration changes, and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes.
+   - **Skill Trigger:** Invoke `tdd-enforcer` (`.agents/skills/tdd-enforcer/SKILL.md`); also trigger `domain-driven-design` (`.agents/skills/domain-driven-design/SKILL.md`) on domain/aggregate/event/ACL changes, `system-design-architect` (`.agents/skills/system-design-architect/SKILL.md`) on gateway/cache/rate-limit/queue/sharding/circuit-breaker/resilience changes, `api-contract-review` (`.agents/skills/api-contract-review/SKILL.md`) on API changes, `database-migration-review` (`.agents/skills/database-migration-review/SKILL.md`) on schema/migration changes, and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

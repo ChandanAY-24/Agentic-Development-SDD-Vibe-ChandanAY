@@ -31,6 +31,10 @@ argument-hint: "[charts | analytics | open]"
    - Charts & Token Telemetry: `http://localhost:3000/analytics`
    - Backend API Health: `http://localhost:4000/api/v1/health`
 
+## Graphs, Charts & Dashboard References
+- **Chart Selection & Caveats:** [`From Data to Viz`](https://www.data-to-viz.com) ([`holtzy/data_to_viz`](https://github.com/holtzy/data_to_viz))
+- **Chart & Dashboard Components:** [`bklit/bklit-ui`](https://github.com/bklit/bklit-ui) (`Bklit UI`) · [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2` Rank #1)
+
 ## JIT Prompt Suggestion & Reference
 
 - **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:

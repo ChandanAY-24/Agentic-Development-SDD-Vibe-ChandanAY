@@ -69,4 +69,4 @@
 
 - **24×7 Monitoring:** Track uptime, error rates (`logs/error.log`), latency spikes, model drift (ML/CV), and CVE advisories.
 - **Vulnerability Escalation Loop:** Immediately alert **Team 4 (Dev)** with reproduction steps + severity if vulnerabilities or unwanted runtime errors occur, and report status to the **Developer**.
-- **Unwanted Error Handling:** Graceful degradation, circuit breakers, automated alerting, and post-mortem updates.
+- **Unwanted Error Handling:** Graceful degradation, circuit breakers, automated alerting, post-mortem updates, and **Harness² Experience Library** (`harness2-self-improving` → `docs/memory.md` role lanes) so recurring production lessons prevent repeat agent failures.

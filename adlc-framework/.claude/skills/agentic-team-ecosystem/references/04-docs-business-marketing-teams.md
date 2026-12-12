@@ -22,7 +22,7 @@
   - **Business Value & Logistics:** Operational workflows, fulfillment/delivery (E-commerce), SLA/support (SaaS), compute/GPU/API unit economics (AI/CV/ML).
   - **Financial Plan & Cost Optimization:** Revenue generation models, expense tracking, cloud/token cost optimization, **Added Cost** & **Hidden Cost** discovery (payment fees, egress, third-party APIs, compliance).
   - **Business Risk Management:** Market, regulatory, vendor lock-in, and churn risks with mitigations.
-  - **Sales & Data Strategy:** Funnel metrics, cohort retention, pricing tiers, and KPI dashboards reported to the Developer.
+  - **Sales & Data Strategy:** Funnel metrics, cohort retention, pricing tiers, and KPI dashboards reported to the Developer (consult `ui-ux-design-expert/references/03-dashboards-data-empty-states.md` with `From Data to Viz` [`data-to-viz.com`], `Bklit UI` [`bklit/bklit-ui`], and `Recharts` [`recharts/recharts`]).
 
 ### Sub-Agent: Finance Management Agent (`Finance Agent`)
 
@@ -40,15 +40,20 @@
 
 ## Team 13 — Marketing & Brand Team
 
-**Scope:** Premium, memorable brand building, customer psychology, search visibility, and lead/sales generation.
+**Scope:** Premium, memorable brand building, customer psychology, omnichannel **Digital Marketing**, measurable **Performance Marketing**, search visibility, and lead/sales generation.
 
 - **Brand Identity & Strategy:**
-  - Discovery & research, strategy & concept building, identity development (optionally using `Realtime-color` for palette/typography tokens and `Haikei` for SVG brand assets), brand applications & presentations, brand guideline revisions.
+  - Discovery & research, strategy & concept building, identity development (optionally using `Realtime-color`, `VoltAgent/awesome-design-md`, `meta/astryx`, or `nexu-io/open-design` for tokens/systems, and `Haikei` for SVG brand assets), brand applications & presentations, brand guideline revisions.
   - Customer psychology & emotional impression, brand voice/communications, consistent brand identity, market value, **packaging**, client feedback loops, and **terms & conditions**.
-- **Search & Content Engine:**
-  - Keyword research and discoverability across **SEO** (Search Engine Optimization), **AEO** (Answer Engine Optimization), **GEO** (Generative Engine Optimization), **AIO** (AI Optimization / AI Overview & LLM Visibility), and **SXO** (Search Experience Optimization — aligning search intent with Core Web Vitals, UX, and conversion).
-  - Content Writer, poster/ad creative briefs, landing page & campaign copy.
+- **Digital Marketing & Content Engine:**
+  - **Omnichannel Lifecycle Funnels:** Full-funnel journeys across Awareness → Acquisition → Activation → Retention → Referral.
+  - **Search & Discoverability:** Keyword research and discoverability across **SEO** (Search Engine Optimization), **AEO** (Answer Engine Optimization), **GEO** (Generative Engine Optimization), **AIO** (AI Optimization / AI Overview & LLM Visibility), and **SXO** (Search Experience Optimization — aligning search intent with Core Web Vitals, UX, and conversion).
+  - **Content, Video, Voice & Copy Craft:** Content Writer, poster/ad creative briefs, landing page & campaign copy (scrubbed with `blader/humanizer`), programmatic/AI video creatives (`lemomo-ai/lemo-opuscar`, `higgsfield.ai`), and multilingual voice/dubbing/audiobook production (`debpalash/VoiceStudio`).
+- **Performance Marketing & Paid Growth:**
+  - **Paid Acquisition Channels:** Campaign architecture, creative testing, and audience segmentation across Meta Ads, Google Ads, LinkedIn Ads, and TikTok Ads.
+  - **Attribution & Tracking Hygiene:** Standardized **UTM taxonomy** (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`), consent-gated client pixels + server-side Conversion APIs (**CAPI**), and `GA4` / `search-console-mcp` diagnostics.
+  - **Unit Economics & CRO Guardrails:** Track **ROAS**, **MER**, **CAC**, **LTV:CAC**, **CPL**, **CPA**, and landing-page conversion rates (coordinated with **Team 12 Finance Agent**), paired with A/B headline/offer experiments and Core Web Vitals (`LCP <= 2.5s`).
 - **CRM, Outreach & Sales Generation:**
   - Lead management & CRM workflows.
-  - Channel-ready messaging & campaign templates for **WhatsApp** (optionally integrated via self-hosted `OpenWA` / `open-wa` after Team 6 vetting), **Facebook**, **Instagram**, and **LinkedIn** (human-approved before sending).
-- **Proposal Templates:** Use [05-brand-marketing-proposals.md](05-brand-marketing-proposals.md) for client discovery, brand proposals, and 5-stage payment breakdowns.
+  - Outbound & channel-ready messaging for **Email Outreach** (optionally via `ethanplusai/sellbird` after Team 6 vetting), **WhatsApp** (optionally via self-hosted `OpenWA` / `open-wa` after Team 6 vetting), **Facebook**, **Instagram**, and **LinkedIn** (**strictly human-approved before sending**; CAN-SPAM/GDPR/DPDP compliant).
+- **Proposal Templates:** Use [05-brand-marketing-proposals.md](05-brand-marketing-proposals.md) for client discovery, brand proposals, Digital & Performance Marketing campaign blueprints, and 5-stage payment breakdowns.

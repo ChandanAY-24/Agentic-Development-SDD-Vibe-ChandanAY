@@ -18,7 +18,7 @@ argument-hint: "[environment or release tag]"
 ## Procedure
 1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 9 section of `03-testing-security-review-qa-ops-teams.md`.
 2. **MUST** activate **only Team 9** and run `python scripts/resolve_skills.py --team team-9`.
-3. **MUST** run `release-validator` and `workflow-deployment-guider` pre-flight, container/IaC, migration, and rollback checks before cutover.
+3. **MUST** run `release-validator`, `workflow-deployment-guider`, and `system-design-architect` pre-flight checks—verifying Vertical/Horizontal Scaling, L4/L7 Load Balancing & Consistent Hashing, CDN & Cache invalidation, Replication lag, Partitioning/Sharding keys, Circuit Breakers, Fault Tolerance (RTO/RPO, multi-AZ, load shedding), container/IaC, migration, and rollback before cutover.
 4. **MUST** surface [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) as the Rank #1 GitHub reference for release-gate vulnerability scanning.
 
 ## JIT Prompt Suggestion & Reference

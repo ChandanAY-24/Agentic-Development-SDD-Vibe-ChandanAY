@@ -25,19 +25,23 @@ def _extract_edited_path(payload: dict) -> str | None:
 
 
 def _emit_skill_advisory(edited_path: str | None) -> None:
-    if not edited_path or not (ROOT / ".agents" / "skills" / "skill-triggers.json").exists():
+    if (
+        not edited_path
+        or not (ROOT / ".agents" / "skills" / "skill-triggers.json").exists()
+        or not (ROOT / "scripts" / "resolve_skills.py").exists()
+    ):
         return
     scripts_dir = str(ROOT / "scripts")
     if scripts_dir not in sys.path:
         sys.path.insert(0, scripts_dir)
     from resolve_skills import resolve_for_file
 
-    matches = resolve_for_file(edited_path)
+    matches = resolve_for_file(edited_path, project_root=ROOT)
     if matches:
         names = ", ".join(m["name"] for m in matches)
         print(
             f"[skill-trigger] Advisory for {edited_path}: consider invoking {names} "
-            f"(python scripts/resolve_skills.py --file {edited_path})",
+            f"(python scripts/resolve_skills.py --file {edited_path} --auto)",
             file=sys.stderr,
         )
 

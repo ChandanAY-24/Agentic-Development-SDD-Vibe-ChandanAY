@@ -98,7 +98,7 @@ def resolve_ides(host_root: Path, ides_arg: str) -> list[str]:
             "cursor": ".cursor",
             "windsurf": ".windsurf",
             "codex": ".codex",
-            "copilot": ".github",
+            "copilot": str(Path(".github") / "prompts"),
         }
         for ide, folder in markers.items():
             if (host_root / folder).exists():
@@ -145,6 +145,65 @@ def command_content(cmd: str, mode: str) -> str:
         f"# /{cmd}\n\n"
         "Follow `ca-skills-guide/SKILL.md`.\n"
     )
+
+
+def is_source_monorepo(host_root: Path) -> bool:
+    """Return True when host_root is the source Agentic-SDD-Vibe monorepo."""
+    return (
+        (host_root / "vibe-code-framework").is_dir()
+        and (host_root / "sdlc-framework").is_dir()
+        and (host_root / "adlc-framework").is_dir()
+    )
+
+
+def prune_unused_ides(host_root: Path, selected_ides: list[str], dry_run: bool = False) -> list[str]:
+    """Delete unselected IDE adapter folders/files while preserving .agents/, AGENTS.md, and non-IDE .github/."""
+    selected = set(selected_ides)
+    pruned: list[str] = []
+
+    ide_paths: dict[str, list[Path]] = {
+        "claude": [host_root / ".claude", host_root / "CLAUDE.md"],
+        "codex": [host_root / ".codex"],
+        "cursor": [host_root / ".cursor"],
+        "windsurf": [host_root / ".windsurf"],
+        "antigravity": [host_root / "GEMINI.md"],
+    }
+
+    for ide, targets in ide_paths.items():
+        if ide in selected:
+            continue
+        for target in targets:
+            if not target.exists():
+                continue
+            rel = target.relative_to(host_root).as_posix()
+            if dry_run:
+                print(f"[dry-run] prune {rel}")
+            elif target.is_dir():
+                shutil.rmtree(target)
+                print(f"pruned unused IDE folder: {rel}")
+            else:
+                target.unlink()
+                print(f"pruned unused IDE file: {rel}")
+            pruned.append(rel)
+
+    if "copilot" not in selected:
+        prompts_dir = host_root / ".github" / "prompts"
+        if prompts_dir.is_dir():
+            for prompt_file in sorted(prompts_dir.glob("*-ca-agent.prompt.md")):
+                rel = prompt_file.relative_to(host_root).as_posix()
+                if dry_run:
+                    print(f"[dry-run] prune {rel}")
+                else:
+                    prompt_file.unlink()
+                    print(f"pruned unused IDE prompt: {rel}")
+                pruned.append(rel)
+            if not dry_run and not any(prompts_dir.iterdir()):
+                prompts_dir.rmdir()
+                gh_dir = host_root / ".github"
+                if gh_dir.is_dir() and not any(gh_dir.iterdir()):
+                    gh_dir.rmdir()
+
+    return pruned
 
 
 def sync(host_root: Path, mode: str, ides_arg: str = "auto", dry_run: bool = False) -> dict[str, dict[str, int]]:
@@ -213,6 +272,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
     parser.add_argument("--mode", choices=["vibe", "sdlc", "adlc"], help="Framework mode (defaults to .sdd-vibe.json or sdlc)")
     parser.add_argument("--ides", default="auto", help="Comma-separated IDEs, 'auto', 'all', or 'none'")
+    parser.add_argument("--prune", action="store_true", help="Prune unselected IDE adapter folders/files after sync")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")
     args = parser.parse_args(argv)
 
@@ -220,6 +280,9 @@ def main(argv: list[str] | None = None) -> int:
     mode = read_active_mode(host_root, args.mode)
     counts = sync(host_root, mode=mode, ides_arg=args.ides, dry_run=args.dry_run)
     print(f"Synced ca-skills-guide ({mode.upper()} mode) to {host_root}: {counts}")
+    if args.prune and args.ides.strip().lower() != "all" and not is_source_monorepo(host_root):
+        selected = resolve_ides(host_root, args.ides)
+        prune_unused_ides(host_root, selected, dry_run=args.dry_run)
     return 0
 
 

@@ -148,7 +148,7 @@ export const AppShell: React.FC = () => {
       : ROUTE_TITLES[pathname] ?? ROUTE_TITLES['/home'];
   const codebaseName = useMemo(() => {
     const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);
-    return parts[parts.length - 1] || 'sdlc-framework';
+    return parts[parts.length - 1] || 'adlc-framework';
   }, [snapshot.settings.workspaceRoot]);
 
   const codebaseInitials = useMemo(() => {

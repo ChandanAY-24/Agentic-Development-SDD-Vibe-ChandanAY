@@ -53,3 +53,13 @@
 | **Heatmap** | Staggered cell fade-in revealing density matrix | *Analytics*, *DevTools* | Do not rely on red/green alone (use colorblind-safe sequential palette) |
 | **Funnel** | Sequential stage bars expanding top-to-bottom | *Growth*, *CRM* | Show stage percentages immediately |
 | **Sparkline Cards** | Compact KPI cards with mini inline trendlines | *Bento*, *Dashboard* | Mark decorative sparkline SVG `aria-hidden="true"` when numeric summary is present |
+
+---
+
+## Recommended Data Visualization, Charting & Dashboard Stack
+
+When building graphs, charts, or analytics dashboards, apply this 3-part reference stack in order:
+
+1. **Chart Selection & Caveat Check (`From Data to Viz`):** [`data-to-viz.com`](https://www.data-to-viz.com) ([`holtzy/data_to_viz`](https://github.com/holtzy/data_to_viz)) — Consult **before** coding to map the input data structure (numeric, categorical, time-series, hierarchical, network) to the right chart family and avoid common visualization caveats (dual-axis distortion, truncated baselines, 3D/pie overload).
+2. **shadcn/ui & React Native Analytics Charts (`Bklit UI`):** [`bklit/bklit-ui`](https://github.com/bklit/bklit-ui) — Open-source React & React Native chart and dashboard UI components tailored for `shadcn/ui` and Tailwind CSS SaaS/CRM analytics.
+3. **Composable React Chart Primitives (`Recharts`):** [`recharts/recharts`](https://github.com/recharts/recharts) — `Tier 2` Rank #1 composable React/SVG charting library for custom KPI dashboards, financial/ROI telemetry, funnels, and responsive containers.

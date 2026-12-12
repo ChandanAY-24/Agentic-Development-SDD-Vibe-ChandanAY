@@ -18,7 +18,43 @@
 
 ## 🌟 Overview
 
-The core framework provides universal software engineering rules. The `docs/domains/` directory allows projects to cleanly layer on **industry-specific or platform-specific rules**—such as Web Frontends, Mobile Apps, High-Throughput Distributed Systems, FinTech (PCI-DSS), Healthcare (HIPAA/FERPA), or AI/ML pipelines—without polluting foundational guidelines.
+The core framework provides universal software engineering rules. The `docs/domains/` directory serves two tightly integrated purposes:
+1. **Granular Domain-Driven Development (DDD):** Define **Subdomains** (Core, Supporting, Generic), **Ubiquitous Language**, **Bounded Contexts**, **Context Maps**, **Event Storming** flows, and **Tactical DDD** building blocks (Aggregates, Entities, Value Objects, Domain Events, Repositories, ACLs).
+2. **Industry & Compliance Extensions:** Layer on industry-specific or platform-specific rules—such as Web Frontends, High-Throughput Distributed Systems, FinTech (PCI-DSS), Healthcare (HIPAA/FERPA), or AI/ML pipelines—without polluting foundational guidelines.
+
+---
+
+## 🧭 Granular Domain-Driven Development (DDD) Playbook
+
+### 1. Strategic DDD (Discovery & Boundaries)
+- **Subdomain Classification:**
+  - **Core Domain:** Competitive differentiator—invest highest engineering rigor, rich domain models, and clear boundaries.
+  - **Supporting Domain:** Custom business logic required by Core, without competitive differentiation—keep clean and simple (MNC).
+  - **Generic Domain:** Commodity capability (auth, billing, email, logging)—prefer proven libraries/SaaS over custom builds.
+- **Event Storming (Pre-Spec Discovery):** Map `Domain Event (past tense)` → `Command (intent)` → `Aggregate (invariant owner)` → `Policy (reactive rule)` → `Read Model (projection)` before scaffolding `FEAT-###` specs.
+- **Ubiquitous Language:** Maintain a shared glossary per Bounded Context in `docs/domains/<context>.md` (or `docs/domains/ubiquitous-language.md`). Exact terms **MUST** match across PRD, `FEAT-###` specs, API payloads, DB tables, and test names.
+- **Bounded Contexts & Context Mapping:**
+  - Every Bounded Context owns its **Ubiquitous Language**, **Aggregate invariants**, and **data model** (no shared mutable tables across contexts).
+  - Explicitly document upstream/downstream integration patterns in the Context Map:
+    - **Anti-Corruption Layer (ACL):** Translate external/legacy/upstream models into local domain types at the boundary.
+    - **Open Host Service (OHS) + Published Language (PL):** Versioned public API/event schemas (OpenAPI/AsyncAPI/Protobuf).
+    - **Customer-Supplier / Conformist / Shared Kernel / Separate Ways:** Record explicit trade-offs and ownership.
+
+### 2. Tactical DDD (Code-Level Modeling)
+| Building Block | Contract & Granular Rules |
+|---|---|
+| **Entity** | Identity-driven (`id` equality), mutable lifecycle through explicit domain methods (avoid public setters). |
+| **Value Object (VO)** | Immutable, structural equality, self-validating in constructor (e.g., `Money`, `Email`, `DateRange`). Prefer VOs over primitive obsession. |
+| **Aggregate & Root** | **Transactional consistency boundary.** External callers reference only the **Aggregate Root** by ID. Enforce **1 Aggregate per ACID transaction**; update other Aggregates asynchronously via **Domain Events + Outbox**. |
+| **Domain Event** | Immutable past-tense fact (`OrderPlaced`, `PaymentSettled`) carrying minimal IDs/payload; triggers cross-context integration via Outbox. |
+| **Domain Service** | Stateless domain logic spanning multiple Entities/VOs that does not naturally belong to one Aggregate. |
+| **Application Service** | Thin use-case orchestrator (auth, transaction/Unit-of-Work, DTO mapping, event dispatch)—zero core business invariants. |
+| **Repository & Factory** | Collection-like persistence interfaces defined in **Domain** layer, implemented in **Infrastructure**; Factories encapsulate complex Aggregate creation. |
+| **Specification** | Composable, testable business predicates (`IsEligibleForRefund`) reusable across queries and domain checks. |
+
+### 3. DDD-to-Architecture Alignment (MNC-Gated)
+- **Modular Monolith (Default):** Each Bounded Context maps to an isolated module directory (`src/modules/<context>/`) with logical DB schema isolation and internal module APIs.
+- **Microservices / Sharding (When Justified):** Promote a Bounded Context to an independent service or shard boundary (`tenant_id` / context key) without rewriting domain logic.
 
 ---
 

@@ -26,7 +26,7 @@ argument-hint: "[FEAT-### or docs/features path]"
 2. **MUST** verify the header: `FEAT-###` ID, semantic version, a lifecycle status from `docs/features/README.md`, owner, approver/approval reference (required for `APPROVED`), `CAP-###` and `REQ-###` links.
 3. **MUST** verify IDs follow the canonical patterns (`FR-FEAT###-##`, `NFR-FEAT###-##`, `AC-FEAT###-##`, `TEST-FEAT###-##`) and are unique.
 4. **MUST** verify every AC has Given/When/Then, covers at least one FR/NFR, and maps to a TEST ID in the verification table.
-5. **MUST** flag conflicts with `docs/product.md` boundaries, other features, API/data contracts or ADRs.
+5. **MUST** flag conflicts with `docs/product.md` boundaries, Bounded Context / Ubiquitous Language definitions (`docs/domains/README.md`), explicit NFR targets (rate limits, cache TTLs, latency SLOs, idempotency/fault-tolerance), other features, API/data contracts or ADRs.
 6. **MUST** run `python scripts/check_docs.py` and report its real output.
 7. **MUST** report a PASS/FAIL table per check, blocking issues and the next authorized action. Never modify the spec during the check.
 

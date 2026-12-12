@@ -5,14 +5,14 @@
 
 ## 1. System Overview
 
-`project-dashboard` is a local-first, single-developer and hybrid-team **Universal Project & Token Telemetry Workspace**. It unifies software project update tracking (repositories, branches, spec lifecycle, Kanban tasks, dev syncs, milestones) with **SDD-Vibe Dual-Budget Token Telemetry** (`Lean-Burn`, `Standard`, and `Full-Potential` model tiers).
+`project-dashboard` is a local-first, single-developer and hybrid-team **Pure Read-Only Universal Project & Token Telemetry Workspace**. It unifies software project update tracking (repositories, branches, spec lifecycle, Kanban tasks, dev syncs, milestones) with **Vibe-Code / SDD-Vibe Dual-Budget Token Telemetry** (`Lean-Burn`, `Standard`, and `Full-Potential` model tiers).
 
 ## 2. System Context & Container Architecture
 
 ```mermaid
 flowchart TB
-    Dev["Developer / AI Coding Agent"] -->|"HTTP :3000 (Browser)"| FE["Frontend SPA (React + Vite + Tailwind)"]
-    Dev -->|"POST /api/v1/telemetry/events"| BE["Backend API (Node.js + Fastify :4000)"]
+    Dev["Developer / AI Coding Agent"] -->|"HTTP :4400 (Browser)"| FE["Frontend SPA (React + Vite + Tailwind)"]
+    Dev -->|"POST /api/v1/telemetry/events"| BE["Backend API (Node.js + Fastify :4002)"]
     FE -->|"REST JSON /api/v1/*"| BE
 
     subgraph Persistence["Pluggable Persistence Layer (DbAdapter)"]
@@ -29,7 +29,7 @@ flowchart TB
 
 | Layer | Responsibility | Technology |
 | :--- | :--- | :--- |
-| **Presentation** | 7-route Frosted Glass + Lime Accent SPA (Light/Dark + 5 Palettes), `Cmd+K` Finder, Studio Chat, Time Tracker, Kanban + Gantt Timeline, Audio Recordings, Undo Toast | React 18, TypeScript, Vite, Tailwind CSS |
+| **Presentation** | 6-route (+ `/signin`) Frosted Glass + Lime Accent SPA (Light/Dark + 5 Palettes), `Cmd+K` Finder, Topbar Studio Chat, Kanban + Gantt Timeline, Undo Toast | React 18, TypeScript, Vite, Tailwind CSS |
 | **Appearance & Theme** | Live CSS variable engine (Light/Dark, 5 palettes, custom colours, glass/solid, roundness, density, calmer motion) | TypeScript + CSS Custom Properties (`tokens.css`) |
 | **API Gateway / Transport** | Schema validation, CORS, route handlers (`/api/v1/*`), request logging | Fastify (Node.js >= 18) |
 | **Domain Services** | Token cost calculation (`input`, `output`, `cached`), Dual-Budget tier classification, project update aggregation | TypeScript pure service modules |

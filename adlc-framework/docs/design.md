@@ -91,9 +91,10 @@ All imagery, illustrations, raster thumbnails, video embeds, and diagram wrapper
 | **Diagram SVG Viewport** | `16:9` or `2:1` | Max `960px` fluid width (`auto` height) | `contain` | Documentation architecture cards, workflow swimlanes |
 
 #### Cumulative Layout Shift (CLS) & Layout Rules:
-1. **Explicit Dimensions:** All `<img>` tags and Next.js `<Image />` components MUST specify explicit `width` and `height` attributes (or `fill` with an aspect-ratio container) to reserve layout space prior to asset load.
-2. **Skeleton Shimmer Loading:** Every dynamic image MUST render a background skeleton placeholder matching the exact aspect ratio during loading state to prevent jarring content reflow.
-3. **Corner Radii Tokens:** Imagery inherits consistent border radii: `--radius-sm` (`4px` for avatars), `--radius-md` (`8px` for thumbnails/cards), and `--radius-lg` (`12px` for dialogs/hero media).
+1. **Explicit Dimensions & Aspect Ratio:** All `<img>` tags and Next.js `<Image />` components MUST specify explicit `width` and `height` attributes (or `fill` with an `aspect-ratio` container) to reserve layout space prior to asset load.
+2. **Object Fit & Focal Position:** Use `object-fit: cover` with `object-position: 50% 20%` on portraits/avatars so faces are never cropped, and `object-fit: contain` for product shots, logos, and diagrams.
+3. **Skeleton Shimmer Loading:** Every dynamic image MUST render a background skeleton placeholder matching the exact aspect ratio during loading state to prevent jarring content reflow.
+4. **Corner Radii Tokens:** Imagery inherits consistent border radii: `--radius-sm` (`4px` for avatars), `--radius-md` (`8px` for thumbnails/cards), and `--radius-lg` (`12px` for dialogs/hero media).
 
 ### 1.5 Elevation, Shadow & Light-Source Tokens
 All surface layering MUST reference semantic elevation tokens aligned with the locked **Conceptual Metaphor** in Section 0 (never hardcoded ad-hoc `box-shadow` literals):
@@ -107,6 +108,23 @@ All surface layering MUST reference semantic elevation tokens aligned with the l
 | `--elevation-3` | `0 12px 28px rgba(15,23,42,0.12), 0 4px 8px rgba(15,23,42,0.06)` | `0 12px 28px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.10)` | Popovers, command palettes, drawers |
 | `--elevation-4` | `0 24px 48px rgba(15,23,42,0.16), 0 8px 16px rgba(15,23,42,0.08)` | `0 24px 48px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.12)` | Modal dialogs, top-layer overlays |
 | `--surface-rim-dark` | `transparent` | `rgba(255, 255, 255, 0.08)` | Top-edge specular rim highlight for dark-mode depth |
+
+> **Silhouette vs. Container Rule:** Use `box-shadow` (`--elevation-1`..`--elevation-4`) for rectangular containers, and `filter: drop-shadow(...)` for transparent PNGs, SVGs, and clipped silhouettes.
+
+### 1.6 CSS Craft & Micro-Detail Tokens
+Standardized micro-craft tokens for high-polish UI execution (see [`design-patterns.md` §9](design-patterns.md#9-precision-css--ui-craft-hacks-10-production-micro-rules) and `.agents/skills/ui-ux-design-expert/references/07-css-craft-hacks.md`):
+
+| Token Name | Light Mode | Dark Mode | Craft Purpose |
+|---|---|---|---|
+| `--border-alpha` | `rgba(15, 23, 42, 0.10)` | `rgba(255, 255, 255, 0.10)` | Adaptive translucent borders (omit in Neo-Brutalism) |
+| `--icon-stroke-width` | `1.5px` | `1.5px` | Optical SVG stroke pairing with body typography |
+| `--underline-offset` | `0.2em` | `0.2em` | Descender-safe link underline offset |
+| `--underline-thickness` | `1.5px` | `1.5px` | Crisp editorial link underline weight |
+| `--avatar-ring-inner` | `rgba(15, 23, 42, 0.10)` | `rgba(255, 255, 255, 0.14)` | `inset` hairline separating bright avatars from canvas |
+| `--avatar-ring-gap` | `var(--bg-canvas)` | `var(--bg-canvas)` | Canvas-colored separator before status/stack ring |
+| `--viewport-full` | `100dvh` (`100vh` fallback) | `100dvh` (`100vh` fallback) | Mobile address-bar-safe full-height shells & drawers |
+| `--viewport-hero` | `100svh` (`100vh` fallback) | `100svh` (`100vh` fallback) | Stable initial-load hero height without toolbar jumps |
+| `--drop-shadow-alpha` | `0.14` | `0.38` | `filter: drop-shadow()` opacity for transparent cutouts |
 
 ---
 

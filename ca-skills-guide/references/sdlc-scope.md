@@ -27,5 +27,7 @@
    - Never silently alter an `APPROVED` spec; run `/change-request-ca-agent` to assess impact and update `docs/spec.md` first.
 5. **17 Mandatory Commands:**
    - All `9` Vibe commands **plus** `/tdd-ca-agent`, `/testing-ca-agent`, `/spec-check-ca-agent`, `/task-ca-agent`, `/release-check-ca-agent`, `/change-request-ca-agent`, `/handoff-ca-agent`, `/gitlogs-ca-agent`.
+6. **Pure Read-Only Project Dashboard (`/dashboard-ca-agent`):**
+   - Runs on `:4200` (frontend) / `:4000` (backend) as a one-way live tracker (`Universal Project -> project-dashboard` only) with Quality Gate readiness (`check_docs.py`, `manifest.py --check`) and Skill Resolver (`resolve_skills.py`).
 
 See [commands-and-skills-catalog.md](commands-and-skills-catalog.md) for the full command table.

@@ -99,13 +99,13 @@ def collect_source_assets() -> tuple[dict[str, Path], dict[str, Path], dict[str,
         tmpl_dir = agents_dir / "templates"
         if tmpl_dir.is_dir():
             for tf in sorted(tmpl_dir.rglob("*")):
-                if tf.is_file():
+                if tf.is_file() and "__pycache__" not in tf.parts and tf.suffix != ".pyc":
                     templates[tf.relative_to(tmpl_dir).as_posix()] = tf
 
         hooks_dir = agents_dir / "hooks"
         if hooks_dir.is_dir():
             for hf in sorted(hooks_dir.rglob("*")):
-                if hf.is_file():
+                if hf.is_file() and "__pycache__" not in hf.parts and hf.suffix != ".pyc":
                     hooks[f"hooks/{hf.relative_to(hooks_dir).as_posix()}"] = hf
         hooks_json = agents_dir / "hooks.json"
         if hooks_json.is_file():
@@ -130,6 +130,21 @@ def build_bundle_files() -> dict[str, bytes]:
         raw_files[f"templates/{rel_name}"] = src
     for rel_name, src in hooks.items():
         raw_files[f"hooks/{rel_name}" if not rel_name.startswith("hooks") else rel_name] = src
+
+    triggers_src = FRAMEWORKS["adlc"] / "skills" / "skill-triggers.json"
+    if triggers_src.is_file():
+        raw_files["skills/skill-triggers.json"] = triggers_src
+
+    sdlc_scripts = REPO_ROOT / "sdlc-framework" / "scripts"
+    for rel_script in (
+        "resolve_skills.py",
+        "hooks/session_start.py",
+        "hooks/post_edit_check.py",
+        "hooks/pre_tool_guard.py",
+    ):
+        s_path = sdlc_scripts / rel_script
+        if s_path.is_file():
+            raw_files[f"scripts/{rel_script}"] = s_path
 
     existing_rels = set(raw_files.keys())
     rendered: dict[str, bytes] = {}

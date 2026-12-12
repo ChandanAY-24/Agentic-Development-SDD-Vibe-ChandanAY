@@ -312,6 +312,14 @@ const PYTHON = resolvePython();
     triggers.skills['deepmind-agent-capabilities'],
     'deepmind-agent-capabilities missing from skill-triggers.json'
   );
+  assert.ok(
+    fs.existsSync(path.join(ROOT, '.agents', 'skills', 'harness2-self-improving', 'SKILL.md')),
+    'Missing harness2-self-improving/SKILL.md'
+  );
+  assert.ok(
+    triggers.skills['harness2-self-improving'],
+    'harness2-self-improving missing from skill-triggers.json'
+  );
 
   const evalOut = JSON.parse(
     execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'run_agent_evals.py'), '--json', '--no-log'], {
@@ -345,6 +353,79 @@ const PYTHON = resolvePython();
   assert.equal(telOut.provider, 'openai');
   assert.equal(telOut.thinkingTokens, 500);
   assert.equal(telOut.deepThink, true);
+}
+
+// Post-activation pruning & source-monorepo guard
+{
+  const dryOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'init_project.py'), '--ides', 'antigravity', '--dry-run'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.match(dryOut, /\[prune\] skipped inside source Agentic-SDD-Vibe repository/);
+
+  const pruneCheck = [
+    'import json, pathlib, sys, tempfile',
+    'sys.path.insert(0, "scripts")',
+    'import init_project',
+    'with tempfile.TemporaryDirectory() as tmp:',
+    '  r = pathlib.Path(tmp)',
+    '  for d in (".agents/commands", ".claude", ".codex", ".cursor", ".windsurf", ".github/prompts", ".github/workflows"):',
+    '    (r / d).mkdir(parents=True, exist_ok=True)',
+    '  (r / "AGENTS.md").write_text("a", encoding="utf-8")',
+    '  (r / "CLAUDE.md").write_text("c", encoding="utf-8")',
+    '  (r / "GEMINI.md").write_text("g", encoding="utf-8")',
+    '  (r / ".github/prompts/plan-ca-agent.prompt.md").write_text("p", encoding="utf-8")',
+    '  (r / ".github/workflows/ci.yml").write_text("ci", encoding="utf-8")',
+    '  pruned = init_project.prune_unused_ides(r, ["antigravity", "claude"], dry_run=False)',
+    '  assert (r / ".agents").is_dir() and (r / "AGENTS.md").is_file()',
+    '  assert (r / ".claude").is_dir() and (r / "CLAUDE.md").is_file() and (r / "GEMINI.md").is_file()',
+    '  assert (r / ".github/workflows/ci.yml").is_file()',
+    '  assert not (r / ".codex").exists() and not (r / ".cursor").exists() and not (r / ".windsurf").exists()',
+    '  assert not (r / ".github/prompts").exists()',
+    '  print(json.dumps(pruned))',
+  ].join('\n');
+  const prunedOut = execFileSync(PYTHON, ['-c', pruneCheck], { cwd: ROOT, encoding: 'utf-8' });
+  const pruned = JSON.parse(prunedOut.trim().split(/\r?\n/).pop());
+  assert.ok(pruned.includes('.codex') && pruned.includes('.cursor'));
+}
+
+// Universal JIT demand resolution, canonical phases, and session_start hook
+{
+  const triggers = JSON.parse(fs.readFileSync(path.join(ROOT, '.agents', 'skills', 'skill-triggers.json'), 'utf8'));
+  const validPhases = new Set(triggers.phases || []);
+  for (const [skillName, cfg] of Object.entries(triggers.skills || {})) {
+    for (const ph of cfg.phases || []) {
+      assert.ok(validPhases.has(ph), `Invalid phase '${ph}' on skill '${skillName}'`);
+    }
+    assert.ok(
+      fs.existsSync(path.join(ROOT, '.agents', 'skills', skillName, 'SKILL.md')),
+      `Missing SKILL.md for registered skill '${skillName}'`
+    );
+  }
+
+  const demandOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--track', 'ADLC', '--query', 'rag evals langgraph and postgres migration', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const demandActive = JSON.parse(demandOut).active.map((s) => s.name);
+  assert.ok(demandActive.includes('adlc-evals'), 'Expected adlc-evals for rag evals demand');
+  assert.ok(demandActive.includes('database-migration-review'), 'Expected database-migration-review for postgres migration demand');
+
+  const vueOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--track', 'ADLC', '--file', 'src/components/Panel.vue', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const vueActive = JSON.parse(vueOut).active.map((s) => s.name);
+  assert.ok(vueActive.includes('ui-ux-design-expert'), 'Expected ui-ux-design-expert for .vue file');
+
+  const sessionOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'hooks', 'session_start.py')], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  const sessionJson = JSON.parse(sessionOut);
+  assert.ok(Array.isArray(sessionJson.phase_0_skills) && sessionJson.phase_0_skills.length > 0, 'session_start should resolve phase_0_skills');
 }
 
 console.log('test_framework_scripts: all assertions passed');

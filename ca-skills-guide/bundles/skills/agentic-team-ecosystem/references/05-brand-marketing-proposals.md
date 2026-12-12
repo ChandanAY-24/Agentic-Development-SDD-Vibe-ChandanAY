@@ -62,3 +62,28 @@ When Team 12/13 or Team 3 builds creator platforms, AI-assisted publishing flows
 - **Video Styles:** Paper, Chalkboard, Kinetic, Blueprint, Notebook, Magazine, Neon, Flashcards, Terminal, Night Glass.
 - **Made With AI Niches:** Self-Help, Romance, Kids Book, Fantasy, Business, Thriller, Fitness, Finance, Faith, Wellness.
 - **Digital Products You Can Sell:** Notion Templates, Prompt Packs, Mini Course, Ebook, Paid Newsletter, Canva Templates, Code Starter Kits, Stock Images, Coaching Calls, Paid Community.
+
+---
+
+## 6. Digital & Performance Marketing Campaign Blueprint (Team 13 + Team 12)
+
+Use this blueprint whenever launching paid acquisition, omnichannel digital campaigns, or conversion-rate optimization (CRO) sprints:
+
+### A. Channel Mix & Funnel Alignment
+
+| Funnel Stage | Digital Marketing Channels | Performance Marketing Channels | Primary KPIs |
+|---|---|---|---|
+| **Awareness (TOFU)** | SEO/AEO/GEO/AIO content, short-form video (`lemo-opuscar`, `higgsfield.ai`), social | Paid social reach/video views (Meta, TikTok, LinkedIn), Display | Impressions, CPM, View-Through Rate, Branded Search |
+| **Acquisition (MOFU)** | Lead magnets, interactive quizzes, webinars, voice/audio (`VoiceStudio`) | Search Ads (Google/Bing), Paid Social lead-gen, Retargeting | CTR, CPC, CPL, Landing Page CVR |
+| **Activation & Revenue (BOFU)** | Product-led onboarding, human-approved outbound (`sellbird`, `OpenWA`), email sequences | High-intent Search, Shopping/Catalog Ads, Lookalike conversions | CPA, CAC, ROAS, MER, Trial-to-Paid % |
+| **Retention & Referral** | Lifecycle email/WhatsApp, community, changelog/content | Win-back retargeting, loyalty/referral incentives | LTV, Churn %, NRR, Referral K-Factor |
+
+### B. Attribution, UTM & Tracking Standard
+- **Mandatory UTM Schema:** `utm_source` (platform), `utm_medium` (cpc/social/email/referral), `utm_campaign` (initiative_id), `utm_content` (creative_variant), `utm_term` (keyword/audience).
+- **Dual Tracking:** Consent-gated client pixel + server-side Conversion API (**CAPI**) with event deduplication (`event_id`) and zero PII leakage.
+
+### C. Paid Media & CRO Launch Checklist
+1. **Unit Economics Locked (Team 12):** Confirm target CAC, break-even ROAS, and daily/monthly spend caps before enabling ad spend.
+2. **Landing Page SXO & Speed (Team 3):** Verify single primary CTA, message-match with ad copy, mobile thumb-zone ergonomics, and `LCP <= 2.5s`.
+3. **Copy Humanization:** Run ad copy, landing-page headlines, and outbound sequences through `blader/humanizer` to eliminate AI clichés.
+4. **Human Approval Gate:** No paid campaign budget, public post, or cold outreach sequence (`sellbird` / `OpenWA`) goes live without explicit human sign-off.

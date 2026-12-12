@@ -30,6 +30,9 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | **Emil Kowalski Skills (`emilkowalski/skills`)** | UI/UX Skill | `emil-design-eng`, `animate`, and `review-animations` rules for easing curves, snappy durations, and layout physics | https://github.com/emilkowalski/skills |
 | **Playwright MCP & Skills (`microsoft/playwright-mcp`)** | Browser / E2E | Official browser automation MCP server and `@playwright/cli` skills for accessibility-tree inspection and E2E testing | https://github.com/microsoft/playwright-mcp |
 | **Awesome Design Skills (`bergside/awesome-design-skills`)** | UI/UX Skill | Curated collection of `DESIGN.md` and `SKILL.md` design-system references for AI coding agents | https://github.com/bergside/awesome-design-skills |
+| **Awesome DESIGN.md (`VoltAgent/awesome-design-md`)** | Design System | Collection of `DESIGN.md` files analyzed from popular brand design systems for agent UI generation | https://github.com/VoltAgent/awesome-design-md |
+| **Astryx (`meta/astryx`)** | Design System | Open-source design system that is fully customizable and agent-ready | https://github.com/meta/astryx |
+| **OpenDesign (`nexu-io/open-design`)** | AI Design Workspace | Collaborative AI design agent workspace & 150+ portable `DESIGN.md` / `tokens.css` systems | https://github.com/nexu-io/open-design |
 
 ---
 
@@ -74,7 +77,11 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 
 | Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
 |---|---|---|---|---|
-| **Three.js (`mrdoob/three.js`)** | 3D / WebGL / WebGPU | Industry-standard WebGL/WebGPU 3D scenes, shaders, particles & spatial canvases | https://github.com/mrdoob/three.js | Mode 3 |
+| **Three.js (`mrdoob/three.js`)** | 3D / WebGL / Shaders | WebGL/WebGPU 3D scenes, Fluid Sim, Halftone/Ripple shaders, Scroll 3D, particles & spatial canvases | https://github.com/mrdoob/three.js | Mode 3 |
+| **Hairline (`lucasmarkes/hairline`)** | Isometric Pointer UI | Isometric line figures that answer the pointer, for React and anything with a DOM | https://github.com/lucasmarkes/hairline | Mode 3 |
+| **Lemo-Opuscar (`lemomo-ai/lemo-opuscar`)** | Film Styles in Code | 99 film styles made entirely in code (style prompts + code-rendered demo films, no video model) | https://github.com/lemomo-ai/lemo-opuscar | Mode 3 |
+| **VoiceStudio (`debpalash/VoiceStudio`)** | Local Voice / Dubbing | Open-source local ElevenLabs alternative — voice cloning, dubbing, transcription & audiobooks in 646 languages | https://github.com/debpalash/VoiceStudio | Mode 3 |
+| **Higgsfield (`higgsfield.ai`)** | AI Video / Cinema | AI cinema & video creative generation reference for brand & performance ad campaigns | https://higgsfield.ai/ | Mode 3 |
 | **Spline (`splinetool/spline-viewer`)** | 3D Scene Editor | Interactive 3D web design tool & lightweight embeddable runtime | https://spline.design/ · https://github.com/splinetool/spline-viewer | Mode 3 |
 | **react-spline (`splinetool/react-spline`)** | 3D React Wrapper | Official React wrapper (`@splinetool/react-spline`) for embedding interactive Spline scenes *(2D skeletal alt: `esotericsoftware/spine-runtimes`)* | https://github.com/splinetool/react-spline | Mode 3 |
 | **Haikei** | SVG Generator | Procedural SVG generator for organic blobs, waves, grids & layered gradients | https://haikei.app/ | Mode 3 |
@@ -86,8 +93,21 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | **Mobbin** | Product UX Flows | Real-world iOS, Android & web UI screen flows and interaction patterns | https://mobbin.com/ | Active Inspiration (When Required — Stage A) |
 | **Dribbble** | Visual Showcase | UI concepts, micro-interaction showcases & visual direction | https://dribbble.com/ | Active Inspiration (When Required — Stage A) |
 | **Pinterest** | Moodboards & Grids | Visual moodboards, typography, editorial layouts & color-palette exploration | https://www.pinterest.com/ | Active Inspiration (When Required — Stage A) |
+| **Kombai Gallery** | Web UI Inspiration | Curated real-world web UI design inspirations | https://kombai.com/gallery/web/ | Active Inspiration (When Required — Stage A) |
+| **Jiro** | Design Prompt Library | Curated design prompt library to vibe-code better websites | https://jiro.build/ | Active Inspiration (When Required — Stage A) |
+| **DIXI** | B2B SaaS / Shopify Benchmark | Web design agency benchmark for B2B SaaS & Shopify brand storefronts | https://www.dixi.agency/ | Active Inspiration (When Required — Stage A) |
+| **Stacki** | Astro Page Builder / CMS | Visual page builder and CMS for Astro marketing & landing sites | https://stacki.build/ | Mode 3 (Developer Choice — Astro Stack) |
+| **Visuelle / It's Nice That / Cosmos** | Graphic & Editorial Design | Graphic design, typography, editorial art direction & visual curation | https://visuelle.co.uk/ · https://www.itsnicethat.com/ · https://www.cosmos.so/explore/graphic-design | Active Inspiration (When Required — Stage A) |
 
 > **Active Inspiration Policy:** Do not treat Mobbin, Dribbble, and Pinterest as passive links only—actively consult them during Stage A / Step 3 whenever UX screen flows, UI concepts, or moodboards are needed, and synthesize patterns cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
+
+### 1B.6 Data Visualization, Graphs & Dashboards
+
+| Resource | Category | Focus & Key Checks | GitHub / Official URL | JIT Mode |
+|---|---|---|---|---|
+| **From Data to Viz (`holtzy/data_to_viz`)** | Chart Decision Tree | Map data format (numeric, categorical, time-series, hierarchical, network) to the right chart & avoid visualization caveats | https://www.data-to-viz.com/ · https://github.com/holtzy/data_to_viz | Mode 2 |
+| **Bklit UI (`bklit/bklit-ui`)** | Analytics UI Kit | Open-source React & React Native chart and dashboard UI components for `shadcn/ui` and Tailwind CSS | https://github.com/bklit/bklit-ui | Mode 2 |
+| **Recharts (`recharts/recharts`)** | Charting Library | `Tier 2` Rank #1 composable React/SVG charting primitives for KPI dashboards, telemetry, and funnels | https://github.com/recharts/recharts | Mode 2 |
 
 ---
 
@@ -126,6 +146,10 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 |---|---|---|---|
 | **Claude Company OS Blueprint** | AI | 7 working departments, 42 AI capability entries, source repos, installation checks, `CLAUDE.md` example | https://vikasbuilds.com/resources/claude-company-os-blueprint |
 | **Hermes Agent (`NousResearch/hermes-agent`)** | AI / Agentic | Open-source self-improving AI agent with skill-learning loop, persistent cross-session memory, multi-platform gateways & fine-tuning trajectories | https://github.com/NousResearch/hermes-agent |
+| **AI Agent Frameworks (`langflow` / `mastra` / `crewAI`)** | AI / Agentic | Visual agent builder (`langflow-ai/langflow`), TypeScript agent framework (`mastra-ai/mastra`), & role-playing multi-agent orchestration (`crewAIInc/crewAI`) | https://github.com/langflow-ai/langflow · https://github.com/mastra-ai/mastra · https://github.com/crewAIInc/crewAI |
+| **Agent Harnesses (`deepseek-harness` / `harness2` / `awesome-ai-agents`)** | AI / Harness | Plugin-first DeepSeek harness (`deepseek-ai/deepseek-harness`), Google Research `harness2` (`google-research/harness2`), & autonomous agent directory (`e2b-dev/awesome-ai-agents`) | https://github.com/deepseek-ai/deepseek-harness · https://github.com/google-research/harness2 · https://github.com/e2b-dev/awesome-ai-agents |
+| **Code Porting & Clean-Room Rebuild (`go-anything` / `replica-skill`)** | Porting / Clean-Room | Verified legacy-to-Go porting (`boracomet/go-anything`) & 11-skill app reverse-engineering (`Jakeschincariol/replica-skill` — **clean-room-bla gated, authorized targets only**) | https://github.com/boracomet/go-anything · https://github.com/Jakeschincariol/replica-skill |
+| **Skill Security & Red-Teaming (`NVIDIA/SkillSpector` / `AgentJailbreak`)** | AI Security | Scan agent skills/MCPs for prompt injection, exfiltration & supply-chain risks (`nvidia/skillspector`) & authorized jailbreak/red-team evals (`awsm-research/AgentJailbreak`) | https://github.com/nvidia/skillspector · https://github.com/awsm-research/AgentJailbreak |
 | **SEO and Google AI Visibility (GEO)** | AI | Indexing, useful content, Search Console impressions, and realistic AI citation tracking | https://vikasbuilds.com/resources/beyond-traditional-seo-geo |
 | **AI Citations: Research & Honest Outreach** | AI | Repeatable AI citation research log, source verification, and honest editorial outreach | https://vikasbuilds.com/resources/ai-citation-outreach-kit |
 
@@ -140,6 +164,8 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | **Free Launch Channels: Rules & Checks** | App Marketing | Launch communities and directories for apps/SaaS with audience fit and submission rules | https://vikasbuilds.com/resources/free-places-to-launch-your-app |
 | **10 Things to Do After Publishing Website** | Growth | Search Console, sitemaps, useful search terms, mobile usability, analytics, contact paths | https://vikasbuilds.com/resources/website-launch-guide |
 | **First 100 App Downloads Case Study** | Growth | Store listings, referrals, launch communities, short videos, measurement limits | https://vikasbuilds.com/resources/how-i-got-100-downloads-for-reelblink |
+| **Humanizer (`blader/humanizer`)** | Copy & Content | Agent skill that strips AI-generated writing clichés from landing pages, ads, and docs | https://github.com/blader/humanizer |
+| **Sellbird (`ethanplusai/sellbird`)** | Outbound / Growth | Open-source outreach platform (lead discovery, email verification, personalized cold email & reply handling — **human-approved sends only**) | https://github.com/ethanplusai/sellbird |
 | **35 Features to Grow Your Mobile Game** | Growth | Retention, rewards, sharing, saved progress ideas with practical limits and examples | https://vikasbuilds.com/resources/35-features-to-grow-your-mobile-game |
 
 ---

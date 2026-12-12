@@ -112,12 +112,12 @@ def write_if_needed(path: Path, content: str, force: bool, dry_run: bool) -> str
 
 
 def copy_bundle_assets(host_root: Path, force: bool, dry_run: bool) -> dict[str, int]:
-    """Deploy bundled .agents/templates/ and .agents/hooks* into the host repo."""
-    deployed = {"templates": 0, "hooks": 0}
+    """Deploy bundled .agents/templates/, .agents/hooks*, skill-triggers.json, and JIT scripts into the host repo."""
+    deployed = {"templates": 0, "hooks": 0, "scripts": 0}
     tmpl_src = BUNDLES_DIR / "templates"
     if tmpl_src.is_dir():
         for src in sorted(tmpl_src.rglob("*")):
-            if src.is_file():
+            if src.is_file() and "__pycache__" not in src.parts and src.suffix != ".pyc":
                 rel = src.relative_to(tmpl_src)
                 dst = host_root / ".agents" / "templates" / rel
                 status = write_if_needed(dst, src.read_text(encoding="utf-8"), force=force, dry_run=dry_run)
@@ -138,12 +138,33 @@ def copy_bundle_assets(host_root: Path, force: bool, dry_run: bool) -> dict[str,
     hooks_src = BUNDLES_DIR / "hooks"
     if hooks_src.is_dir():
         for src in sorted(hooks_src.rglob("*")):
-            if src.is_file():
+            if src.is_file() and "__pycache__" not in src.parts and src.suffix != ".pyc":
                 rel = src.relative_to(hooks_src)
                 dst = host_root / ".agents" / "hooks" / rel
                 status = write_if_needed(dst, src.read_text(encoding="utf-8"), force=force, dry_run=dry_run)
                 if status in ("written", "create", "overwrite"):
                     deployed["hooks"] += 1
+
+    triggers_src = BUNDLES_DIR / "skills" / "skill-triggers.json"
+    if triggers_src.is_file():
+        status = write_if_needed(
+            host_root / ".agents" / "skills" / "skill-triggers.json",
+            triggers_src.read_text(encoding="utf-8"),
+            force=force,
+            dry_run=dry_run,
+        )
+        if status in ("written", "create", "overwrite"):
+            deployed["scripts"] += 1
+
+    scripts_src = BUNDLES_DIR / "scripts"
+    if scripts_src.is_dir():
+        for src in sorted(scripts_src.rglob("*")):
+            if src.is_file() and "__pycache__" not in src.parts and src.suffix != ".pyc":
+                rel = src.relative_to(scripts_src)
+                dst = host_root / "scripts" / rel
+                status = write_if_needed(dst, src.read_text(encoding="utf-8"), force=force, dry_run=dry_run)
+                if status in ("written", "create", "overwrite"):
+                    deployed["scripts"] += 1
 
     return deployed
 
@@ -175,6 +196,7 @@ def activate(
     ides: str = "auto",
     force: bool = False,
     dry_run: bool = False,
+    no_prune: bool = False,
 ) -> dict[str, object]:
     manifest = sync_ide.load_bundle_manifest()
     resolved_mode = detect_mode(host_root) if mode == "auto" else mode
@@ -239,7 +261,29 @@ def activate(
         dry_run=dry_run,
     )
     actions["ide_sync"] = sync_ide.sync(host_root, mode=resolved_mode, ides_arg=ides, dry_run=dry_run)
+    ides_lower = ides.strip().lower()
+    if no_prune or ides_lower in ("all", "none"):
+        actions["pruned"] = []
+    elif sync_ide.is_source_monorepo(host_root):
+        print("[prune] skipped inside source Agentic-SDD-Vibe repository")
+        actions["pruned"] = []
+    else:
+        selected_ides = sync_ide.resolve_ides(host_root, ides)
+        actions["pruned"] = sync_ide.prune_unused_ides(host_root, selected_ides, dry_run=dry_run)
     return actions
+
+
+def detect_grill_me_installed(host_root: Path, home_dir: Path | None = None) -> bool:
+    """Return True if grill-me / grilling skill is installed in workspace or user IDE config."""
+    home = home_dir if home_dir is not None else Path.home()
+    candidates = [
+        host_root / ".agents" / "skills" / "grill-me" / "SKILL.md",
+        host_root / ".claude" / "skills" / "grill-me" / "SKILL.md",
+        home / ".agents" / "skills" / "grill-me" / "SKILL.md",
+        home / ".claude" / "skills" / "grill-me" / "SKILL.md",
+        home / ".gemini" / "config" / "plugins" / "mattpocock-skills" / "skills" / "grilling" / "SKILL.md",
+    ]
+    return any(p.is_file() for p in candidates)
 
 
 def run_wizard() -> tuple[str, str, bool]:
@@ -267,6 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .sdd-vibe.json")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--force", action="store_true", help="Overwrite existing AGENTS.md and starter docs/")
+    parser.add_argument("--no-prune", action="store_true", help="Keep unselected IDE adapter folders/files")
     parser.add_argument("--dry-run", action="store_true", help="Preview actions without modifying files")
     args = parser.parse_args(argv)
 
@@ -276,12 +321,20 @@ def main(argv: list[str] | None = None) -> int:
             args.minimal = True
 
     host_root = sync_ide.resolve_host_root(args.target)
-    result = activate(host_root, mode=args.mode, ides=args.ides, force=args.force, dry_run=args.dry_run)
+    result = activate(host_root, mode=args.mode, ides=args.ides, force=args.force, dry_run=args.dry_run, no_prune=args.no_prune)
     print(f"Activated ca-skills-guide in {host_root}")
     print(f"  Mode:     {result['mode']} ({result['commands_count']} commands, {result['skills_count']} skills)")
     print(f"  IDEs:     {result['ide_sync']}")
+    if result.get("pruned"):
+        print(f"  Pruned:   {', '.join(result['pruned'])}")
     if args.minimal:
         print("  Profile:  minimal (Core loop: /plan-ca-agent -> /run-ca-agent -> /tdd-ca-agent -> /verify-ca-agent -> /release-check-ca-agent)")
+    grill_installed = detect_grill_me_installed(host_root)
+    if grill_installed:
+        print("  grill-me: detected (will trigger during /plan & /plan-ca-agent)")
+    else:
+        print("  grill-me: not installed -> install: npx skills add mattpocock/skills --skill grill-me")
+    print("  JIT Prompt: Understand project topic first, then run /plan-ca-agent or /plan (prompt-builder Option A/B/C)")
     print(f"  Next:     python {SKILL_DIR / 'scripts' / 'doctor.py'} --target \"{host_root}\"")
     return 0
 

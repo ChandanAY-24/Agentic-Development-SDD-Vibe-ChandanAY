@@ -19,6 +19,63 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def is_source_monorepo(root: Path) -> bool:
+    """Return True when running inside the source Agentic-SDD-Vibe monorepo."""
+    parent = root.resolve().parent
+    return (
+        (parent / "vibe-code-framework").is_dir()
+        and (parent / "sdlc-framework").is_dir()
+        and (parent / "adlc-framework").is_dir()
+    )
+
+
+def prune_unused_ides(root: Path, selected_ides: list[str], dry_run: bool) -> list[str]:
+    """Delete unselected IDE adapter folders/files while preserving .agents/, AGENTS.md, and non-IDE .github/."""
+    selected = set(selected_ides)
+    pruned: list[str] = []
+    ide_paths: dict[str, list[Path]] = {
+        "claude": [root / ".claude", root / "CLAUDE.md"],
+        "codex": [root / ".codex"],
+        "cursor": [root / ".cursor"],
+        "windsurf": [root / ".windsurf"],
+        "antigravity": [root / "GEMINI.md"],
+    }
+    for ide, targets in ide_paths.items():
+        if ide in selected:
+            continue
+        for target in targets:
+            if not target.exists():
+                continue
+            rel = target.relative_to(root).as_posix()
+            if dry_run:
+                print(f"[dry-run] prune {rel}")
+            elif target.is_dir():
+                shutil.rmtree(target)
+                print(f"pruned unused IDE folder: {rel}")
+            else:
+                target.unlink()
+                print(f"pruned unused IDE file: {rel}")
+            pruned.append(rel)
+
+    if "copilot" not in selected:
+        prompts_dir = root / ".github" / "prompts"
+        if prompts_dir.is_dir():
+            for prompt_file in sorted(prompts_dir.glob("*-ca-agent.prompt.md")):
+                rel = prompt_file.relative_to(root).as_posix()
+                if dry_run:
+                    print(f"[dry-run] prune {rel}")
+                else:
+                    prompt_file.unlink()
+                    print(f"pruned unused IDE prompt: {rel}")
+                pruned.append(rel)
+            if not dry_run and not any(prompts_dir.iterdir()):
+                prompts_dir.rmdir()
+                gh_dir = root / ".github"
+                if gh_dir.is_dir() and not any(gh_dir.iterdir()):
+                    gh_dir.rmdir()
+    return pruned
+
+
 def find_git_root(start: Path) -> Path | None:
     cur = start.resolve()
     for parent in (cur, *cur.parents):
@@ -135,6 +192,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--minimal", action="store_true", help="Sync only Core onboarding commands")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--clean-samples", action="store_true", help="Remove sample features and sample approvals")
+    parser.add_argument("--keep-samples", action="store_true", help="Keep sample features and sample approvals")
+    parser.add_argument("--no-prune", action="store_true", help="Keep unselected IDE adapter folders/files and samples")
     parser.add_argument("--install-git-hooks", action="store_true", help="Install .git/hooks/pre-commit runner")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files")
     args = parser.parse_args(argv)
@@ -161,8 +220,16 @@ def main(argv: list[str]) -> int:
 
     ensure_universal_runtime(args.dry_run)
 
-    if args.clean_samples:
+    in_monorepo = is_source_monorepo(ROOT)
+    ides_lower = args.ides.strip().lower()
+    if args.clean_samples or (not in_monorepo and not args.no_prune and not args.keep_samples):
         clean_samples(args.dry_run)
+
+    if in_monorepo:
+        print("[prune] skipped inside source Agentic-SDD-Vibe repository")
+    elif not args.no_prune and ides_lower != "all":
+        selected_ides = [x.strip().lower() for x in ides_lower.split(",") if x.strip()]
+        prune_unused_ides(ROOT, selected_ides, args.dry_run)
 
     if args.install_git_hooks:
         install_git_hooks(git_root, args.dry_run)

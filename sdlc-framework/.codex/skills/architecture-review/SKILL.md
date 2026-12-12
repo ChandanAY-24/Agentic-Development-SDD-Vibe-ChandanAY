@@ -24,10 +24,10 @@ description: "Review designs against docs/system-architecture.md and accepted AD
    - Verify dependencies point inward (Presentation → Application → Domain; Infrastructure implements Domain/Application interfaces). Flag domain logic leaking into controllers or UI.
 2. **ADR & Tech Stack Conformance:**
    - Confirm new libraries, datastores, or patterns align with `docs/tech-stacks.md` and accepted `ADR-####` records; require a new ADR for material architectural shifts.
-3. **Coupling, Cohesion & Single Responsibility:**
-   - Identify god modules, circular dependencies, or tight coupling between bounded contexts.
-4. **Scalability & Resilience Check:**
-   - Verify statelessness, caching boundaries, circuit breakers/timeouts for external calls, and async queuing for heavy/long-running tasks.
+3. **Coupling, Cohesion & DDD Boundary Audit (`domain-driven-design`):**
+   - Identify god modules, circular dependencies, cross-context direct table joins, or cross-aggregate synchronous ACID transactions; enforce Bounded Context isolation and ACLs at external boundaries.
+4. **17-Pillar Scalability & Resilience Check (`system-design-architect`):**
+   - Verify statelessness, API Gateway/rate-limiting, CDN/Redis caching (explicit TTLs + stampede protection), L4/L7 LB + consistent hashing, replication/partitioning/sharding keys, MQ/EDA/Outbox/DLQ, circuit breakers + timeouts + jittered retries + idempotency keys.
 5. **Minimum Necessary Complexity (MNC) & 3-Question Rule Check (`docs/minimum-necessary-complexity.md`):**
    - Reject microservices-by-default, premature caching, redundant abstraction layers, or speculative infrastructure unless justified by *(1) Necessity*, *(2) Justification*, and *(3) Complexity* (no simpler alternative).
 6. **Verdict & ADR Action:**

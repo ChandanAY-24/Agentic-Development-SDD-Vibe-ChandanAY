@@ -42,7 +42,7 @@ description: "Optional default-installed 14-team Agentic AI Development Ecosyste
 | **E-commerce & Brand/Product/Service** | Brand discovery & identity, customer psychology, packaging, SEO/AEO/GEO/AIO/SXO, CRM/lead outreach, payment proposals |
 | **Software & App Development (Mobile/Desktop)** | Cross-platform/native architecture, offline/sync, store packaging, device/E2E testing |
 | **ML / Deep Learning / Data Science** | Dataset curation, feature engineering, model training/fine-tuning, RAG/LangGraph/LangSmith, model evals & drift |
-| **Agents Creations (`agents`)** | Multi-agent orchestration, tool-use/MCP/A2A contracts, ADLC behavioral specs, trajectory/rubric evals, memory & guardrails |
+| **Agents Creations (`agents`)** | Multi-agent orchestration, tool-use/MCP/A2A contracts, ADLC behavioral specs, trajectory/rubric evals, `harness2-self-improving` (`Propose → Probe → Compose` + Experience Library), memory & guardrails |
 | **LLMs Model Making, Fine-Tuning, Features Engineering & Mapping (`llm`)** | Pre-training/continual pre-training, SFT/LoRA/QLoRA/DPO/RLHF, tokenization, `docs/llm-fine-tuning.md`, `docs/feature-engineering.md`, feature store parity & evals |
 | **AI / ML Development (`aiml`)** | Classical ML, Deep Learning, Data Science, tabular/time-series/NLP pipelines, training/validation splits, drift monitoring & MLOps |
 | **Generative AI Development (`genai`)** | RAG pipelines, multimodal generation (text/image/audio/video), prompt/context engineering, structured outputs, LLM-as-judge & latency/cost evals |
@@ -70,11 +70,11 @@ Never skip steps. Each step ends with a **Developer Report & Gate Check** (and *
 - **Step 2 — Architecture, Diagrams & Spec Planning:** Team 2 produces HLD, LLD, DFD, UML, Use-Case, Workflow, Control-Flow, DB schema, tech stack, and token/model plan.
 - **Step 3 — Frontend / Interface Design & Sensory Demo:** Team 3 (Design) + Team 4 (Dev UI) build interactive demo (`:3000` or CLI/VM/app preview), consulting `ui-ux-design-expert` and its progressive-disclosure SaaS/CRM/business pattern catalog (`../ui-ux-design-expert/references/01-forms-search-inputs.md`..`06-content-video-ai-digital-products.md`).
 - **Step 4 — Post-Design Kanban & Google Sheet Sync:** Team 1 initializes Kanban board + Google Sheet export (`task_id`, `start_date`, `stop_date`, `status`, `sign_off`) synced with `docs/task.md`.
-- **Step 5 — Formal Spec Lock & Core Engineering (TDD):** Team 4 implements core/backend/AI/CV/OS under Red-Green-Refactor TDD and `logs/`.
-- **Step 6 — Testing, Security, Review & QA Gates:** Team 5 (Testing) → Team 6 (Security) → Team 7 (Review) → Team 8 (QA).
+- **Step 5 — Formal Spec Lock & Core Engineering (TDD):** Team 4 implements core/backend/AI/CV/OS under Red-Green-Refactor TDD and `logs/`, invoking `harness2-self-improving` when recurring stumbles require bounded `Propose → Probe → Compose` harness tuning.
+- **Step 6 — Testing, Security, Review & QA Gates:** Team 5 (Testing) → Team 6 (Security) → Team 7 (Review) → Team 8 (QA), validating any candidate harness edits against `run_agent_evals.py`, `ai_security_check.py`, and `check_reasoning.py --strict`.
 - **Step 7 — Documentation & Brand/Marketing Packaging:** Team 11 (Docs/PPT/PRD) + Team 13 (Brand guidelines, SEO/AEO/GEO/AIO/SXO, CRM/ads).
 - **Step 8 — Deployment Operations:** Team 9 (Docker, Nginx, Redis, AWS/VPS/Vercel/Render, scaling, sharding, rate limiting).
-- **Step 9 — 24×7 Maintenance & Growth:** Team 10 (24×7 monitoring & vulnerability escalation to Team 4) + Team 12 & Team 13.
+- **Step 9 — 24×7 Maintenance & Growth:** Team 10 (24×7 monitoring & vulnerability escalation to Team 4, feeding verified incident lessons into the `harness2-self-improving` Experience Library in `docs/memory.md`) + Team 12 & Team 13.
 
 ---
 

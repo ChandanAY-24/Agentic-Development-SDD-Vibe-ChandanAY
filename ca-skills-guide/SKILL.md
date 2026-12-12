@@ -24,6 +24,9 @@ When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any
    - Commands & Skills: [references/commands-and-skills-catalog.md](references/commands-and-skills-catalog.md)
    - Stack-Specific Setup (Web, API, CLI, Mobile, ML/AI, Monorepo): [references/universal-project-setup.md](references/universal-project-setup.md)
    - Human Run & Activation Guide: [README.md](README.md)
+4. **Start JIT Prompt Suggestion & Reference & `grill-me` Check (Post-Activation & Planning):**
+   - Immediately after activation (`/activate-ca-agent` or `scripts/activate.py`), check whether `grill-me` (or `mattpocock-skills` / `grilling`) is installed on the developer's system (`.agents/skills/grill-me`, `~/.claude/skills/grill-me`, `~/.gemini/config/plugins/mattpocock-skills/skills/grilling`); if missing or not installed, offer `npx skills add mattpocock/skills --skill grill-me` (with `requirements-analysis` as fallback).
+   - **Understand the project topic first** (from the prompt, repo context, or 1 concise question if unknown), process any developer-provided references (links, images, files, documents, web search references), and invoke `prompt-builder` (`bundles/skills/prompt-builder/SKILL.md` + `bundles/templates/JIT-PROMPT-BUILDER.md`) to offer Option A / B / C prompts for universal project scope prompting, `/plan-ca-agent`, or `/plan` (where `grill-me` is triggered during planning).
 
 ---
 
@@ -40,7 +43,7 @@ When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any
 
 Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/skills/ca-skills-guide` or `./ca-skills-guide`):
 
-- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `16`/`23`/`27` skills, templates & `hooks.json`):**
+- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `19`/`26`/`30` skills, templates & `hooks.json`):**
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
 - **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides all`
 - **Verify Zero-Error Health:** `python <skill-dir>/scripts/doctor.py`
@@ -56,4 +59,4 @@ Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/sk
 
 ## 4. Response Closing Rule
 
-Whenever finishing a step or giving recommendations, close with **Best Next Move (Recommended)** (exact command or action + why) and/or **Developer's Choice** options so the developer stays in full control.
+Whenever finishing a step or giving recommendations, close with **Best Next Move (Recommended)** (exact command or action + why) and/or **Developer's Choice** options, plus **JIT Prompt Suggestion & Reference** (`prompt-builder`) when prompting for project scope, `/plan-ca-agent`, or `/plan`, so the developer stays in full control.

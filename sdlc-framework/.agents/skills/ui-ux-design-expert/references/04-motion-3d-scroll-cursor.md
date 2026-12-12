@@ -1,7 +1,7 @@
 # Reference 04: Motion, 3D Effects, Scroll, Sliders, Menus, Text & Loaders
 
-> **Categories covered:** 14. Image Sliders · 15. Menu Animations · 17. 3D Effects · 19. Card Hover Effects · 21. Scroll Effects · 23. Cursor Effects · 25. Text Animations · 28. Loading Screens  
-> **Usage:** Load when designing interactive galleries, navigation menus, 3D showcases, card microinteractions, scroll storytelling, cursor effects, kinetic typography, or loading states. **Every pattern here MUST respect `prefers-reduced-motion: reduce`.**
+> **Categories covered:** 14. Image Sliders · 15. Menu Animations · 17. 3D Effects · 19. Card Hover Effects · 21. Scroll Effects · 23. Cursor Effects · 25. Text Animations · 28. Loading Screens · 30. Shaders & Generative Surfaces  
+> **Usage:** Load when designing interactive galleries, navigation menus, 3D showcases, card microinteractions, scroll storytelling, cursor effects, kinetic typography, shaders, or loading states. **Every pattern here MUST respect `prefers-reduced-motion: reduce`.**
 
 ---
 
@@ -51,7 +51,8 @@
 | **Tilted Stack** | Layered perspective cards fanning on hover | *Creative*, *SaaS* | Maintain `>= 4.5:1` text contrast on top card |
 | **Flip Book** | Page-turn 3D transition for catalogs, lookbooks, or ebooks | *Publishing*, *Editorial* | Provide standard Prev/Next page controls |
 | **Isometric City** | Isometric 3D architectural/workflow diagram | *Infra*, *Cloud / Fintech* | Provide accessible text legend/list for interactive nodes |
-| **Carousel Ring** | Cylindrical 3D ring of showcase items | *Creative*, *3D Web* | Pause auto-spin on hover/focus |
+| **Carousel Ring / 3D Carousel** | Cylindrical/perspective 3D ring of showcase items (`Three.js` / CSS 3D) | *Creative*, *3D Web*, *Showcase* | Pause auto-spin on hover/focus; keyboard `ArrowLeft`/`ArrowRight` fallback |
+| **Scroll 3D** | Scroll-scrubbed 3D camera, mesh, or perspective choreography (`Three.js` + `GSAP ScrollTrigger`) | *Product Launch*, *Spatial* | Render static keyframe pose under `prefers-reduced-motion`; lazy-load WebGL canvas |
 | **Room Box** | Interactive 3D perspective room/stage container | *Spatial*, *Gaming / Interior* | Always offer 2D fallback controls |
 
 ---
@@ -84,7 +85,7 @@
 | **Text Fill** | Scroll-linked opacity/color fill across manifesto paragraph | *Quiet Luxury*, *Editorial* | Keep unfilled text readable (`>= 3:1` or higher) before activation |
 | **Progress Bar** | Top-of-viewport reading/article completion indicator | *Docs*, *Blog*, *Editorial* | Use `role="progressbar"` or mark decorative if redundant |
 | **Card Stack** | Sticky stacking cards overlapping sequentially on scroll | *SaaS Features*, *Storytelling* | Ensure mobile spacing doesn't trap scroll |
-| **Reveal Mask** | Clip-path wipe revealing photography or UI mockups | *Editorial*, *Luxury* | Instant reveal under `prefers-reduced-motion` |
+| **Reveal Mask (Mask Reveal)** | Clip-path, SVG, or WebGL mask wipe revealing photography or UI mockups on scroll/hover | *Editorial*, *Luxury* | Instant reveal under `prefers-reduced-motion` |
 | **Number Scroll** | Odometer/roll-up KPI counters entering viewport | *SaaS*, *Impact* | Render final number immediately for screen readers & reduced motion |
 | **Pin & Swap** | Sticky visual panel updating as left-column text steps scroll past | *B2B SaaS*, *DevTools* | Collapse to stacked step-by-step sections on mobile |
 
@@ -97,6 +98,10 @@
 | Pattern | UX Intent & When to Use | Stack / Metaphor Fit |
 |---|---|---|
 | **Trail** | Fading geometric/dot trail behind pointer | *Creative*, *Experimental* |
+| **Image Trail** | Staggered pointer-following media/image stack (`GSAP` / `Motion.dev`) on hero or portfolio hover | *Agency*, *Editorial*, *Portfolio* |
+| **Hover Preview** | Floating cursor-tracked image/video preview card on link, project-row, or index hover (`:focus-visible` fallback) | *Portfolio*, *Editorial*, *Catalog* |
+| **Fluid Sim (Fluid Slim)** | Lightweight WebGL Navier-Stokes fluid trail & velocity-reactive canvas behind pointer | *Creative*, *3D Web*, *Launch* |
+| **Ripple** | Pointer/click radial water/displacement ripple (CSS/SVG filter or WebGL shader) | *Interactive*, *Editorial*, *Media* |
 | **Spotlight** | Radial light cone illuminating dark canvas | *AI-Native Dark*, *Portfolio* |
 | **Magnetic** | Cursor snaps/pulls toward interactive buttons | *Modern Editorial*, *Agency* |
 | **Paintbrush** | Canvas stroke/ink trail on interactive hero | *Creative*, *Design Tool* |
@@ -122,6 +127,7 @@
 | **Wave** | Gentle sine-wave ripple across short display text | *Playful*, *Creative* | Hover-only or brief entrance; never continuous on body copy |
 | **Marker Highlight** | Animated highlighter stroke sweeping behind key phrase | *Editorial*, *EdTech* | Ensure `>= 4.5:1` text contrast over highlight color |
 | **Underline Draw** | Smooth `scaleX` / SVG underline draw on link hover/focus | *Editorial*, *Quiet Luxury* | Trigger on both `:hover` and `:focus-visible` |
+| **Text Scramble** | Monospace/display character-decode reveal settling into final headline or label | *Developer Tool*, *Editorial*, *Launch* | Keep full string in `aria-label`/`sr-only`; instant static text under `prefers-reduced-motion` |
 | **Number Counter** | Smooth count-up for metrics (`$1.2M`, `99.9%`) | *SaaS*, *Fintech* | Use `tabular-nums` so width doesn't jitter while counting |
 
 ---
@@ -143,6 +149,20 @@
 
 ---
 
+## Category 30: Shaders & Generative Surfaces (WebGL / Canvas / SVG)
+
+> **GPU & Accessibility Guardrail for Category 30:** Lazy-load WebGL/Three.js shaders below the fold, cap `devicePixelRatio <= 2`, pause `requestAnimationFrame` when offscreen (`IntersectionObserver`), and render static high-contrast fallbacks under `prefers-reduced-motion: reduce` or WebGL-disabled environments.
+
+| Pattern | UX Intent & When to Use | Library / Stack Fit | Accessibility & Performance Guardrail |
+|---|---|---|---|
+| **Fluid Sim (Fluid Slim)** | Velocity-reactive WebGL fluid simulation for interactive heroes or cursor canvases | `Three.js` / custom GLSL / lightweight fluid shader | Cap resolution scale (`<= 0.5x` sim grid); static gradient fallback on low-power/reduced-motion |
+| **Halftone Shader** | Real-time GLSL/Canvas halftone dot-matrix filter reacting to pointer, scroll, or media luminance | `Three.js` fragment shader / HTML5 Canvas | Maintain `>= 4.5:1` contrast for any overlaid text; provide static poster image |
+| **Ripple Shader** | Pointer/click radial wave & displacement distortion over photography or hero surfaces | `Three.js` / SVG `feDisplacementMap` + `GSAP` | Never distort readable body copy; disable displacement under `prefers-reduced-motion` |
+| **Mask Reveal (WebGL / SVG)** | Organic noise, ink, or geometric clip-path/shader wipe between scenes or images | `GSAP` + SVG `<clipPath>` / `Three.js` | Instant full-opacity swap under `prefers-reduced-motion` |
+| **Isometric Pointer Lines** | Pointer-reactive isometric geometric line figures (`lucasmarkes/hairline`) | `lucasmarkes/hairline` (React / DOM) | Purely decorative (`aria-hidden="true"`); cap DOM/SVG node count for 60fps |
+
+---
+
 ## Recommended Motion & 3D Implementation Stack
 
-For verified GitHub repositories and JIT activation rules (`Mode 2` / `Mode 3`) covering **Motion.dev / Framer Motion**, **GSAP**, **Anime.js**, **Motion-Primitives**, **Three.js**, **Spline**, **react-spline**, and **Haikei**, see `docs/developer-resources.md` (§1B: *Creative Frontend, Motion, 3D & Designer Stack*).
+For verified GitHub repositories and JIT activation rules (`Mode 2` / `Mode 3`) covering **Motion.dev / Framer Motion**, **GSAP**, **Anime.js**, **Motion-Primitives**, **Three.js**, **Spline**, **react-spline**, **Hairline**, **Lemo-Opuscar**, and **Haikei**, see `docs/developer-resources.md` (§1B: *Creative Frontend, Motion, 3D & Designer Stack*).

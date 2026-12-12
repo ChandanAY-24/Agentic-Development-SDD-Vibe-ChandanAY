@@ -12,7 +12,7 @@ This guide explains how to run **Project Dashboard** for **any** project using `
 - **Node.js** `>= 18.0.0` (verified with Node 22+)
 - **npm** (or `npm.cmd` on Windows PowerShell if script execution policy restricts `npm.ps1`)
 - **Git** (optional, recommended for automatic branch, status, and commit feed sync)
-- **Python 3.9+** (optional, for `scripts/check_docs.py` and `scripts/manifest.py --check`)
+- **Python 3.9+** (optional, for `scripts/check_docs.py`, `scripts/manifest.py --check`, and `scripts/resolve_skills.py`)
 
 ---
 
@@ -59,6 +59,8 @@ Default settings work out of the box with local **SQLite** (`./data/project-dash
 
 ```env
 PORT=4000
+FRONTEND_PORT=4200
+PROJECT_TOPIC=SDLC · Web App, SaaS, API & Production Systems
 DB_PROVIDER=sqlite
 DATABASE_URL=./data/project-dashboard.db
 # Optional: override auto-detected sdlc-framework project root
@@ -81,7 +83,7 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/project_dashboard
 From `sdlc-framework/`:
 
 ```bash
-# Start backend (:4000) + frontend (:3000) together
+# Start backend (:4000) + frontend (:4200) together
 npm run dashboard
 
 # Or alias:
@@ -107,13 +109,13 @@ cd sdlc-framework/project-dashboard/backend
 npm run dev
 ```
 
-**Terminal 2 — Frontend UI (`http://localhost:3000`):**
+**Terminal 2 — Frontend UI (`http://localhost:4200`):**
 ```bash
 cd sdlc-framework/project-dashboard/frontend
 npm run dev
 ```
 
-Open **`http://localhost:3000`** (or **`http://localhost:3000/analytics`** for charts) in your browser.
+Open **`http://localhost:4200`** (or **`http://localhost:4200/analytics`** for charts) in your browser.
 
 ### Option C: Tests & Production Build (`sdlc-framework` Root)
 
@@ -163,8 +165,8 @@ curl -X POST http://localhost:4000/api/v1/telemetry/events \
 
 ## 6. SDD Specs, Quality Gate & Troubleshooting
 
-- **Live Quality Gate**: Open **Projects → SDD Specs & Gate** in the UI and click **Run check_docs & manifest** to execute `scripts/check_docs.py` and `scripts/manifest.py --check` directly from the dashboard.
-- **Dashboard → Agent Development Loop**: Creating tasks, updating task statuses, using **Send to Agent** in **Projects → SDD Specs & Gate**, or typing `/develop <instruction>` in **Project Chat** writes `PENDING` items to `docs/dashboard-inbox.md` and syncs tasks to `docs/task.md`. Agents check `docs/dashboard-inbox.md` (or `GET http://localhost:4000/api/v1/agent/pending`) and mark items `DONE` when implemented. Optionally set `AGENT_CLI_CMD` in `backend/.env` to trigger a local CLI agent automatically.
+- **Read-Only Quality Gate Readiness**: Open **Projects → SDD Specs & Gate** in the UI to inspect read-only readiness across `scripts/check_docs.py` and `scripts/manifest.py --check`, plus the **Auto-Detected Slash Commands & Skill Resolver** (`17 *-ca-agent` commands resolved via `scripts/resolve_skills.py`).
+- **One-Way Read-Only Tracker**: `Universal Project -> project-dashboard` only. The dashboard reads `docs/dashboard-inbox.md`, `docs/task.md`, `docs/spec.md`, `docs/features/`, `docs/adrs/`, `docs/changes/`, `docs/approvals/`, and `logs/` without mutating project files from the UI.
 - **New Project Cleanup**: When adopting `sdlc-framework` in a new repository, run `python scripts/init_project.py --clean-samples` to remove sample specs and reset any stale `project-dashboard/backend/data/*.db` files.
 
 - **Run Backend Tests**:

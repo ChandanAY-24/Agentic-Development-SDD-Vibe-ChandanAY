@@ -46,6 +46,7 @@ This registry governs **all external engineering resources** — GitHub skills, 
 | `documentation-sync` | `.agents/skills/documentation-sync/` | Keeps living `docs/`, Flat Mode `docs/features/`, and `CHANGELOG.md` synchronized. |
 | `clean-room-bla` | `.agents/skills/clean-room-bla/` | Enforces clean-room Behavioral/Logic/Architecture verification (`scripts/check_bla.py`). |
 | `deepmind-agent-capabilities` | `.agents/skills/deepmind-agent-capabilities/` | Multi-provider thinking-budget routing, `VLM`/`MLLM` UI inspection, and domain/business alignment (`docs/agent-capabilities.md`). |
+| `harness2-self-improving` | `.agents/skills/harness2-self-improving/` | Harness² recursive agent harnessing (`Propose → Probe → Compose` across 8 harness components + Experience Library in `docs/memory.md`). |
 | `mnc-guardrail` | `.agents/skills/mnc-guardrail/` | Enforces Minimum Necessary Complexity (3-Question Rule & 8-Point Overengineering Audit per `docs/minimum-necessary-complexity.md`). |
 
 ### 2.1 Deterministic Phase, Command & File-Event Skill Trigger Matrix

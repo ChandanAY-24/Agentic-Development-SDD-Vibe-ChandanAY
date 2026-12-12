@@ -30,7 +30,7 @@ SHARED_SCRIPTS = [
     "task_tracker.py",
 ]
 
-DASHBOARD_IGNORE = {"node_modules", "dist", ".dashboard-state.json", "local-dashboard-logs"}
+DASHBOARD_IGNORE = {"node_modules", "dist", ".dashboard-state.json", "local-dashboard-logs", ".env", ".env.local"}
 DASHBOARD_IGNORE_SUFFIXES = {".db", ".db-shm", ".db-wal", ".sqlite", ".log"}
 
 # Files in project-dashboard that intentionally carry framework-specific branding/logic
@@ -40,12 +40,16 @@ FRAMEWORK_SPECIFIC_DASHBOARD_FILES = {
     "RUN_GUIDE.md",
     "backend/.env.example",
     "backend/package-lock.json",
+    "backend/src/server.ts",
     "backend/src/services/agentBridge.ts",
     "backend/src/services/chatOrchestrator.ts",
     "backend/src/services/workspaceScanner.ts",
     "backend/src/services/workspaceSync.ts",
     "backend/tests/api.test.ts",
+    "docs/architecture/HLD.md",
+    "docs/features/001-project-dashboard.md",
     "frontend/index.html",
+    "frontend/package.json",
     "frontend/src/components/layout/AppShell.tsx",
     "frontend/src/pages/HomePage.tsx",
     "frontend/src/pages/ProjectsPage.tsx",

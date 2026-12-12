@@ -21,11 +21,14 @@
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
+        "domain-driven-design",
+        "harness2-self-improving",
         "mnc-guardrail",
         "prd-writer",
         "prompt-builder",
         "requirements-analysis",
         "security-auditor",
+        "system-design-architect",
         "task-planner",
         "ui-fidelity-review",
         "ui-ux-design-expert",
@@ -63,6 +66,8 @@
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
+        "domain-driven-design",
+        "harness2-self-improving",
         "mnc-guardrail",
         "performance-profiler",
         "prd-writer",
@@ -71,6 +76,7 @@
         "requirements-analysis",
         "security-auditor",
         "spec-validator",
+        "system-design-architect",
         "task-planner",
         "tdd-enforcer",
         "ui-fidelity-review",
@@ -126,7 +132,9 @@
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
+        "domain-driven-design",
         "fde-engagement",
+        "harness2-self-improving",
         "ml-evaluation",
         "mnc-guardrail",
         "performance-profiler",
@@ -136,6 +144,7 @@
         "requirements-analysis",
         "security-auditor",
         "spec-validator",
+        "system-design-architect",
         "task-planner",
         "tdd-enforcer",
         "ui-fidelity-review",
@@ -147,16 +156,16 @@
   "counts": {
     "vibe": {
       "commands": 9,
-      "skills": 16
+      "skills": 19
     },
     "sdlc": {
       "commands": 17,
-      "skills": 23
+      "skills": 26
     },
     "adlc": {
       "commands": 32,
-      "skills": 27
+      "skills": 30
     }
   },
-  "total_unique_files": 89
+  "total_unique_files": 100
 }

@@ -48,7 +48,7 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.equal(body.dbProvider, 'sqlite');
   });
 
-  it('GET /api/v1/bootstrap returns live sdlc-framework project and workspaceContext', async () => {
+  it('GET /api/v1/bootstrap returns live adlc-framework project and workspaceContext', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
     assert.equal(res.statusCode, 200);
     const body = res.json();
@@ -322,7 +322,7 @@ describe('project-dashboard API (universal workspace sync)', () => {
 
     const skillRes = await app.inject({
       method: 'GET',
-      url: '/api/v1/workspace/skills?command=/tdd-ca-agent&track=SDLC',
+      url: '/api/v1/workspace/skills?command=/tdd-ca-agent&track=ADLC',
     });
     assert.equal(skillRes.statusCode, 200);
     const skillBody = skillRes.json();
@@ -332,7 +332,7 @@ describe('project-dashboard API (universal workspace sync)', () => {
 
     const teamSkillRes = await app.inject({
       method: 'GET',
-      url: '/api/v1/workspace/skills?command=/team-3-ca-agent&track=SDLC',
+      url: '/api/v1/workspace/skills?command=/team-3-ca-agent&track=ADLC',
     });
     assert.equal(teamSkillRes.statusCode, 200);
     const teamSkillBody = teamSkillRes.json();

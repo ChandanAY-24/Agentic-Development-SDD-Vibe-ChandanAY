@@ -16,9 +16,11 @@ else
 fi
 
 echo "[activate-ca-agents] Bootstrapping SDD-Vibe IDE adapters and verifying workspace..."
-"$PY_CMD" scripts/init_project.py --ides all "$@"
+"$PY_CMD" scripts/init_project.py "$@"
 "$PY_CMD" scripts/check_docs.py
-"$PY_CMD" scripts/manifest.py --check
+if [ -d "../vibe-code-framework" ] && [ -d "../sdlc-framework" ] && [ -d "../adlc-framework" ]; then
+  "$PY_CMD" scripts/manifest.py --check
+fi
 
 echo ""
 echo "[activate-ca-agents] READY!"

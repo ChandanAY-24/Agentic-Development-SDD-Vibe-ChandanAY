@@ -44,9 +44,9 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 
 ## 2. Core Skills Included in the Tri-Framework Suite
 
-- **Vibe (`15`):** `accessibility-auditor`, `andrej-karpathy-skill`, `clean-room-bla`, `code-reviewer`, `debugging-analyst`, `deepmind-agent-capabilities`, `documentation-sync`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
-- **SDLC (`22` = Vibe 15 + `7`):** `api-contract-review`, `architecture-review`, `database-migration-review`, `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
-- **ADLC (`26` = SDLC 22 + `4`):** `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`.
+- **Vibe (`19`):** `accessibility-auditor`, `andrej-karpathy-skill`, `clean-room-bla`, `code-reviewer`, `debugging-analyst`, `deepmind-agent-capabilities`, `documentation-sync`, `domain-driven-design`, `harness2-self-improving`, `mnc-guardrail`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `system-design-architect`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
+- **SDLC (`26` = Vibe 19 + `7`):** `api-contract-review`, `architecture-review`, `database-migration-review`, `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
+- **ADLC (`30` = SDLC 26 + `4`):** `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`.
 
 ---
 
@@ -59,11 +59,13 @@ When a developer writes a short/ambiguous prompt or pastes a long/unstructured p
 
 ---
 
-## 4. Creative Frontend, Motion, 3D & Designer Reference Stack (25 Curated Resources)
+## 4. Creative Frontend, Motion, 3D, Marketing & AI Reference Stack (Curated JIT Resources)
 
-All instantiated `vibe`, `sdlc`, and `adlc` projects include the curated 25-resource creative frontend stack in `docs/developer-resources.md` (§1B) and `guides/*-External-Skills-Guide.md` (Category C):
-- **AI Design & Anti-Slop Skills:** `nextlevelbuilder/ui-ux-pro-max-skill`, `GoogleChrome/modern-web-guidance`, `Nutlope/hallmark`, `pbakaus/impeccable`, `emilkowalski/skills`, `heydamir/unslop`, `Motionsites-AI/claude-skill`
-- **UI Component Systems & Bundles:** `shadcn-ui/ui`, `mantinedev/mantine`, `kokonut-labs/kokonutui`, `21st-dev` (`magic-mcp` & `registry`), `AndreyBegma/glass-ui` / `artyhoo/shadcn-glass-ui-library`, `CodeXr UI` (`codexrui.com`), `Code and Chill Bundles` (`codeandchill.store/collections`)
-- **Motion & Animation Engines:** `motiondivision/motion` (`Motion.dev` & `Framer Motion`), `greensock/GSAP`, `juliangarnier/anime`, `ibelick/motion-primitives`
-- **3D, Spatial & SVG:** `mrdoob/three.js`, `Spline` (`splinetool/spline-viewer`), `splinetool/react-spline`, `Haikei` (`haikei.app`)
-- **Design Inspiration (Active When Required):** `Mobbin` (`mobbin.com` — UX flows), `Dribbble` (`dribbble.com` — UI concepts), `Pinterest` (`pinterest.com` — moodboards & layouts) — actively consulted during Stage A / Step 3 when visual/UX inspiration is required (clean-room synthesis, no verbatim copying).
+All instantiated `vibe`, `sdlc`, and `adlc` projects include the curated creative frontend, marketing, AI agent, and skill-security stack in `docs/developer-resources.md` (§1B & §4–5) and `guides/*-External-Skills-Guide.md`:
+- **AI Design, Brand `DESIGN.md` & Anti-Slop Skills:** `nextlevelbuilder/ui-ux-pro-max-skill`, `GoogleChrome/modern-web-guidance`, `Nutlope/hallmark`, `pbakaus/impeccable`, `emilkowalski/skills`, `heydamir/unslop`, `Motionsites-AI/claude-skill`, `VoltAgent/awesome-design-md`, `meta/astryx`, `nexu-io/open-design`
+- **UI Component Systems & Bundles:** `shadcn-ui/ui`, `mantinedev/mantine`, `kokonut-labs/kokonutui`, `21st-dev` (`magic-mcp` & `registry`), `AndreyBegma/glass-ui` / `artyhoo/shadcn-glass-ui-library`, `CodeXr UI` (`codexrui.com`), `Code and Chill Bundles` (`codeandchill.store/collections`), `payloadcms/payload`, `stacki.build`
+- **Motion, Shaders, 3D & Interactive UI:** `motiondivision/motion` (`Motion.dev` & `Framer Motion`), `greensock/GSAP`, `juliangarnier/anime`, `ibelick/motion-primitives`, `mrdoob/three.js` (Fluid Sim, Halftone/Ripple shaders, Scroll 3D, 3D Carousel), `Spline` (`splinetool/spline-viewer`), `splinetool/react-spline`, `lucasmarkes/hairline`, `Haikei` (`haikei.app`) — covering **Fluid Sim**, **Image Trail**, **Scroll 3D**, **3D Carousel**, **Mask Reveal**, **Halftone Shader**, **Text Scramble**, **Ripple**, and **Hover Preview** in `ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md`
+- **Video, Voice, Digital & Performance Marketing:** `lemomo-ai/lemo-opuscar`, `higgsfield.ai`, `debpalash/VoiceStudio`, `blader/humanizer`, `ethanplusai/sellbird` (human-approved sends), `Auriti-Labs/geo-optimizer-skill`
+- **AI Agent Frameworks, Harnesses & Skill Security:** `e2b-dev/awesome-ai-agents`, `langflow-ai/langflow`, `mastra-ai/mastra`, `crewAIInc/crewAI`, `deepseek-ai/deepseek-harness`, `google-research/harness2`, `boracomet/go-anything`, `Jakeschincariol/replica-skill` (`clean-room-bla` gated), `NVIDIA/SkillSpector`, `awsm-research/AgentJailbreak`
+- **Graphs, Charts & Dashboards:** `From Data to Viz` (`data-to-viz.com` / `holtzy/data_to_viz`), `Bklit UI` (`bklit/bklit-ui`), `Recharts` (`recharts/recharts`)
+- **Design Inspiration (Active When Required):** `Mobbin` (`mobbin.com`), `Dribbble` (`dribbble.com`), `Pinterest` (`pinterest.com`), `Kombai Gallery` (`kombai.com/gallery/web/`), `Jiro` (`jiro.build`), `DIXI` (`dixi.agency`), `Visuelle` (`visuelle.co.uk`), `It's Nice That` (`itsnicethat.com`), `Cosmos` (`cosmos.so/explore/graphic-design`) — clean-room synthesis only.

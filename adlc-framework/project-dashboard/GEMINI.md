@@ -1,6 +1,6 @@
 # GEMINI.md — Project Memory & Agent Governance (`project-dashboard`)
 
-> **Scope:** Strictly scoped to `sdlc-framework/project-dashboard/`. Do not modify parent framework files from this sub-project.
+> **Scope:** Strictly scoped to `adlc-framework/project-dashboard/`. Do not modify parent framework files from this sub-project.
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
@@ -14,8 +14,9 @@
    - **Full-Potential (`full`)**: Pro/High-Reasoning models for `/plan-ca-agent`, HLD/LLD, TDD core logic, and security audits.
 
 ## 2. Architecture & Stack
-- **`frontend/`**: React 18 + Vite + TypeScript + Tailwind CSS (Frosted Glass + Lime Accent `#A3E635` design system).
-- **`backend/`**: Node.js + Fastify + TypeScript with a pluggable `DbAdapter` supporting **SQLite** (zero-config local default via `better-sqlite3`) and **PostgreSQL** (`DB_PROVIDER=postgres` + `DATABASE_URL`).
+- **`frontend/`**: React 18 + Vite + TypeScript + Tailwind CSS (Frosted Glass + Lime Accent `#A3E635` design system, default port `:4300`).
+- **`backend/`**: Node.js + Fastify + TypeScript with a pluggable `DbAdapter` supporting **SQLite** (zero-config local default via `node:sqlite`, default port `:4100`) and **PostgreSQL** (`DB_PROVIDER=postgres` + `DATABASE_URL`).
+- **ADLC Integration**: Scans `32 *-ca-agent` commands (17 canonical + `/team-ecosystem-ca-agent` + 14 `/team-1..14-ca-agent`), `docs/agents/`, `docs/features/`, `docs/adlc.md`, `scripts/resolve_skills.py`, `scripts/check_aeo.py`, and `scripts/ai_security_check.py`.
 - **`docs/architecture/`**: HLD, LLD, DFD, Use Cases, Workflow, UML, Control Flow, and Coupling & Cohesion.
 - **`logs/`**: Sanitized runtime logs (`dev.log`, `server.log`, `test.log`, `error.log`). Never commit `*.log` files; keep `logs/.gitkeep`.
 

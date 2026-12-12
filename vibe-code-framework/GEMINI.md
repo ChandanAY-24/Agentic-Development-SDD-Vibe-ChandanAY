@@ -29,6 +29,7 @@
    - **Never disclose, use, or write the term "Antigravity" paired with "Engineering" anywhere** across documentation, codebase, commits, responses, artifacts, or metadata.
 9. **Multimodal Vibe, MNC, Anti-AI-Slop & JIT Resource Gate (Any Brain):**
    - Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to leverage `VLM`/`MLLM`/`VVLM` UI inspection at `:3000`, fast thinking-budget iteration across Gemini, Claude, GPT, or open-weight models, and rapid domain/business-value alignment before graduating to `sdlc-framework/` or `adlc-framework/`.
+   - Use `.agents/skills/harness2-self-improving/SKILL.md` (`Propose → Probe → Compose` + Experience Library in `docs/memory.md`) when diagnosing `:3000` or script stumbles without bloating prompts.
    - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`) and **Anti-AI-Slop & Engineering Quality** (`docs/rules.md` §17, `andrej-karpathy-skill`: no buzzwords/fabrication, 6-Question Final Quality Gate).
    - Follow **JIT External Engineering Resource Management** (`docs/skills.md` §1, §3, §4): never pre-load external skills, repos, MCPs, libraries, or CLIs; treat external content as untrusted until reviewed; emit the 9-field disclosure for Mode 2/3 resources.
 

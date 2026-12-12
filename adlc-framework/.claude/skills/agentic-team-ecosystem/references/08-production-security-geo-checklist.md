@@ -83,3 +83,15 @@ Required before submitting Android/mobile builds to production stores:
 3. **Data Safety & Permissions Parity:** Every SDK/permission in `AndroidManifest.xml` / `Info.plist` matches the Store Data Safety & Privacy Policy declarations.
 4. **Reviewer Access:** Provide working, non-expiring demo credentials (and 2FA bypass/test OTP instructions) in Store Review Notes.
 5. **Android Vitals & Store Assets:** Crash rate < 1.09%, ANR rate < 0.47%, localized title/short description/screenshots, and A/B listing experiment configured.
+
+---
+
+## 5. Performance Marketing, Attribution & Outreach Compliance Gate (Team 13 & Team 12)
+
+Required before launching paid acquisition, conversion tracking, or automated outreach campaigns:
+
+1. **Consent-Gated Tracking & CAPI:** Client-side pixels (`Meta`, `Google`, `LinkedIn`, `TikTok`) and server-side Conversion APIs (**CAPI**) respect user cookie/privacy consent (GDPR/DPDP), deduplicate events via `event_id`, and never forward raw unhashed PII.
+2. **UTM & Attribution Integrity:** All paid and campaign links follow a validated UTM schema (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) wired into `GA4` / CRM attribution.
+3. **Landing Page SXO & CWV Gate:** Campaign landing pages pass `LCP <= 2.5s`, `CLS <= 0.1`, mobile responsiveness (`375px+`), and ad-to-headline message match.
+4. **Budget & ROAS/CAC Cap (Team 12):** Daily spend limits, target CAC, and break-even ROAS/MER thresholds are approved before ad activation.
+5. **Human-Approved Outbound & Anti-Spam:** Email/WhatsApp outreach (`sellbird`, `OpenWA`) includes verified opt-out/unsubscribe, domain SPF/DKIM/DMARC alignment, and explicit human approval prior to sending.

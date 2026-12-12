@@ -45,3 +45,4 @@ In `adlc` mode, all `17` SDLC commands are active **plus** `/team-ecosystem-ca-a
 1. **All SDLC Guardrails Apply:** `APPROVED` specs, `AC-*` → `TEST-*`, Red-Green-Refactor TDD, `logs/` hygiene, and formal change control.
 2. **AI & Agent Security Checks:** Validate prompt-injection defenses, least-privilege tool scopes, output/PII redaction, and secret-free logs before release.
 3. **Eval-Before-Ship:** AI/LLM features must have Golden/Trajectory eval cases alongside deterministic unit/integration tests.
+4. **Pure Read-Only Project Dashboard (`/dashboard-ca-agent`):** Runs on `:4300` (frontend) / `:4100` (backend) as a one-way live tracker (`Universal Project -> project-dashboard` only) with ADLC Quality Gate readiness (`check_docs.py`, `manifest.py --check`, `check_aeo.py`, `ai_security_check.py`) and Skill Resolver (`resolve_skills.py`).

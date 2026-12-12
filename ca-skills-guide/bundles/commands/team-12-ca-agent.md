@@ -19,7 +19,7 @@ argument-hint: "[ROI, budget, or telemetry scope]"
 1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 12 section of `04-docs-business-marketing-teams.md`.
 2. **MUST** activate **only Team 12** and run `python scripts/resolve_skills.py --team team-12`.
 3. **MUST** analyze ROI, unit economics, token/infra cost budgets, and KPI telemetry.
-4. **MUST** surface [`recharts/recharts`](https://github.com/recharts/recharts) as the Rank #1 GitHub reference for financial/telemetry charts.
+4. **MUST** surface [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2`), [`bklit/bklit-ui`](https://github.com/bklit/bklit-ui) (`Tier 2`), and [`From Data to Viz`](https://www.data-to-viz.com) ([`holtzy/data_to_viz`](https://github.com/holtzy/data_to_viz)) as the curated references for financial/telemetry graphs, charts, and dashboards (alongside `.agents/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md`).
 
 ## JIT Prompt Suggestion & Reference
 

@@ -18,7 +18,7 @@ argument-hint: "[FEAT-### or TASK-###]"
 ## Procedure
 1. **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the Team 4 section of `02-discovery-design-dev-teams.md`.
 2. **MUST** activate **only Team 4** and run `python scripts/resolve_skills.py --team team-4`.
-3. **MUST** enforce `APPROVED` `FEAT-###` spec lock and Red-Green-Refactor TDD (`tdd-enforcer`) for all Step 5 backend/AI/CV/OS code, logging outputs to `logs/`.
+3. **MUST** enforce `APPROVED` `FEAT-###` spec lock, **Tactical DDD** (`domain-driven-design`: Aggregate invariants, Value Objects, Domain Events, Repositories, ACLs), resilient system patterns (`system-design-architect`: Outbox, Idempotency-Key, caching stampede guards, rate limits, circuit breakers/timeouts), and Red-Green-Refactor TDD (`tdd-enforcer`) for all Step 5 backend/AI/CV/OS code, logging outputs to `logs/`.
 4. **MUST** surface [`anthropics/skills`](https://github.com/anthropics/skills) / [`upstash/context7`](https://github.com/upstash/context7) as Rank #1 GitHub references.
 
 ## JIT Prompt Suggestion & Reference

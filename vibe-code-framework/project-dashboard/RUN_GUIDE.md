@@ -12,7 +12,7 @@ This guide explains how to run **Project Dashboard** for **any** project using `
 - **Node.js** `>= 18.0.0` (verified with Node 22+)
 - **npm** (or `npm.cmd` on Windows PowerShell if script execution policy restricts `npm.ps1`)
 - **Git** (optional, recommended for automatic branch, status, and commit feed sync)
-- **Python 3.9+** (optional, for `scripts/check_docs.py` and `scripts/manifest.py --check`)
+- **Python 3.9+** (optional, for `scripts/check_docs.py`, `scripts/manifest.py --check`, and `scripts/resolve_skills.py`)
 
 ---
 
@@ -58,7 +58,9 @@ cp .env.example .env
 Default settings work out of the box with local **SQLite** (`./data/project-dashboard.db`) and automatic workspace discovery:
 
 ```env
-PORT=4000
+PORT=4002
+FRONTEND_PORT=4400
+PROJECT_TOPIC=Vibe-Code · Frontend-First Sensory Demo (:3000)
 DB_PROVIDER=sqlite
 DATABASE_URL=./data/project-dashboard.db
 # Optional: override auto-detected vibe-code-framework project root
@@ -81,7 +83,7 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/project_dashboard
 From `vibe-code-framework/`:
 
 ```bash
-# Start backend (:4000) + frontend (:3000) together
+# Start backend (:4002) + frontend (:4400) together
 npm run dashboard
 
 # Or alias:
@@ -101,19 +103,19 @@ node scripts/run_dashboard.js --charts --open
 
 ### Option B: Two Terminals (Manual Development)
 
-**Terminal 1 — Backend API (`http://localhost:4000`):**
+**Terminal 1 — Backend API (`http://localhost:4002`):**
 ```bash
 cd vibe-code-framework/project-dashboard/backend
 npm run dev
 ```
 
-**Terminal 2 — Frontend UI (`http://localhost:3000`):**
+**Terminal 2 — Frontend UI (`http://localhost:4400`):**
 ```bash
 cd vibe-code-framework/project-dashboard/frontend
 npm run dev
 ```
 
-Open **`http://localhost:3000`** (or **`http://localhost:3000/analytics`** for charts) in your browser.
+Open **`http://localhost:4400`** (or **`http://localhost:4400/analytics`** for charts) in your browser.
 
 ### Option C: Tests & Production Build (`vibe-code-framework` Root)
 
@@ -141,13 +143,13 @@ python scripts/log_telemetry.py \
   --cached 4000
 ```
 
-- If the backend (`http://localhost:4000`) is running, it posts directly and updates the UI in real time.
+- If the backend (`http://localhost:4002`) is running, it posts directly and updates the UI in real time.
 - If the backend is offline, it queues the event to `logs/telemetry.jsonl`, which is automatically ingested on the next dashboard startup or sync.
 
 You can also post directly via HTTP:
 
 ```bash
-curl -X POST http://localhost:4000/api/v1/telemetry/events \
+curl -X POST http://localhost:4002/api/v1/telemetry/events \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-3.0-flash",
@@ -161,10 +163,10 @@ curl -X POST http://localhost:4000/api/v1/telemetry/events \
 
 ---
 
-## 6. SDD Specs, Quality Gate & Troubleshooting
+## 6. Vibe-Code Specs, Quality Gate & Troubleshooting
 
-- **Live Quality Gate**: Open **Projects → SDD Specs & Gate** in the UI and click **Run check_docs & manifest** to execute `scripts/check_docs.py` and `scripts/manifest.py --check` directly from the dashboard.
-- **Dashboard → Agent Development Loop**: Creating tasks, updating task statuses, using **Send to Agent** in **Projects → SDD Specs & Gate**, or typing `/develop <instruction>` in **Project Chat** writes `PENDING` items to `docs/dashboard-inbox.md` and syncs tasks to `docs/task.md`. Agents check `docs/dashboard-inbox.md` (or `GET http://localhost:4000/api/v1/agent/pending`) and mark items `DONE` when implemented. Optionally set `AGENT_CLI_CMD` in `backend/.env` to trigger a local CLI agent automatically.
+- **Read-Only Quality Gate Readiness**: Open **Projects → Vibe Specs & Gate** in the UI to inspect read-only readiness across `scripts/check_docs.py` and `scripts/manifest.py --check`, plus the **Auto-Detected Slash Commands & Skill Resolver** (`9 *-ca-agent` commands resolved via `scripts/resolve_skills.py`).
+- **One-Way Read-Only Tracker**: `Universal Project -> project-dashboard` only. The dashboard reads `docs/dashboard-inbox.md`, `docs/task.md`, `docs/spec.md`, flat `docs/features/*.md`, and `logs/` without mutating project files from the UI.
 - **New Project Cleanup**: When adopting `vibe-code-framework` in a new repository, run `python scripts/init_project.py --clean-samples` to remove sample specs and reset any stale `project-dashboard/backend/data/*.db` files.
 
 - **Run Backend Tests**:
@@ -178,6 +180,6 @@ curl -X POST http://localhost:4000/api/v1/telemetry/events \
   cd ../frontend && npm run build
   ```
 - **Reset Cached DB & Re-Sync From Disk**:
-  - Call `POST http://localhost:4000/api/v1/workspace/reset` or use **Settings → Data & Help → Reset Workspace Data** to wipe local DB rows and re-populate cleanly from your current `workspaceRoot`.
+  - Call `POST http://localhost:4002/api/v1/workspace/reset` or use **Settings → Data & Help → Reset Workspace Data** to wipe local DB rows and re-populate cleanly from your current `workspaceRoot`.
 - **Logs**:
   - Runtime logs are written to `project-dashboard/logs/server.log` and `project-dashboard/logs/error.log`.

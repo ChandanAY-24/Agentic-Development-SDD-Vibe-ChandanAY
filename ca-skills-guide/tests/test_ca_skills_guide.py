@@ -43,7 +43,7 @@ class TestCaSkillsGuide(unittest.TestCase):
         self.assertEqual(rc, 0)
 
     def test_activate_greenfield_vibe_sdlc_adlc(self) -> None:
-        expected = {"vibe": (9, 16), "sdlc": (17, 23), "adlc": (32, 27)}
+        expected = {"vibe": (9, 19), "sdlc": (17, 26), "adlc": (32, 30)}
         for mode, (cmd_count, skill_count) in expected.items():
             with self.subTest(mode=mode):
                 with tempfile.TemporaryDirectory() as tmp:
@@ -125,14 +125,16 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             counts = sync_ide.sync(root, mode="sdlc", ides_arg="all")
-            self.assertEqual(counts["antigravity"], {"commands": 17, "skills": 24})
-            self.assertEqual(counts["claude"], {"commands": 17, "skills": 24})
+            self.assertEqual(counts["antigravity"], {"commands": 17, "skills": 27})
+            self.assertEqual(counts["claude"], {"commands": 17, "skills": 27})
             self.assertEqual(counts["cursor"], {"commands": 17, "skills": 0})
             self.assertEqual(counts["windsurf"], {"commands": 17, "skills": 0})
-            self.assertEqual(counts["codex"], {"commands": 0, "skills": 24})
+            self.assertEqual(counts["codex"], {"commands": 0, "skills": 27})
             self.assertEqual(counts["copilot"], {"commands": 17, "skills": 0})
             self.assertTrue((root / ".claude" / "skills" / "ca-skills-guide" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "tdd-enforcer" / "SKILL.md").is_file())
+            self.assertTrue((root / ".claude" / "skills" / "domain-driven-design" / "SKILL.md").is_file())
+            self.assertTrue((root / ".claude" / "skills" / "system-design-architect" / "SKILL.md").is_file())
             self.assertTrue((root / ".codex" / "skills" / "ca-skills-guide" / "SKILL.md").is_file())
             self.assertTrue((root / ".github" / "prompts" / "plan-ca-agent.prompt.md").is_file())
 
@@ -216,6 +218,130 @@ class TestCaSkillsGuide(unittest.TestCase):
             self.assertEqual(task_tracker.main(["--root", str(root), "check-gate", "--next-step", "Design", "--strict"]), 1)
             self.assertEqual(task_tracker.main(["--root", str(root), "verify", "--task", "TASK-001", "--verdict", "APPROVED", "--by", "Chandan"]), 0)
             self.assertEqual(task_tracker.main(["--root", str(root), "check-gate", "--next-step", "Design", "--strict"]), 0)
+
+    def test_post_activation_jit_prompt_and_grill_me_hooks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            activate.activate(root, mode="sdlc", ides="antigravity")
+            agents_text = (root / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertIn("JIT Prompt Suggestion & Reference", agents_text)
+            self.assertIn("understand the project topic first", agents_text)
+            self.assertIn("grill-me", agents_text)
+
+            pb_text = (root / ".agents" / "skills" / "prompt-builder" / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("Understand Project Topic & Ingest Provided References First", pb_text)
+            self.assertIn("grill-me", pb_text)
+
+            act_cmd = (root / ".agents" / "commands" / "activate-ca-agent.md").read_text(encoding="utf-8")
+            self.assertIn("Start `## JIT Prompt Suggestion & Reference`", act_cmd)
+
+            plan_cmd = (root / ".agents" / "commands" / "plan-ca-agent.md").read_text(encoding="utf-8")
+            self.assertIn("Developer-Provided Reference Processing", plan_cmd)
+            self.assertIn("grill-me", plan_cmd)
+
+            fake_home = root / "fake_home"
+            self.assertFalse(activate.detect_grill_me_installed(root, home_dir=fake_home))
+            grill_skill = root / ".agents" / "skills" / "grill-me" / "SKILL.md"
+            grill_skill.parent.mkdir(parents=True, exist_ok=True)
+            grill_skill.write_text("# grill-me\n", encoding="utf-8")
+            self.assertTrue(activate.detect_grill_me_installed(root, home_dir=fake_home))
+
+    def test_prune_single_and_multi_ide(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            # Pre-populate all IDE folders, root IDE files, and a non-IDE GitHub workflow
+            for folder in (".claude/commands", ".codex/prompts", ".cursor/commands", ".windsurf/workflows", ".github/prompts", ".github/workflows"):
+                (root / folder).mkdir(parents=True, exist_ok=True)
+            (root / ".github" / "prompts" / "plan-ca-agent.prompt.md").write_text("# prompt\n", encoding="utf-8")
+            (root / ".github" / "workflows" / "ci.yml").write_text("name: CI\n", encoding="utf-8")
+            (root / "CLAUDE.md").write_text("# Claude\n", encoding="utf-8")
+            (root / "GEMINI.md").write_text("# Gemini\n", encoding="utf-8")
+
+            # Multi-IDE: keep antigravity + claude, prune codex/cursor/windsurf/copilot
+            res = activate.activate(root, mode="sdlc", ides="antigravity,claude")
+            self.assertTrue((root / ".agents").is_dir())
+            self.assertTrue((root / "AGENTS.md").is_file())
+            self.assertTrue((root / ".claude").is_dir())
+            self.assertTrue((root / "CLAUDE.md").is_file())
+            self.assertTrue((root / "GEMINI.md").is_file())
+            self.assertTrue((root / ".github" / "workflows" / "ci.yml").is_file())
+            self.assertFalse((root / ".codex").exists())
+            self.assertFalse((root / ".cursor").exists())
+            self.assertFalse((root / ".windsurf").exists())
+            self.assertFalse((root / ".github" / "prompts").exists())
+            self.assertIn(".codex", res["pruned"])
+
+            # Single-IDE: switch to antigravity only -> claude + CLAUDE.md also pruned
+            activate.activate(root, mode="sdlc", ides="antigravity")
+            self.assertFalse((root / ".claude").exists())
+            self.assertFalse((root / "CLAUDE.md").exists())
+            self.assertTrue((root / "GEMINI.md").is_file())
+            self.assertTrue((root / ".agents").is_dir())
+
+    def test_prune_respects_no_prune_dry_run_and_all(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".codex").mkdir(parents=True, exist_ok=True)
+            (root / ".cursor").mkdir(parents=True, exist_ok=True)
+
+            # dry_run should not delete
+            activate.activate(root, mode="vibe", ides="antigravity", dry_run=True)
+            self.assertTrue((root / ".codex").is_dir())
+            self.assertTrue((root / ".cursor").is_dir())
+
+            # no_prune=True should not delete
+            activate.activate(root, mode="vibe", ides="antigravity", no_prune=True)
+            self.assertTrue((root / ".codex").is_dir())
+            self.assertTrue((root / ".cursor").is_dir())
+
+            # ides="all" should not delete
+            activate.activate(root, mode="vibe", ides="all")
+            self.assertTrue((root / ".codex").is_dir())
+            self.assertTrue((root / ".cursor").is_dir())
+
+    def test_universal_jit_runtime_deployed_and_zero_error(self) -> None:
+        import subprocess
+        import sys
+
+        for mode in ("vibe", "sdlc", "adlc"):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root / "package.json").write_text('{"dependencies":{"react":"19.0.0","prisma":"6.0.0"}}', encoding="utf-8")
+                activate.activate(root, mode=mode, ides="antigravity")
+                self.assertTrue((root / ".agents" / "skills" / "skill-triggers.json").is_file())
+                self.assertTrue((root / "scripts" / "resolve_skills.py").is_file())
+                self.assertTrue((root / "scripts" / "hooks" / "session_start.py").is_file())
+                self.assertEqual(doctor.run_doctor(target=str(root), strict=True), 0)
+
+                sess = subprocess.run(
+                    [sys.executable, str(root / "scripts" / "hooks" / "session_start.py")],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                payload = json.loads(sess.stdout)
+                self.assertEqual(payload["mode"], mode)
+                self.assertTrue(len(payload["phase_0_skills"]) > 0)
+
+                res = subprocess.run(
+                    [
+                        sys.executable,
+                        str(root / "scripts" / "resolve_skills.py"),
+                        "--auto",
+                        "--query",
+                        "bounded context aggregate and postgres migration",
+                        "--json",
+                    ],
+                    cwd=root,
+                    capture_output=True,
+                    text=True,
+                    check=True,
+                )
+                active = [s["name"] for s in json.loads(res.stdout)["active"]]
+                self.assertIn("domain-driven-design", active)
+                if mode in ("sdlc", "adlc"):
+                    self.assertIn("database-migration-review", active)
 
 
 if __name__ == "__main__":

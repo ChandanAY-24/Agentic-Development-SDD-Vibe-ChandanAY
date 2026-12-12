@@ -15,14 +15,16 @@ if "%PY_CMD%"=="" (
 )
 
 echo [activate-ca-agents] Bootstrapping SDD-Vibe IDE adapters and verifying workspace...
-%PY_CMD% scripts\init_project.py --ides all %*
+%PY_CMD% scripts\init_project.py %*
 if errorlevel 1 exit /b %errorlevel%
 
 %PY_CMD% scripts\check_docs.py
 if errorlevel 1 exit /b %errorlevel%
 
-%PY_CMD% scripts\manifest.py --check
-if errorlevel 1 exit /b %errorlevel%
+if exist "..\vibe-code-framework" if exist "..\sdlc-framework" if exist "..\adlc-framework" (
+    %PY_CMD% scripts\manifest.py --check
+    if errorlevel 1 exit /b %errorlevel%
+)
 
 echo.
 echo [activate-ca-agents] READY!

@@ -9,10 +9,10 @@
 ![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
 
 ## Summary
-Local-first, full-stack SDD-Vibe developer command center with live workspace synchronization (`SSE` + file watcher), Kanban/Timeline project management, Team Board scoping, Dual-Budget Token Telemetry (`lean`, `standard`, `full`), Governance & Spec Viewer (`docs/spec.md`, `docs/adrs/`, `docs/changes/`, `docs/approvals/`, `docs/error-tracker.md`, `docs/risk-register.md`), and pluggable SQLite/PostgreSQL persistence.
+Local-first, full-stack SDD-Vibe pure read-only developer command center (`:4200` frontend / `:4000` backend) with live workspace synchronization (`SSE` + file watcher), Kanban/Timeline project management, Dev Team scoping, Dual-Budget Token Telemetry (`lean`, `standard`, `full`), Governance & Spec Viewer (`docs/spec.md`, `docs/features/`, `docs/adrs/`, `docs/changes/`, `docs/approvals/`, `docs/error-tracker.md`, `docs/risk-register.md`), Skill Resolver (`scripts/resolve_skills.py` across `17 *-ca-agent` commands), and pluggable SQLite/PostgreSQL persistence.
 
 ## Acceptance Criteria
 1. **Live Workspace Sync**: Automatically scans `docs/`, `docs/features/`, `docs/adrs/`, `docs/changes/`, `docs/approvals/`, `.agents/commands/`, `logs/`, and `.git/`.
-2. **Full CRUD & Board Scoping**: Supports create/update/delete for Projects, Tasks, Meetings, Members, and Team Boards (`Next board` cycles and scopes Team Overview & Workload).
-3. **Spec Governance & Safe Doc Viewer**: Allows viewing `docs/` and `logs/` safely via `/api/v1/workspace/doc` (with path-traversal protection) and transitioning feature spec statuses.
-4. **Dual-Budget Token Telemetry**: Tracks `input`, `output`, `cached` tokens and USD cost per command/model/tier via CLI, HTTP API, or UI modal.
+2. **Pure Read-Only Tracker & Board Scoping**: Reflects workspace state (`Universal Project -> project-dashboard` only) and supports read-only Team Board scoping, Quality Gate readiness (`check_docs.py`, `manifest.py --check`), and Skill Resolver inspection.
+3. **Spec Governance & Safe Doc Viewer**: Allows viewing `docs/` and `logs/` safely via `/api/v1/workspace/doc` (with path-traversal protection).
+4. **Dual-Budget Token Telemetry**: Tracks `input`, `output`, `cached` tokens and USD cost per command/model/tier via CLI, HTTP API, or UI.

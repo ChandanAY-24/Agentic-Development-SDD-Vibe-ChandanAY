@@ -171,6 +171,17 @@ def check_host_repo(host_root: Path) -> tuple[list[str], list[str], list[str]]:
             if SECRET_RE.search(text):
                 fails.append(f"Potential secret leaked in {log_file.relative_to(host_root).as_posix()}")
 
+    jit_files = (
+        ".agents/skills/skill-triggers.json",
+        "scripts/resolve_skills.py",
+        "scripts/hooks/session_start.py",
+    )
+    missing_jit = [f for f in jit_files if not (host_root / f).is_file()]
+    if not missing_jit:
+        passes.append("JIT skill resolver & hooks present")
+    elif state_file.is_file():
+        warns.append(f"JIT runtime incomplete (missing: {', '.join(missing_jit)})")
+
     return passes, warns, fails
 
 
