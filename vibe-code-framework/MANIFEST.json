@@ -16,7 +16,7 @@
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
-      "sha256": "1a4f0dd7db21bb5f7085fdb76200bb92135989203d60b6429f1e12f9f40bd403"
+      "sha256": "c696fcc0506661e56ddfed0afcf90167f50b5b9f28383b96db6e2734e752102a"
     },
     {
       "path": ".agents/commands/backend-design-ca-agent.md",
@@ -48,7 +48,7 @@
     },
     {
       "path": ".agents/commands/run-ca-agent.md",
-      "sha256": "0b0d2f1ccdd8a41eb07eaafc344ac2c02b686d4f87134f59c0a0dbe75a247f80"
+      "sha256": "3ba478f46f280b09c87f44f48614d001ac0e5d419cf7eeac4769b5ce15b88b02"
     },
     {
       "path": ".agents/commands/security-audit-ca-agent.md",
@@ -256,7 +256,7 @@
     },
     {
       "path": ".agents/workflows/activate-ca-agent.md",
-      "sha256": "1a4f0dd7db21bb5f7085fdb76200bb92135989203d60b6429f1e12f9f40bd403"
+      "sha256": "c696fcc0506661e56ddfed0afcf90167f50b5b9f28383b96db6e2734e752102a"
     },
     {
       "path": ".agents/workflows/backend-design-ca-agent.md",
@@ -288,7 +288,7 @@
     },
     {
       "path": ".agents/workflows/run-ca-agent.md",
-      "sha256": "0b0d2f1ccdd8a41eb07eaafc344ac2c02b686d4f87134f59c0a0dbe75a247f80"
+      "sha256": "3ba478f46f280b09c87f44f48614d001ac0e5d419cf7eeac4769b5ce15b88b02"
     },
     {
       "path": ".agents/workflows/security-audit-ca-agent.md",
@@ -356,11 +356,11 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "c5297714f2ec72a7359e3bf9012f2a4a13324c55eb048d4ea08df0fefa5ea5c7"
+      "sha256": "94b52a03236fb7faedc188127632f32e55ebbed7be6b321310f94cf7222fb63b"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "feff6a6374b2d65ffea579e77d67c1c4991472e10e070fef74442662e7dcb7dc"
+      "sha256": "b2b365a634986e9689f2adf195e9c86769a0ce2583bec382ded73b64e2a7269e"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -368,7 +368,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "c159a6675a96cf8a2cc2ce8de9776f1fffde7dab51dcacdf56fc2c33442fdb33"
+      "sha256": "5b611782b71c97f6464dc386b5a034d8349de6c2c2152efb0075b23dda279a1a"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -616,7 +616,7 @@
     },
     {
       "path": "guides/vibe-code-Activation-Guide.md",
-      "sha256": "e3700119988e3eb2eed3ff010861e3a5dfd1977d78c0ff19357ca40b62fd595b"
+      "sha256": "0b0fcf80cb4fdf0321f1f7be280735c1d147072ae6686c0293456d575c53fbb5"
     },
     {
       "path": "guides/vibe-code-Custom-Slash-Command-Universal.md",
@@ -1056,11 +1056,11 @@
     },
     {
       "path": "scripts/hooks/session_start.py",
-      "sha256": "1f1034ce6d3b16adda7d1327b19cd8dbaa4a870d51e8585a983fb90302a9981f"
+      "sha256": "1620f10db806a3e7407f450b1b932a319d07b2c1b2d2a42964abb66744a79560"
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "2da057f1c08e056102ce65766baf96609de69314835f9d911c886a2cdfac3860"
+      "sha256": "c799361886a8c829786cc30b3e5e811ba3438a083d3c7a4a81c988234eebbd27"
     },
     {
       "path": "scripts/log_telemetry.py",

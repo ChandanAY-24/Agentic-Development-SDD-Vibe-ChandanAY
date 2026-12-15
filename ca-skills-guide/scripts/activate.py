@@ -382,7 +382,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Activate ca-skills-guide (Vibe / SDLC / ADLC) in any repository.")
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
     parser.add_argument("--mode", default="auto", choices=["auto", "vibe", "sdlc", "adlc"], help="Framework scope")
-    parser.add_argument("--ides", default="auto", help="IDEs to sync: auto, all, none, or comma-separated list")
+    parser.add_argument("--ides", default="all", help="IDEs to sync: all, auto, none, or comma-separated list")
     parser.add_argument("--domain", help="Project domain scope (e.g., saas-webapp, ecommerce-brand, website-landing, software-app, ai-agents-rag, ml-llm-cv, os-systems)")
     parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .adlc-sdlc-vibe.json")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
@@ -411,7 +411,8 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print("  grill-me: not installed -> install: npx skills add mattpocock/skills --skill grill-me")
     print("  JIT Prompt: Understand project topic first, then run /plan-ca-agent or /plan (prompt-builder Option A/B/C)")
-    print(f"  Next:     python {SKILL_DIR / 'scripts' / 'doctor.py'} --target \"{host_root}\"")
+    print(f"  Health:   python {SKILL_DIR / 'scripts' / 'doctor.py'} --target \"{host_root}\"")
+    print(f"All set! Your codebase is ready ({str(result['mode']).upper()} mode). Start developing with /plan-ca-agent, /plan, or /dashboard-ca-agent.")
     return 0
 
 

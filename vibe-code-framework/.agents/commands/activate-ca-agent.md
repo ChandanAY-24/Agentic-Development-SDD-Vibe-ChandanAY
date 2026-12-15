@@ -8,11 +8,11 @@ argument-hint: "[optional flags, e.g. --ides antigravity,claude | --no-prune | -
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![Vibe-Code 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Zero-friction, idempotent workspace activation after copying or renaming `vibe-code-framework/` to a new project folder. Also triggered when the Developer prompts **`activate ca agents`** in chat.
+**Purpose:** Zero-friction, idempotent workspace activation after copying or renaming `vibe-code-framework/` to a new project folder. Triggered immediately when the Developer types **`activate`** (one-word chat prompt), **`activate ca agents`**, or **`/activate-ca-agent`** in chat.
 
 ## When to run
 
-**MUST** invoke immediately when the Developer types **`activate ca agents`** or **`/activate-ca-agent`** after renaming the codebase, or before starting Step 1 on a newly copied workspace.
+**MUST** invoke immediately when the Developer types **`activate`**, **`activate ca agents`**, or **`/activate-ca-agent`** in chat after renaming the codebase, or before starting Step 1 on a newly copied workspace.
 
 ## Inputs
 
@@ -22,16 +22,17 @@ argument-hint: "[optional flags, e.g. --ides antigravity,claude | --no-prune | -
 
 1. **Detect Workspace & `logs/` Hygiene:**
    - Confirm the workspace root name (e.g., `my-project/`) and verify `logs/.gitkeep` exists (creating `logs/` if missing).
-2. **Sync Selected IDE Adapters & Prune Unused Adapters (Idempotent `.py` Runner):**
-   - Run `python scripts/init_project.py --ides <active_ides>` (e.g., `--ides antigravity` or `--ides antigravity,claude` if the developer uses multiple IDEs; preserves `.agents/`, `AGENTS.md`, and all existing `docs/`).
-   - Outside the source `Agentic-SDD-Vibe` repo, `init_project.py` automatically deletes unselected IDE adapter folders/files (`.codex/`, `.cursor/`, `.windsurf/`, `.claude/`, `.github/prompts/`, `CLAUDE.md`, `GEMINI.md`) and sample docs/approvals unless `--no-prune` / `--ides all` is passed.
-3. **Validate Docs, Specs & Manifest:**
+2. **Sync All IDE Adapters (Idempotent `.py` Runner):**
+   - Run `python scripts/init_project.py --ides all` (preserves `.agents/`, `AGENTS.md`, and all existing `docs/`, and syncs Antigravity, Claude Code, Codex, Windsurf, Cursor, and Copilot adapters; only prunes if `--prune` is explicitly passed).
+3. **Validate Docs, Specs & Manifest (Self-Resolve Errors):**
    - Run `python scripts/check_docs.py` and `python scripts/manifest.py --check`.
+   - **Self-Healing Rule:** If any error occurs during `init_project.py`, `check_docs.py`, or `manifest.py --check`, resolve it yourself automatically (e.g., create missing `logs/.gitkeep`, sync adapters, repair runtime configs) and re-run until all checks pass.
    - **Skill Trigger:** Load `documentation-sync` (`.agents/skills/documentation-sync/SKILL.md`) if docs need alignment, and optionally `workflow-deployment-guider` (`.agents/skills/workflow-deployment-guider/SKILL.md`) for intake guidance (resolve via `python scripts/resolve_skills.py --command /activate-ca-agent`).
-4. **Optional Sample Cleanup & Git Hook Inquiry:**
-   - If sample specs (`docs/features/001-example-feature`, `002-student-enrollment.md`) are still present, ask the Developer in 1 line whether to clean them (`python scripts/init_project.py --clean-samples --install-git-hooks`).
-5. **Report Activation Ready, Check `grill-me`, & Start JIT Prompt Suggestion:**
-   - Confirm all `9` optional `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4400`), and recommend `/plan-ca-agent` as the next step.
+4. **Optional Sample Cleanup & Git Hook Inquiry (Non-Blocking):**
+   - Keep sample specs (`docs/features/001-example-feature`, `002-student-enrollment.md`) by default; if present, mention in 1 line that the developer can run `python scripts/init_project.py --clean-samples --install-git-hooks` anytime.
+5. **Announce "Your codebase is ready!", Check `grill-me`, & Start JIT Prompt Suggestion:**
+   - Announce clearly: **"Your codebase is ready! Now you can develop like this:"**
+   - Show the active `9` optional `*-ca-agent` slash commands, `/dashboard-ca-agent` (`http://127.0.0.1:4400`), and recommend `/plan-ca-agent` as the next step.
    - **Check & Install `grill-me` (If Missing or Not Installed):** Check if `grill-me` (or `mattpocock-skills` / `grilling`) is installed in the developer's system/workspace (user/workspace skills directory, `~/.claude/skills/grill-me`, `~/.gemini/config/plugins/mattpocock-skills/skills/grilling`). If missing or not installed, offer/run (with developer consent) `npx skills add mattpocock/skills --skill grill-me` (or IDE plugin `mattpocock-skills`), keeping `requirements-analysis` as the built-in fallback.
    - **Start `## JIT Prompt Suggestion & Reference`:** Immediately invoke `.agents/skills/prompt-builder/SKILL.md` + `docs/prompts.md` — **understand/confirm the project topic first** (from repo context, `docs/product.md`, or 1 concise question if unknown), ingest any provided references, and present a topic- and scope-matched starter **JIT Prompt Suggestion Card** (Option A / Option B / Option C) for universal project scope prompting, `/plan-ca-agent`, or `/plan`.
 

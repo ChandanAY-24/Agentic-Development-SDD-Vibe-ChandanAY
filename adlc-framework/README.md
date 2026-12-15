@@ -113,7 +113,7 @@ node scripts/run_dashboard.js --install
 
 ## 📚 Guides (`guides/`)
 
-- **[adlc-Activation-Guide.md](guides/adlc-Activation-Guide.md)** — Zero-conflict bootstrap (`activate ca agents` / `/activate-ca-agent`) for all `32` slash commands, `23` skills, and 6+ IDE adapters.
+- **[adlc-Activation-Guide.md](guides/adlc-Activation-Guide.md)** — One-word chat bootstrap (`activate`, `activate ca agents`, or `/activate-ca-agent`) for all `32` slash commands, `27` skills, and 6+ IDE adapters.
 - **[adlc-ADLC-vs-SDLC-and-FDE-Guide.md](guides/adlc-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-track guide for ADLC vs. SDLC vs. Hybrid and Forward Deployed Engineering (FDE).
 - **[adlc-Team-Based-Guide.md](guides/adlc-Team-Based-Guide.md)** — Operational playbook for the 4-Group / 14-Team `agentic-team-ecosystem`.
 - **[adlc-External-Skills-Guide.md](guides/adlc-External-Skills-Guide.md)** — External skills & MCP registry with Rank #1 selection criteria and 5-Point Security Vetting.

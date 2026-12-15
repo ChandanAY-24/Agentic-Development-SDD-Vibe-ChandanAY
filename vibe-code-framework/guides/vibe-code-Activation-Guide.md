@@ -30,16 +30,13 @@ Using **`activate ca agents`** (in chat), **`/activate-ca-agent`** (slash comman
 
 ## 2. All 3 Ways to Activate (Choose Any One)
 
-### Method A: AI Agent Chat (Fastest — Zero Terminal Typing)
-Open your renamed project folder at the **workspace root** in your IDE and type either:
+### Method A: AI Agent Chat (Fastest — One Word, Zero Terminal Typing)
+Open your renamed project folder at the **workspace root** in your IDE and just type:
 ```text
-activate ca agents
+activate
 ```
-or use the `/` autocomplete slash command:
-```text
-/activate-ca-agent
-```
-The AI agent automatically reads [`.agents/commands/activate-ca-agent.md`](../.agents/commands/activate-ca-agent.md) and runs the full idempotent bootstrap, `logs/` check, `check_docs.py`, and `manifest.py --check`.
+*(You can also use `activate ca agents` or `/activate-ca-agent`.)*
+The AI agent automatically reads [`.agents/commands/activate-ca-agent.md`](../.agents/commands/activate-ca-agent.md), syncs all IDE adapters (`--ides all`), verifies `logs/`, `check_docs.py`, and `manifest.py --check`, self-resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
 
 ---
 

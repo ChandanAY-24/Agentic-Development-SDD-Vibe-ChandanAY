@@ -12,11 +12,11 @@
     },
     {
       "path": ".agents/commands/README.md",
-      "sha256": "675465aefb953c5b47f54b4f16003b9ab799abec8b96f8805e662d41bbdd73cd"
+      "sha256": "0eae6cdc353b501e0b344075bfb5d938789ec46c23ee75456f7e2652a6592d84"
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
+      "sha256": "4788efe92502dbce16fcfc97079e02742bd62ef7a391b82ffcf8c173ab047e8c"
     },
     {
       "path": ".agents/commands/backend-design-ca-agent.md",
@@ -64,7 +64,7 @@
     },
     {
       "path": ".agents/commands/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
+      "sha256": "b4d15a1bc296598b8f7022f5b4e07625dbabc24fbe946f90f43bff5b5b37c7a2"
     },
     {
       "path": ".agents/commands/security-audit-ca-agent.md",
@@ -316,7 +316,7 @@
     },
     {
       "path": ".agents/workflows/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
+      "sha256": "4788efe92502dbce16fcfc97079e02742bd62ef7a391b82ffcf8c173ab047e8c"
     },
     {
       "path": ".agents/workflows/backend-design-ca-agent.md",
@@ -364,7 +364,7 @@
     },
     {
       "path": ".agents/workflows/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
+      "sha256": "b4d15a1bc296598b8f7022f5b4e07625dbabc24fbe946f90f43bff5b5b37c7a2"
     },
     {
       "path": ".agents/workflows/security-audit-ca-agent.md",
@@ -448,11 +448,11 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "3f0cc4c0d48bfe24159a45b05dab67062c908081d53914635ccc00fb418a9bf5"
+      "sha256": "4acd7260b4a1b5dbe2c1350ca90aa906d163f172daf874fc9038073738aacff9"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "6539ed00e0b0254d59616b23f7f569bf0ee40b12d1bf5653a753b3e5eec58e99"
+      "sha256": "906a173e332601e12a55f71aafa0bb7ddff90784b020061762a63b3b05ee8ef8"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -460,7 +460,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "ce1c724e3bac74b7d206757aa3e531cf261861455dd43c438aa37632b1afd166"
+      "sha256": "aec0f1554ca459557e2557e6bd396b57af7c80e52947731a72e61255c1f0a9c5"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -792,7 +792,7 @@
     },
     {
       "path": "guides/sdlc-Activation-Guide.md",
-      "sha256": "512eec713aff2b6601b112b6d6f19ca74cd0235100b41db170cbb24fc02cb33b"
+      "sha256": "7706dcae277d03352b66e96224546a1b5516566f678c9dc73b6fe4aaeaf68274"
     },
     {
       "path": "guides/sdlc-Custom-Slash-Command-RMS.md",
@@ -1240,11 +1240,11 @@
     },
     {
       "path": "scripts/hooks/session_start.py",
-      "sha256": "1f1034ce6d3b16adda7d1327b19cd8dbaa4a870d51e8585a983fb90302a9981f"
+      "sha256": "1620f10db806a3e7407f450b1b932a319d07b2c1b2d2a42964abb66744a79560"
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "2da057f1c08e056102ce65766baf96609de69314835f9d911c886a2cdfac3860"
+      "sha256": "a1cbd9b0a6772dc84fc05c3a24121ad5a3d027dbfc83b0a8790ac97dba933fdd"
     },
     {
       "path": "scripts/log_telemetry.py",

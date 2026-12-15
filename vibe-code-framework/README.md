@@ -97,7 +97,7 @@ node scripts/run_dashboard.js --install
 
 ## 📚 Guides (`guides/`)
 
-- **[vibe-code-Activation-Guide.md](guides/vibe-code-Activation-Guide.md)** — Zero-conflict bootstrap (`activate ca agents` / `/activate-ca-agent`) for all `9` optional commands and `12` skills.
+- **[vibe-code-Activation-Guide.md](guides/vibe-code-Activation-Guide.md)** — One-word chat bootstrap (`activate`, `activate ca agents`, or `/activate-ca-agent`) for all `9` optional commands and `16` skills.
 - **[vibe-code-Custom-Slash-Command-Universal.md](guides/vibe-code-Custom-Slash-Command-Universal.md)** — Operational reference for the `9` optional `*-ca-agent` commands.
 - **[vibe-code-External-Skills-Guide.md](guides/vibe-code-External-Skills-Guide.md)** — External UI/UX skills & GitHub skill references (`scripts/resolve_skills.py`).
 - **[vibe-code-Production-Guide-Universal.md](guides/vibe-code-Production-Guide-Universal.md)** — Universal prototype-to-production & deployment reference guide.

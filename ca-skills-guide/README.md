@@ -78,8 +78,10 @@ Copy the `ca-skills-guide/` directory into your target repository using whicheve
 
 > **Prerequisite:** Python `3.9+` (`python`, `python3`, or `py -3` on Windows). Zero third-party packages required.
 
-### Step 2 — Run One-Command Activation (`activate.py`)
-Open a terminal at your **repository root** and run:
+### Step 2 — One-Word Chat Activation (`activate`) or Terminal CLI
+**Fastest (Chat Area):** Once `ca-skills-guide/` is in your repository, just type **`activate`** in your AI IDE chat area. The agent automatically runs `activate.py --mode auto --ides all` + `doctor.py`, resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
+
+**Or run from a terminal** at your **repository root**:
 
 **Windows (PowerShell):**
 ```powershell

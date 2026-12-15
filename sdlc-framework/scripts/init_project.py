@@ -291,7 +291,7 @@ def run_wizard() -> tuple[str, bool]:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Initialize framework in a target project.")
-    parser.add_argument("--ides", default="antigravity", help="Comma-separated IDEs for sync_ide_adapters.py")
+    parser.add_argument("--ides", default="all", help="Comma-separated IDEs for sync_ide_adapters.py (or 'all' / 'auto')")
     parser.add_argument("--domain", help="Project domain scope (saas-webapp, ecommerce-brand, website-landing, software-app, ai-agents-rag, ml-llm-cv, os-systems)")
     parser.add_argument("--minimal", action="store_true", help="Sync only Core onboarding commands")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
@@ -316,7 +316,8 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
 
-    sync_cmd = [sys.executable, str(ROOT / "scripts" / "sync_ide_adapters.py"), "--ides", args.ides]
+    ides_arg = "all" if args.ides.strip().lower() == "auto" else args.ides
+    sync_cmd = [sys.executable, str(ROOT / "scripts" / "sync_ide_adapters.py"), "--ides", ides_arg]
     if args.minimal:
         sync_cmd.append("--minimal")
     if args.dry_run:
@@ -349,6 +350,7 @@ def main(argv: list[str]) -> int:
     if not args.dry_run:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "check_docs.py")], cwd=ROOT, check=True)
     print("init_project: OK")
+    print("All set! Your SDLC codebase is ready. Start developing with /plan-ca-agent or /dashboard-ca-agent (run --clean-samples anytime to remove samples).")
     return 0
 
 

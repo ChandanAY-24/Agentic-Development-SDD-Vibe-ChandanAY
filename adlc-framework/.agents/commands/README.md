@@ -99,7 +99,7 @@ Standardized Report to Chat & UI`"]):::report
 
 | Command | Category | Purpose | Required Evidence |
 | :--- | :--- | :--- | :--- |
-| **`/activate-ca-agent`** | Setup | Collision-free workspace activation (`activate ca agents`) after renaming `adlc-framework/`. | Synced IDE adapters, `check_docs.py`, `manifest.py --check`, `logs/`. |
+| **`/activate-ca-agent`** | Setup | One-word chat activation (`activate`, `activate ca agents`) after renaming `adlc-framework/`. | Synced IDE adapters, `check_docs.py`, `manifest.py --check`, `logs/`. |
 | **`/team-ecosystem-ca-agent`** | Orchestration | Step-by-step 14-team Agentic AI Development Ecosystem (`agentic-team-ecosystem`). | Domain classification, gated step report, `logs/*.log`. |
 | **`/plan-ca-agent`** | Planning | Scoped, read-only system design proposal. | Plan artifact, risk analysis, no code modified. |
 | **`/task-ca-agent`** | Planning | Atomic task harness initialization and contract tracking. | `docs/task.md` entry, sequential task ID. |

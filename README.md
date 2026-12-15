@@ -180,9 +180,9 @@ node --version     # >= v18.0.0
   2. Rename the directory to your target application name using **any naming style you prefer** — `UPPERCASE`, `lowercase`, `CamelCase`, `PascalCase`, `snake_case`, or `kebab-case` (e.g., `MyAwesomeSaaS/`, `my-agent-app/`, `MY_SAAS/`, or `myAwesomeApp/`).
   3. Open the renamed folder at the **root** in your AI coding IDE (Cursor, Windsurf, Claude Code, Antigravity, VS Code).
 
-### Step 2: Collision-Free Activation (`activate ca agents`), Verification & Dashboard
+### Step 2: One-Word Chat Activation (`activate`), Verification & Dashboard
 Inside your renamed project folder:
-1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(In `vibe-code-framework/`, commands are optional — plain-English prompts work too. Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
+1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`, self-resolves any setup errors, and announces your codebase is ready. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), `python scripts/init_project.py --ides all`, or use the interactive onboarding wizard / Core-5 minimal mode:
    - `python scripts/init_project.py --wizard` *(3-question setup + starter prompt)*
    - `python scripts/init_project.py --ides all --minimal` *(syncs only Core commands: `activate`, `plan`, `run`, `tdd`/`implement`, `verify`, `release-check`)*

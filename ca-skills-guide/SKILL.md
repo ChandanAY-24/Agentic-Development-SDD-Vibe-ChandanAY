@@ -11,7 +11,12 @@ description: "Portable, all-in-one unified skill for Agentic-SDD-Vibe (Vibe, SDL
 
 ## 1. Activation & Scope Routing
 
-When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any request to set up/follow Vibe, SDLC, or ADLC):
+When this skill is triggered (via bare **`activate`** in chat, `activate ca agents`, `/activate-ca-agent`, `/plan-ca-agent`, or any request to set up/follow Vibe, SDLC, or ADLC):
+
+0. **Zero-Touch Auto-Activation (when user types `activate` in chat):**
+   - Immediately locate `<skill-dir>/scripts/activate.py` and run `python <skill-dir>/scripts/activate.py --mode auto --ides all` followed by `python <skill-dir>/scripts/doctor.py`.
+   - If any error occurs during activation or `doctor.py` checks, resolve it automatically yourself (e.g., create missing `logs/.gitkeep`, fix `.gitignore`, re-run sync) and re-verify until `0 failures, 0 warnings`.
+   - Once verified, announce **"Your codebase is ready! Now you can develop like this:"** with the detected mode, synced commands/skills across IDEs, and immediate next steps (`/plan-ca-agent` or `/plan`).
 
 1. **Check Active Scope:**
    - Read `.adlc-sdlc-vibe.json` (or legacy `.sdd-vibe.json`) in the repo root if present (`mode`: `"vibe" | "sdlc" | "adlc"`).

@@ -89,7 +89,7 @@ def main() -> int:
 
     if not adapters_synced:
         status["activation_hint"] = (
-            "Type 'activate ca agents' (or /activate-ca-agent) in chat, "
+            "Type 'activate' (or 'activate ca agents' / /activate-ca-agent) in chat, "
             "or run .\\activate-ca-agents.bat / ./activate-ca-agents "
             "(or python scripts/init_project.py --ides all) in terminal."
         )

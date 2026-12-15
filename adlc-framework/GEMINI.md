@@ -18,7 +18,8 @@
    - **Phase 2 (Sandbox):** Validate prompts, tool loops, and trajectories (`PROTOTYPE` → `DRAFT`) with masked fixtures.
    - **Phase 3 (Contract Lock & Evals):** Lock `AGENT-###` contracts (`docs/approvals/`) and pass Golden, Trajectory, Rubric, and Red-Team evals (`adlc-evals`).
    - **Phase 4 (AgentOps & Release):** Enforce `ai_security_check.py` (OWASP LLM/Agentic Top-10), span tracing, and `/release-check-ca-agent`.
-3. **Mandatory `32` `*-ca-agent` Commands & `27` Skills:**
+3. **Mandatory `32` `*-ca-agent` Commands & `27` Skills (One-Word `activate`):**
+   - Typing **`activate`** (or `activate ca agents` / `/activate-ca-agent`) in chat immediately runs `python scripts/init_project.py --ides all`, `check_docs.py`, and `manifest.py --check`, auto-resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
    - Support all `17` canonical commands + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands.
    - Resolve active skills and GitHub skill references deterministically via `python scripts/resolve_skills.py`.
 4. **Mandatory Development Logging (`logs/` Folder):**

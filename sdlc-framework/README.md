@@ -178,9 +178,9 @@ mv sdlc-framework MyProductionApp
 cd MyProductionApp
 ```
 
-### Step 2: Collision-Free Activation (`activate ca agents`) & Slash Commands
+### Step 2: One-Word Chat Activation (`activate`) & Slash Commands
 After renaming `sdlc-framework/` to your chosen project folder name (e.g., `MyProductionApp/` — see [`guides/sdlc-Activation-Guide.md`](guides/sdlc-Activation-Guide.md) for full details):
-1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, and readies all `17` `*-ca-agent` commands. *(Uses `activate ca agents` instead of bare `activate`/`start`/`run` to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
+1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, self-resolves any setup errors, and readies all `17` `*-ca-agent` commands. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
 2. **In Terminal (Wrapper or `.py`):**
    ```bash
    # Windows (CMD / PowerShell)
