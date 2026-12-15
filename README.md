@@ -128,19 +128,27 @@ Run `python scripts/sync_ide_adapters.py --ides all` (inside `sdlc-framework/` f
 
 ```text
 Agentic-SDD-Vibe/
-├── README.md                                         # Dual-framework overview & quick-start
+├── README.md                                         # Tri-framework overview, quick-start & architecture
+├── COMPLETE-STEP-BY-STEP-GUIDE.md                    # End-to-end operator walkthrough
+├── CHANGELOG.md                                      # Versioned release history
 ├── LICENSE.md                                        # MIT License (Chandan Adhikary)
-├── PROJECT-MANAGER-DASHBOARD-GUIDE.md                # In-IDE Project-Manager-Dashboard Guide (Port 4200)
 ├── GEMINI.md                                         # Master Agent Configuration & Operational Contracts
+├── llms.txt / llms-full.txt                          # Machine-readable agent & AEO navigation index
 ├── .github/
 │   ├── SECURITY.md                                   # Vulnerability disclosure & security policy
-│   └── workflows/frameworks-ci.yml                   # CI pipeline validating both frameworks
+│   ├── scripts/check_framework_parity.py             # Shared script & dashboard parity guard
+│   └── workflows/frameworks-ci.yml                   # CI pipeline validating all frameworks & ca-skills-guide
+├── docs/diagrams/                                    # 69 editorial 2D SVGs + interactive gallery.html
+├── examples/                                         # Reference example projects (e.g., taskflow-saas/)
 │
-└── 📦 CANONICAL STARTER BLUEPRINTS:
-    ├── sdlc-framework/                           # Pure 1-in-2 SDLC Starter Template (Port 4200)
+└── 📦 CANONICAL STARTER BLUEPRINTS & PORTABLE SUITE:
+    ├── vibe-code-framework/                          # Vibe-Coding Starter Template (Ports :4400 / :4002)
+    │   └── guides/                                   # Vibe-Code & Production Reference Guides
+    ├── sdlc-framework/                               # Full 1-in-2 SDLC Starter Template (Ports :4200 / :4000)
     │   └── guides/                                   # SDD-Vibe-*.md SDLC & Reference Guides
-    └── adlc-framework/                # Pure ADLC + 14-Team + FDE Template (Port 4200)
-        └── guides/                                   # ADLC, Team Ecosystem, Eval & FDE Guides
+    ├── adlc-framework/                               # Full ADLC + 14-Team + FDE Template (Ports :4300 / :4100)
+    │   └── guides/                                   # ADLC, Team Ecosystem, Eval & FDE Guides
+    └── ca-skills-guide/                              # Portable single-folder tri-framework skill suite
 ```
 
 ---
@@ -256,13 +264,13 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `12` optional commands, `14` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `20` commands, `21` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `35` commands (`14`-Team Ecosystem), `25` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `12` optional commands, `23` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `20` commands, `27` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `35` commands (`14`-Team Ecosystem), `31` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
 | **20+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (35 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, SEO/AEO/GEO/AIO/SXO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
-| **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
+| **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 69 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
 | **AEO & AI-Discoverability Kit** | [`sdlc-framework/.agents/templates/aeo/`](sdlc-framework/.agents/templates/aeo/) | Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD templates & `check_aeo.py` | Markdown, XML, JSON-LD, Python |
 | **Stage-D Deployment Pack** | [`sdlc-framework/.agents/templates/deploy/`](sdlc-framework/.agents/templates/deploy/) | Multi-stage `Dockerfile`, `docker-compose.yml`, and zero-dependency HTTP `smoke_check.py` | Docker, Compose, Python 3.9+ stdlib |
 
@@ -274,9 +282,9 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 <summary><strong>What is Agentic-SDD-Vibe and how do its three frameworks work?</strong></summary>
 
 **Agentic-SDD-Vibe** is a tri-framework suite organized by workflow rigor and production scope:
-- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `12` optional `*-ca-agent` commands, `14` Vibe skills, and `:4400/:4002` dashboard.
-- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `20` canonical commands, `21` skills, and `:4200/:4000` dashboard.
-- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `35` commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `25` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
+- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `12` optional `*-ca-agent` commands, `23` Vibe skills, and `:4400/:4002` dashboard.
+- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `20` canonical commands, `27` skills, and `:4200/:4000` dashboard.
+- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `35` commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `31` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
 </details>
 
 <details>
@@ -299,7 +307,31 @@ Yes. The Mission Control Dashboard (`:4400/:4002` for Vibe-Code, `:4200/:4000` f
 
 ---
 
-## 🛡️ License, Releases & Governance
+## 🧪 Testing & CI Verification
 
+The repository includes an automated CI pipeline ([`.github/workflows/frameworks-ci.yml`](.github/workflows/frameworks-ci.yml)) and local validation scripts across all three frameworks and `ca-skills-guide/`:
+
+```bash
+# Framework parity, docs, manifest & AEO checks
+python .github/scripts/check_framework_parity.py
+python sdlc-framework/scripts/check_docs.py
+python sdlc-framework/scripts/manifest.py --check
+python sdlc-framework/scripts/check_aeo.py
+
+# Portable skill suite bundle & unit tests
+python ca-skills-guide/scripts/build_bundle.py --check
+python ca-skills-guide/scripts/doctor.py --self-only --strict
+python -m unittest discover -s ca-skills-guide/tests -v
+
+# Framework script test suite (run inside vibe-code-framework/, sdlc-framework/, or adlc-framework/)
+node scripts/run-tests.js
+```
+
+---
+
+## 🛡️ Security, Contributing & License
+
+- **Security Policy:** See [`.github/SECURITY.md`](.github/SECURITY.md) for vulnerability reporting and secret-redaction rules. Never commit API keys, credentials, or unsanitized logs.
+- **Contributing:** Keep shared scripts and dashboard files in sync across all three frameworks (`check_framework_parity.py`), update `MANIFEST.json` (`manifest.py`) and `ca-skills-guide/bundles/` (`build_bundle.py`) when modifying `.agents/` assets, and verify all CI checks pass before opening a PR.
 - **Current Release:** **`v3.0.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
 - **License:** This repository and all three frameworks are distributed under the [MIT License](LICENSE.md). All projects instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.

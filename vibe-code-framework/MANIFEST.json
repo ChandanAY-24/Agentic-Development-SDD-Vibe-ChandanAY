@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 332,
+  "file_count_excluding_manifest": 334,
   "files": [
     {
       "path": ".agents/README.md",
@@ -60,7 +60,7 @@
     },
     {
       "path": ".agents/commands/verify-ca-agent.md",
-      "sha256": "5f7aef9e346c9e6449ff529335d757c33e05f7f03da9e0449c61f3282cd65ffe"
+      "sha256": "1ea96e720e9967c6c5965c245a395a30381fc74cbd96816214feaa6bd8905a9f"
     },
     {
       "path": ".agents/domain-scopes.json",
@@ -112,7 +112,7 @@
     },
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
-      "sha256": "ecec1b9f72f2bed3aa8c406c9d0f8da4175802fb9a04564b639010f66391b333"
+      "sha256": "faf993b3c9789b40b4c20751040c3140ffa6b2bdee7aaf6ed3d2fcc2e9488da2"
     },
     {
       "path": ".agents/skills/domain-driven-design/SKILL.md",
@@ -139,6 +139,10 @@
       "sha256": "3236a3fa26819b3ca4a1655af8a5462655a5c67f02fbf0f822a326f340fb5f3a"
     },
     {
+      "path": ".agents/skills/readme-architect/SKILL.md",
+      "sha256": "80867f9c85b64066b1e581a1169a48ea20a2f7b0786b9195f0dd4b85bb0fdb49"
+    },
+    {
       "path": ".agents/skills/requirements-analysis/SKILL.md",
       "sha256": "815e864ab7d37e26e80d635d795b2a82fdbffc9de8c07d188295b727aff6ee42"
     },
@@ -148,7 +152,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "934374841a66b3f354962f7c8f41d073697d4fd7d81f5e29c49ad34e7e275614"
+      "sha256": "8eb91fdd0a06a659d2f7b44a3eb43fba862b191857cc7826ab440b10c9e7326f"
     },
     {
       "path": ".agents/skills/system-design-architect/SKILL.md",
@@ -368,7 +372,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "0e1b500b2536886a69a8a9ff7e14f2a71243151142866cf4541b98b9a67f0517"
+      "sha256": "146f41b727d0777184b2257f0325da420cbdec21a520a4fc0bb88366a4b7c7a0"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -388,7 +392,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "1f6e300686c0fd74a00e2b4e696540ffa0ca0c5a1254042a336d20ba67b9a8c8"
+      "sha256": "59b846e9c995383984ab1ac65d23779f7030ffc7c8cb0b54c02039c19533384c"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -805,6 +809,10 @@
     {
       "path": "docs/prompts.md",
       "sha256": "f16004f6f626919e81ce226867ed33f79068e83fbd3f48539ed400000905f35d"
+    },
+    {
+      "path": "docs/readme-guide.md",
+      "sha256": "b4b08f8f5806d07cb54338e3ae73e868d5e8200c612075227f24c396bd963956"
     },
     {
       "path": "docs/rules.md",

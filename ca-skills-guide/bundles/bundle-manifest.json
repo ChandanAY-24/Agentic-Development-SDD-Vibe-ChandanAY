@@ -32,6 +32,7 @@
         "mnc-guardrail",
         "prd-writer",
         "prompt-builder",
+        "readme-architect",
         "requirements-analysis",
         "security-auditor",
         "system-design-architect",
@@ -81,6 +82,7 @@
         "performance-profiler",
         "prd-writer",
         "prompt-builder",
+        "readme-architect",
         "release-validator",
         "requirements-analysis",
         "security-auditor",
@@ -152,6 +154,7 @@
         "performance-profiler",
         "prd-writer",
         "prompt-builder",
+        "readme-architect",
         "release-validator",
         "requirements-analysis",
         "security-auditor",
@@ -168,16 +171,16 @@
   "counts": {
     "vibe": {
       "commands": 12,
-      "skills": 22
+      "skills": 23
     },
     "sdlc": {
       "commands": 20,
-      "skills": 26
+      "skills": 27
     },
     "adlc": {
       "commands": 35,
-      "skills": 30
+      "skills": 31
     }
   },
-  "total_unique_files": 115
+  "total_unique_files": 116
 }

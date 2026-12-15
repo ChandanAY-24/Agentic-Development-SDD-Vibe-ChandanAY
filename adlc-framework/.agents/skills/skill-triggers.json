@@ -1326,6 +1326,39 @@
         "kubernetes",
         "terraform"
       ]
+    },
+    "readme-architect": {
+      "mode": "mode-1-auto",
+      "priority": 87,
+      "phases": [
+        "phase-0-intake",
+        "phase-1-plan",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/verify-ca-agent",
+        "/handoff-ca-agent",
+        "/release-check-ca-agent"
+      ],
+      "tracks": [
+        "VIBE",
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "README.md",
+        "docs/readme-guide.md"
+      ],
+      "why_now": "Author and audit README.md against verified codebase facts, diagram-design SVGs, and 4-dimension quality gate.",
+      "demand_keywords": [
+        "readme",
+        "README.md",
+        "documentation",
+        "onboarding",
+        "badges"
+      ],
+      "stack_signals": []
     }
   },
   "team_mapping": {

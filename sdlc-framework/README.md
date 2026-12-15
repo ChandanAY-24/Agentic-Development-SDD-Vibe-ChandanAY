@@ -4,7 +4,7 @@
 > ✅ **Developer Profile & Production Readiness:**
 > - **Target Audience:** **Junior, Intermediate, Senior & Advanced Developers**
 > - **Workflow Mode:** **Full SDLC** (Architecture → Sensory UI Demo → Formal Spec Lock `APPROVED` → Red-Green-Refactor TDD → SAST & Release Gates)
-> - **Custom Commands (`*-ca-agent`):** **Mandatory** (`17` canonical `*-ca-agent` slash commands)
+> - **Custom Commands (`*-ca-agent`):** **Mandatory** (`20` canonical `*-ca-agent` slash commands)
 > - **Production Readiness:** **✅ Great approach for production** (deterministic web apps, SaaS, APIs, databases, and auth). *(For non-coder/basic Vibe-only prototyping, use [`../vibe-code-framework/`](../vibe-code-framework/README.md); for Senior/Advanced multi-agent orchestration, use [`../adlc-framework/`](../adlc-framework/README.md).)*
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
@@ -85,7 +85,7 @@ cd MyProductionApp
 
 ### Step 2: One-Word Chat Activation (`activate`) & Slash Commands
 After renaming `sdlc-framework/` to your chosen project folder name (e.g., `MyProductionApp/` — see [`guides/sdlc-Activation-Guide.md`](guides/sdlc-Activation-Guide.md) for full details):
-1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, self-resolves any setup errors, and readies all `17` `*-ca-agent` commands. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
+1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, self-resolves any setup errors, and readies all `20` `*-ca-agent` commands. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
 2. **In Terminal (Wrapper or `.py`):**
    ```bash
    # Windows (CMD / PowerShell)
@@ -95,7 +95,7 @@ After renaming `sdlc-framework/` to your chosen project folder name (e.g., `MyPr
    # Direct Python method (always supported)
    python scripts/init_project.py --ides all
    ```
-3. Focus your AI agent chat and type `/`. Confirm all `17` `*-ca-agent` commands appear with descriptions.
+3. Focus your AI agent chat and type `/`. Confirm all `20` `*-ca-agent` commands appear with descriptions.
 
 ---
 
@@ -105,8 +105,11 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Command | Category | Operational Purpose |
 | :--- | :--- | :--- |
-| `/activate-ca-agent` | Setup | Activates and syncs all 17 `*-ca-agent` commands, 21 skills, and hooks for the current IDE. |
-| `/plan-ca-agent` | Planning | Scoped, read-only system design and architectural alignment. |
+| `/activate-ca-agent` | Setup | Activates and syncs all 20 `*-ca-agent` commands, 27 skills, and hooks for the current IDE. |
+| `/plan-ca-agent` | Planning | Scoped, read-only discovery, research, and Task-Tracker Gate #1. |
+| `/system-design-ca-agent` | Architecture | System design & architecture (`diagram-design` editorial 2D SVGs) → Gate #2. |
+| `/frontend-design-ca-agent` | Design | Frontend research team, Golden Rules, UI concepts & prototype → Gates #3/#4. |
+| `/backend-design-ca-agent` | Architecture | Backend / BaaS design (API contracts, DB schema, AuthN/AuthZ, RLS) → Gate #5. |
 | `/task-ca-agent` | Planning | Atomic task harness initialization and contract tracking. |
 | `/spec-check-ca-agent` | Specs | Validates feature spec compliance against acceptance criteria. |
 | `/change-request-ca-agent` | Specs | Formal change request, impact assessment, and spec revision. |

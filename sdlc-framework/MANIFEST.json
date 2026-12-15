@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 378,
+  "file_count_excluding_manifest": 380,
   "files": [
     {
       "path": ".agents/README.md",
@@ -44,7 +44,7 @@
     },
     {
       "path": ".agents/commands/handoff-ca-agent.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
+      "sha256": "93bc0ed9e60c13e7dfcd5385aff63ca7810292529ffad22d8d24eab5b0c204b6"
     },
     {
       "path": ".agents/commands/implement-ca-agent.md",
@@ -56,7 +56,7 @@
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
+      "sha256": "744eecb218a0efc52d949ad68a9b643ac52ebd8e8009e5083c8cd517b2f41fc5"
     },
     {
       "path": ".agents/commands/review-ca-agent.md",
@@ -144,7 +144,7 @@
     },
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
-      "sha256": "9b227fa0eac489e452eaf548f0d1540fdab526495bcae3323cc2128316b5ddac"
+      "sha256": "04b868daf9c60c471ac0f0aa2cf3fc665f390f7f6662a5b56c13436cd64ecfcb"
     },
     {
       "path": ".agents/skills/domain-driven-design/SKILL.md",
@@ -175,6 +175,10 @@
       "sha256": "be2774bb04912cba4e20d986dee35534c706b2ff52c7213a9249dcb402904761"
     },
     {
+      "path": ".agents/skills/readme-architect/SKILL.md",
+      "sha256": "80867f9c85b64066b1e581a1169a48ea20a2f7b0786b9195f0dd4b85bb0fdb49"
+    },
+    {
       "path": ".agents/skills/release-validator/SKILL.md",
       "sha256": "20c209794542a5582505c3495563ea02faf7d0f1d6ea4f0f30aff6b7abfe16e1"
     },
@@ -188,7 +192,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "51aadef4da762d1f57e59c79d038cbc36009a1ef2f804b9792c066ef7a3f9feb"
+      "sha256": "e4b00f37c5580015af68d9b197c8a3d0fa2466e6381aa4bc94e00c76bd253f7d"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -460,7 +464,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "c0e2e8ac34e1d81d43d673a2d7c244a960519c32065b4364e49c1d47194d5dc0"
+      "sha256": "6bc215696687676327a1db4999d3b36610632914bd7b324e691b005a1cc03ed3"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -480,7 +484,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "7329864999775cd07ac4c1b81078463d6da5f5392b2f5ef9cf3f756bd88f4588"
+      "sha256": "9a925fc4227a437a3e4435ec2b091a6b39cc65c4396d1efea078cded48fab735"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -957,6 +961,10 @@
     {
       "path": "docs/prompts.md",
       "sha256": "7abffd0f3806f08a2c9739e41bacdf3e1f641ecdbf6275dd9af3d689215a2ae6"
+    },
+    {
+      "path": "docs/readme-guide.md",
+      "sha256": "ed6eb9c46fa655cc48a49727866a5af56ec59394ab9cc3775acc67a6468488ca"
     },
     {
       "path": "docs/release-checklist.md",

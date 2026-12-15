@@ -27,6 +27,7 @@ description: "Keep docs consistent: product.md, prd.md, docs/features, spec.md i
 3. **Changelog & Memory Update:**
    - Record feature/behavior changes in `docs/CHANGELOG.md`, process changes in `docs/guideline-CHANGELOG.md`, and verified state recaps in `docs/memory.md`.
 4. **README, Visuals & Release Version Sync:**
+   - Invoke [`readme-architect`](../readme-architect/SKILL.md) (and consult `docs/readme-guide.md`) whenever creating or updating `README.md`—verifying inspected paths, commands, versions, `diagram-design` SVGs (Mermaid fallback only), restrained badges, and the 4-dimension quality audit.
    - Verify `README.md` reflects the latest release version (`vX.Y.Z`), accurate project description, clean presentation, and valid diagrams/images/optional demo videos where helpful.
    - Ensure all required `.md` and `.txt` files follow project formatting criteria (governed headers, valid YAML frontmatter, clean tables/fences, resolved links).
 5. **Automated Gate Execution:**

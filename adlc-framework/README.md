@@ -4,7 +4,7 @@
 > 🏆 **Developer Profile & Production Readiness:**
 > - **Target Audience:** **Senior & Advanced Developers**
 > - **Workflow Mode:** **Full Orchestration** (4-Phase ADLC + 14-Team Agentic Ecosystem + Golden/Trajectory/Red-Team Evals + FDE + AI Security)
-> - **Custom Commands (`*-ca-agent`):** **Mandatory** (`32` `*-ca-agent` slash commands: `17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`)
+> - **Custom Commands (`*-ca-agent`):** **Mandatory** (`35` `*-ca-agent` slash commands: `20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`)
 > - **Production Readiness:** **🏆 Best approach for production** (complex, multi-team, AI-native, probabilistic, and enterprise-scale systems).
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
@@ -14,8 +14,8 @@
 
 [![Framework](https://img.shields.io/badge/Framework-ADLC_Full_Orchestration-7c3aed?style=for-the-badge&logo=shield)](.)
 [![Release](https://img.shields.io/badge/Version-3.0.0-indigo?style=for-the-badge)](../CHANGELOG.md)
-[![Commands](https://img.shields.io/badge/Slash_Commands-32_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
-[![Skills](https://img.shields.io/badge/Skills-27_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
+[![Commands](https://img.shields.io/badge/Slash_Commands-35_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
+[![Skills](https://img.shields.io/badge/Skills-31_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4300_%2F_4100-teal?style=for-the-badge)](project-dashboard/README.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
@@ -53,7 +53,7 @@
 
 ## 🤖 Agentic Team Ecosystem Workflow (First Choice)
 
-> **First-Choice Development Model (ADLC / Multi-Team):** Whole features and agentic workflows in `adlc-framework/` are developed through [`agentic-team-ecosystem`](.agents/skills/agentic-team-ecosystem/SKILL.md) (`/team-ecosystem-ca-agent`). **All `32` `*-ca-agent` slash commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`), spec/agent locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** surfaces the exact next command and gate at every turn.
+> **First-Choice Development Model (ADLC / Multi-Team):** Whole features and agentic workflows in `adlc-framework/` are developed through [`agentic-team-ecosystem`](.agents/skills/agentic-team-ecosystem/SKILL.md) (`/team-ecosystem-ca-agent`). **All `35` `*-ca-agent` slash commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`), spec/agent locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** surfaces the exact next command and gate at every turn.
 
 ### Steps 0–9 Execution & Trigger Matrix
 
@@ -72,7 +72,7 @@
 
 ### Adding New Custom Features & Multi-IDE Sync
 - **New Custom Features:** Run `/change-request-ca-agent` if touching an `APPROVED` contract, then invoke `/team-ecosystem-ca-agent` so **Team 14** guides it end-to-end.
-- **Multi-IDE Sync:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to sync all `32` commands and `27` skills across `.claude/`, `.codex/`, `.cursor/`, `.github/prompts/`, `.windsurf/`, and `.agents/workflows/`.
+- **Multi-IDE Sync:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to sync all `35` commands and `31` skills across `.claude/`, `.codex/`, `.cursor/`, `.github/prompts/`, `.windsurf/`, and `.agents/workflows/`.
 
 ---
 
@@ -101,7 +101,7 @@ node scripts/run_dashboard.js --install
 
 | Path | Purpose |
 |---|---|
-| [`.agents/`](.agents/README.md) | Canonical `32` `*-ca-agent` commands, `23` skills, `skill-triggers.json`, hooks & AEO templates |
+| [`.agents/`](.agents/README.md) | Canonical `35` `*-ca-agent` commands, `31` skills, `skill-triggers.json`, hooks & AEO templates |
 | [`docs/`](docs/INDEX.md) | ADLC governance, `docs/agents/` (`AGENT-###`), `docs/features/` (Flat/Modular), `docs/adrs/`, diagrams |
 | [`guides/`](guides/adlc-Activation-Guide.md) | 12 ADLC & Hybrid reference guides (`adlc-*.md`) |
 | [`playbooks/`](playbooks/01-Setup-Project.txt) | 11 operational `.txt` playbooks (`01`–`11`) |
@@ -113,12 +113,12 @@ node scripts/run_dashboard.js --install
 
 ## 📚 Guides (`guides/`)
 
-- **[adlc-Activation-Guide.md](guides/adlc-Activation-Guide.md)** — One-word chat bootstrap (`activate`, `activate ca agents`, or `/activate-ca-agent`) for all `32` slash commands, `27` skills, and 6+ IDE adapters.
+- **[adlc-Activation-Guide.md](guides/adlc-Activation-Guide.md)** — One-word chat bootstrap (`activate`, `activate ca agents`, or `/activate-ca-agent`) for all `35` slash commands, `31` skills, and 6+ IDE adapters.
 - **[adlc-ADLC-vs-SDLC-and-FDE-Guide.md](guides/adlc-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-track guide for ADLC vs. SDLC vs. Hybrid and Forward Deployed Engineering (FDE).
 - **[adlc-Team-Based-Guide.md](guides/adlc-Team-Based-Guide.md)** — Operational playbook for the 4-Group / 14-Team `agentic-team-ecosystem`.
 - **[adlc-External-Skills-Guide.md](guides/adlc-External-Skills-Guide.md)** — External skills & MCP registry with Rank #1 selection criteria and 5-Point Security Vetting.
 - **[adlc-Token-Optimization-Guide.md](guides/adlc-Token-Optimization-Guide.md)** — Dual-Budget token strategy and effort routing.
 - **[adlc-Suggestion-Agent-and-Deployment-Guide.md](guides/adlc-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-last suggestion & deployment guidance across single-agent and multi-team workflows.
-- **[adlc-Custom-Slash-Command-Universal.md](guides/adlc-Custom-Slash-Command-Universal.md)** — Operational reference for all `32` `*-ca-agent` commands.
+- **[adlc-Custom-Slash-Command-Universal.md](guides/adlc-Custom-Slash-Command-Universal.md)** — Operational reference for all `35` `*-ca-agent` commands.
 - **[adlc-Production-Guide-Universal.md](guides/adlc-Production-Guide-Universal.md)** — Universal ADLC & Hybrid production playbook.
 - **Domain & Estimation Guides:** [Custom-Slash-Command-RMS.md](guides/adlc-Custom-Slash-Command-RMS.md) · [Custom-Slash-Command-SMS.md](guides/adlc-Custom-Slash-Command-SMS.md) · [Production-Guide-SMS.md](guides/adlc-Production-Guide-SMS.md) · [Time-Estimation-Guide.md](guides/adlc-Time-Estimation-Guide.md)
