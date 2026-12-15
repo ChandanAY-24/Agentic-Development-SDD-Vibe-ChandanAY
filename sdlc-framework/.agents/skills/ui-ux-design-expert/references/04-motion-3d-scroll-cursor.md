@@ -5,6 +5,16 @@
 
 ---
 
+## Cinematic Motion, Scroll Storytelling & Timeline Choreography Contract (`004-design-guide` Parts 7 & 19)
+
+1. **8-Question Per-Animation Spec:** Before writing motion code, define: *(1) Purpose, (2) Trigger, (3) Moving element, (4) Changed properties (prefer `transform` & `opacity`), (5) Duration, (6) Easing/spring, (7) Interruption behavior, (8) `prefers-reduced-motion` fallback*.
+2. **Minimal Technology Ladder (`CSS -> Motion -> GSAP -> Lenis`):** Use CSS transitions for simple hover/state changes; **Motion** (`motion.dev`) for spring physics, layout, and scroll progress; **GSAP + ScrollTrigger** only for complex multi-scene timelines and pinned storytelling; **Lenis** (`lenis.darkroom.engineering`) only when smooth scroll genuinely serves the narrative. Never install every animation library.
+3. **5 Cinematic Zoom Archetypes:** *Hero Zoom-In*, *Hero Zoom-Out*, *Image-to-Fullscreen*, *Depth Zoom (foreground/mid/background)*, and *Product Zoom*.
+4. **11-Field Timeline Choreography Spec (Per Animated Section):** Define *Start state · End state · Trigger · Scroll progress range · Duration/progression · Delay · Easing · Stagger · Layer order · Overlap · Exit transition*.
+5. **Scroll Quality & Accessibility:** Zero layout shifts, zero accidental horizontal overflow, zero scroll hijacking, never trap users in pinned scenes, never animate every heading the same way, and provide simpler responsive fallbacks on mobile when complex scroll sequences cannot run reliably.
+
+---
+
 ## Category 14: Image Sliders (10 Patterns)
 
 | Pattern | UX Intent & When to Use | Stack / Metaphor Fit | Accessibility & Motion Guardrail |

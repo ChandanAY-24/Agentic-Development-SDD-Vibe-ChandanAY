@@ -16,18 +16,18 @@ argument-hint: "[surface or FEAT-### scope]"
 
 ## Procedure
 
-1. **Design Research & Golden Rules:**
-   - Invoke `.agents/skills/ui-ux-design-expert/SKILL.md` (and ADLC `team-3-ca-agent` if in ADLC mode).
-   - Apply **Golden Rules of Design**: Rule of Thirds, Golden Ratio (`1.618`), 60-30-10 Color Balance, Visual Hierarchy (F-Pattern / Z-Pattern), 8pt Spacing Grid, Fluid `clamp()` Typography, Fitts's Law (`>= 44px` touch targets), Hick's Law, and WCAG AA contrast (`>= 4.5:1`).
-   - Actively inspect award-winning references (**MotionSites.ai**, **Mobbin**, **Pinterest**, **Awwwards**, **Dribbble**, **Godly**, **Land-book**, plus 3D/animation references like `Three.js`, `GSAP`, `motion`) without verbatim copying.
-2. **Explore Multiple Directions Before Locking:**
-   - Propose **2–3 distinct, production-grade design directions** (with 4-Layer Design Stack, Shadow Metaphor, and trade-offs).
-   - Explicitly cover **Public Landing Page**, **Home Page**, **Login / Auth Page**, and **Core App / Dashboard** views across `375px`, `768px`, `1280px`, and `1920px+` viewports, including `empty`, `loading`, `error`, and `success` states.
+1. **Product Discovery, Adaptive Strategy & 5-Pillar Live Research:**
+   - Invoke `.agents/skills/ui-ux-design-expert/SKILL.md` (and ADLC `team-3-ca-agent` if in ADLC mode), selecting the appropriate **Execution Mode (`MODE A–H`)** and **Non-Designer Translation Protocol** when needed.
+   - Apply **Golden Rules of Design**: Rule of Thirds, Golden Ratio (`1.618`), 60-30-10 Color Balance, Visual Hierarchy (F-Pattern / Z-Pattern), 8pt Spacing Grid, Fluid `clamp()` Typography (never default automatically to `Inter`, `Roboto`, or `Arial`), Fitts's Law (`>= 44px` touch targets), Hick's Law, and WCAG 2.2 AA contrast (`>= 4.5:1`).
+   - Conduct **5-Pillar Live Design Research** (`>= 5` real examples across Awwwards, Recent, SiteInspire, Land-book, One Page Love, Lapa Ninja, CSS Design Awards, Behance, Dribbble, Mobbin, Refero, Page Flows, SaaS Landing Page, The Component Gallery, Typewolf, Fonts In Use, Brand New, Emil Kowalski, Motion, GSAP, Lottie), inspecting the 11 dimensions, recording actual URLs + rationale, and **never inventing references** (disclose explicitly if browsing is unavailable).
+2. **Explore 3 Genuinely Different Creative Directions Before Locking:**
+   - Propose **THREE genuinely different creative directions** (distinct visual philosophies—not color swaps—each with all 12 attributes, 4-Layer Design Stack, Shadow Metaphor, and trade-offs).
+   - Explicitly cover **Public Landing Page**, **Home Page**, **Login / Auth Page**, and **Core App / Dashboard** views across all **6 device tiers** (`375px`, `768px`, `1280px`, `1920px+`) without simply shrinking desktop layouts, including `empty`, `loading`, `error`, and `success` states and the **4-Question Screen Clarity Check**.
 3. **Hard Stop Gate #3 (Design Verification):**
-   - Lock the chosen direction in `docs/design.md` and `.agents/templates/FRONTEND-DESIGN-BLUEPRINT.md`.
+   - Lock the chosen direction and motion storyboard (`CSS -> Motion -> GSAP -> Lenis` minimal ladder) in `docs/design.md` and `.agents/templates/FRONTEND-DESIGN-BLUEPRINT.md`.
    - Ask the developer to **manually verify and confirm** the frontend design before coding the prototype.
-4. **Stage A Seed-Data Prototype:**
-   - After Gate #3 confirmation, build the interactive frontend prototype using **mock/seed data** only (no backend/database mutations yet) and verify live via `/run-ca-agent` + `.agents/skills/ui-fidelity-review/SKILL.md` + `.agents/skills/accessibility-auditor/SKILL.md`.
+4. **Stage A Seed-Data Prototype & Design Director Critique:**
+   - After Gate #3 confirmation, build the interactive frontend prototype using **mock/seed data** and realistic copy (zero Lorem Ipsum; no backend/database mutations yet), then verify live via `/run-ca-agent` + `.agents/skills/ui-fidelity-review/SKILL.md` (**13-category `1–10` Design Director Critique** screenshot loop + 12-item Anti-Generic check + 8-question Originality Audit) + `.agents/skills/accessibility-auditor/SKILL.md` against the **12-Point Final Acceptance Criteria**.
 5. **Hard Stop Gate #4 (Prototype Approval):**
    - Ask the developer to inspect and approve the working seed-data Frontend Prototype before proceeding to `/backend-design-ca-agent`.
 

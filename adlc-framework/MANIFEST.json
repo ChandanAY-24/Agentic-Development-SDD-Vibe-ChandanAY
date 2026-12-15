@@ -36,7 +36,7 @@
     },
     {
       "path": ".agents/commands/frontend-design-ca-agent.md",
-      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
+      "sha256": "b8f296dd2cbf4f22e361674bc75a8e403fba2d1cc9dad55d2de123bbefcc0c89"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -116,7 +116,7 @@
     },
     {
       "path": ".agents/commands/team-3-ca-agent.md",
-      "sha256": "1a0bc4e47201405d36e05be9d7834da7ad77a9489f5159ddb7d181b5844e402d"
+      "sha256": "c937d8ed7e294ceb743dbade62016f381cf32b1b4fa0710b57a302670f25242b"
     },
     {
       "path": ".agents/commands/team-4-ca-agent.md",
@@ -176,7 +176,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "aa220490a60b76b54e242e72adcc0f20731a451d2a111a51c66f0b2e7a7e0fed"
+      "sha256": "755b9cfe08ad00e2f9bbc5f9349fa1e910cb8fe9186c812c6d56fcd4b57c86fb"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
@@ -184,7 +184,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "01ea4fbbc57ac65231e3bc2d846c3cd12cd606fdd5183ab1af17ae8e6dc5c9ac"
+      "sha256": "fc432c66b0fcdb3983f33f453a79de8ccdc0443b9e8c40d0a0ce1c48de23aed0"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -204,7 +204,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "7a9a05ce3c566fe3874f5f0b7a880677511b5487bf2e29a2b75be5039529f54e"
+      "sha256": "be151619cceb1992a67a2ad31cc3a74f773d1ecdb330cff52335eb92dc9a4533"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -316,11 +316,11 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "fcba3a74a2dc976939e7e2011d9d5a9ee89b1c4c2d40ad410122de0ee9d34b6e"
+      "sha256": "63c9b636832b8178888cfc2a2a3b296ca214a3c35429c8a1148465a45855dee3"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "aeee3483b7d480e1fe3b2cd38c11a87204b28f3063cad34cc9aa3686ea052307"
+      "sha256": "060e915d96442f455c5fe3626920300dbc7f8798d60245fa57ce68e0f125c32d"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -336,7 +336,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "36e4d4aa8b889719d1c5216191dbb6a7b4711a221e737a57fdf74cd92f742e46"
+      "sha256": "f8cb06bc0708c8d0e63a353b741a047b6d94e9e155c53615cb338b53646313fa"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
@@ -380,7 +380,7 @@
     },
     {
       "path": ".agents/templates/FRONTEND-DESIGN-BLUEPRINT.md",
-      "sha256": "a50ec1dfe6e3918230b199720ce7329d46dd92218a6361c847f17b940597b67e"
+      "sha256": "5eda95721dcb209ba8a8c78808393ff3e3648cecac322de98fc2a01afabb0e12"
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
@@ -448,7 +448,7 @@
     },
     {
       "path": ".agents/workflows/frontend-design-ca-agent.md",
-      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
+      "sha256": "b8f296dd2cbf4f22e361674bc75a8e403fba2d1cc9dad55d2de123bbefcc0c89"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -760,11 +760,11 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "d152b377205d2c11b689c16534e1f19a1fa3a71269ee739efadead618495bccc"
+      "sha256": "a1ab3f002e41312d690b6573526b3f911a686b32240eb879d8f4e4ccb2a179a0"
     },
     {
       "path": "docs/design.md",
-      "sha256": "07cd7aeb6402132e5978ff900da9324f2a19fc0c818d57e3e3f8ee08916366ec"
+      "sha256": "cebe966b3174ef7ac760dc6da163b903cf0a2b44c6409d0aece96909ed981be6"
     },
     {
       "path": "docs/developer-resources.md",

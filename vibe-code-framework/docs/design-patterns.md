@@ -28,20 +28,28 @@ Do **not** restrict a digital product to a single isolated visual effect, and do
 
 ## 2. Anti-AI-Slop Guardrails (Replacing Generic AI Defaults)
 
-Unless explicitly selected in `docs/design.md` Section 0, agents **MUST NOT** default to generic "AI-generated" patterns:
-- **No Unprompted Purple/Cyan Glassmorphism:** Do not apply translucent blur cards + neon cyan/purple gradients to every SaaS or business app by default.
-- **No Cookie-Cutter Hero + 3-Card Grids:** Match layout composition (*Split-Screen*, *Swiss Grid*, *Bento*, *Editorial*, *Dashboard*) to the actual information architecture.
-- **No Decorative Motion Bloat:** Every animation must communicate state, hierarchy, or spatial continuity—respect `prefers-reduced-motion`.
+Design with intention, not decoration. Unless explicitly selected in `docs/design.md` Section 0 because they genuinely support the creative direction, agents **MUST NOT** assume "modern design" means any of these 10 generic AI-generated patterns:
+1. **Unprompted Purple/Cyan Gradients:** Do not apply neon purple/cyan gradients to every SaaS or business app by default.
+2. **Generic Dark Backgrounds:** Do not default to dark mode unless the domain, audience, and creative direction call for it.
+3. **Glassmorphism Everywhere:** Use frosted blur surfaces only when they genuinely support the spatial metaphor.
+4. **Excessively Rounded Cards:** Match border radii to the locked design philosophy (sharp/hairline for Swiss/Editorial, hard `2px` for Neo-Brutalism, soft only when organic).
+5. **Identical Centered Hero Sections:** Explore asymmetrical, editorial, split-screen, or product-first hero compositions rather than always centering.
+6. **Random Floating Decorative Elements:** Never fill empty space with meaningless blobs, badges, or floating orbs.
+7. **Unnecessary Animations:** Every animation must communicate state, hierarchy, or spatial continuity—respect `prefers-reduced-motion`.
+8. **Repetitive Three-Column Feature Cards:** Match layout composition (*Split-Screen*, *Swiss Grid*, *Bento*, *Editorial*, *Dashboard*) to the actual information architecture.
+9. **Oversized Typography Without Hierarchy:** Scale contrast must serve clear reading order, not arbitrary giant headings.
+10. **Generic Dashboard Layouts:** Avoid turning every piece of information into a decorative card; prioritize information architecture, tables, filters, and scannable data hierarchy.
 - **No Mixed Incompatible Aesthetics:** Never combine *Quiet Luxury* serif elegance with *Neo-Brutalist* thick black borders or *Kawaii* stickers unless explicitly directed by the designer/developer.
 
 ---
 
-## 3. Project-Concept Recommendations & Designer/Developer Choice
+## 3. Creative Direction (3 Distinct Philosophies) & Adaptive Strategy
 
-When planning UI/frontend work (`/plan-ca-agent`), the agent **MUST**:
-1. **Lead with the #1 Best Recommended 4-Layer Stack** for the project concept, explaining *why* it fits the target users, information density, and brand tone.
-2. **Offer 1–2 Ranked Alternatives** from the taxonomy below.
-3. **Preserve Full Designer/Developer Choice:** Explicitly allow the designer or developer to accept the #1 recommendation, swap any individual layer, or supply their own custom 4-Layer Design Stack in `docs/design.md` Section 0.
+When planning UI/frontend work (`/plan-ca-agent` or `/frontend-design-ca-agent`), the agent **MUST**:
+1. **Develop THREE Genuinely Different Creative Directions:** Never create three versions that only change colors—each direction must have a **different visual philosophy** and define all **12 attributes**:
+   *(1) Concept name · (2) Design philosophy · (3) Brand personality · (4) Emotional character · (5) Typography direction (never default automatically to `Inter`, `Roboto`, or `Arial`) · (6) Color strategy · (7) Layout & composition · (8) Image & illustration direction · (9) Component language · (10) Animation philosophy · (11) Responsive behavior · (12) Strengths & potential weaknesses.*
+2. **Recommend the #1 Best 4-Layer Stack** for the project concept, explaining *why* it fits the target users, information density, and brand tone.
+3. **Preserve Full Designer/Developer Choice:** Wait for approval when the user explicitly participates in creative direction; otherwise select the strongest direction and lock it in `docs/design.md` Section 0 (allowing the developer to swap any layer or supply their own custom stack).
 
 | Project Concept / Domain | #1 Best Recommended Stack (with Rationale) | Ranked Alternative | Avoid / Anti-Pattern |
 |---|---|---|---|
@@ -53,6 +61,15 @@ When planning UI/frontend work (`/plan-ca-agent`), the agent **MUST**:
 | **Wellness / Lifestyle / Sustainability** | **Japandi / Biophilic** + **Soft Organic Cards** + **Humanist Sans / Elegant Serif** + **Liquid / Gentle Reveal** *(Calm pacing, natural warmth, low cognitive load)* | **Scandinavian Design** + **Earthy Minimalism** + **Single-Column Layout** + **Ambient Animation** | Cold corporate tables, aggressive brutalism |
 | **Gaming / Creative / Experimental** | **Cyberpunk / Brutalism** + **Broken Grid / Infinite Canvas** + **Kinetic / Experimental Type** + **Physics-Based / 3D Motion** *(Expressive energy, spatial immersion)* | **Y2K / Retro-Futurism** + **Generative Design** + **Oversized Type** + **Motion-First** | Flat corporate grey forms |
 | **Documentation / Publishing / Media** | **Minimal Editorial** + **Single-Column / Broadsheet Grid** + **Editorial Serif + Mono** + **Minimal Microinteractions** *(Long-form reading comfort, typographic clarity)* | **Swiss Typography** + **F-Pattern Layout** + **Neo-Grotesque** + **Scroll-Triggered** | Heavy card borders, distracting parallax |
+
+### 3.5 Adaptive Design Strategy (By Product Category)
+Recognize the product category before selecting a design direction—never force an unrelated template onto a product:
+- **Marketing & Landing Pages:** Objectives: capture attention, communicate value, establish brand identity, build trust, convert. Prioritize art-directed heroes, distinctive typography, visual storytelling, trust signals, and clear CTAs.
+- **Authentication & Login:** Objectives: trust, clarity, low friction, security perception. Prioritize restrained branding, form hierarchy, whitespace, clear labels, password visibility, inline validation, and social/passkey auth; avoid unnecessary decoration.
+- **SaaS Dashboards:** Objectives: efficiency, comprehension, productivity, repeated usage. Prioritize IA, sidebar/navigation, data hierarchy, useful charts, tables, filters, search, contextual actions, and `empty`/`loading` states.
+- **E-Commerce:** Objectives: product discovery, purchase confidence, conversion, retention. Prioritize product photography, merchandising, filtering, pricing clarity, cart/checkout, reviews, and inventory/availability states.
+- **Creative Agencies & Portfolios:** Objectives: originality, brand expression, storytelling, differentiation. Prioritize strong art direction, editorial composition, expressive typography, creative image treatment, and choreographed motion.
+- **Other Categories:** Independently research target users, domain conventions, and constraints before locking a visual language.
 
 ---
 
@@ -206,15 +223,16 @@ Use these starter token sets when instantiating `docs/design.md` Section 1 for a
 | Quiet Luxury | Restrained, elegant | Premium brands |
 | Anti-Design | Deliberately unconventional | Experimental websites |
 
-### Curated Design Inspiration Resources
-- **Awwwards:** https://www.awwwards.com/ — Award-winning websites and experimental interfaces.
-- **Behance:** https://www.behance.net/ — Graphic design, branding, UI/UX, visual identity.
-- **Dribbble:** https://dribbble.com/ — UI components, product interfaces, visual concepts *(Active Inspiration: consult when visual/micro-interaction concepts are required)*.
-- **Mobbin:** https://mobbin.com/ — Real-world iOS, Android, and web UI/UX screen flows and interaction patterns *(Active Inspiration: consult when multi-screen UX flows or interaction states are required)*.
-- **Pinterest:** https://www.pinterest.com/ — Visual moodboards, typography, editorial layouts, and color-palette inspiration *(Active Inspiration: consult when moodboards, editorial grids, or palette direction are required)*.
-  > **Active Inspiration Rule (Not Passive Reference):** During Stage A / Step 3 (`ui-ux-design-expert`), actively search/consult **Mobbin**, **Dribbble**, and **Pinterest** when inspiration is required; synthesize structure, hierarchy, and aesthetic direction cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
-- **Land-book:** https://land-book.com/ — Curated website and landing-page inspiration.
-- **Godly:** https://godly.website/ — Modern, visually distinctive web experiences.
+### Curated Design Inspiration & Live Research Intelligence (5 Pillars)
+
+> **Live Research Protocol (Mandatory When Browsing Is Available):** Do not depend exclusively on pretrained knowledge. Select category-matched sources below, inspect **at least 5 relevant live examples** when practical across **11 dimensions** (*composition, hero, navigation, typography, color strategy, layout structure, section transitions, component design, motion/interaction, responsive behavior, visual identity*), record **actual URLs + rationale**, and **never invent URLs, awards, or observations**. If browsing is unavailable, explicitly disclose that limitation. Never copy a site verbatim—extract principles for an original experience.
+
+- **A. Website & Creative Inspiration:** [Awwwards](https://www.awwwards.com/) · [Recent](https://recent.design/) · [SiteInspire](https://www.siteinspire.com/) · [Land-book](https://land-book.com/) · [One Page Love](https://onepagelove.com/) · [Lapa Ninja](https://www.lapa.ninja/) · [CSS Design Awards](https://www.cssdesignawards.com/) · [Behance](https://www.behance.net/) · [Dribbble](https://dribbble.com/) · [Godly](https://godly.website/) · [Pinterest](https://www.pinterest.com/)
+- **B. Real Product Interface References:** [Mobbin](https://mobbin.com/) · [Refero](https://refero.design/) · [Page Flows](https://pageflows.com/) · [SaaS Landing Page](https://saaslandingpage.com/) · [The Component Gallery](https://component.gallery/)
+- **C. Typography & Brand References:** [Google Fonts](https://fonts.google.com/) · [Typewolf](https://www.typewolf.com/) · [Fonts In Use](https://fontsinuse.com/) · [Brand New](https://www.underconsideration.com/brandnew/)
+- **D. Interaction & Motion References:** [Emil Kowalski](https://emilkowalski.com/) · [Motion](https://motion.dev/) ([Docs](https://motion.dev/docs)) · [GSAP](https://gsap.com/) ([ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)) · [Lenis](https://lenis.darkroom.engineering/) · [Lottie](https://lottiefiles.com/) · [CodePen](https://codepen.io/)
+- **E. Professional UX & Engineering Guidelines:** [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/) · [Material Design 3](https://m3.material.io/) · [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) · [web.dev](https://web.dev/) · [Radix UI](https://www.radix-ui.com/) · [shadcn/ui](https://ui.shadcn.com/) · [Tailwind CSS](https://tailwindcss.com/) · [Lucide](https://lucide.dev/)
+- **F. 7-Category Skill & Repository Orchestration (On-Demand Only):** Classify external tools into *(A) Creative direction, (B) Design intelligence, (C) Design refinement, (D) Motion, (E) Components (`shadcn/ui`, `Radix UI`, `React Bits`, `Aceternity UI`, `Magic UI`, `Animate UI`), (F) Design systems (`DESIGN.md`), (G) Verification (`Playwright`, `Storybook`, visual regression, a11y audits)*. Never assume a repo is installed because it is named, never treat GitHub stars as proof of quality, never load all skills simultaneously, and resolve any conflicting skill advice against `docs/design.md` (single visual source of truth) and rendered browser output.
 - **Full Creative Frontend, Motion, 3D & UI Library Stack (35+ GitHub & Design References):** See [`developer-resources.md` (§1B)](developer-resources.md#1b-creative-frontend-motion-3d--designer-stack-github-references) (`shadcn/ui`, `Mantine`, `Kokonut UI`, `21st.dev`, `Glass-UI`, `CodeXr UI`, `Code and Chill`, `Motion.dev` / `Framer Motion`, `GSAP`, `Anime.js`, `Motion-Primitives`, `Three.js`, `Spline`, `react-spline`, `Haikei`, `Hairline`, `Lemo-Opuscar`, `VoiceStudio`, `From Data to Viz`, `Bklit UI`, `Recharts`, `Modern Web Guidance`, `Hallmark`, `Motionsites.ai`, `VoltAgent/awesome-design-md`, `meta/astryx`, `nexu-io/open-design`).
 - **Additional Visual & Editorial Inspiration:** [Kombai Gallery](https://kombai.com/gallery/web/), [Jiro](https://jiro.build/), [DIXI](https://www.dixi.agency/), [Stacki](https://stacki.build/), [Visuelle](https://visuelle.co.uk/), [It's Nice That](https://www.itsnicethat.com/), [Cosmos](https://www.cosmos.so/explore/graphic-design), and [Higgsfield](https://higgsfield.ai/).
 - **Open SaaS (`wasp-lang/open-saas`):** https://github.com/wasp-lang/open-saas — 100% free modern JS SaaS boilerplate (React, NodeJS, Prisma, Shadcn UI) with Auth (Email, Google, GitHub, Slack, MS), email sending, background jobs, landing page, payments (Stripe, Polar.sh), S3 file upload, one-command deploy, and AI-ready `AGENTS.md`, skills, and Claude Code plugin.
@@ -291,6 +309,16 @@ Apply these 10 micro-craft rules during Stage A UI implementation (full CSS reci
 | **8** | **Drop Shadows** | `filter: drop-shadow(...)` for transparent PNGs/SVGs vs `box-shadow` (`--elevation-1..4`) for cards | `drop-shadow()` follows alpha silhouettes instead of drawing a rectangular box around cutouts. |
 | **9** | **Avatar Rings** | `box-shadow: inset 0 0 0 1px var(--avatar-ring-inner)` + `0 0 0 2px var(--bg-canvas), 0 0 0 4px ...` | Separates bright-background avatars from light canvases and adds crisp canvas-gap status/stack rings. |
 | **10** | **Accent Color** | `accent-color: var(--primary-accent); caret-color: var(--primary-accent)` | Tints native checkboxes, radios, range sliders, and `<progress>` in one line while preserving 100% native a11y. |
+
+---
+
+## 10. Motion Art Direction, Scroll Storytelling & Timeline Choreography
+
+Motion is part of the design, not a decorative afterthought. For every interactive or animated landing experience:
+1. **8-Question Per-Animation Spec:** Define *(1) Purpose, (2) Trigger, (3) Moving element, (4) Changed properties (prefer `transform` & `opacity`), (5) Duration, (6) Easing/spring, (7) Interruption behavior, (8) `prefers-reduced-motion` fallback*.
+2. **Minimal Technology Ladder (`CSS -> Motion -> GSAP -> Lenis`):** Use CSS transitions for simple hover/state changes; **Motion** (`motion.dev`) for spring physics, layout, and scroll progress; **GSAP + ScrollTrigger** only for complex multi-scene timelines and pinned storytelling; **Lenis** only when smooth scroll genuinely serves the experience. Never install every animation library.
+3. **5 Cinematic Zoom & Storytelling Archetypes:** *Hero Zoom-In*, *Hero Zoom-Out*, *Image-to-Fullscreen*, *Depth Zoom (foreground/mid/background)*, and *Product Zoom*. For narrative landing pages, create a **section-by-section motion storyboard** and an **11-field Timeline Choreography spec** (*start state, end state, trigger, scroll range, duration, delay, easing, stagger, layer order, overlap, exit transition*).
+4. **Scroll Performance & Accessibility:** Zero layout shifts, zero accidental horizontal overflow, zero scroll hijacking, never trap users in pinned scenes, never animate every heading with the same effect, and provide simpler responsive fallbacks on mobile when complex scroll scenes do not translate cleanly.
 
 ---
 

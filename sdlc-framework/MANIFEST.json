@@ -36,7 +36,7 @@
     },
     {
       "path": ".agents/commands/frontend-design-ca-agent.md",
-      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
+      "sha256": "b8f296dd2cbf4f22e361674bc75a8e403fba2d1cc9dad55d2de123bbefcc0c89"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -208,11 +208,11 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "fcba3a74a2dc976939e7e2011d9d5a9ee89b1c4c2d40ad410122de0ee9d34b6e"
+      "sha256": "63c9b636832b8178888cfc2a2a3b296ca214a3c35429c8a1148465a45855dee3"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "aeee3483b7d480e1fe3b2cd38c11a87204b28f3063cad34cc9aa3686ea052307"
+      "sha256": "060e915d96442f455c5fe3626920300dbc7f8798d60245fa57ce68e0f125c32d"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -228,7 +228,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "36e4d4aa8b889719d1c5216191dbb6a7b4711a221e737a57fdf74cd92f742e46"
+      "sha256": "f8cb06bc0708c8d0e63a353b741a047b6d94e9e155c53615cb338b53646313fa"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
@@ -256,7 +256,7 @@
     },
     {
       "path": ".agents/templates/FRONTEND-DESIGN-BLUEPRINT.md",
-      "sha256": "a50ec1dfe6e3918230b199720ce7329d46dd92218a6361c847f17b940597b67e"
+      "sha256": "5eda95721dcb209ba8a8c78808393ff3e3648cecac322de98fc2a01afabb0e12"
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
@@ -336,7 +336,7 @@
     },
     {
       "path": ".agents/workflows/frontend-design-ca-agent.md",
-      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
+      "sha256": "b8f296dd2cbf4f22e361674bc75a8e403fba2d1cc9dad55d2de123bbefcc0c89"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -564,11 +564,11 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "51a2b74988d96ffb37abe32012c7ff75040b4c28451779f4d9cc90976cdeee4d"
+      "sha256": "6b9fefb8531b1b0deaec7c99dd67aba3df10d341b7d21d932574601b0b8d01e5"
     },
     {
       "path": "docs/design.md",
-      "sha256": "385802722c1f3505092c784a191a381f302888b36398e4dbbe594d9ab5d5d77a"
+      "sha256": "863da6b9fe0e896c994329dafe0f26957ad1fd4a55034c75dbf02c2dd3c85a77"
     },
     {
       "path": "docs/developer-resources.md",

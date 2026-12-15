@@ -8,7 +8,7 @@ description: "Compare implemented UI against docs/design.md and feature acceptan
 <!-- SDD-VIBE-3D-DIAGRAM -->
 <!-- Diagram: Staged Web App Development Pipeline (workflow-staged-web-dev.svg) -->
 
-**Purpose:** Audit implemented frontend components and Phase 2 sensory demos against `docs/design.md` tokens, responsive breakpoints, interaction states, and `AC-FEAT###-##` UI criteria.
+**Purpose:** Execute Visual Quality Control and an independent **Design Director Critique** of implemented frontend components and Phase 2 sensory demos against `docs/design.md`, `docs/design-patterns.md`, responsive breakpoints, interaction states, and `AC-FEAT###-##` UI criteria. Never judge an implementation exclusively from source code.
 
 ## Trigger
 
@@ -20,8 +20,10 @@ description: "Compare implemented UI against docs/design.md and feature acceptan
 
 ## Workflow
 
-0. **Design Direction & Anti-AI-Slop Check:**
-   - Verify `docs/design.md` Section 0 has a locked **4-Layer Design Stack** (Philosophy, Interface Language, Layout/Typography, Motion) and **Conceptual Metaphor & Shadow Posture** from `docs/design-patterns.md` (or a documented Designer/Developer custom choice), and confirm the rendered UI does not fall back to unprompted generic AI defaults (e.g., gratuitous purple/cyan glassmorphism or cookie-cutter 3-card hero grids).
+0. **Anti-Generic Quality Check, Originality Audit & Screen Clarity:**
+   - Verify `docs/design.md` Section 0 has a locked **4-Layer Design Stack** (Philosophy, Interface Language, Layout/Typography, Motion) and **Conceptual Metaphor & Shadow Posture** from `docs/design-patterns.md` (or a documented Designer/Developer custom choice).
+   - Run the **12-Item Anti-Generic Check**: inspect for generic AI layouts, repetitive card grids, unnecessary gradients, excessive rounded corners, weak typography (or unprompted `Inter`/`Roboto`/`Arial`), random decorations, poor whitespace, inconsistent components, unnecessary animation, weak mobile composition, **placeholder content** (Lorem Ipsum), and unfinished interaction states.
+   - Run the **8-Question Originality Audit** (*predictable layout? repetitive components? distinctive hero? appropriate typography? recognizable brand identity? consistent imagery? intentional motion? designed vs assembled?*) and **4-Question Screen Clarity Check** (*Where am I? What can I do? What should I do next? What happened after my action?*).
    - When reviewing a vibecoded or AI-looking UI, apply [`heydamir/unslop`](https://github.com/heydamir/unslop) (`Mode 2` — redline UI & copy review; never mix with `taste-skill`) to scrub generic AI defaults and turn it into an intentional designed interface.
 1. **Design Token, Elevation & CSS Micro-Craft Audit:**
    - Verify colors, spacing, radii, `--elevation-0`..`--elevation-4` shadow tokens, `--light-angle` consistency, dark-mode `--surface-rim-dark` parity, and font scales match `docs/design.md` CSS custom properties / theme tokens (zero hardcoded off-palette hex values or ad-hoc `box-shadow` literals).
@@ -33,12 +35,17 @@ description: "Compare implemented UI against docs/design.md and feature acceptan
    - Verify all interactive elements implement `hover`, `focus-visible`, `active`, `disabled`, `loading`, and `empty`/`error` states.
    - For any component, motion, popup, or toast pattern selected from `.agents/skills/ui-ux-design-expert/references/`, verify `prefers-reduced-motion` fallbacks, keyboard navigation (`Esc`/focus trap for popups & menus), and ARIA live regions for toasts/live search.
 4. **Contrast & Visual Hierarchy Check:**
-   - Confirm text/background contrast meets WCAG AA (`4.5:1` normal text, `3:1` large text/UI) and primary CTAs maintain clear visual hierarchy.
-5. **Deviation Report:**
-   - Output a structured fidelity report listing matched tokens, visual/layout deviations with file/line references, and pass/fail status for Phase 2 sign-off.
+   - Confirm text/background contrast meets **WCAG 2.2 AA** (`4.5:1` normal text, `3:1` large text/UI) and primary CTAs maintain clear visual hierarchy.
+5. **Design Director Critique (`1–10` Scoring & Screenshot Refinement Loop):**
+   - Act as an independent senior design director reviewing the **actual rendered screenshots** (do not defend previous work, do not inflate scores, and do not claim award-winning quality without evidence).
+   - Score all **13 categories (`1–10`)**: *Art direction · Originality · Typography · Visual hierarchy · Composition · Brand identity · Color · Spacing · Component quality · Interaction design · Responsive design · Accessibility · Overall polish*.
+   - For every weak category: identify the exact problem -> explain why -> propose concrete improvement -> implement -> capture updated screenshots -> review again.
+6. **Deviation Report & 12-Point Acceptance Gate:**
+   - Output a structured fidelity report with the 13-category scorecard, matched tokens, visual/layout deviations with file/line references, and pass/fail status against the 12-point Final Acceptance Criteria.
 
 ## Restrictions
 
-- **MUST NOT** sign off on UI fidelity without inspecting the actual rendered DOM/CSS or live demo output.
+- **MUST NOT** sign off on UI fidelity without inspecting the actual rendered DOM/CSS or live demo screenshots.
+- **MUST NOT** inflate Design Director Critique scores or claim unverified testing/performance results.
 - **MUST NOT** introduce unapproved visual libraries or break existing theme tokens (`light`/`dark` parity).
 - **MUST NOT** implement backend business logic during a UI fidelity review.

@@ -43,6 +43,7 @@ Before writing Stage A UI components, consult [`design-patterns.md`](design-patt
 | `--bg-surface` | `rgba(15, 23, 42, 0.65)` | `rgba(255, 255, 255, 0.90)` | Glassmorphism cards / panels |
 | `--border-subtle` | `rgba(255, 255, 255, 0.08)` | `rgba(0, 0, 0, 0.08)` | Subtle container dividers |
 | `--primary-accent` | `#06b6d4` (Cyan) | `#0284c7` (Sky Blue) | Interactive actions, active states |
+| `--secondary-accent` | `#38bdf8` (Sky) | `#0369a1` (Deep Sky) | Secondary brand emphasis, supporting highlights |
 | `--success-state` | `#10b981` (Emerald) | `#059669` (Emerald) | Passing tests, success alerts |
 | `--warning-state` | `#f59e0b` (Amber) | `#d97706` (Amber) | Pending actions, warnings |
 | `--error-state` | `#ef4444` (Crimson) | `#dc2626` (Crimson) | Failing tests, error boundaries |
@@ -50,6 +51,8 @@ Before writing Stage A UI components, consult [`design-patterns.md`](design-patt
 | `--text-muted` | `#94a3b8` | `#64748b` | Secondary descriptions, captions |
 
 ### 1.2 Typography Hierarchy
+
+> **Typography Anti-Default Rule:** Choose fonts based on the product's personality from Google Fonts or reputable foundries. Do **not** automatically choose `Inter`, `Roboto`, or `Arial` for every project. Target readable prose line lengths (`60ch–75ch`).
 | Role | Size | Weight | Line Height | Letter Spacing |
 |---|---|---|---|---|
 | **Display / Hero** | `2.25rem` (36px) | `700` (Bold) | `1.2` | `-0.02em` |
@@ -130,7 +133,7 @@ Standardized micro-craft tokens for high-polish UI execution (see [`design-patte
 
 ## 2. Dynamic Responsive Breakpoints Matrix
 
-Layouts must be 100% fluid and auto-responsive. Fixed widths (e.g. `1440px`) are strictly prohibited.
+Layouts must be 100% fluid and auto-responsive across **6 device tiers** (*Small mobile, Large mobile, Tablet, Laptop, Desktop, Large desktop*). Fixed widths (e.g. `1440px`) are strictly prohibited. **Do not simply shrink desktop layouts**—reconsider content order, navigation, typography scale, grid structure, component arrangement, image cropping, interaction behavior, touch targets (`>= 44px`), and spacing at each tier.
 
 ![Responsive Layout Breakpoint Scale](diagrams/design-responsive-breakpoints.svg)
 
@@ -162,11 +165,14 @@ Every interactive component MUST explicitly define and test the following 8 stat
 
 ---
 
-## 4. Visual Verification & Quality Gates
+## 4. Visual Verification, Information Architecture & Quality Gates
 
-- **MUST** achieve WCAG 2.1 AA compliance across all components.
+- **MUST** achieve **WCAG 2.2 AA** compliance across all components.
 - **MUST** support dynamic light/dark theme switching without layout flashes (FOUC).
-- **MUST** verify responsive scaling using dynamic viewport testing across ultra-wide, desktop, and mobile form factors.
+- **MUST** verify responsive scaling using dynamic viewport testing across ultra-wide, desktop, tablet, and mobile form factors (including mobile Safari / Android Chrome touch ergonomics).
+- **Screen Clarity (4 Questions):** Every screen must communicate: *(1) Where am I? (2) What can I do? (3) What should I do next? (4) What happened after my action?*
+- **Zero Placeholder Copy:** All headlines, CTAs, sample data, empty states, and error messages must use realistic, domain-authentic copy (no Lorem Ipsum).
+- **Design Director Critique & 12-Point Acceptance:** Before Stage A sign-off, pass `ui-fidelity-review` including the **13-category (`1–10`) Design Director Critique** screenshot refinement loop and **12-Point Final Acceptance Criteria** (do not claim unverified testing or performance results).
 
 ---
 

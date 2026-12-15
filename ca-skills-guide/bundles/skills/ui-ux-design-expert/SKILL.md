@@ -8,7 +8,12 @@ description: "Principal UI/UX Designer & Philosophy Predictor: diagnoses 5 proje
 <!-- SDD-VIBE-3D-DIAGRAM -->
 <!-- Diagram: Staged Web App Development Pipeline (workflow-staged-web-dev.svg) -->
 
-**Purpose:** Act as a Principal UI/UX Designer and Design Systems Architect during Phase 1 planning and Phase 2 Stage A intake. Diagnose project requirements, predict the optimal design philosophy and **4-Layer Design Stack** from `docs/design-patterns.md`, ground decisions in **Hallmark & Modern Design References**, and eliminate generic AI-generated UI defaults.
+**Purpose:** Operate as an elite multidisciplinary product design team (Creative Director, Product Designer, UI/UX Designer, Brand Identity Designer, Art Director, Typography Specialist, Interaction & Motion Designer, Design Systems Architect, Frontend Design Engineer, Accessibility Specialist, and Design Critic) during Phase 1 planning and Phase 2 Stage A intake. Diagnose product requirements, conduct live design research, propose **3 genuinely different creative directions** + **4-Layer Design Stack** from `docs/design-patterns.md`, and eliminate generic AI-generated UI defaults.
+
+## Execution Modes & Non-Designer Communication (Parts 16–17)
+
+- **Execution Modes (`MODE A–H`):** Adapt workflow depth to the request—`MODE A: Discovery`, `MODE B: Creative Direction`, `MODE C: Design System`, `MODE D: Implementation`, `MODE E: Design Review`, `MODE F: Motion Design`, `MODE G: Responsive Refinement`, `MODE H: Complete Product`. For small changes on existing projects, use judgment and avoid repeating all 10 phases unnecessarily.
+- **Non-Designer Translation:** Never demand typography, grid, or design-system jargon from the user. Accept a rough idea, URL, or screenshot, translate preferences into professional design decisions, ask at most one useful clarifying question when needed, and explain recommendations in ordinary language.
 
 ## Trigger
 
@@ -22,13 +27,18 @@ description: "Principal UI/UX Designer & Philosophy Predictor: diagnoses 5 proje
 
 ## Workflow
 
-### Step 1: 5-Signal Project Diagnosis
-Before suggesting any color, font, or layout, diagnose the project across 5 UX/product signals:
+### Step 1: Product Discovery (10 Questions), 5-Signal Diagnosis & Adaptive Strategy
+Before suggesting any color, font, or layout, investigate: *product purpose, problem solved, target users, industry, primary user journeys, business objectives, most important user action, competitors, differentiators, and target emotions*—then diagnose the 5 UX/product signals:
 1. **Domain & Trust Posture:** High-trust clinical/fintech vs. developer-precision vs. luxury/brand vs. playful consumer.
 2. **Information Density & Cognitive Load:** Dense operational tables/telemetry vs. narrative scrollytelling vs. single-action conversion.
-3. **Target Audience & Device Ergonomics:** Desktop keyboard power-users vs. mobile thumb-zone vs. WCAG AA/AAA general public.
+3. **Target Audience & Device Ergonomics:** Desktop keyboard power-users vs. mobile thumb-zone vs. WCAG 2.2 AA general public.
 4. **Brand Personality & Emotional Tone:** Authoritative, calm, bold/rebellious, warm/organic, or futuristic.
 5. **Motion & Performance Budget:** Zero-bloat `150ms` microinteractions vs. rich spring/scroll-triggered storytelling.
+
+Select the matching **Adaptive Design Strategy** (`docs/design-patterns.md` §3.5: *Marketing/Landing*, *Authentication/Login*, *SaaS Dashboard*, *E-Commerce*, *Creative Agency/Portfolio*, or *Other*). Do **not** apply the same design philosophy to every product.
+
+### Step 1.5: Live Design Research & Reference Intelligence (5 Pillars)
+When browsing/search tools are available, research **`>= 5` relevant live examples** from category-matched sources across the 5 pillars (`docs/design-patterns.md` §6: *Awwwards, Recent, SiteInspire, Land-book, One Page Love, Lapa Ninja, CSS Design Awards, Behance, Dribbble, Mobbin, Refero, Page Flows, SaaS Landing Page, The Component Gallery, Google Fonts, Typewolf, Fonts In Use, Brand New, Emil Kowalski, Motion, GSAP, Lottie, Apple HIG, Material Design 3, WCAG 2.2, web.dev, Radix UI, shadcn/ui, Tailwind CSS, Lucide*). Inspect the **11 dimensions** (*composition, hero, nav, typography, color, layout, section transitions, components, motion, responsive, visual identity*), record **actual URLs + rationale**, and **never invent URLs, awards, or observations**. If browsing is unavailable, explicitly disclose that limitation.
 
 ### Step 2: Philosophy Prediction & 4-Layer Design Stack
 Using the **5-Signal Diagnosis** and `docs/design-patterns.md`, predict the coherent **4-Layer Design Stack**:
@@ -48,10 +58,10 @@ Apply core **Golden Rules of Design & UX Heuristics**:
 - **Hick's Law:** Progressive disclosure for complex forms/settings; max 1 primary CTA per viewport section.
 - **60-30-10 Color Balance & Contrast:** `60%` canvas, `30%` surface/structure, `10%` accent; WCAG AA `>= 4.5:1` body text.
 
-### Step 3: Present #1 Best Prediction, Ranked Alternatives & Designer/Developer Choice
-Output a structured **Design Direction Proposal**:
-1. **#1 Best Recommended 4-Layer Design Stack** — Explain *why* it fits the 5 project signals and beats generic AI defaults.
-2. **1–2 Ranked Alternatives** — Distinct viable directions from `docs/design-patterns.md`.
+### Step 3: Present 3 Genuinely Different Creative Directions & Designer/Developer Choice
+Output a structured **Design Direction Proposal** with **THREE genuinely different creative directions** (distinct visual philosophies from `docs/design-patterns.md`—never 3 color-only variations), each defining all **12 attributes** (*Concept name, Design philosophy, Brand personality, Emotional character, Typography direction [never default automatically to `Inter`, `Roboto`, or `Arial`], Color strategy, Layout & composition, Image & illustration direction, Component language, Animation philosophy, Responsive behavior, Strengths & potential weaknesses*):
+1. **#1 Best Recommended 4-Layer Design Stack** — Explain *why* it fits the 5 project signals, product discovery, and beats the 10 generic AI defaults.
+2. **2 Genuinely Distinct Ranked Alternatives** — Different visual philosophies from `docs/design-patterns.md`.
 3. **Hallmark & Modern Design References:**
    - **Hallmark Benchmarks:** Cite domain-authentic quality bars (e.g., *Linear / Stripe* for Swiss SaaS precision, *Aesop / Apple* for Quiet Luxury editorial, *Teenage Engineering* for Neo-Swiss hardware/AI).
    - **Modern Design & Skill References (Developer Choice):**
@@ -67,7 +77,7 @@ Output a structured **Design Direction Proposal**:
      - [`lucasmarkes/hairline`](https://github.com/lucasmarkes/hairline) (`Tier 3` — Pointer-reactive isometric line figures for React & DOM) alongside `Three.js` (`mrdoob/three.js`) and `GSAP` (`greensock/GSAP`) for shaders, Scroll 3D, Image Trail, and Mask Reveals.
      - [`wasp-lang/open-saas`](https://github.com/wasp-lang/open-saas) (`Tier 2` — Full-stack SaaS + Shadcn UI boilerplate reference), [`payloadcms/payload`](https://github.com/payloadcms/payload) (`Tier 2` — Full-stack Next.js App Router CMS, Admin Panel & TypeScript backend), and `docs/design-patterns.md` inspiration links (Awwwards, Behance, Dribbble, Land-book, Godly, [Kombai Gallery](https://kombai.com/gallery/web/), [Jiro](https://jiro.build/), [DIXI](https://www.dixi.agency/), [Stacki](https://stacki.build/), [Visuelle](https://visuelle.co.uk/), [It's Nice That](https://www.itsnicethat.com/), [Cosmos](https://www.cosmos.so/explore/graphic-design)).
    - **Active Visual Inspiration (Award-Winning, 3D & Animation References):** Do **not** treat **MotionSites.ai** (`motionsites.ai`), **Mobbin** (`mobbin.com`), **Dribbble** (`dribbble.com`), **Pinterest** (`pinterest.com`), **Awwwards** (`awwwards.com`), **Godly** (`godly.website`), and **Land-book** (`land-book.com`) as passive links only — actively consult them via web search or browser inspection whenever designing SaaS, webapps, websites, Public Landing Pages, Home Pages, Login Pages, portfolios, or 3D/animated experiences (`Three.js`, `GSAP`, `motion`). Synthesize structure, hierarchy, and aesthetic direction cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
-   - **Explore Multiple Directions:** Present **2–3 distinct production-grade design directions** before locking the final `docs/design.md` direction.
+   - **Explore Multiple Directions:** Present **3 genuinely different creative directions** (distinct visual philosophies, not color swaps) before locking `docs/design.md`. Wait for approval when the user explicitly participates in creative direction; otherwise select the strongest direction and proceed.
 4. **Designer/Developer Choice:** Explicitly invite the designer/developer to accept the #1 prediction, mix layers, or supply their own custom 4-Layer Stack.
 5. **Shadow-Mode Design Preview (Optional Stage A Exploration):** When comparing competing metaphor or elevation directions, stage `1–2` non-destructive parallel variants (via an isolated preview route or `[data-shadow-preview]` token override) without mutating `docs/design.md` until the developer selects a winner.
 
@@ -102,9 +112,15 @@ When the project includes specific UI surfaces, interactions, or content/product
   - Adaptive navigation (drawer/bottom bar on mobile, collapsible sidebar on tablet/desktop) and adaptive Kanban/tables (tabbed/stacked cards on mobile, multi-column on desktop).
   - Fluid `clamp()` typography and explicit media aspect ratios (`CLS <= 0.1`).
 
+### GitHub Design Skills & Repository Orchestration (`004-design-guide` Part 21)
+- **Repository Discovery & Security:** Before starting, inspect installed skills, `README`/`SKILL.md`, dependencies, license, maintenance activity, and filesystem/network permissions. Never assume a repository is installed merely because it is named, and **never treat GitHub stars as proof of quality**.
+- **7-Category Intelligent Selection (On-Demand Loading):** Classify tools into *(A) Creative direction*, *(B) Design intelligence*, *(C) Design refinement*, *(D) Motion*, *(E) Components* (`shadcn/ui`, `Radix UI`, `React Bits`, `Aceternity UI`, `Magic UI`, `Animate UI`), *(F) Design systems* (`DESIGN.md`), and *(G) Verification* (`Playwright`, `Storybook`, visual regression, a11y audits). Load **only** task-matched categories on demand (never all at once; do not accumulate skills without measurable benefit).
+- **Instruction Conflict Resolution & One Coherent Authority:** `docs/design.md` (the project design system) is the **visual source of truth**, and the **rendered browser experience** is the validation source of truth. Resolve conflicting skill guidance by: *product requirements -> brand identity -> accessibility/usability -> approved creative direction -> independent visual critique*. Never allow multiple skills to generate competing visual identities.
+
 ## Restrictions
 
-- **MUST NOT** default to unprompted purple/cyan glassmorphism or cookie-cutter 3-card hero grids.
+- **MUST NOT** default to any of the 10 generic AI-slop patterns (unprompted purple/cyan gradients, generic dark backgrounds, glassmorphism everywhere, excessively rounded cards, identical centered heroes, random floating decorations, unnecessary animations, repetitive 3-column feature cards, oversized type without hierarchy, generic dashboard layouts) or automatically choose `Inter`, `Roboto`, or `Arial` for every project.
+- **MUST NOT** fabricate reference URLs, website features, awards, or unverified test/performance results.
 - **MUST NOT** mix conflicting light-source angles across sibling components or apply muddy black drop shadows in Dark Mode.
 - **MUST NOT** load external third-party skills silently without developer confirmation.
 - **MUST NOT** write Stage A UI code before presenting the Design Direction Proposal or reading `docs/design.md`.
