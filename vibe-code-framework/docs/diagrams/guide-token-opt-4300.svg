@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-labelledby="t-guide-token-opt-4300 d-guide-token-opt-4300" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-guide-token-opt-4300">Dual-Budget Token Optimization Routing</title>
+  <desc id="d-guide-token-opt-4300">Complexity gate routing tasks between Full-Potential Pro and Lean-Burn Lite modes</desc>
+  <defs>
+    <pattern id="dot-grid-guide-token-opt-4300" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="400" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="400" fill="url(#dot-grid-guide-token-opt-4300)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Dual-Budget Token Optimization Routing</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Complexity gate routing tasks between Full-Potential Pro and Lean-Burn Lite modes</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 216 194 L 260 194" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 464 180 L 488 180 Q 496 180 496 172 L 496 138 Q 496 130 504 130 L 532 130" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 464 208 L 488 208 Q 496 208 496 216 L 496 254 Q 496 262 504 262 L 532 262" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 772 130 L 786 130 Q 794 130 794 138 L 794 172 Q 794 180 802 180 L 816 180" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 772 262 L 786 262 Q 794 262 794 254 L 794 216 Q 794 208 802 208 L 816 208" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="482" y="107" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="496" y="117" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">YES</text>
+  <rect x="482" y="269" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="496" y="279" text-anchor="middle" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">NO</text>
+  <rect x="32" y="160" width="184" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="32" y="160" width="184" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="44" y="170" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="68" y="180" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">INPUT</text>
+  <text x="44" y="202" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Incoming Task</text>
+  <text x="44" y="218" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Dev Step / Prompt</text>
+  <rect x="260" y="160" width="204" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="260" y="160" width="204" height="68" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="272" y="170" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="293" y="180" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GATE</text>
+  <text x="272" y="202" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">High Complexity?</text>
+  <text x="272" y="218" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Arch / Math / Sec</text>
+  <rect x="532" y="92" width="240" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="532" y="92" width="240" height="76" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="544" y="102" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="562" y="112" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PRO</text>
+  <text x="544" y="134" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Full-Potential Mode</text>
+  <text x="544" y="150" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Pro + /plan-ca-agent</text>
+  <rect x="532" y="224" width="240" height="76" rx="6" fill="#f5f5f5"/>
+  <rect x="532" y="224" width="240" height="76" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="544" y="234" width="42" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="565" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">LITE</text>
+  <text x="544" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Lean-Burn Mode</text>
+  <text x="544" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Fast + Targeted Reads</text>
+  <rect x="816" y="160" width="116" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="816" y="160" width="116" height="68" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="828" y="170" width="49" height="14" rx="2" fill="#4f5d75"/>
+  <text x="852" y="180" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STORE</text>
+  <text x="828" y="202" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Telemetry</text>
+  <text x="828" y="218" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Port 4300</text>
+  <line x1="28" y1="356" x2="932" y2="356" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="368" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="378" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Input</text>
+  <rect x="100" y="368" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="378" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Gate &amp; Pro</text>
+  <rect x="202" y="368" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="220" y="378" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Lean-Burn</text>
+  <rect x="298" y="368" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="316" y="378" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Telemetry</text>
+</svg>

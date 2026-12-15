@@ -49,16 +49,7 @@ Choose a mode explicitly or pass `--mode auto` to let `activate.py` inspect repo
 | **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `32` *(17 + 15 team)* | `27` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
 | **`auto`** | Any repository | Inspects `.adlc-sdlc-vibe.json` first, then AI/ML signals → `adlc`, backend/test signals → `sdlc`, UI-only → `vibe` (defaults to `sdlc`) | Auto-matched | Auto-matched | Matches mode | Matches detected scope |
 
-```mermaid
-flowchart LR
-    Repo["Target Repository"] --> Auto{"activate.py --mode auto"}
-    Auto -->|"Existing .adlc-sdlc-vibe.json"| State["Reuse Recorded Mode"]
-    Auto -->|"AI/ML Signals (langchain, openai, mcp, torch...)"| ADLC["ADLC Mode (32 cmds · 27 skills)"]
-    Auto -->|"Backend/Test Signals (pytest, jest, fastapi, prisma...)"| SDLC["SDLC Mode (17 cmds · 23 skills)"]
-    Auto -->|"UI-Only Signals (no backend/tests)"| Vibe["Vibe Mode (9 cmds · 16 skills)"]
-    Vibe -->|"Upgrade: --mode sdlc"| SDLC
-    SDLC -->|"Upgrade: --mode adlc"| ADLC
-```
+![CA Skills Guide Auto-Detection & Upgrade](docs/diagrams/ca-skills-workflow.svg)
 
 See [references/tri-framework-matrix.md](references/tri-framework-matrix.md) for the complete decision guide and stage breakdown.
 

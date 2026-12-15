@@ -20,35 +20,7 @@
 3. **Phase 3 — Formal Spec Lock & TDD Red-Green-Refactor:** Lock feature contracts (`IN REVIEW` → `APPROVED` in `docs/spec.md` & `docs/approvals/`), write failing tests (`RED` via `/testing-ca-agent`), implement minimal backend/persistence/auth/logic (`GREEN` via `/tdd-ca-agent` and `/implement-ca-agent`), and refactor cleanly.
 4. **Phase 4 — Quality Audit & Production Ship:** Execute `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, and `/release-check-ca-agent` before release.
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 32, 'rankSpacing': 44}}}%%
-flowchart LR
-    classDef p1 fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef p2 fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef p3 fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef p4 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    P1["`**🏛️ Phase 1: Architecture & Vibe**
-• Domain + HLD/LLD
-• docs/plan.md & design.md
-• /plan-ca-agent`"]:::p1
-    P2["`**🎨 Phase 2: Frontend Sensory Demo**
-• PROTOTYPE → DRAFT UI
-• /run-ca-agent (:3000)
-• Visual Sign-Off`"]:::p2
-    P3["`**🧪 Phase 3: Spec Lock & TDD**
-• APPROVED Spec Lock
-• RED (/testing) → GREEN (/tdd)
-• Backend, DB & Auth`"]:::p3
-    P4["`**🚀 Phase 4: Audit & Ship**
-• /review & /verify
-• /security-audit
-• /release-check-ca-agent`"]:::p4
-
-    P1 -->|"Sign-Off"| P2
-    P2 ==>|"UI Approved"| P3
-    P3 -->|"All Green"| P4
-```
+![Universal Production Workflow (4 Phases)](../docs/diagrams/guide-production-universal.svg)
 
 ### Non-Negotiable Directives
 - **Never Code Speculatively:** Inspect `AGENTS.md`, `docs/INDEX.md`, and `docs/constitution.md` before writing code.

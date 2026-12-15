@@ -28,41 +28,7 @@ The `.agents/` directory is the single cross-IDE canonical source of truth for a
 
 ## 🏛️ Agent Asset Architecture
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef asset fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef ide fill:#1e293b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
-
-    subgraph AgentsRoot ["🛠️ .agents/ CANONICAL ASSET STORE"]
-        direction TB
-        Commands["`**⚡ commands/ Catalog**
-32 Collision-Free *-ca-agent.md Commands`"]:::asset
-        Skills["`**📚 skills/ Playbooks**
-22 Reusable Skills & Ecosystem Playbooks`"]:::asset
-        Hooks["`**🪝 hooks/ & hooks.json**
-SessionStart, PreToolUse, PostToolUse`"]:::asset
-        Templates["`**📑 templates/ Contracts**
-Standardized Task & Completion Reports`"]:::asset
-    end
-
-    subgraph HostIDEs ["🖥️ SUPPORTED AI CODING HOST IDES"]
-        direction TB
-        IDE1(["`**Claude Code**
-Anthropic CLI`"]):::ide
-        IDE2(["`**Cursor / Windsurf**
-VS Code Forks`"]):::ide
-        IDE3(["`**Antigravity**
-Native Engine`"]):::ide
-        IDE4(["`**OpenCode / VS Code**
-AI Extensions`"]):::ide
-    end
-
-    AgentsRoot ==>|"Walk-Up Directory Discovery"| HostIDEs
-
-    style AgentsRoot fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style HostIDEs fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-```
+![ADLC .agents Canonical Asset Store & IDE Portability](../docs/diagrams/agents-portability-adlc.svg)
 
 ---
 
@@ -70,24 +36,7 @@ AI Extensions`"]):::ide
 
 All supported IDEs discover `.agents/` by walking up the directory tree to the workspace root:
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef root fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef disc fill:#172554,stroke:#60a5fa,stroke-width:1.5px,color:#eff6ff;
-    classDef ui fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    WorkspaceRoot[("`**📁 Workspace / Git Root**
-.agents/ Asset Store Located`")]:::root -->|"Discovers"| DiscoverCommands["`**⚡ Parse Commands**
-commands/*.md -> /<name>-ca-agent`"]:::disc
-    WorkspaceRoot -->|"Discovers"| DiscoverSkills["`**📚 Load Skills**
-skills/*/SKILL.md Playbooks`"]:::disc
-    WorkspaceRoot -->|"Discovers"| DiscoverHooks["`**🪝 Bind Lifecycle Hooks**
-hooks.json -> scripts/hooks/*.py`"]:::disc
-
-    DiscoverCommands ==>|"Registers in Chat UI"| IDEPalette["`**💬 AI Chat Palette Autocomplete**
-Typing '/' Displays All 17 Commands`"]:::ui
-```
+![Zero-Touch Walk-Up IDE Discovery (17 Commands)](../docs/diagrams/agents-discovery-17.svg)
 
 ---
 

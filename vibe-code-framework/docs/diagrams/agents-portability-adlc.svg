@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t-agents-portability-adlc d-agents-portability-adlc" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-agents-portability-adlc">.agents Canonical Asset Store &amp; IDE Portability</title>
+  <desc id="d-agents-portability-adlc">Cross-IDE walk-up directory discovery from .agents/ single source of truth</desc>
+  <defs>
+    <pattern id="dot-grid-agents-portability-adlc" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="440" fill="url(#dot-grid-agents-portability-adlc)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">.agents Canonical Asset Store &amp; IDE Portability</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Cross-IDE walk-up directory discovery from .agents/ single source of truth</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="32" y="84" width="360" height="300" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="102" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">.AGENTS/ CANONICAL STORE</text>
+  <rect x="548" y="84" width="380" height="300" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="560" y="102" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">SUPPORTED AI HOST IDES</text>
+  <path d="M 392 236 L 548 236" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <rect x="444" y="215" width="52" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="470" y="225" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">WALK-UP</text>
+  <rect x="52" y="116" width="320" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="116" width="320" height="56" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="64" y="126" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="85" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CMDS</text>
+  <text x="64" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">commands/ Catalog</text>
+  <text x="64" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">32 *-ca-agent.md</text>
+  <rect x="52" y="184" width="320" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="184" width="320" height="56" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="64" y="194" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="92" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SKILLS</text>
+  <text x="64" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">skills/ Playbooks</text>
+  <text x="64" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">22 Reusable Skills</text>
+  <rect x="52" y="252" width="320" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="252" width="320" height="56" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="64" y="262" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="88" y="272" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">HOOKS</text>
+  <text x="64" y="294" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">hooks/ &amp; hooks.json</text>
+  <text x="64" y="310" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Session / Tool Hooks</text>
+  <rect x="52" y="320" width="320" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="320" width="320" height="56" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="64" y="330" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="85" y="340" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">TMPL</text>
+  <text x="64" y="362" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">templates/ Contracts</text>
+  <text x="64" y="378" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Task &amp; Completion</text>
+  <rect x="568" y="116" width="340" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="568" y="116" width="340" height="56" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="580" y="126" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="598" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">IDE</text>
+  <text x="580" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Claude Code</text>
+  <text x="580" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Anthropic CLI</text>
+  <rect x="568" y="184" width="340" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="568" y="184" width="340" height="56" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="580" y="194" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="598" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">IDE</text>
+  <text x="580" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Cursor / Windsurf</text>
+  <text x="580" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">VS Code Forks</text>
+  <rect x="568" y="252" width="340" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="568" y="252" width="340" height="56" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="580" y="262" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="598" y="272" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">IDE</text>
+  <text x="580" y="294" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Antigravity</text>
+  <text x="580" y="310" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Native Engine</text>
+  <rect x="568" y="320" width="340" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="568" y="320" width="340" height="56" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="580" y="330" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="598" y="340" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">IDE</text>
+  <text x="580" y="362" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">OpenCode / Extensions</text>
+  <text x="580" y="378" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">VS Code / AI Tools</text>
+  <line x1="28" y1="396" x2="932" y2="396" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="408" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Canonical / Native</text>
+  <rect x="178" y="408" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="196" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Assets</text>
+  <rect x="256" y="408" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="274" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Contracts</text>
+  <rect x="352" y="408" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="370" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Host IDEs</text>
+</svg>

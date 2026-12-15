@@ -9,21 +9,7 @@
 
 ## 2. System Context & Container Architecture
 
-```mermaid
-flowchart TB
-    Dev["Developer / AI Coding Agent"] -->|"HTTP :4400 (Browser)"| FE["Frontend SPA (React + Vite + Tailwind)"]
-    Dev -->|"POST /api/v1/telemetry/events"| BE["Backend API (Node.js + Fastify :4002)"]
-    FE -->|"REST JSON /api/v1/*"| BE
-
-    subgraph Persistence["Pluggable Persistence Layer (DbAdapter)"]
-        SQLite[("SQLite (Default Local File)")]
-        Postgres[("PostgreSQL (Optional via DATABASE_URL)")]
-    end
-
-    BE -->|"DB_PROVIDER=sqlite"| SQLite
-    BE -->|"DB_PROVIDER=postgres"| Postgres
-    BE -->|"Sanitized Structured Logs"| Logs["logs/*.log"]
-```
+![Vibe-Code Project Dashboard HLD (:4400 / :4002)](../../../docs/diagrams/dash-hld-vibe.svg)
 
 ## 3. Architectural Layers
 

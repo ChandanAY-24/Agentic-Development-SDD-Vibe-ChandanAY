@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 440" role="img" aria-labelledby="t-sdlc-readme-pipeline d-sdlc-readme-pipeline" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-sdlc-readme-pipeline">SDLC 1-in-2 Single Workflow Pipeline</title>
+  <desc id="d-sdlc-readme-pipeline">Stage A Discovery &amp; Sensory Demo -&gt; Stage B Formal Spec Lock, TDD &amp; Release</desc>
+  <defs>
+    <pattern id="dot-grid-sdlc-readme-pipeline" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1040" height="440" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="1040" height="440" fill="url(#dot-grid-sdlc-readme-pipeline)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">SDLC 1-in-2 Single Workflow Pipeline</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Stage A Discovery &amp; Sensory Demo -&gt; Stage B Formal Spec Lock, TDD &amp; Release</text>
+  <line x1="28" y1="64" x2="1012" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="32" y="84" width="976" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="102" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">STAGE A: DISCOVERY &amp; FRONTEND SENSORY DEMO</text>
+  <rect x="32" y="244" width="976" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="44" y="262" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">STAGE B: FORMAL SPEC LOCK, TDD &amp; RELEASE</text>
+  <path d="M 228 150 L 256 150" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 432 150 L 460 150" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 604 150 L 648 150" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 820 150 L 848 150" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 920 184 L 920 224 Q 920 232 912 232 L 144 232 Q 136 232 136 240 L 136 276" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 220 310 L 248 310" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 416 310 L 444 310" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 612 310 L 640 310" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 808 310 L 836 310" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="612" y="129" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="626" y="139" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">YES</text>
+  <rect x="476" y="225" width="88" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="520" y="235" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">UI SIGNED OFF</text>
+  <rect x="52" y="116" width="176" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="116" width="176" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="64" y="126" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="82" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">1A</text>
+  <text x="64" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Product &amp; Plan</text>
+  <text x="64" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">CAP-### / plan.md</text>
+  <rect x="256" y="116" width="176" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="256" y="116" width="176" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="268" y="126" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="286" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">1B</text>
+  <text x="268" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">System Arch</text>
+  <text x="268" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">HLD/LLD / design.md</text>
+  <rect x="460" y="116" width="144" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="460" y="116" width="144" height="68" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="472" y="126" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="493" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GATE</text>
+  <text x="472" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Design OK?</text>
+  <text x="472" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Human Sign-Off</text>
+  <rect x="648" y="116" width="172" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="648" y="116" width="172" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="660" y="126" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="678" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">2A</text>
+  <text x="660" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Scaffold UI</text>
+  <text x="660" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">PROTOTYPE -&gt; DRAFT</text>
+  <rect x="848" y="116" width="144" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="848" y="116" width="144" height="68" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="860" y="126" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="878" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">2B</text>
+  <text x="860" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Demo :3000</text>
+  <text x="860" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Tune Vibe</text>
+  <rect x="52" y="276" width="168" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="52" y="276" width="168" height="68" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="64" y="286" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="82" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">3A</text>
+  <text x="64" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Lock Spec</text>
+  <text x="64" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">APPROVED</text>
+  <rect x="248" y="276" width="168" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="248" y="276" width="168" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="260" y="286" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="278" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">3B</text>
+  <text x="260" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">RED Tests</text>
+  <text x="260" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/testing-ca-agent</text>
+  <rect x="444" y="276" width="168" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="444" y="276" width="168" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="456" y="286" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="474" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">3C</text>
+  <text x="456" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">GREEN Code</text>
+  <text x="456" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/tdd + /implement</text>
+  <rect x="640" y="276" width="168" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="640" y="276" width="168" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="652" y="286" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="670" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">4A</text>
+  <text x="652" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Review &amp; SAST</text>
+  <text x="652" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/review /security</text>
+  <rect x="836" y="276" width="156" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="836" y="276" width="156" height="68" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="848" y="286" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="866" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">4B</text>
+  <text x="848" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Prod Ship</text>
+  <text x="848" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/release-check</text>
+  <line x1="28" y1="396" x2="1012" y2="396" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="408" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Stage Step</text>
+  <rect x="130" y="408" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="148" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Design &amp; Spec Lock</text>
+  <rect x="280" y="408" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="298" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Demo &amp; Ship</text>
+</svg>

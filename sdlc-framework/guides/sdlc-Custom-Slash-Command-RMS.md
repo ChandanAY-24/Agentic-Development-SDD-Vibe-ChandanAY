@@ -35,28 +35,7 @@ Imagine launching a real retail store chain:
 
 ## 3. End-to-End RMS Lifecycle (1:1 Command ↔ Team Flow)
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 24, 'rankSpacing': 38}}}%%
-flowchart TB
-    classDef s0 fill:#1e293b,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc;
-    classDef s1 fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef s2 fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef s3 fill:#082f49,stroke:#0284c7,stroke-width:1.5px,color:#f0f9ff;
-    classDef s4 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    S0["`**Step 0: Activate & Guide**
-/activate-ca-agent`"]:::s0
-    S1["`**Steps 1–2: Retail Discovery, HLD/LLD & Tax/RBAC**
-/plan-ca-agent`"]:::s1
-    S2["`**Step 3–4: Clickable POS UI Demo & Kanban**
-/run-ca-agent -> /task-ca-agent`"]:::s2
-    S3["`**Step 5: Lock FEAT-001 & Atomic Stock TDD**
-/spec-check-ca-agent -> /tdd-ca-agent -> /implement-ca-agent`"]:::s3
-    S4["`**Steps 6–9: Test, Security, Review, Ship & Care**
-/team-5 -> /team-6 -> /team-7 -> /team-8 -> /team-9 -> /team-10`"]:::s4
-
-    S0 --> S1 --> S2 --> S3 --> S4
-```
+![Retail Management System (SDLC Steps 0-9)](../docs/diagrams/guide-rms-sdlc.svg)
 
 ---
 

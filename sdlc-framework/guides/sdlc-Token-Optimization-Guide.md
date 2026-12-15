@@ -28,33 +28,7 @@ Instead, **SDLC** uses a **Dual-Budget Token Strategy**:
 | **🟢 Lean-Burn Mode (Save 50–80%)** | File discovery, boilerplate, UI CSS tweaks, log tailing, formatting, simple unit test scaffolding, routine docs sync | **Lite / Fast Models** + Batched Reads + Line Ranges | Zero wasted context; fast execution; preserve quota |
 | **🔥 Full-Potential Mode (Invest Best Tokens)** | Deep research, `/plan-ca-agent` architecture (HLD/LLD), complex computations/algorithms, DB/RLS schema design, security threat modeling, hard debugging, `/verify-ca-agent` | **Pro / High-Reasoning Models** + Deep Thinking + Dedicated Clean Tab | Maximum accuracy, zero architectural flaws, zero rework |
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 26, 'rankSpacing': 40}}}%%
-flowchart TB
-    classDef decide fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef full fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#faf5ff;
-    classDef lean fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef dash fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-
-    Task(["`**Incoming Dev Task / Step**`"]):::dash --> Gate{"Requires Deep Planning, Research,<br/>Complex Math, or Security?"}:::decide
-
-    Gate -->|"YES — High Leverage"| FullMode["`**🔥 FULL-POTENTIAL MODE**
-• Pro / High-Reasoning Model
-• Fresh Dedicated Tab
-• Deep Research + /plan-ca-agent
-• Full Thinking Budget`"]:::full
-
-    Gate -->|"NO — Mechanical / Routine"| LeanMode["`**🟢 LEAN-BURN MODE**
-• Lite / Fast Model
-• rg Search + 50-150 Line Reads
-• Batch Tool Calls in 1 Turn
-• Pipe Output to logs/ & Tail`"]:::lean
-
-    FullMode -->|"Outputs Spec / Plan"| Checkpoint["`**📌 Checkpoint & Telemetry**
-Update docs/task.md + docs/memory.md
-Monitor Port 4200 Token Gauge`"]:::dash
-    LeanMode -->|"Outputs Code / Tests"| Checkpoint
-```
+![Dual-Budget Token Optimization Routing (:4200)](../docs/diagrams/guide-token-opt-4200.svg)
 
 ---
 

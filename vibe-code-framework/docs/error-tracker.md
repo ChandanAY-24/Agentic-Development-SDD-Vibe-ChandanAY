@@ -17,31 +17,7 @@ Systematic tracking, root cause analysis, regression prevention, and defect hist
 
 ## 1. Defect Resolution Lifecycle
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 28, 'rankSpacing': 40}}}%%
-flowchart LR
-    classDef err fill:#4c0519,stroke:#fb7185,stroke-width:1.5px,color:#fff1f2;
-    classDef step fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef red fill:#881337,stroke:#f43f5e,stroke-width:2px,color:#fff1f2;
-    classDef green fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef close fill:#022c22,stroke:#10b981,stroke-width:2px,color:#d1fae5;
-
-    Detect(["`**🐛 1. Defect Logged**
-Ingest & Assign ERR-###`"]):::err
-    Isolate["`**🔍 2. Root Cause**
-Reproduce Failing State`"]:::step
-    RegressionTest["`**🔴 3. Write Failing Test**
-Scaffold Red Contract`"]:::red
-    Patch["`**🟢 4. Minimal Code Fix**
-Pass Test & Refactor`"]:::green
-    Verify(["`**✅ 5. Verify & Close**
-Green & Status RESOLVED`"]):::close
-
-    Detect -->|"Reproduce"| Isolate
-    Isolate -->|"Scaffold"| RegressionTest
-    RegressionTest -->|"Implement"| Patch
-    Patch -->|"Verify All Green"| Verify
-```
+![Defect Triage & Red-Green Verification](diagrams/error-tracker-lifecycle.svg)
 
 ---
 

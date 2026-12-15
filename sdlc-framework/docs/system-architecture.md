@@ -23,100 +23,9 @@ High-level and low-level system designs, architectural patterns, boundary contra
 ### 1.1 High-Level Design (HLD)
 The High-Level Design outlines the end-to-end topological boundaries, ingress traffic flows, microservices / modular monolith components, and peripheral infrastructure.
 
-> **Visualization Standard (`/system-design-ca-agent` + `diagram-design`):** `diagrams/3d-system-architecture.svg` is the primary editorial SVG view (1st preference: self-contained SVG; 3D/isometric when required; Mermaid below is a strict non-overlapping text fallback).
+> **Visualization Standard (`/system-design-ca-agent` + `diagram-design`):** `diagrams/3d-system-architecture.svg` is the primary editorial SVG view (1st preference: self-contained SVG; 3D/isometric when required; editorial 2D SVG views below are generated via `diagram-design`).
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 28, 'rankSpacing': 44}}}%%
-flowchart TB
-    classDef client fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef edge fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#e0e7ff;
-    classDef gw fill:#1e293b,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc;
-    classDef app fill:#082f49,stroke:#0284c7,stroke-width:1.5px,color:#f0f9ff;
-    classDef data fill:#022c22,stroke:#10b981,stroke-width:1.5px,color:#d1fae5;
-    classDef cache fill:#451a03,stroke:#fbbf24,stroke-width:1.5px,color:#fffbeb;
-
-    subgraph IngressLayer ["🌐 INGRESS & EDGE SECURITY BOUNDARY"]
-        direction LR
-        subgraph Clients ["CLIENT VIEWPORTS"]
-            Browser(["`**🖥️ Web Clients**
-SPA & SSR Viewports`"]):::client
-            MobileApp(["`**📱 Mobile Clients**
-iOS / Android Shells`"]):::client
-            ExternalAPI(["`**🏢 B2B Partners**
-Third-Party Integrations`"]):::client
-        end
-
-        subgraph Edge ["EDGE SECURITY"]
-            DNS["`**🌐 Anycast DNS**
-Route 53 / Cloudflare`"]:::edge
-            WAF["`**🛡️ WAF & Shield**
-TLS Term & DDoS Guard`"]:::edge
-            CDN["`**⚡ Static CDN**
-Edge Compute & Cache`"]:::edge
-        end
-
-        subgraph Gateway ["ROUTING GATEWAY"]
-            APIGateway["`**🔀 API Gateway**
-Reverse Proxy Router`"]:::gw
-            AuthFilter["`**🔑 Auth Filter**
-JWT & Session Guard`"]:::gw
-        end
-    end
-
-    subgraph CoreDataLayer ["⚙️ CORE APPLICATION & PERSISTENCE TIERS"]
-        direction LR
-        subgraph AppTier ["APPLICATION CORE"]
-            CoreService["`**⚙️ Core Server**
-Modular Monolith`"]:::app
-            AsyncWorker["`**🏃 Worker Pool**
-Background Jobs`"]:::app
-            Telemetry["`**📊 Observability**
-OTel & Winston Logs`"]:::app
-        end
-
-        subgraph DataTier ["PERSISTENCE & CACHE"]
-            PrimaryDB[("`**🗄️ Primary DB**
-PostgreSQL ACID`")]:::data
-            ReadReplica[("`**📑 Read Nodes**
-Query Offloading`")]:::data
-            RedisCache[("`**⚡ Redis Store**
-Session & Rate Limits`")]:::cache
-            MsgQueue[("`**📨 Message Broker**
-Kafka / Streams`")]:::cache
-            BlobStore[("`**📦 Object Store**
-S3 / GCS Buckets`")]:::data
-        end
-    end
-
-    Clients -->|"DNS"| DNS
-    DNS -->|"TLS Term"| WAF
-    WAF -->|"Edge Cache"| CDN
-    CDN -->|"API Requests"| APIGateway
-    APIGateway -->|"Bearer Token"| AuthFilter
-    AuthFilter ==>|"Session Scoped"| CoreService
-
-    CoreService -->|"ACID Writes"| PrimaryDB
-    PrimaryDB -.->|"Replication"| ReadReplica
-    CoreService -->|"Read Queries"| ReadReplica
-    CoreService -->|"Cache Check"| RedisCache
-    CoreService -->|"Publish"| MsgQueue
-
-    MsgQueue -->|"Process"| AsyncWorker
-    AsyncWorker -->|"Batch Sync"| PrimaryDB
-    AsyncWorker -->|"Assets"| BlobStore
-    CoreService -->|"Uploads"| BlobStore
-
-    CoreService -.->|"Traces"| Telemetry
-    AsyncWorker -.->|"Metrics"| Telemetry
-
-    style IngressLayer fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style CoreDataLayer fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style Clients fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style Edge fill:#1e1b4b,stroke:#312e81,stroke-width:1px,color:#e0e7ff
-    style Gateway fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style AppTier fill:#082f49,stroke:#0369a1,stroke-width:1px,color:#e0f2fe
-    style DataTier fill:#022c22,stroke:#065f46,stroke-width:1px,color:#d1fae5
-```
+![High-Level System Architecture Topology](diagrams/sysarch-hld-topology.svg)
 
 ### 1.2 Low-Level Design (LLD)
 The Low-Level Design defines class and module boundaries, interface segregation, state machines, and design patterns:
@@ -205,31 +114,7 @@ The Low-Level Design defines class and module boundaries, interface segregation,
 - **Distributed State & Analytics (BASE):** Enforce **Eventual Consistency** for read projections, search indices, and activity feeds.
 - **Idempotency Keys:** All mutating HTTP requests (`POST / PUT / PATCH`) accept a unique `Idempotency-Key` header stored in Redis with an atomic lock + auto-expiring TTL to prevent duplicate execution.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Client
-    participant GW as API Gateway
-    participant Core as Core Service
-    participant Cache as Redis (Idempotency)
-    participant DB as Primary DB
-    participant MQ as Message Broker
-
-    Client->>GW: POST /api/v1/orders (Idempotency-Key: X)
-    GW->>Core: Forward request
-    Core->>Cache: Check key "idemp:X"
-    alt Key already exists & resolved
-        Cache-->>Core: Cached response payload
-        Core-->>Client: 200 OK (Idempotent response)
-    else Key is new
-        Core->>Cache: Acquire distributed lock "lock:X" (TTL: 10s)
-        Core->>DB: Execute ACID transaction + Outbox row
-        DB-->>Core: Commit successful
-        Core->>MQ: Publish OrderCreatedEvent (via Outbox)
-        Core->>Cache: Save final response & release lock
-        Core-->>Client: 201 Created (Order confirmed)
-    end
-```
+![Idempotent Order Mutation Sequence](diagrams/sysarch-idempotency-sequence.svg)
 
 ### 6.2 Replication
 - **Primary-Replica (Single-Leader):** Writes go to Primary; reads scale across Read Replicas. Choose **synchronous/semi-sync** for zero-data-loss failover vs **async** for low write latency.
@@ -258,14 +143,7 @@ sequenceDiagram
 
 ## 8. Resilience, Circuit Breakers & Fault Tolerance
 
-```mermaid
-stateDiagram-v2
-    [*] --> Closed
-    Closed --> Open: Failures > Threshold (e.g., 50% errors or slow calls in 10s)
-    Open --> HalfOpen: Sleep Window expires (e.g., 30s)
-    HalfOpen --> Closed: Probe requests succeed (e.g., 3 consecutive)
-    HalfOpen --> Open: Any probe request fails
-```
+![Circuit Breaker State Machine](diagrams/sysarch-circuit-breaker.svg)
 
 - **Circuit Breakers:** Guard all outbound third-party and cross-service calls using sliding-window failure-rate and slow-call-rate thresholds, paired with **Bulkhead Isolation** (bounded thread/connection pools per dependency) and **Adaptive Concurrency Limits**.
 - **Timeouts, Retries & Retry Budgets:** Every network call **MUST** have connect + read timeouts. Retry only transient/idempotent failures using **exponential backoff + full jitter** and a **retry budget** (e.g., max 10–20% extra traffic) to prevent retry storms.
@@ -298,7 +176,7 @@ stateDiagram-v2
 - **MUST** follow staged web development (Frontend-First Verification): develop and verify frontend design and features during a demo run before backend persistence.
 - **MUST** maintain all development logs inside `logs/` (`logs/*.log`) with credentials sanitized.
 - **MUST** document any architectural change via an Architecture Decision Record (ADR) under `docs/adrs/`.
-- **MUST** maintain up-to-date visual Mermaid diagrams matching deployed infrastructure.
+- **MUST** maintain up-to-date visual editorial 2D SVG diagrams matching deployed infrastructure.
 - **MUST** stop and review if an implementation conflicts with approved boundary contracts or scalability constraints.
 
 ## Evidence and change control

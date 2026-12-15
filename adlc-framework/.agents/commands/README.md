@@ -32,66 +32,13 @@ Every custom command in this framework uses the explicit `-ca-agent` namespace s
 
 ## 🔄 Command Lifecycle State Machine
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'state': {'useMaxWidth': true, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-stateDiagram-v2
-    [*] --> PlanPhase: 💡 /plan-ca-agent (Read-Only R&D)
-    PlanPhase --> SpecCheck: 📋 /spec-check-ca-agent (AC Traceability)
-    SpecCheck --> TaskSetup: 📌 /task-ca-agent (Harness Init)
-    
-    state ExecutionPhase {
-        [*] --> TestRed: 🔴 /testing-ca-agent (Confirm Fail)
-        TestRed --> TddGreen: 🟢 /tdd-ca-agent (Satisfy Tests)
-        TddGreen --> Implement: 🏗️ /implement-ca-agent (Bounded Code)
-        Implement --> RuntimeCheck: 🌐 /run-ca-agent (Runtime Check)
-    }
-
-    TaskSetup --> ExecutionPhase
-
-    state QualityPhase {
-        [*] --> ReviewDiff: 🔍 /review-ca-agent (Clean Diff)
-        ReviewDiff --> VerifyScore: 📊 /verify-ca-agent (AC Scorecard)
-        VerifyScore --> SecAudit: 🛡️ /security-audit-ca-agent (SAST Scan)
-    }
-
-    ExecutionPhase --> QualityPhase
-    QualityPhase --> ReleaseGate: 🚀 /release-check-ca-agent (Release Gate)
-    ReleaseGate --> [*]: 🎉 Production Ship
-
-    state SupportTools {
-        TeamEcosystem: 🤖 /team-ecosystem-ca-agent (14-Team Orchestrator)
-        ErrorTriage: 🐛 /errorlogs-ca-agent (RCA Analysis)
-        GitAudit: 🗄️ /gitlogs-ca-agent (Traceability)
-        HandoffDossier: 📑 /handoff-ca-agent (Engineering Dossier)
-        ChangeImpact: 🔄 /change-request-ca-agent (CR Impact)
-    }
-```
+![ADLC Slash Command Lifecycle State Machine](../../docs/diagrams/cmd-lifecycle-adlc.svg)
 
 ---
 
 ## ⚡ Command Dispatch & Authorization Pipeline
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef dev fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef exec fill:#082f49,stroke:#0284c7,stroke-width:1.5px,color:#f0f9ff;
-    classDef log fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f8fafc;
-    classDef report fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    DevPrompt(["`**👤 Developer Invocation**
-/<name>-ca-agent [args]`"]):::dev -->|"Parses Contract"| Validator["`**📑 Contract Validator**
-Reads YAML Frontmatter`"]:::exec
-    Validator -->|"Requires Gate"| HumanGate{"`**👤 Human Lead Gate**
-Authorizes Execution`"}:::gate
-    HumanGate -->|"Authorized"| Execution[["`**⚙️ Agent Execution**
-Deterministic Tool Calls`"]]:::exec
-    Execution -->|"Pipes Output"| DevLog[("`**🪵 Audit Trail in logs/**
-dev.log, test.log, error.log`")]:::log
-    DevLog ==>|"Evidence Returned"| ReportResult(["`**📊 Return Evidence**
-Standardized Report to Chat & UI`"]):::report
-```
+![Command Execution & Governance Pipeline](../../docs/diagrams/cmd-execution-pipeline.svg)
 
 ---
 

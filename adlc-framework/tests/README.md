@@ -25,50 +25,7 @@ The test harness in **ADLC (1-in-2 Single Workflow)** is an immutable quality ga
 
 ## 🏛️ Testing Pyramid & AC Traceability Pipeline
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef spec fill:#172554,stroke:#60a5fa,stroke-width:1.5px,color:#eff6ff;
-    classDef unit fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef integ fill:#1e1b4b,stroke:#818cf8,stroke-width:1.5px,color:#e0e7ff;
-    classDef e2e fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef runner fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef log fill:#1e293b,stroke:#64748b,stroke-width:1.5px,color:#f8fafc;
-
-    SpecAC[("`**📑 Approved Acceptance Criteria**
-docs/features/**.md: AC-FEAT###-##`")]:::spec
-
-    subgraph Pyramid ["🧪 TEST HARNESS PYRAMID TIERS"]
-        direction LR
-        Unit["`**⚡ Unit Tests (60-70%)**
-Pure domain logic (tests/unit/)`"]:::unit
-        Integration["`**🔌 Integration Tests (20-30%)**
-API routes & DB (tests/integration/)`"]:::integ
-        E2E["`**🌐 End-to-End Tests (10%)**
-Browser journeys (tests/e2e/)`"]:::e2e
-    end
-
-    subgraph ExecutionGate ["⚙️ TEST RUNNER & GATE EXECUTION"]
-        direction LR
-        TestRunner[["`**🏃 Test Suite Runner**
-Vitest / Jest / PyTest Harness`"]]:::runner
-        CoverageReport[("`**🪵 Test Audit & Gate Report**
-logs/test.log Stream Output`")]:::log
-    end
-
-    SpecAC -->|"AC Binding"| Unit
-    SpecAC -->|"AC Binding"| Integration
-    SpecAC -->|"AC Binding"| E2E
-
-    Unit -->|"Unit Assertions"| TestRunner
-    Integration -->|"API Assertions"| TestRunner
-    E2E -->|"Journey Assertions"| TestRunner
-
-    TestRunner ==>|"Pipes Evidence"| CoverageReport
-
-    style Pyramid fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style ExecutionGate fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-```
+![AC-Bound Testing Pyramid & Gate Harness](../docs/diagrams/tests-pyramid-harness.svg)
 
 ---
 

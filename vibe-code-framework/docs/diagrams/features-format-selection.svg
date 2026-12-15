@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" role="img" aria-labelledby="t-features-format-selection d-features-format-selection" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-features-format-selection">Feature Spec Format &amp; Tier Selection</title>
+  <desc id="d-features-format-selection">User choice or auto-tier routing between Flat, Modular Single, and Module Folder</desc>
+  <defs>
+    <pattern id="dot-grid-features-format-selection" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="380" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="380" fill="url(#dot-grid-features-format-selection)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Feature Spec Format &amp; Tier Selection</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">User choice or auto-tier routing between Flat, Modular Single, and Module Folder</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 212 190 L 252 190" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 428 174 L 456 174 Q 464 174 464 166 L 464 126 Q 464 118 472 118 L 512 118" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 428 206 L 448 206 Q 456 206 456 214 L 456 220 Q 456 228 464 228 L 484 228" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 656 212 L 672 212 Q 680 212 680 204 L 680 188 Q 680 180 688 180 L 736 180" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 656 228 L 688 228 Q 696 228 696 236 L 696 240 Q 696 248 704 248 L 736 248" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 656 244 L 704 244 Q 712 244 712 252 L 712 308 Q 712 316 720 316 L 736 316" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="435" y="95" width="58" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="464" y="105" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">EXPLICIT</text>
+  <rect x="439" y="239" width="34" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="456" y="249" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">AUTO</text>
+  <rect x="651" y="159" width="58" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="680" y="169" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">TIER 1-2</text>
+  <rect x="673" y="227" width="46" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="696" y="237" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">TIER 3</text>
+  <rect x="674" y="295" width="52" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="700" y="305" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">GROUPED</text>
+  <rect x="32" y="156" width="180" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="32" y="156" width="180" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="44" y="166" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="68" y="176" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">START</text>
+  <text x="44" y="198" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">New Feature Spec</text>
+  <text x="44" y="214" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/plan or /spec-check</text>
+  <rect x="252" y="156" width="176" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="252" y="156" width="176" height="68" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="264" y="166" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="285" y="176" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GATE</text>
+  <text x="264" y="198" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Format Choice?</text>
+  <text x="264" y="214" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Explicit vs Auto</text>
+  <rect x="512" y="88" width="256" height="60" rx="6" fill="#f5f5f5"/>
+  <rect x="512" y="88" width="256" height="60" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="524" y="98" width="42" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="545" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">USER</text>
+  <text x="524" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Follow User Choice</text>
+  <text x="524" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Explicit Format</text>
+  <rect x="484" y="196" width="172" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="484" y="196" width="172" height="64" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="496" y="206" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="517" y="216" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">TIER</text>
+  <text x="496" y="238" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Evaluate Tier?</text>
+  <text x="496" y="254" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">File Count Scope</text>
+  <rect x="736" y="152" width="196" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="736" y="152" width="196" height="56" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="748" y="162" width="42" height="14" rx="2" fill="#2d3142"/>
+  <text x="769" y="172" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">FLAT</text>
+  <text x="748" y="194" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Flat Format</text>
+  <text x="748" y="210" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">NNN-name.md</text>
+  <rect x="736" y="220" width="196" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="736" y="220" width="196" height="56" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="748" y="230" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="772" y="240" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">MOD-1</text>
+  <text x="748" y="262" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Modular Single</text>
+  <text x="748" y="278" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">NNN-name/</text>
+  <rect x="736" y="288" width="196" height="56" rx="6" fill="#f5f5f5"/>
+  <rect x="736" y="288" width="196" height="56" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="748" y="298" width="49" height="14" rx="2" fill="#4f5d75"/>
+  <text x="772" y="308" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">MOD-G</text>
+  <text x="748" y="330" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Module Folder</text>
+  <text x="748" y="346" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">&lt;mod&gt;/NNN-name/</text>
+  <line x1="28" y1="336" x2="932" y2="336" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="348" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="358" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Spec Formats</text>
+  <rect x="142" y="348" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="160" y="358" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Decision Gates</text>
+  <rect x="268" y="348" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="286" y="358" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">User Override</text>
+  <rect x="388" y="348" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="406" y="358" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Grouped</text>
+</svg>

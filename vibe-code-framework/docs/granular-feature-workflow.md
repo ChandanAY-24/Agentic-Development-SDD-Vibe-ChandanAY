@@ -18,26 +18,7 @@ Define the granular, step-by-step collaboration protocol between the **Developer
 
 ## End-to-End Granular Loop
 
-```mermaid
-flowchart TB
-    classDef dev fill:#1e293b,stroke:#38bdf8,stroke-width:2px,color:#f8fafc
-    classDef agent fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb
-
-    S0["Step 0: Verify 17 *-ca-agent commands"]:::gate
-    P1["1. Domain & System Design<br/>Developer + /plan-ca-agent"]:::dev
-    P2["2. Format Inquiry (Flat vs Modular) & Tiering<br/>Tier 1 (1-2 files) | Tier 2 (3-6) | Tier 3 (7+)"]:::gate
-    P3["3. Author Living Spec (FEAT-###)<br/>PROTOTYPE -> DRAFT in docs/features/"]:::agent
-    P4["4. Stage A: Frontend-First Sensory Demo<br/>/run-ca-agent (:3000) -> Visual Approval"]:::dev
-    P5["5. Spec Lock & Approval Gate<br/>/verify-ca-agent -> APR-### + docs/features/"]:::gate
-    P6["6. Stage B/C: TDD Frontend-First Sensory Demo<br/>/verify-ca-agent (RED) -> /implement-ca-agent (GREEN)"]:::agent
-    P7["7. Audit, Logs & Dashboard Sync<br/>/review-ca-agent, /verify-ca-agent, logs/*.log, :4400"]:::agent
-    P8{"Next FEAT-###?"}:::gate
-
-    S0 --> P1 --> P2 --> P3 --> P4 --> P5 --> P6 --> P7 --> P8
-    P8 -->|"Yes (1 spec at a time)"| P1
-    P8 -->|"All Done"| P9["8. /security-audit-ca-agent & /verify-ca-agent"]:::gate
-```
+![Vibe-Code Granular Feature-by-Feature Workflow](diagrams/granular-workflow-vibe.svg)
 
 ## Developer vs. Agent Granular Collaboration Matrix
 

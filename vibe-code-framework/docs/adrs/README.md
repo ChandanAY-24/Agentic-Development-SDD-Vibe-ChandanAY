@@ -24,20 +24,7 @@ Architecture Decision Records (ADRs) capture significant architectural choices, 
 
 ## 🔄 ADR Lifecycle State Machine
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'state': {'useMaxWidth': true, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-stateDiagram-v2
-    [*] --> Proposed: 📝 Draft ADR from Template
-    Proposed --> Accepted: 👤 Human Architecture Sign-Off
-    Proposed --> Rejected: ❌ Alternative Pattern Selected
-    
-    Accepted --> Superseded: 🔄 Replaced by Newer ADR-####
-    Accepted --> Deprecated: 📦 Architecture Retired / Decommissioned
-    
-    Superseded --> [*]
-    Deprecated --> [*]
-    Rejected --> [*]
-```
+![Architecture Decision Record (ADR) Lifecycle](../diagrams/adr-lifecycle.svg)
 
 ---
 

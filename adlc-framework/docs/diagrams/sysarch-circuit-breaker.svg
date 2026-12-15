@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-labelledby="t-sysarch-circuit-breaker d-sysarch-circuit-breaker" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-sysarch-circuit-breaker">Circuit Breaker State Machine</title>
+  <desc id="d-sysarch-circuit-breaker">Closed, Open, and Half-Open transitions under failure thresholds and probe windows</desc>
+  <defs>
+    <pattern id="dot-grid-sysarch-circuit-breaker" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="320" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="320" fill="url(#dot-grid-sysarch-circuit-breaker)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Circuit Breaker State Machine</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Closed, Open, and Half-Open transitions under failure thresholds and probe windows</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 59 152 L 88 152" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 288 152 L 380 152" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 580 152 L 672 152" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 782 116 L 782 92 Q 782 84 774 84 L 196 84 Q 188 84 188 92 L 188 116" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 782 188 L 782 216 Q 782 224 774 224 L 488 224 Q 480 224 480 216 L 480 188" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <rect x="299" y="129" width="70" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="334" y="139" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">FAIL &gt; 50%</text>
+  <rect x="597" y="129" width="58" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="626" y="139" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">WAIT 30S</text>
+  <rect x="447" y="77" width="76" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="485" y="87" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">3 PROBES OK</text>
+  <rect x="594" y="217" width="76" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="632" y="227" text-anchor="middle" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">PROBE FAILS</text>
+  <circle cx="52" cy="152" r="7" fill="#2d3142"/>
+  <rect x="88" y="116" width="200" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="88" y="116" width="200" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="100" y="126" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="124" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STATE</text>
+  <text x="100" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Closed</text>
+  <text x="100" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Normal Traffic</text>
+  <rect x="380" y="116" width="200" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="380" y="116" width="200" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="392" y="126" width="49" height="14" rx="2" fill="#bf4520"/>
+  <text x="416" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STATE</text>
+  <text x="392" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Open</text>
+  <text x="392" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Fail-Fast Mode</text>
+  <rect x="672" y="116" width="220" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="672" y="116" width="220" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="684" y="126" width="49" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="708" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STATE</text>
+  <text x="684" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">HalfOpen</text>
+  <text x="684" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Probe Window</text>
+  <line x1="28" y1="276" x2="932" y2="276" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="288" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="298" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Healthy</text>
+  <rect x="112" y="288" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="130" y="298" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Tripped</text>
+  <rect x="196" y="288" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="214" y="298" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Probing</text>
+</svg>

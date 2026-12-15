@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="t-dash-control-flow-bootstrap d-dash-control-flow-bootstrap" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-dash-control-flow-bootstrap">Frontend Bootstrap &amp; Offline Fallback</title>
+  <desc id="d-dash-control-flow-bootstrap">Hydration from SQLite/PostgreSQL backend with local seed fallback when offline</desc>
+  <defs>
+    <pattern id="dot-grid-dash-control-flow-bootstrap" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="360" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="360" fill="url(#dot-grid-dash-control-flow-bootstrap)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Frontend Bootstrap &amp; Offline Fallback</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Hydration from SQLite/PostgreSQL backend with local seed fallback when offline</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 188 182 L 228 182" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 408 182 L 448 182" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 616 168 L 632 168 Q 640 168 640 160 L 640 128 Q 640 120 648 120 L 664 120" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 616 196 L 632 196 Q 640 196 640 204 L 640 236 Q 640 244 648 244 L 664 244" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 928 120 L 936 120 Q 944 120 944 128 L 944 312 Q 944 320 936 320 L 928 320" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 796 276 L 796 296" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="626" y="99" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="640" y="109" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">YES</text>
+  <rect x="626" y="251" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="640" y="261" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">NO</text>
+  <rect x="32" y="148" width="156" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="32" y="148" width="156" height="68" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="44" y="158" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="68" y="168" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">MOUNT</text>
+  <text x="44" y="190" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">App Mounts</text>
+  <text x="44" y="206" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">React SPA</text>
+  <rect x="228" y="148" width="180" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="228" y="148" width="180" height="68" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="240" y="158" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="258" y="168" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">API</text>
+  <text x="240" y="190" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Fetch Bootstrap</text>
+  <text x="240" y="206" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/api/v1/bootstrap</text>
+  <rect x="448" y="148" width="168" height="68" rx="6" fill="#f5f5f5"/>
+  <rect x="448" y="148" width="168" height="68" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="460" y="158" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="481" y="168" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GATE</text>
+  <text x="460" y="190" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Reachable?</text>
+  <text x="460" y="206" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Backend Health</text>
+  <rect x="664" y="88" width="264" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="664" y="88" width="264" height="64" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="676" y="98" width="36" height="14" rx="2" fill="#4f5d75"/>
+  <text x="694" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DB</text>
+  <text x="676" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Hydrate State</text>
+  <text x="676" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">SQLite / PostgreSQL</text>
+  <rect x="664" y="212" width="264" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="664" y="212" width="264" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="676" y="222" width="42" height="14" rx="2" fill="#2d3142"/>
+  <text x="697" y="232" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SEED</text>
+  <text x="676" y="254" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Offline Seed State</text>
+  <text x="676" y="270" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Show Offline Banner</text>
+  <rect x="664" y="296" width="264" height="48" rx="6" fill="#f5f5f5"/>
+  <rect x="664" y="296" width="264" height="48" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="676" y="306" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="694" y="316" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">UI</text>
+  <text x="676" y="338" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Render Active Route</text>
+  <text x="676" y="354" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Dashboard Ready</text>
+  <line x1="28" y1="316" x2="932" y2="316" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="328" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="338" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">SPA</text>
+  <rect x="88" y="328" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="106" y="338" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">API</text>
+  <rect x="148" y="328" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="166" y="338" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Gate &amp; Ready</text>
+  <rect x="262" y="328" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="280" y="338" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence</text>
+</svg>

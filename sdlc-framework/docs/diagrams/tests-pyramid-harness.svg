@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" role="img" aria-labelledby="t-tests-pyramid-harness d-tests-pyramid-harness" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-tests-pyramid-harness">AC-Bound Testing Pyramid &amp; Gate Harness</title>
+  <desc id="d-tests-pyramid-harness">Approved AC binding across Unit, Integration, and E2E into logs/test.log</desc>
+  <defs>
+    <pattern id="dot-grid-tests-pyramid-harness" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="440" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="440" fill="url(#dot-grid-tests-pyramid-harness)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">AC-Bound Testing Pyramid &amp; Gate Harness</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Approved AC binding across Unit, Integration, and E2E into logs/test.log</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="324" y="84" width="272" height="276" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="336" y="102" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">TEST PYRAMID TIERS</text>
+  <rect x="676" y="84" width="252" height="276" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="688" y="102" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">RUNNER &amp; AUDIT GATE</text>
+  <path d="M 244 188 L 260 188 Q 268 188 268 180 L 268 156 Q 268 148 276 148 L 344 148" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 576 148 L 616 148 Q 620 148 620 152 L 620 152 Q 620 156 624 156 L 696 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 244 204 L 278 204 Q 286 204 286 212 L 286 220 Q 286 228 294 228 L 344 228" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 576 228 L 630 228 Q 638 228 638 220 L 638 180 Q 638 172 646 172 L 696 172" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 244 220 L 296 220 Q 304 220 304 228 L 304 300 Q 304 308 312 308 L 344 308" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 576 308 L 648 308 Q 656 308 656 300 L 656 196 Q 656 188 664 188 L 696 188" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 802 208 L 802 248" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="254" y="125" width="28" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="268" y="135" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">AC</text>
+  <rect x="813" y="221" width="34" height="13" rx="2" fill="#f5f5f5"/>
+  <text x="830" y="231" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.05em">PIPE</text>
+  <rect x="32" y="168" width="212" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="32" y="168" width="212" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="44" y="178" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="65" y="188" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SPEC</text>
+  <text x="44" y="210" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Approved ACs</text>
+  <text x="44" y="226" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AC-FEAT###-##</text>
+  <rect x="344" y="116" width="232" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="344" y="116" width="232" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="356" y="126" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="384" y="136" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">60-70%</text>
+  <text x="356" y="158" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Unit Tests</text>
+  <text x="356" y="174" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">tests/unit/</text>
+  <rect x="344" y="196" width="232" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="344" y="196" width="232" height="64" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="356" y="206" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="384" y="216" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">20-30%</text>
+  <text x="356" y="238" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Integration Tests</text>
+  <text x="356" y="254" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">tests/integration/</text>
+  <rect x="344" y="276" width="232" height="64" rx="6" fill="#f5f5f5"/>
+  <rect x="344" y="276" width="232" height="64" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="356" y="286" width="36" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="374" y="296" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">10%</text>
+  <text x="356" y="318" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">End-to-End Tests</text>
+  <text x="356" y="334" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">tests/e2e/</text>
+  <rect x="696" y="136" width="212" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="696" y="136" width="212" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="708" y="146" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="726" y="156" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">RUN</text>
+  <text x="708" y="178" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Test Suite Runner</text>
+  <text x="708" y="194" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Vitest / Jest / PyTest</text>
+  <rect x="696" y="248" width="212" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="696" y="248" width="212" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="708" y="258" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="729" y="268" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">LOGS</text>
+  <text x="708" y="290" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Gate &amp; Audit Report</text>
+  <text x="708" y="306" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">logs/test.log</text>
+  <line x1="28" y1="396" x2="932" y2="396" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="408" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AC &amp; Runner</text>
+  <rect x="136" y="408" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="154" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Unit/Int</text>
+  <rect x="226" y="408" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="244" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">E2E</text>
+  <rect x="286" y="408" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="304" y="418" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Audit Log</text>
+</svg>

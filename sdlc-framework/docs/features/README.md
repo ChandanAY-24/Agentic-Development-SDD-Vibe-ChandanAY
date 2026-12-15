@@ -28,28 +28,7 @@
 
 ## 🏛️ Flat vs. Modular Decision Tree
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef start fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef flat fill:#172554,stroke:#60a5fa,stroke-width:1.5px,color:#eff6ff;
-    classDef modular fill:#2e1065,stroke:#c084fc,stroke-width:2px,color:#faf5ff;
-
-    Start(["`**🚀 Initiate New Feature Spec**
-/plan-ca-agent or /spec-check-ca-agent`"]):::start --> DevAsk{"Format Choice?"}:::gate
-    
-    DevAsk -->|"User Defined"| UserChoice["`**🎯 Follow Explicit User Choice**
-Adhere strictly to chosen format`"]:::start
-    DevAsk -->|"Auto Detect"| AutoTier{"Evaluate Tier?"}:::gate
-    
-    AutoTier -->|"Tier 1 / Tier 2"| FlatFormat["`**📄 Scaffold Flat Format**
-docs/features/NNN-name.md`"]:::flat
-    AutoTier -->|"Tier 3 (Single)"| ModularSingle["`**📁 Modular: Single-Feature**
-docs/features/NNN-name/`"]:::modular
-    AutoTier -->|"Tier 3 (Grouped)"| ModularGrouped["`**🗂️ Modular: Module Folder**
-docs/features/<module>/NNN-name/`"]:::modular
-```
+![Feature Spec Format & Tier Selection](../diagrams/features-format-selection.svg)
 
 ### Supported `docs/features/` Layouts (Universal Per-Feature Basis)
 
@@ -101,47 +80,7 @@ Every feature must be categorized into one of three complexity tiers to drive si
 
 ## 🔄 Step-by-Step Spec Development Protocol
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef step fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef red fill:#4c0519,stroke:#fb7185,stroke-width:2px,color:#fff1f2;
-    classDef green fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-
-    subgraph ForwardTier ["🧪 SPEC IMPLEMENTATION STAGE"]
-        direction LR
-        SelectSpec["`**1. 📑 Select Spec**
-Approved FEAT-###`"]:::step
-        WriteTests["`**2. 🔴 Write Tests**
-Verify AC (Red Phase)`"]:::red
-        ImplementCode["`**3. 🟢 Minimal Code**
-Pass Tests (Green Phase)`"]:::green
-    end
-
-    subgraph ReviewTier ["🔍 VERIFICATION & REVIEW STAGE"]
-        direction LR
-        RefactorCode["`**4. ✨ Refactor**
-Clean Architecture`"]:::green
-        UpdateDocs["`**5. 📝 Update Docs**
-Living Trackers Synced`"]:::step
-        NextSpec{"Next Spec?"}:::gate
-        ReleaseAudit(["`**6. 🚀 Release Audit**
-/release-check-ca-agent`"]):::green
-    end
-
-    SelectSpec -->|"Contract"| WriteTests
-    WriteTests -->|"Failing"| ImplementCode
-    ImplementCode ==>|"Pass All"| RefactorCode
-
-    RefactorCode -->|"Polish"| UpdateDocs
-    UpdateDocs -->|"Evaluate"| NextSpec
-    NextSpec -.->|"Yes: Next"| SelectSpec
-    NextSpec -->|"No: Done"| ReleaseAudit
-
-    style ForwardTier fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style ReviewTier fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-```
+![Spec-Driven TDD Red-Green-Refactor Loop](../diagrams/features-tdd-loop.svg)
 
 > [!CRITICAL]
 > **MUST NOT** begin work on a subsequent feature until the current feature's acceptance criteria are fully met, verified green by automated tests, and all relevant documentation files are updated.
@@ -150,22 +89,7 @@ Living Trackers Synced`"]:::step
 
 ## 🔄 Specification Lifecycle State Machine
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'state': {'useMaxWidth': true, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-stateDiagram-v2
-    [*] --> PROTOTYPE: 🎨 Frontend Sensory Demo
-    PROTOTYPE --> DRAFT: 📝 Formalize Spec
-    [*] --> DRAFT: 📝 Author Specification
-    DRAFT --> IN_REVIEW: 🔍 Submit for Review
-    IN_REVIEW --> DRAFT: 🔄 Revisions Requested
-    IN_REVIEW --> APPROVED: 👤 Human Approval (docs/approvals/)
-    
-    APPROVED --> SUPERSEDED: 📑 Replaced by Newer Approved Spec
-    APPROVED --> DEPRECATED: 📦 Capability Retired / Decommissioned
-    
-    SUPERSEDED --> [*]
-    DEPRECATED --> [*]
-```
+![Feature Spec Status Lifecycle](../diagrams/features-spec-states.svg)
 
 | Status | Meaning | Implementation Permitted? |
 | :--- | :--- | :--- |

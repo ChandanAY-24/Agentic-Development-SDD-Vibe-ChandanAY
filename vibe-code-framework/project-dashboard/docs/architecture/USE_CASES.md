@@ -3,31 +3,7 @@
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
 
-```mermaid
-flowchart LR
-    Dev(["Developer"])
-    Lead(["Tech Lead"])
-    Agent(["AI Agent / Telemetry Emitter"])
-
-    subgraph Workspace["project-dashboard"]
-        UC1["UC-01: Track Project & Post Update"]
-        UC2["UC-02: Manage Kanban Board & Tasks"]
-        UC3["UC-03: Log & Monitor Dual-Budget Tokens"]
-        UC4["UC-04: Schedule Dev Syncs & Reviews"]
-        UC5["UC-05: Inspect Team & Agent Attribution"]
-        UC6["UC-06: Analyze Velocity & Token Telemetry"]
-        UC7["UC-07: Configure DB Provider & Budgets"]
-    end
-
-    Dev --> UC1
-    Dev --> UC2
-    Dev --> UC3
-    Dev --> UC4
-    Dev --> UC7
-    Lead --> UC5
-    Lead --> UC6
-    Agent --> UC3
-```
+![Project Dashboard Use Case Boundary](../../../docs/diagrams/dash-use-cases.svg)
 
 ## Primary Use Cases
 

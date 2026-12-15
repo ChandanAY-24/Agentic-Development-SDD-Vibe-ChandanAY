@@ -50,81 +50,7 @@
 <details>
 <summary>Mermaid pipeline source (text fallback)</summary>
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef gov fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef vibe fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef red fill:#4c0519,stroke:#fb7185,stroke-width:2px,color:#fff1f2;
-    classDef green fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-
-    subgraph Row1 ["🎨 STAGE A — DISCOVERY & FRONTEND SENSORY DEMO"]
-        direction LR
-        subgraph Phase1 ["🏛️ 1. ARCHITECTURE & VIBE DISCOVERY"]
-            ProductVision["`**💡 Product & Plan**
-CAP-### • docs/plan.md`"]:::gov
-            SysArch["`**🏛️ System Architecture**
-HLD/LLD • docs/design.md`"]:::gov
-            HumanP1{"Design Approved?"}:::gate
-        end
-
-        subgraph Phase2 ["🎨 2. FRONTEND SENSORY DEMO"]
-            ProtoUI["`**💻 Scaffold UI Shell**
-PROTOTYPE → DRAFT • Mock State`"]:::vibe
-            LiveDemo["`**🌐 Run /run-ca-agent**
-Inspect at :3000 • Tune Vibe`"]:::vibe
-            VibeGate{"Sensory UI Approved?"}:::gate
-        end
-    end
-
-    subgraph Row2 ["🧪 STAGE B — FORMAL SPEC LOCK, TDD & RELEASE"]
-        direction LR
-        subgraph Phase3 ["🔒 3. SPEC LOCK & TDD CYCLE"]
-            LockSpec["`**📋 Lock Feature Spec**
-IN REVIEW → APPROVED`"]:::gov
-            RedTest["`**🔴 RED: Failing Tests**
-/testing-ca-agent`"]:::red
-            GreenCode["`**🟢 GREEN: Backend & Auth**
-/tdd-ca-agent • /implement`"]:::green
-        end
-
-        subgraph Phase4 ["🚀 4. QUALITY AUDIT & SHIP"]
-            CodeReview["`**🔍 Review & Verify**
-/review & /verify Scorecard`"]:::gov
-            SecurityScan["`**🛡️ Security Audit**
-/security-audit-ca-agent`"]:::gov
-            ReleaseGate{"Release Gate Passed?"}:::gate
-            ProductionDeploy(["`**🎉 Production Ship**
-/release-check-ca-agent`"]):::green
-        end
-    end
-
-    ProductVision -->|"Architects"| SysArch
-    SysArch -->|"Submits"| HumanP1
-    HumanP1 -->|"Revise"| ProductVision
-    HumanP1 -->|"Approved"| ProtoUI
-
-    ProtoUI -->|"Launch"| LiveDemo
-    LiveDemo -->|"Tune"| VibeGate
-    VibeGate -->|"Iterate UI"| ProtoUI
-    VibeGate ==>|"UI Signed Off"| LockSpec
-
-    LockSpec -->|"Contract"| RedTest
-    RedTest -->|"Minimal Code"| GreenCode
-    GreenCode -->|"Verify"| CodeReview
-
-    CodeReview -->|"Pass"| SecurityScan
-    SecurityScan -->|"Clean"| ReleaseGate
-    ReleaseGate -->|"Authorized"| ProductionDeploy
-
-    style Row1 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style Row2 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style Phase1 fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style Phase2 fill:#1e1b4b,stroke:#312e81,stroke-width:1px,color:#e0e7ff
-    style Phase3 fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style Phase4 fill:#064e3b,stroke:#065f46,stroke-width:1px,color:#d1fae5
-```
+![SDLC 1-in-2 Single Workflow Pipeline](docs/diagrams/sdlc-readme-pipeline.svg)
 
 </details>
 
@@ -139,28 +65,7 @@ Every line of production code traces back to a root business capability:
 <details>
 <summary>Mermaid traceability source (text fallback)</summary>
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef cap fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef req fill:#1e293b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
-    classDef feat fill:#172554,stroke:#60a5fa,stroke-width:1.5px,color:#eff6ff;
-    classDef ac fill:#312e81,stroke:#a5b4fc,stroke-width:1.5px,color:#e0e7ff;
-    classDef test fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef code fill:#022c22,stroke:#10b981,stroke-width:2px,color:#d1fae5;
-
-    CAP["`**💡 CAPABILITY**
-CAP-001: Student Lifecycle`"]:::cap -->|"Deconstructs to"| REQ["`**📑 REQUIREMENT**
-REQ-002: Enrollment Service`"]:::req
-    REQ -->|"Specified by"| FEAT["`**📝 FEATURE SPEC**
-FEAT-002: Admission Workflow`"]:::feat
-    FEAT -->|"Enforces Contract"| AC["`**🧪 ACCEPTANCE CRITERIA**
-AC-FEAT002-01: Unique ID Check`"]:::ac
-    AC -->|"Verified by"| TEST["`**🔬 AUTOMATED TEST**
-TEST-FEAT002-01 (tests/unit/)`"]:::test
-    TEST ==>|"Guarantees"| CODE["`**💻 PRODUCTION CODE**
-src/modules/students/enroll.ts`"]:::code
-```
+![End-to-End Traceability Chain](docs/diagrams/sdlc-readme-traceability.svg)
 
 </details>
 
@@ -224,31 +129,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 ## 📁 Repository Structure & Component Map
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef agent fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef doc fill:#1e293b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
-    classDef dash fill:#082f49,stroke:#0284c7,stroke-width:2px,color:#f0f9ff;
-    classDef test fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#ecfdf5;
-    classDef log fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-
-    subgraph RepoRoot ["🧭 SDLC-FRAMEWORK /"]
-        direction LR
-        AGENTS["`**🤖 Agent Master Directives**
-AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
-        AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-17 Commands • 23 Skills • Hooks`"]:::agent
-        DocsDir["`**📑 docs/ Living Specs & Architecture**
-Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
-        TestsDir["`**🧪 tests/ Automated Test Harness**
-Unit, Integration & E2E Suites`"]:::test
-        LogsDir["`**🪵 logs/ Audit Directory**
-Structured Runtime Logs • Redacted PII`"]:::log
-    end
-
-    style RepoRoot fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-```
+![SDLC Framework Repository Anatomy](docs/diagrams/sdlc-readme-anatomy.svg)
 
 ---
 

@@ -39,28 +39,7 @@ In a **Role-Based Hospital Management System**, every person logs in with a spec
 
 ## 3. How SDLC Maps to ADLC Commands & GitHub/Official Skills
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 24, 'rankSpacing': 38}}}%%
-flowchart TB
-    classDef s0 fill:#1e293b,stroke:#94a3b8,stroke-width:1.5px,color:#f8fafc;
-    classDef s1 fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#f8fafc;
-    classDef s2 fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef s3 fill:#082f49,stroke:#0284c7,stroke-width:1.5px,color:#f0f9ff;
-    classDef s4 fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    S0["`**Step 0: Setup & Mission Control**
-/team-ecosystem-ca-agent + /dashboard-ca-agent`"]:::s0
-    S1["`**SDLC 1-2: Plan & Design (HLD/LLD + RBAC)**
-/plan-ca-agent + /task-ca-agent`"]:::s1
-    S2["`**SDLC 3: Clickable UI Demo (No Real DB Yet)**
-/implement-ca-agent + /run-ca-agent (:3000)`"]:::s2
-    S3["`**SDLC 4: Lock Spec + Red-Green-Refactor TDD**
-/spec-check-ca-agent -> /testing-ca-agent -> /tdd-ca-agent`"]:::s3
-    S4["`**SDLC 5-7: Audit, Ship & 24/7 Care**
-/review -> /verify -> /security-audit -> /release-check`"]:::s4
-
-    S0 --> S1 --> S2 ==>|"Visual Sign-Off"| S3 --> S4
-```
+![School Management System (ADLC Workflow)](../docs/diagrams/guide-sms-adlc.svg)
 
 ### Curated GitHub & Official Skills / Plugins Used Per Step (Optional, Developer Choice)
 All external skills follow the **5-Point Security Vetting Checklist** in [`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md). Never load them randomly — use **Rank #1** per need at its exact gate:

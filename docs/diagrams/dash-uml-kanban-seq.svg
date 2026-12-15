@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="t-dash-uml-kanban-seq d-dash-uml-kanban-seq" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-dash-uml-kanban-seq">Optimistic Kanban Status Update Sequence</title>
+  <desc id="d-dash-uml-kanban-seq">Optimistic UI card move -&gt; PATCH /api/v1/tasks/:id -&gt; SQLite/PG update -&gt; reconcile</desc>
+  <defs>
+    <pattern id="dot-grid-dash-uml-kanban-seq" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="420" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="420" fill="url(#dot-grid-dash-uml-kanban-seq)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Optimistic Kanban Status Update Sequence</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Optimistic UI card move -&gt; PATCH /api/v1/tasks/:id -&gt; SQLite/PG update -&gt; reconcile</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <line x1="112" y1="136" x2="112" y2="368" stroke="#bfc0c0" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <line x1="352" y1="136" x2="352" y2="368" stroke="#bfc0c0" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <line x1="592" y1="136" x2="592" y2="368" stroke="#bfc0c0" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <line x1="832" y1="136" x2="832" y2="368" stroke="#bfc0c0" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <path d="M 112 152 L 142 152 Q 148 152 148 158 L 148 170 Q 148 176 142 176 L 112 176" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 112 204 L 352 204" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 352 236 L 592 236" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 592 268 L 832 268" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 832 300 L 592 300" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 592 328 L 352 328" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <path d="M 352 356 L 112 356" fill="none" stroke="#4f5d75" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <rect x="156" y="158" width="102" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="160" y="167" text-anchor="start" fill="#bf4520" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600">OPTIMISTIC MOVE</text>
+  <rect x="178" y="188" width="108" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="232" y="197" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">UPDATETASKSTATUS</text>
+  <rect x="424" y="220" width="96" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="472" y="229" text-anchor="middle" fill="#2e5aa8" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">PATCH {STATUS}</text>
+  <rect x="670" y="252" width="84" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="712" y="261" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">UPDATE TASKS</text>
+  <rect x="673" y="284" width="78" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="712" y="293" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">UPDATED ROW</text>
+  <rect x="433" y="312" width="78" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="472" y="321" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">200 OK TASK</text>
+  <rect x="181" y="340" width="102" height="12" rx="2" fill="#f5f5f5"/>
+  <text x="232" y="349" text-anchor="middle" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="600" letter-spacing="0.04em">RECONCILE STATE</text>
+  <rect x="44" y="84" width="136" height="52" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="84" width="136" height="52" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="56" y="94" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="74" y="104" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">UI</text>
+  <text x="56" y="126" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">ProjectsPage</text>
+  <rect x="278" y="84" width="148" height="52" rx="6" fill="#f5f5f5"/>
+  <rect x="278" y="84" width="148" height="52" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="290" y="94" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="318" y="104" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CLIENT</text>
+  <text x="290" y="126" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">services/api.ts</text>
+  <rect x="514" y="84" width="156" height="52" rx="6" fill="#f5f5f5"/>
+  <rect x="514" y="84" width="156" height="52" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="526" y="94" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="544" y="104" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">API</text>
+  <text x="526" y="126" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">PATCH /tasks/:id</text>
+  <rect x="764" y="84" width="136" height="52" rx="6" fill="#f5f5f5"/>
+  <rect x="764" y="84" width="136" height="52" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="776" y="94" width="36" height="14" rx="2" fill="#4f5d75"/>
+  <text x="794" y="104" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DB</text>
+  <text x="776" y="126" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">DbAdapter</text>
+  <line x1="28" y1="376" x2="932" y2="376" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="388" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="398" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Kanban UI</text>
+  <rect x="124" y="388" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="142" y="398" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">API Client/BE</text>
+  <rect x="244" y="388" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="262" y="398" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Database</text>
+</svg>

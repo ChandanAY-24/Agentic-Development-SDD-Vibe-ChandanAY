@@ -88,38 +88,7 @@ python scripts/sync_ide_adapters.py --ides all
 
 ## 3. What Gets Activated Under the Hood?
 
-```mermaid
-%%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 24, 'rankSpacing': 40}}}%%
-flowchart TB
-    classDef trigger fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef engine fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef ide fill:#082f49,stroke:#0284c7,stroke-width:1.5px,color:#f0f9ff;
-    classDef ready fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    Trigger(["`**⚡ Trigger**
-Chat: 'activate ca agents' or /activate-ca-agent
-Terminal: .\activate-ca-agents.bat | ./activate-ca-agents
-Python: python scripts/init_project.py --ides all`"]):::trigger
-
-    Trigger --> Engine["`**⚙️ Bootstrap & Validation Engine**
-1. scripts/init_project.py --ides all
-2. scripts/sync_ide_adapters.py --ides all
-3. scripts/check_docs.py & scripts/manifest.py --check
-4. Verify logs/.gitkeep & .agents/hooks.json`"]:::engine
-
-    Engine --> IDE1["`**Antigravity**
-.agents/workflows/ (18)
-.agents/skills/ (18) + hooks.json`"]:::ide
-    Engine --> IDE2["`**Claude Code**
-.claude/commands/ (18)
-.claude/skills/ (18) + settings.json`"]:::ide
-    Engine --> IDE3["`**Cursor / Windsurf / Codex / Copilot**
-.cursor/commands/ • .windsurf/workflows/
-.codex/prompts+skills/ • .github/prompts/`"]:::ide
-
-    IDE1 & IDE2 & IDE3 ==> Ready(["`**🎉 Workspace Ready**
-All 17 /-ca-agent Commands + Skills Ready`"]):::ready
-```
+![IDE Bootstrap & Activation Pipeline](../docs/diagrams/guide-activation-standard.svg)
 
 ### Exact Breakdown of Synced Assets
 1. **All `17` Collision-Free `*-ca-agent` Slash Commands:**

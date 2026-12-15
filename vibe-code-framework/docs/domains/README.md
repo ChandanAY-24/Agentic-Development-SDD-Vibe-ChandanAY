@@ -60,38 +60,7 @@ The core framework provides universal software engineering rules. The `docs/doma
 
 ## 🏛️ Domain Extension Topology
 
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart LR
-    classDef core fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc;
-    classDef ext fill:#1e293b,stroke:#818cf8,stroke-width:1.5px,color:#f8fafc;
-    classDef code fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-
-    Core[("`**🏛️ Core Framework Baseline**
-docs/rules.md • constitution.md`")]:::core
-
-    Ext1["`**🌐 Web & Frontend Domain**
-docs/domains/web.md • SSR, A11y`"]:::ext
-    Ext2["`**💳 FinTech / Regulated**
-docs/domains/fintech.md • PCI-DSS, Audit`"]:::ext
-    Ext3["`**🏥 HealthTech / FERPA / HIPAA**
-docs/domains/health.md • Privacy`"]:::ext
-    Ext4["`**🤖 AI & Machine Learning**
-docs/domains/aiml.md • Drift, Lineage`"]:::ext
-
-    ProjectCode(["`**💻 Production Application Code**
-High-Assurance Verified Modules`"]):::code
-
-    Core -->|"Extends Rules"| Ext1
-    Core -->|"Extends Rules"| Ext2
-    Core -->|"Extends Rules"| Ext3
-    Core -->|"Extends Rules"| Ext4
-
-    Ext1 ==>|"Governs Code"| ProjectCode
-    Ext2 ==>|"Governs Code"| ProjectCode
-    Ext3 ==>|"Governs Code"| ProjectCode
-    Ext4 ==>|"Governs Code"| ProjectCode
-```
+![Domain Rule Extension Hierarchy](../diagrams/domains-extension-hierarchy.svg)
 
 ---
 
