@@ -7,36 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-15
+
 ### Added
+- **Tri-Framework Separation (`Agentic-SDD-Vibe`):**
+  - **`vibe-code-framework/` (Vibe-Coding Only):** Lightweight Stage A Frontend-First Sensory Demo (`:3000`, `12` optional `*-ca-agent` commands, `22` skills, `:4400`/`:4002` dashboard; prototypes & learning only).
+  - **`sdlc-framework/` (Full SDLC — 1-in-2 Workflow):** Deterministic software development (`docs/features/`, Stage A `:3000` + `APPROVED` spec lock + Red-Green-Refactor TDD, `20` mandatory `*-ca-agent` commands, `26` skills, `:4200`/`:4000` dashboard).
+  - **`adlc-framework/` (Full Orchestration ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`35` commands, `30` skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`), and `:4300`/`:4100` dashboard.
+- **Portable Unified Skill Suite (`ca-skills-guide/`):**
+  - Self-contained, zero-dependency Python `3.9+` skill suite (`activate.py`, `sync_ide.py`, `doctor.py`, `build_bundle.py`) supporting `auto`, `vibe`, `sdlc`, and `adlc` modes across Antigravity, Claude Code, Cursor, Windsurf, Codex, and GitHub Copilot.
+  - Deduplicated `ca-skills-guide/bundles/` (`111`+ unique assets: `12`/`20`/`35` commands, `22`/`26`/`30` skills, templates, `domain-scopes.json`, `external-skills-registry.json`, and `hooks.json`) with `unittest` coverage.
 - **Separated Staged Design Commands (`12` Vibe / `20` SDLC / `35` ADLC):**
-  - Added `/system-design-ca-agent` (HLD/LLD, DDD, 17-Pillar architecture, `cathrynlavery/diagram-design` SVG-first / 3D / non-overlapping Mermaid diagrams), `/frontend-design-ca-agent` (Golden Rules of Design, 2–3 explored directions, MotionSites.ai / Mobbin / Pinterest / Awwwards references, Public Landing / Home / Login / Dashboard blueprints, seed-data prototype), and `/backend-design-ca-agent` (API contracts, DB schema, BaaS rules, RBAC/RLS) across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/`.
+  - Added `/system-design-ca-agent` (HLD/LLD, DDD, 17-Pillar architecture, `cathrynlavery/diagram-design` editorial 2D SVGs), `/frontend-design-ca-agent` (Golden Rules of Design, 2–3 explored directions, MotionSites.ai / Mobbin / Dribbble / Pinterest / Awwwards inspiration, `heydamir/unslop` anti-AI-slop rules, Public Landing / Home / Login / Dashboard blueprints, seed-data prototype), and `/backend-design-ca-agent` (API contracts, DB schema, BaaS rules, RBAC/RLS) across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/`.
+- **Architecture, DDD, Self-Improving Harness & CSS Craft Skills:**
+  - Synced `domain-driven-design`, `system-design-architect`, `harness2-self-improving`, and `ui-ux-design-expert/references/07-css-craft-hacks.md` across all three frameworks and `ca-skills-guide/`.
 - **Permission-Gated External Skill Installer & Domain-Scope Pruning:**
   - Added `.agents/skills/external-skills-registry.json` and `scripts/external_skills.py` (`check`, `request-install`, `install --approved`) for `diagram-design`, `vercel-agent-skills`, `astryx`, `21st-dev`, `claude-frontend-design`, `modern-web-guidance`, `awesome-design-skills`, `ui-ux-pro-max`, `impeccable`, `emil-design-eng`, and `grill-me`.
   - Added `.agents/domain-scopes.json` and `scripts/prune_domain_scope.py` to categorize requirements/files by domain (`saas-webapp`, `ecommerce-brand`, `website-landing`, `software-app`, `ai-agents-rag`, `ml-llm-cv`, `os-systems`) and prune irrelevant domain assets in universal projects.
-
-### Changed
-- **State File Rename & Universal Activation:**
-  - Renamed `.sdd-vibe.json` to `.adlc-sdlc-vibe.json` (with legacy read-fallback), added runtime-only config generation (`.prettierrc`, IDE adapters only when required), activated JIT hooks/skill resolution during activation, and fixed `manifest.py --check` & `check_docs.py` for universal/renamed projects.
-  - Updated `/plan-ca-agent` (working JIT `prompt-builder`, Task-Tracker Gate #1), `/change-request-ca-agent` (mid-flight `add-feature` / `modify-feature`), and `/implement-ca-agent` (staged gates + opt-in Git/GitHub).
-- **Portable Unified Skill Suite (`ca-skills-guide/`):**
-  - Self-contained, zero-dependency Python `3.9+` skill suite (`activate.py`, `sync_ide.py`, `doctor.py`, `build_bundle.py`) supporting `auto`, `vibe`, `sdlc`, and `adlc` modes across Antigravity, Claude Code, Cursor, Windsurf, Codex, and GitHub Copilot.
-  - Deduplicated `ca-skills-guide/bundles/` (`111` unique assets: `12`/`20`/`35` commands, `22`/`26`/`30` skills, templates, `domain-scopes.json`, `external-skills-registry.json`, and `hooks.json`) with `unittest` coverage (`15` tests).
 - **Minimum Necessary Complexity (MNC), Reasoning, Routing & Task Tracking:**
-  - Added `mnc-guardrail` skill and `docs/minimum-necessary-complexity.md` (3-Question Rule & 8-Point Overengineering Audit) across all three frameworks and `ca-skills-guide`.
-  - Added `scripts/check_reasoning.py`, `scripts/route_model.py`, and `scripts/task_tracker.py` across all three frameworks and `ca-skills-guide`.
-  - Added `COMPLETE-STEP-BY-STEP-GUIDE.md` covering all 3 frameworks and `ca-skills-guide` end-to-end.
+  - Added `mnc-guardrail` skill and `docs/minimum-necessary-complexity.md` (3-Question Rule & 8-Point Overengineering Audit) across all three frameworks and `ca-skills-guide/`.
+  - Added `scripts/check_reasoning.py`, `scripts/route_model.py`, `scripts/task_tracker.py`, and Stage-D deployment templates (`Dockerfile`, `docker-compose.yml`, `smoke_check.py`) across all three frameworks and `ca-skills-guide/`.
+  - Added `COMPLETE-STEP-BY-STEP-GUIDE.md` covering all 3 frameworks and `ca-skills-guide/` end-to-end.
 - **Agent Capabilities, Clean-Room BLA, Design Blueprints & Evals:**
   - Added `clean-room-bla` skill and `scripts/check_bla.py` across all three frameworks.
   - Added `deepmind-agent-capabilities` skill and `docs/agent-capabilities.md` across all three frameworks.
-  - Added `.agents/templates/FRONTEND-DESIGN-BLUEPRINT.md` and `ui-ux-design-expert/references/` (`01`–`06`) across all three frameworks, plus dashboard theme token and `HomePage.tsx` refinements.
+  - Added `.agents/templates/FRONTEND-DESIGN-BLUEPRINT.md` and `ui-ux-design-expert/references/` (`01`–`07`) across all three frameworks, plus dashboard theme token and `HomePage.tsx` refinements.
   - Added `adlc-framework/evals/` and `adlc-framework/scripts/run_agent_evals.py` for automated agent evaluation.
 
 ### Changed
-- **Tri-Framework Separation (`Agentic-SDD-Vibe`):**
-  - **`vibe-code-framework/` (Vibe-Coding Only):** Lightweight Stage A Frontend-First Sensory Demo (`:3000`, `9` optional `*-ca-agent` commands, `16` skills, `:4400`/`:4002` dashboard; prototypes & learning only).
-  - **`sdlc-framework/` (Full SDLC — 1-in-2 Workflow):** Deterministic software development (`docs/features/`, Stage A `:3000` + `APPROVED` spec lock + Red-Green-Refactor TDD, `17` mandatory `*-ca-agent` commands, `23` skills, `:4200`/`:4000` dashboard).
-  - **`adlc-framework/` (Full Orchestration ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`32` commands, `27` skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`), and `:4300`/`:4100` dashboard.
-  - **Root, CI & AEO Sync:** Updated `README.md`, `GEMINI.md`, `docs/index.html`, `llms.txt`, `llms-full.txt`, `.github/scripts/check_framework_parity.py`, `.github/scripts/sync_frameworks.py`, and `.github/workflows/frameworks-ci.yml`.
+- **Editorial 2D SVG Diagram Migration (95 Diagrams):**
+  - Converted all 95 Mermaid diagrams across root, `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/` into `diagram-design` editorial 2D SVGs.
+- **One-Word Chat Activation & State File Rename:**
+  - Enabled one-word `activate` in chat and defaulted `--ides all` across all three frameworks and `ca-skills-guide/`.
+  - Renamed `.sdd-vibe.json` to `.adlc-sdlc-vibe.json` (with legacy read-fallback), added runtime-only config generation (`.prettierrc`, IDE adapters only when required), activated JIT hooks/skill resolution during activation, and fixed `manifest.py --check` & `check_docs.py` for universal/renamed projects.
+  - Updated `/plan-ca-agent` (working JIT `prompt-builder`, Task-Tracker Gate #1), `/change-request-ca-agent` (mid-flight `add-feature` / `modify-feature`), and `/implement-ca-agent` (staged gates + opt-in Git/GitHub).
+- **Root, CI & AEO Sync:**
+  - Updated `README.md`, `GEMINI.md`, `docs/index.html`, `llms.txt`, `llms-full.txt`, `.github/scripts/check_framework_parity.py`, `.github/scripts/sync_frameworks.py`, `.github/workflows/frameworks-ci.yml`, and hardened `.gitignore` across all frameworks.
 
 ## [2.2.0] - 2026-12-03
 

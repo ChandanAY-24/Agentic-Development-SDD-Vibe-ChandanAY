@@ -1,6 +1,6 @@
 {
   "name": "vibe-code-framework",
-  "version": "2.2.0",
+  "version": "3.0.0",
   "description": "Vibe-Code Framework: Rapid Frontend-First Sensory Prototyping & Conversational UI Demo for Non-Coders & Basic Coding Knowledge (Not for Production)",
   "private": true,
   "scripts": {

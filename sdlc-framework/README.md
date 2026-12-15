@@ -13,13 +13,13 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-1--in--2_Single_Workflow-blue?style=for-the-badge&logo=shield)](.)
-[![Release](https://img.shields.io/badge/Version-2.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.0.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Methodology](https://img.shields.io/badge/Methodology-Vibe_UI_+_SDD_TDD-indigo?style=for-the-badge)](.)
 [![Governance](https://img.shields.io/badge/Governance-Zero_Speculative_Backend-red?style=for-the-badge)](.)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4200-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
-**Framework Lead:** Chandan Adhikary · **Release:** `v2.2.0` (Production-Grade Universal)  
+**Framework Lead:** Chandan Adhikary · **Release:** `v3.0.0` (Production-Grade Universal)  
 **Target Domains:** SaaS MVPs · Enterprise Core · FinTech · HealthTech · Modern Web Apps · Regulated Systems  
 **Supported AI Brains (Any Brain — Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` (see `adlc-framework/docs/model-compatibility.md`)
 
@@ -135,7 +135,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 ## 📋 Governance Rules & Policies
 
-- **Release & Guideline Baseline:** Framework release **`v2.2.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
+- **Release & Guideline Baseline:** Framework release **`v3.0.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
 - **Feature Lifecycle:** `PROTOTYPE` (Frontend Sensory Demo) → `DRAFT` → `IN REVIEW` → `APPROVED` (Formal Lock for Backend/Auth/Persistence) → `SUPERSEDED` / `DEPRECATED`.
 - **Dual Format Policy (Developer Choice Per Feature + `NNN-` Prefix + Post-Planning Handoff):**
   - **Flat Format (`docs/features/NNN-name.md`):** Tier 1 (Easy) and Tier 2 (Intermediate) features.

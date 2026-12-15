@@ -658,7 +658,7 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     inbox,
     frameworkTrack: detectedFramework.track,
     frameworkLabel: detectedFramework.label,
-    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.2.0',
+    frameworkVersion: manifest?.version ?? pkg?.version ?? '3.0.0',
     projectTopic: process.env.PROJECT_TOPIC || detectedFramework.defaultTopic,
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,

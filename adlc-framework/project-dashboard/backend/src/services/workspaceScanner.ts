@@ -621,7 +621,7 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     inbox,
     frameworkTrack: 'adlc',
     frameworkLabel: 'ADLC',
-    frameworkVersion: manifest?.version ?? pkg?.version ?? '2.2.0',
+    frameworkVersion: manifest?.version ?? pkg?.version ?? '3.0.0',
     projectTopic: process.env.PROJECT_TOPIC || 'ADLC · Multi-Agent, 14-Team Ecosystem & FDE',
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,

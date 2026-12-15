@@ -13,13 +13,13 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-ADLC_Full_Orchestration-7c3aed?style=for-the-badge&logo=shield)](.)
-[![Release](https://img.shields.io/badge/Version-2.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.0.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Slash_Commands-32_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
 [![Skills](https://img.shields.io/badge/Skills-27_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4300_%2F_4100-teal?style=for-the-badge)](project-dashboard/README.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
-**Framework Lead:** Chandan Adhikary · **Release:** `v2.2.0` (Production-Grade Universal)  
+**Framework Lead:** Chandan Adhikary · **Release:** `v3.0.0` (Production-Grade Universal)  
 **Target Domains:** Multi-Agent AI · RAG & MCP Platforms · LLM Fine-Tuning · Enterprise SaaS · Forward Deployed Engineering (FDE)  
 **Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` (see [`docs/model-compatibility.md`](docs/model-compatibility.md))
 

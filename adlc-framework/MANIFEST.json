@@ -632,7 +632,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "4b2be36057309a067fb77ee8dbf708ed9ce8f88aebcdfc6545a5d490c6c1793c"
+      "sha256": "f23e6effafd97daa81a2ec690808dc27ff7492a2b1da7bae9f88b41d09e0b7ff"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1256,7 +1256,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "f76e4d8455286ef128cba992a115f01592ccec3d1486c220e097b81381bd9cf0"
+      "sha256": "59f072eee5fd48c23bfcc57a0a24711869e241f1a197c8ed4dc8ddba515bf9fc"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -1428,7 +1428,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/workspaceScanner.ts",
-      "sha256": "d97c8bb9ad54680d9bc4971c10481490e8924e8e779f910550925f4a30c2a7a0"
+      "sha256": "51964fc4b0dfe410965e25a4b76908dec1eaaf3affe4198228b1a4fb5434e087"
     },
     {
       "path": "project-dashboard/backend/src/services/workspaceSync.ts",
