@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "domains": {
+    "saas-webapp": {
+      "label": "SaaS & Web Application",
+      "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/design.md", "docs/design-patterns.md", "docs/apis.md", "docs/database.md", "docs/security.md", "docs/accessibility.md"],
+      "required_requirements": ["Multi-tenant isolation / RBAC", "WCAG AA accessibility", "AuthN/AuthZ + rate limiting", "Responsive 375px-1920px+ UI"],
+      "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
+      "prune_dirs": ["docs/agents", "evals"],
+      "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
+    },
+    "ecommerce-brand": {
+      "label": "E-Commerce & Brand Storefront",
+      "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/design.md", "docs/design-patterns.md", "docs/apis.md", "docs/database.md", "docs/security.md", "docs/accessibility.md"],
+      "required_requirements": ["PCI-DSS / payment webhook idempotency", "Cart/checkout state integrity", "SEO/AEO & Core Web Vitals", "WCAG AA accessibility"],
+      "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
+      "prune_dirs": ["docs/agents", "evals"],
+      "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
+    },
+    "website-landing": {
+      "label": "Website & Public Landing / Portfolio",
+      "required_docs": ["docs/product.md", "docs/design.md", "docs/design-patterns.md", "docs/accessibility.md", "docs/performance.md"],
+      "required_requirements": ["CWV LCP <= 2.5s / CLS <= 0.1", "SEO/AEO metadata (llms.txt, sitemap, JSON-LD)", "WCAG AA accessibility"],
+      "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md", "docs/database.md"],
+      "prune_dirs": ["docs/agents", "evals"],
+      "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
+    },
+    "software-app": {
+      "label": "Software, API, CLI & Mobile App",
+      "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/apis.md", "docs/database.md", "docs/security.md"],
+      "required_requirements": ["Deterministic contracts & error handling", "Unit & integration TDD", "Security & secret hygiene"],
+      "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
+      "prune_dirs": ["docs/agents", "evals"],
+      "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
+    },
+    "ai-agents-rag": {
+      "label": "AI Agents, MCP & RAG Systems",
+      "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/adlc.md", "docs/agents.md", "docs/ai-security.md", "docs/apis.md"],
+      "required_requirements": ["Golden, trajectory & red-team evals", "Prompt-injection & tool-permission guardrails", "Cost & latency budgets"],
+      "prune_docs": [],
+      "prune_dirs": [],
+      "prune_scripts": []
+    },
+    "ml-llm-cv": {
+      "label": "ML / Deep Learning / LLM Fine-Tuning / Computer Vision",
+      "required_docs": ["docs/product.md", "docs/system-architecture.md", "docs/adlc.md", "docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/ai-security.md"],
+      "required_requirements": ["Data contract & leakage prevention", "Reproducible training & eval baselines", "Model drift & rollback plan"],
+      "prune_docs": [],
+      "prune_dirs": [],
+      "prune_scripts": []
+    },
+    "os-systems": {
+      "label": "Operating System & Low-Level Systems",
+      "required_docs": ["docs/product.md", "docs/system-architecture.md", "docs/performance.md", "docs/security.md"],
+      "required_requirements": ["Memory safety & concurrency invariants", "Deterministic systems benchmarks"],
+      "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/design.md", "docs/design-patterns.md"],
+      "prune_dirs": ["docs/agents", "evals"],
+      "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
+    }
+  }
+}

@@ -72,19 +72,21 @@ def detect_project_context(project_root: Path = ROOT) -> dict[str, Any]:
     detected_domain: str | None = None
     signals: set[str] = set()
 
-    state_file = project_root / ".sdd-vibe.json"
-    if state_file.is_file():
-        try:
-            state = json.loads(state_file.read_text(encoding="utf-8"))
-            mode = str(state.get("mode", "")).strip().upper()
-            if mode in ("VIBE", "SDLC", "ADLC", "HYBRID"):
-                detected_track = mode
-            if state.get("fde"):
-                detected_fde = True
-            if isinstance(state.get("domain"), str) and state["domain"].strip():
-                detected_domain = state["domain"].strip().lower()
-        except (OSError, json.JSONDecodeError):
-            pass
+    for fname in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        state_file = project_root / fname
+        if state_file.is_file():
+            try:
+                state = json.loads(state_file.read_text(encoding="utf-8"))
+                mode = str(state.get("mode", "")).strip().upper()
+                if mode in ("VIBE", "SDLC", "ADLC", "HYBRID"):
+                    detected_track = mode
+                if state.get("fde"):
+                    detected_fde = True
+                if isinstance(state.get("domain"), str) and state["domain"].strip():
+                    detected_domain = state["domain"].strip().lower()
+                break
+            except (OSError, json.JSONDecodeError):
+                pass
 
     if detected_track is None:
         if (project_root / "docs" / "adlc.md").is_file() or (project_root / "agents").is_dir():

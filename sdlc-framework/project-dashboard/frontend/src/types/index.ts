@@ -314,6 +314,9 @@ export interface WorkspaceContextInfo {
   inbox?: DashboardInboxItem[];
   skillTriggersAvailable?: boolean;
   aeoReady?: boolean;
+  domainScope?: string;
+  jitActivated?: boolean;
+  hasTaskTracker?: boolean;
   lastSyncedAt: string;
 }
 

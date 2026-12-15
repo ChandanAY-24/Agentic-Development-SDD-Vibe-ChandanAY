@@ -82,11 +82,11 @@ const PYTHON = resolvePython();
   assert.deepEqual(parsed.missing, []);
 }
 
-// 6. All 9 optional Vibe *-ca-agent.md commands exist
+// 6. All 12 optional Vibe *-ca-agent.md commands exist
 {
   const cmdsDir = path.join(ROOT, '.agents', 'commands');
   const cmds = fs.readdirSync(cmdsDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmds.length, 9, `Expected 9 *-ca-agent.md commands, found ${cmds.length}`);
+  assert.equal(cmds.length, 12, `Expected 12 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
 // 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
@@ -162,11 +162,11 @@ const PYTHON = resolvePython();
   assert.match(res.stderr, /\[skill-trigger\] Advisory.*ui-ux-design-expert/);
 }
 
-// 11. .agents/commands maintains 9 optional Vibe *-ca-agent.md commands
+// 11. .agents/commands maintains 12 optional Vibe *-ca-agent.md commands
 {
   const cmdDir = path.join(ROOT, '.agents', 'commands');
   const cmdFiles = fs.readdirSync(cmdDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmdFiles.length, 9, `Expected 9 total *-ca-agent.md commands, got ${cmdFiles.length}`);
+  assert.equal(cmdFiles.length, 12, `Expected 12 total *-ca-agent.md commands, got ${cmdFiles.length}`);
 }
 
 // 12. pre_tool_guard.py enforces security gates
@@ -337,6 +337,32 @@ const PYTHON = resolvePython();
     Array.isArray(sessionJson.phase_0_skills) && sessionJson.phase_0_skills.length > 0,
     'session_start should resolve phase_0_skills'
   );
+}
+
+// Lean .agents/-only blueprint & runtime config generation
+{
+  for (const prebaked of ['.claude', '.codex', '.cursor', '.windsurf', 'CLAUDE.md', '.prettierrc', '.eslintrc.json']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, prebaked)), `Source blueprint should not ship pre-baked ${prebaked}`);
+  }
+  const rtCheck = [
+    'import pathlib, sys, tempfile',
+    'sys.path.insert(0, "scripts")',
+    'import init_project',
+    'with tempfile.TemporaryDirectory() as tmp:',
+    '  r = pathlib.Path(tmp)',
+    '  (r / ".agents/templates/configs").mkdir(parents=True)',
+    '  (r / ".agents/templates/configs/prettierrc.json").write_text("{\\"semi\\": true}\\n", encoding="utf-8")',
+    '  (r / ".agents/templates/configs/eslintrc.json").write_text("{}\\n", encoding="utf-8")',
+    '  (r / "package.json").write_text("{}\\n", encoding="utf-8")',
+    '  (r / ".git").mkdir()',
+    '  created = init_project.generate_runtime_configs(r, dry_run=False)',
+    '  assert ".prettierrc" in created and ".eslintrc.json" in created and ".pre-commit-config.yaml" in created',
+    'with tempfile.TemporaryDirectory() as py_tmp:',
+    '  pr = pathlib.Path(py_tmp)',
+    '  py_created = init_project.generate_runtime_configs(pr, dry_run=False)',
+    '  assert ".prettierrc" not in py_created and ".eslintrc.json" not in py_created',
+  ].join('\n');
+  execFileSync(PYTHON, ['-c', rtCheck], { cwd: ROOT, encoding: 'utf8' });
 }
 
 console.log('test_framework_scripts: all assertions passed');

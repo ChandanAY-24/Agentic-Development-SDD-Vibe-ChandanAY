@@ -10,14 +10,15 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def _detect_mode() -> str:
-    state_file = ROOT / ".sdd-vibe.json"
-    if state_file.is_file():
-        try:
-            mode = str(json.loads(state_file.read_text(encoding="utf-8")).get("mode", "")).strip().lower()
-            if mode in ("vibe", "sdlc", "adlc", "hybrid"):
-                return mode
-        except (OSError, json.JSONDecodeError):
-            pass
+    for fname in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        state_file = ROOT / fname
+        if state_file.is_file():
+            try:
+                mode = str(json.loads(state_file.read_text(encoding="utf-8")).get("mode", "")).strip().lower()
+                if mode in ("vibe", "sdlc", "adlc", "hybrid"):
+                    return mode
+            except (OSError, json.JSONDecodeError):
+                pass
     if (ROOT / "docs" / "adlc.md").is_file() or (ROOT / "docs" / "agents").is_dir():
         return "adlc"
     if (ROOT / "docs" / "spec.md").is_file():
@@ -27,7 +28,7 @@ def _detect_mode() -> str:
 
 def main() -> int:
     mode = _detect_mode()
-    is_universal_bundle = (ROOT / ".sdd-vibe.json").is_file()
+    is_universal_bundle = (ROOT / ".adlc-sdlc-vibe.json").is_file() or (ROOT / ".sdd-vibe.json").is_file()
     framework = "Vibe Coding" if mode == "vibe" else "SDD-Vibe"
 
     required = [

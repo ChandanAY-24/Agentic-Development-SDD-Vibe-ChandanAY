@@ -307,13 +307,13 @@ describe('project-dashboard API (universal workspace sync)', () => {
     }
   });
 
-  it('scans 17 *-ca-agent workflow commands and resolves skills via /api/v1/workspace/skills', async () => {
+  it('scans 20 *-ca-agent workflow commands and resolves skills via /api/v1/workspace/skills', async () => {
     const bootRes = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
     assert.equal(bootRes.statusCode, 200);
     const cmds = bootRes.json().workspaceContext.commands as Array<{ command: string; category: string }>;
     assert.equal(cmds.some((c) => c.command === '/README'), false);
-    assert.equal(cmds.length, 17);
-    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 17);
+    assert.equal(cmds.length, 20);
+    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 20);
     assert.equal(cmds.filter((c) => c.category === 'team').length, 0);
 
     const repoRoot = path.resolve(process.cwd(), '../..');

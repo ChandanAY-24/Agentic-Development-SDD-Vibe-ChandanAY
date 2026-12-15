@@ -575,6 +575,85 @@ export const ProjectsPage: React.FC = () => {
             </div>
           </div>
 
+          {/* 5-Gate Staged Workflow & Domain Scope */}
+          <div className="glass-panel p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                  5-Gate Staged Workflow Pipeline
+                </div>
+                <div className="text-xs text-[var(--text-muted)]">
+                  Manual verification gates from Research &amp; Task-Tracker through System, Frontend, Backend, and Release
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                <span className="px-2.5 py-1 rounded-full glass-panel-subtle text-[var(--text-secondary)]">
+                  Domain: {snapshot.workspaceContext?.domainScope ?? detectedDomain}
+                </span>
+                <span
+                  className={`px-2.5 py-1 rounded-full ${
+                    snapshot.workspaceContext?.hasTaskTracker
+                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300'
+                      : 'glass-panel-subtle text-[var(--text-muted)]'
+                  }`}
+                >
+                  Task-Tracker: {snapshot.workspaceContext?.hasTaskTracker ? 'Ready' : 'Not initialized'}
+                </span>
+                <span
+                  className={`px-2.5 py-1 rounded-full ${
+                    snapshot.workspaceContext?.jitActivated
+                      ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                      : 'glass-panel-subtle text-[var(--text-muted)]'
+                  }`}
+                >
+                  JIT: {snapshot.workspaceContext?.jitActivated ? 'Active' : 'Standby'}
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+              {[
+                { gate: 'Gate #1', title: 'Plan & Task-Tracker', cmd: '/plan-ca-agent' },
+                { gate: 'Gate #2', title: 'System Design & Diagrams', cmd: '/system-design-ca-agent' },
+                { gate: 'Gate #3/#4', title: 'Frontend & Seed Demo', cmd: '/frontend-design-ca-agent' },
+                { gate: 'Gate #5', title: 'Backend, DB & RLS', cmd: '/backend-design-ca-agent' },
+                { gate: 'Release', title: 'TDD, Audit & Verify', cmd: '/verify-ca-agent' },
+              ].map((stage) => (
+                <button
+                  key={stage.cmd}
+                  type="button"
+                  onClick={async () => {
+                    navigator.clipboard?.writeText(stage.cmd).catch(() => {});
+                    setCopiedCmd(stage.cmd);
+                    setTimeout(() => setCopiedCmd((prev) => (prev === stage.cmd ? null : prev)), 1500);
+                    setSelectedCmd(stage.cmd);
+                    setResolvingSkills(true);
+                    try {
+                      const res = await api.resolveSkills({
+                        command: stage.cmd,
+                        track: 'ADLC',
+                        domain: snapshot.workspaceContext?.domainScope ?? detectedDomain,
+                      });
+                      setResolvedSkills(res);
+                    } catch {
+                      setResolvedSkills(null);
+                    } finally {
+                      setResolvingSkills(false);
+                    }
+                  }}
+                  className={`p-3 rounded-xl text-left transition border ${
+                    selectedCmd === stage.cmd
+                      ? 'tandeo-pill-active border-transparent'
+                      : 'glass-panel-subtle border-[var(--glass-border)] hover:border-[var(--glass-border-hover)]'
+                  }`}
+                >
+                  <div className="text-[10px] font-mono uppercase tracking-wider opacity-75">{stage.gate}</div>
+                  <div className="text-xs font-semibold truncate mt-0.5">{stage.title}</div>
+                  <div className="text-[10px] font-mono opacity-80 truncate mt-1">{stage.cmd}</div>
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Slash Commands & Deterministic Skill Resolver */}
           <div className="glass-panel p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">

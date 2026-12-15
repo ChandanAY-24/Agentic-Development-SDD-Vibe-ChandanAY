@@ -43,7 +43,7 @@ class TestCaSkillsGuide(unittest.TestCase):
         self.assertEqual(rc, 0)
 
     def test_activate_greenfield_vibe_sdlc_adlc(self) -> None:
-        expected = {"vibe": (9, 19), "sdlc": (17, 26), "adlc": (32, 30)}
+        expected = {"vibe": (12, 22), "sdlc": (20, 26), "adlc": (35, 30)}
         for mode, (cmd_count, skill_count) in expected.items():
             with self.subTest(mode=mode):
                 with tempfile.TemporaryDirectory() as tmp:
@@ -68,7 +68,7 @@ class TestCaSkillsGuide(unittest.TestCase):
                     self.assertEqual(len(workflows), cmd_count)
                     skills = [d for d in (root / ".agents" / "skills").iterdir() if d.is_dir()]
                     self.assertEqual(len(skills), skill_count + 1)  # +1 for ca-skills-guide itself
-                    state = json.loads((root / ".sdd-vibe.json").read_text(encoding="utf-8"))
+                    state = json.loads((root / ".adlc-sdlc-vibe.json").read_text(encoding="utf-8"))
                     self.assertEqual(state["mode"], mode)
                     self.assertEqual(doctor.run_doctor(target=str(root), strict=True), 0)
 
@@ -105,14 +105,14 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             activate.activate(root, mode="vibe", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 9)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 12)
 
             activate.activate(root, mode="sdlc", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 17)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 20)
             self.assertTrue((root / "docs" / "spec.md").is_file())
 
             activate.activate(root, mode="adlc", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 32)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 35)
             self.assertEqual(doctor.run_doctor(target=str(root), strict=True), 0)
 
     def test_dry_run_writes_nothing(self) -> None:
@@ -125,12 +125,12 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             counts = sync_ide.sync(root, mode="sdlc", ides_arg="all")
-            self.assertEqual(counts["antigravity"], {"commands": 17, "skills": 27})
-            self.assertEqual(counts["claude"], {"commands": 17, "skills": 27})
-            self.assertEqual(counts["cursor"], {"commands": 17, "skills": 0})
-            self.assertEqual(counts["windsurf"], {"commands": 17, "skills": 0})
+            self.assertEqual(counts["antigravity"], {"commands": 20, "skills": 27})
+            self.assertEqual(counts["claude"], {"commands": 20, "skills": 27})
+            self.assertEqual(counts["cursor"], {"commands": 20, "skills": 0})
+            self.assertEqual(counts["windsurf"], {"commands": 20, "skills": 0})
             self.assertEqual(counts["codex"], {"commands": 0, "skills": 27})
-            self.assertEqual(counts["copilot"], {"commands": 17, "skills": 0})
+            self.assertEqual(counts["copilot"], {"commands": 20, "skills": 0})
             self.assertTrue((root / ".claude" / "skills" / "ca-skills-guide" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "tdd-enforcer" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "domain-driven-design" / "SKILL.md").is_file())
@@ -257,8 +257,9 @@ class TestCaSkillsGuide(unittest.TestCase):
             (root / "CLAUDE.md").write_text("# Claude\n", encoding="utf-8")
             (root / "GEMINI.md").write_text("# Gemini\n", encoding="utf-8")
 
-            # Multi-IDE: keep antigravity + claude, prune codex/cursor/windsurf/copilot
-            res = activate.activate(root, mode="sdlc", ides="antigravity,claude")
+            # Multi-IDE: keep antigravity + claude, explicit prune removes codex/cursor/windsurf/copilot
+            activate.activate(root, mode="sdlc", ides="antigravity,claude")
+            pruned_multi = sync_ide.prune_unused_ides(root, ["antigravity", "claude"])
             self.assertTrue((root / ".agents").is_dir())
             self.assertTrue((root / "AGENTS.md").is_file())
             self.assertTrue((root / ".claude").is_dir())
@@ -269,14 +270,37 @@ class TestCaSkillsGuide(unittest.TestCase):
             self.assertFalse((root / ".cursor").exists())
             self.assertFalse((root / ".windsurf").exists())
             self.assertFalse((root / ".github" / "prompts").exists())
-            self.assertIn(".codex", res["pruned"])
+            self.assertIn(".codex", pruned_multi)
 
-            # Single-IDE: switch to antigravity only -> claude + CLAUDE.md also pruned
-            activate.activate(root, mode="sdlc", ides="antigravity")
+            # Single-IDE: switch to antigravity only -> explicit prune removes claude + CLAUDE.md
+            sync_ide.prune_unused_ides(root, ["antigravity"])
             self.assertFalse((root / ".claude").exists())
             self.assertFalse((root / "CLAUDE.md").exists())
             self.assertTrue((root / "GEMINI.md").is_file())
             self.assertTrue((root / ".agents").is_dir())
+
+    def test_external_skills_and_domain_pruning_universal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            activate.activate(root, mode="sdlc", ides="antigravity", domain="saas-webapp")
+            self.assertTrue((root / ".agents" / "skills" / "external-skills-registry.json").is_file())
+            self.assertTrue((root / ".agents" / "domain-scopes.json").is_file())
+            self.assertTrue((root / "scripts" / "external_skills.py").is_file())
+            self.assertTrue((root / "scripts" / "prune_domain_scope.py").is_file())
+
+            # Simulate irrelevant AI/ML docs in universal SaaS project and prune them
+            (root / "docs" / "llm-fine-tuning.md").write_text("# LLM\n", encoding="utf-8")
+            (root / "docs" / "agents").mkdir(parents=True, exist_ok=True)
+            prune_mod = _load_script("prune_domain_scope") if False else None
+            import importlib.util
+            spec = importlib.util.spec_from_file_location("prune_domain_scope", root / "scripts" / "prune_domain_scope.py")
+            assert spec and spec.loader
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            res = mod.prune_for_domain("saas-webapp", apply=True, root=root)
+            self.assertIn("docs/llm-fine-tuning.md", res["removed"])
+            self.assertFalse((root / "docs" / "llm-fine-tuning.md").exists())
+            self.assertFalse((root / "docs" / "agents").exists())
 
     def test_prune_respects_no_prune_dry_run_and_all(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

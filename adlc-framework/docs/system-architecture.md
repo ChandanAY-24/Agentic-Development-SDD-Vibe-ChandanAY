@@ -23,6 +23,8 @@ High-level and low-level system designs, architectural patterns, boundary contra
 ### 1.1 High-Level Design (HLD)
 The High-Level Design outlines the end-to-end topological boundaries, ingress traffic flows, microservices / modular monolith components, and peripheral infrastructure.
 
+> **Visualization Standard (`/system-design-ca-agent` + `diagram-design`):** `diagrams/3d-system-architecture.svg` is the primary editorial SVG view (1st preference: self-contained SVG; 3D/isometric when required; Mermaid below is a strict non-overlapping text fallback).
+
 ```mermaid
 %%{init: {'flowchart': {'curve': 'basis', 'padding': 16, 'nodeSpacing': 28, 'rankSpacing': 44}}}%%
 flowchart TB

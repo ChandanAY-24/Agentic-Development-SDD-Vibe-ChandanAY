@@ -10,8 +10,8 @@ This reference helps developers and AI agents choose the right framework scope f
 | :--- | :--- | :--- | :--- |
 | **Target Profile** | Non-coders, founders, rapid UI explorers | Junior, Intermediate, Senior & Advanced devs | Senior/Advanced devs, AI/ML/Multi-team orgs |
 | **Workflow Model** | Vibe-Coding Only (Stage A Sensory Demo) | **1-in-2 Single Workflow** (Vibe UI + Spec Lock + TDD) | **4-Phase ADLC** + 14-Team Ecosystem + Evals + FDE |
-| **Custom Commands** | `9` optional `*-ca-agent` | `17` mandatory `*-ca-agent` | `32` mandatory (`17` canonical + `15` team) |
-| **Core Skills** | `16` skills | `23` skills | `27` skills |
+| **Custom Commands** | `12` optional `*-ca-agent` | `20` mandatory `*-ca-agent` | `35` mandatory (`20` canonical + `15` team) |
+| **Core Skills** | `22` skills | `26` skills | `30` skills |
 | **Spec Locking** | `PROTOTYPE` → `DRAFT` (no lock required) | `PROTOTYPE` → `DRAFT` → `IN REVIEW` → `APPROVED` | `APPROVED` `FEAT-###` + `AGENT-###` + Eval Contracts |
 | **Testing & Security** | Basic review & secret scan | Red-Green-Refactor TDD (`AC-*` → `TEST-*`) + SAST | TDD + Golden/Trajectory/Red-Team Evals + AI Security |
 | **Dashboard Ports** | `:4400` / `:4002` | `:4200` / `:4000` | `:4300` / `:4100` |
@@ -44,5 +44,5 @@ This reference helps developers and AI agents choose the right framework scope f
 
 You never have to start over when a prototype grows into a production system:
 1. Start in `vibe` for fast Stage A UI discovery.
-2. Run `python <skill-dir>/scripts/activate.py --mode sdlc --ides all` to lock `docs/spec.md`, add `AC-*` → `TEST-*` TDD, and unlock all `17` SDLC commands.
-3. Run `python <skill-dir>/scripts/activate.py --mode adlc --ides all` when adding AI agents, eval harnesses, or the 14-team ecosystem (`32` commands).
+2. Run `python <skill-dir>/scripts/activate.py --mode sdlc --ides all` to lock `docs/spec.md`, add `AC-*` → `TEST-*` TDD, and unlock all `20` SDLC commands.
+3. Run `python <skill-dir>/scripts/activate.py --mode adlc --ides all` when adding AI agents, eval harnesses, or the 14-team ecosystem (`35` commands).

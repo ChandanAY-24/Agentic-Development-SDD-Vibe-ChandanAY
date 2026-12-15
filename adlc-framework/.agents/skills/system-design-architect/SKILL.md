@@ -9,7 +9,8 @@ description: "Design and audit distributed systems across all 17 architecture & 
 
 ## Trigger
 
-- **MUST** invoke during `/plan-ca-agent` (and ADLC `/team-2-ca-agent`, `/team-9-ca-agent`) when designing system topology, data persistence, caching, traffic management, async messaging, or resilience boundaries.
+- **MUST** invoke during `/system-design-ca-agent` (and ADLC `/team-2-ca-agent`, `/team-9-ca-agent`) when designing system topology, data persistence, caching, traffic management, async messaging, or resilience boundaries.
+- **Pre-Flight Diagram Skill Check:** Run `python scripts/external_skills.py check --surface architecture,diagram` to verify `diagram-design` (`cathrynlavery/diagram-design`) is available; ask developer permission before installing if missing.
 - **SHOULD** invoke during `/implement-ca-agent` and `/review-ca-agent` when modifying API gateways, rate limiters, caches, queues, DB sharding/partitioning, replication, or circuit breakers.
 
 ## Inputs
@@ -31,7 +32,11 @@ description: "Design and audit distributed systems across all 17 architecture & 
    - **Replication, Partitioning & Database Sharding:** Primary-Replica (sync/semi-sync/async + read-your-own-writes), Multi-Leader (CRDT/LWW), or Leaderless quorum (`W+R>N`); **Intra-DB Partitioning** (Range/List/Hash) before **Cross-Node Sharding** (Hash/Consistent-Hash/Range/Directory with high-cardinality shard key).
    - **Message Queues & Event-Driven Architecture (EDA):** At-least-once + idempotent Inbox consumers, partition-key ordering, backpressure, **DLQ**, **Transactional Outbox**, Domain vs Integration Events vs ECST, CQRS projections, and Schema Registry.
    - **Circuit Breakers & Fault Tolerance:** `Closed -> Open -> Half-Open` state machine, bulkheads, adaptive concurrency, connect+read timeouts, **jittered exponential backoff + retry budgets**, **Idempotency-Key**, Multi-AZ/region redundancy (RTO/RPO), load shedding, and graceful degradation.
-4. **Record Blueprint & ADRs:**
+4. **Record Blueprint, Diagrams & ADRs:**
+   - **Visualization Priority (`docs/system-architecture.md` + `docs/diagrams/`):**
+     - **1st Preference — Self-Contained SVG Diagrams:** Use `diagram-design` (`cathrynlavery/diagram-design`) to produce clean, editorial HTML+SVG diagrams (`docs/diagrams/*.svg`) with zero shadows and zero overlapping labels.
+     - **When Required — 3D / Isometric Diagrams:** Use 3D / axonometric diagrams (`docs/diagrams/3d-*.svg`) for multi-layer cloud, network, or distributed infrastructure views.
+     - **Mermaid Diagrams (Strict Non-Overlapping Rules):** When Mermaid is used, enforce bounded `subgraph` blocks, consistent direction (`TB` or `LR`), concise node labels, and clean edge grouping to prevent overlapping.
    - Document decisions using `.agents/templates/SYSTEM-DESIGN-BLUEPRINT.md`, update `docs/system-architecture.md`, and create `ADR-####` in `docs/adrs/` for material shifts.
 
 ## Restrictions

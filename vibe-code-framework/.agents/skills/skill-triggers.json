@@ -808,6 +808,150 @@
         "kubernetes",
         "terraform"
       ]
+    },
+    "api-contract-review": {
+      "mode": "mode-1-auto",
+      "priority": 55,
+      "phases": [
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/implement-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/apis.md",
+        "*openapi*",
+        "*swagger*",
+        "*routes*",
+        "*controller*",
+        "*router*",
+        "*endpoint*",
+        "*.graphql",
+        "*.gql",
+        "*.proto",
+        "*trpc*"
+      ],
+      "why_now": "Validate API schemas, error envelopes, versioning, and contract parity.",
+      "demand_keywords": [
+        "api",
+        "rest",
+        "graphql",
+        "grpc",
+        "openapi",
+        "swagger",
+        "endpoint",
+        "route",
+        "webhook",
+        "trpc",
+        "schema",
+        "payload"
+      ],
+      "stack_signals": [
+        "fastapi",
+        "express",
+        "nestjs",
+        "django",
+        "flask",
+        "gin",
+        "axum",
+        "trpc"
+      ]
+    },
+    "architecture-review": {
+      "mode": "mode-1-auto",
+      "priority": 25,
+      "phases": [
+        "phase-1-plan",
+        "phase-3-spec-lock-tdd"
+      ],
+      "commands": [
+        "/plan-ca-agent",
+        "/review-ca-agent",
+        "/system-design-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/system-architecture.md",
+        "docs/adr/*.md",
+        "docs/adrs/*.md"
+      ],
+      "why_now": "Verify HLD/LLD service boundaries, data consistency, and ADR conformance.",
+      "demand_keywords": [
+        "architecture",
+        "adr",
+        "hld",
+        "lld",
+        "microservice",
+        "monolith",
+        "service boundary",
+        "consistency"
+      ],
+      "stack_signals": []
+    },
+    "database-migration-review": {
+      "mode": "mode-1-auto",
+      "priority": 60,
+      "phases": [
+        "phase-3-spec-lock-tdd",
+        "phase-4-audit-ship"
+      ],
+      "commands": [
+        "/implement-ca-agent",
+        "/review-ca-agent"
+      ],
+      "tracks": [
+        "SDLC",
+        "ADLC",
+        "HYBRID"
+      ],
+      "file_globs": [
+        "docs/database.md",
+        "*migration*",
+        "*schema.sql",
+        "*schema.prisma",
+        "*.sql",
+        "drizzle*",
+        "alembic/**",
+        "supabase/migrations/**"
+      ],
+      "why_now": "Audit schema changes, indexes, backward compatibility, and rollback safety.",
+      "demand_keywords": [
+        "database",
+        "db",
+        "sql",
+        "postgres",
+        "mysql",
+        "sqlite",
+        "mongodb",
+        "prisma",
+        "drizzle",
+        "alembic",
+        "migration",
+        "schema",
+        "index",
+        "query"
+      ],
+      "stack_signals": [
+        "prisma",
+        "drizzle",
+        "sqlalchemy",
+        "alembic",
+        "typeorm",
+        "sequelize",
+        "mongoose",
+        "supabase"
+      ]
     }
   },
   "command_team_map": {

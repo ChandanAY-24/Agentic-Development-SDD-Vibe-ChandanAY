@@ -4,20 +4,26 @@
     "vibe": {
       "commands": [
         "activate-ca-agent",
+        "backend-design-ca-agent",
         "dashboard-ca-agent",
         "errorlogs-ca-agent",
+        "frontend-design-ca-agent",
         "implement-ca-agent",
         "plan-ca-agent",
         "review-ca-agent",
         "run-ca-agent",
         "security-audit-ca-agent",
+        "system-design-ca-agent",
         "verify-ca-agent"
       ],
       "skills": [
         "accessibility-auditor",
         "andrej-karpathy-skill",
+        "api-contract-review",
+        "architecture-review",
         "clean-room-bla",
         "code-reviewer",
+        "database-migration-review",
         "debugging-analyst",
         "deepmind-agent-capabilities",
         "documentation-sync",
@@ -38,9 +44,11 @@
     "sdlc": {
       "commands": [
         "activate-ca-agent",
+        "backend-design-ca-agent",
         "change-request-ca-agent",
         "dashboard-ca-agent",
         "errorlogs-ca-agent",
+        "frontend-design-ca-agent",
         "gitlogs-ca-agent",
         "handoff-ca-agent",
         "implement-ca-agent",
@@ -50,6 +58,7 @@
         "run-ca-agent",
         "security-audit-ca-agent",
         "spec-check-ca-agent",
+        "system-design-ca-agent",
         "task-ca-agent",
         "tdd-ca-agent",
         "testing-ca-agent",
@@ -87,9 +96,11 @@
     "adlc": {
       "commands": [
         "activate-ca-agent",
+        "backend-design-ca-agent",
         "change-request-ca-agent",
         "dashboard-ca-agent",
         "errorlogs-ca-agent",
+        "frontend-design-ca-agent",
         "gitlogs-ca-agent",
         "handoff-ca-agent",
         "implement-ca-agent",
@@ -99,6 +110,7 @@
         "run-ca-agent",
         "security-audit-ca-agent",
         "spec-check-ca-agent",
+        "system-design-ca-agent",
         "task-ca-agent",
         "tdd-ca-agent",
         "team-1-ca-agent",
@@ -155,17 +167,17 @@
   },
   "counts": {
     "vibe": {
-      "commands": 9,
-      "skills": 19
+      "commands": 12,
+      "skills": 22
     },
     "sdlc": {
-      "commands": 17,
+      "commands": 20,
       "skills": 26
     },
     "adlc": {
-      "commands": 32,
+      "commands": 35,
       "skills": 30
     }
   },
-  "total_unique_files": 100
+  "total_unique_files": 115
 }

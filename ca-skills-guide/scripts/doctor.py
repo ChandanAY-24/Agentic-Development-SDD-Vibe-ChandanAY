@@ -137,19 +137,21 @@ def check_skill_integrity() -> tuple[list[str], list[str], list[str]]:
 def check_host_repo(host_root: Path) -> tuple[list[str], list[str], list[str]]:
     passes, warns, fails = [], [], []
 
-    state_file = host_root / ".sdd-vibe.json"
+    state_file = host_root / ".adlc-sdlc-vibe.json"
+    if not state_file.is_file() and (host_root / ".sdd-vibe.json").is_file():
+        state_file = host_root / ".sdd-vibe.json"
     if not state_file.is_file():
-        warns.append(f".sdd-vibe.json not found in {host_root} (run scripts/activate.py to activate)")
+        warns.append(f".adlc-sdlc-vibe.json not found in {host_root} (run scripts/activate.py to activate)")
     else:
         try:
             data = json.loads(state_file.read_text(encoding="utf-8"))
             mode = data.get("mode")
             if mode not in ("vibe", "sdlc", "adlc"):
-                fails.append(f".sdd-vibe.json has invalid mode '{mode}'")
+                fails.append(f"{state_file.name} has invalid mode '{mode}'")
             else:
-                passes.append(f".sdd-vibe.json valid (mode: {mode})")
+                passes.append(f"{state_file.name} valid (mode: {mode})")
         except (OSError, json.JSONDecodeError) as exc:
-            fails.append(f".sdd-vibe.json unreadable: {exc}")
+            fails.append(f"{state_file.name} unreadable: {exc}")
 
     if (host_root / "AGENTS.md").is_file():
         passes.append("AGENTS.md present")

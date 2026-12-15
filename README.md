@@ -4,7 +4,7 @@
 ### Tri-Framework Engineering Suite: `vibe-code-framework/` (Vibe) · `sdlc-framework/` (Full SDLC) · `adlc-framework/` (Full Orchestration)
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![SDD-Vibe 1-in-2 Staged Pipeline](docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 [![Vibe](https://img.shields.io/badge/Vibe-vibe--code--framework-9333ea?style=for-the-badge)](vibe-code-framework/README.md)
 [![SDLC](https://img.shields.io/badge/SDLC-sdlc--framework-0284c7?style=for-the-badge)](sdlc-framework/README.md)
@@ -36,61 +36,11 @@
 
 | Framework | Target Developer Profile | Workflow Mode | Custom Commands (`*-ca-agent`) | Production Readiness | Dashboard Ports |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | **Non-Coder / Basic Coding Knowledge** | **Vibe-Coding Only** *(Stage A: Frontend-First Sensory Demo `:3000`, `PROTOTYPE` → `DRAFT`)* | **Optional** *(`9` default Vibe commands — may or may not be used)* | ⚠️ **Not good for production** *(prototypes, demos & learning only)* | **`:4400`** / **`:4002`** |
-| **[`sdlc-framework/`](sdlc-framework/README.md)** | **Junior, Intermediate, Senior & Advanced Developer** | **Full SDLC** *(Architecture → UI Demo → Formal Spec Lock `APPROVED` → Red-Green-Refactor TDD → SAST & Release)* | **Mandatory** *(`17` canonical `*-ca-agent` commands)* | ✅ **Great approach for production** *(web apps, SaaS, APIs, DBs & auth)* | **`:4200`** / **`:4000`** |
-| **[`adlc-framework/`](adlc-framework/README.md)** | **Senior & Advanced Developer** | **Full Orchestration** *(4-Phase ADLC + 14-Team Ecosystem + Golden/Trajectory/Red-Team Evals + FDE + AI Security)* | **Mandatory** *(`32` `*-ca-agent` commands: `17` canonical + `15` team)* | 🏆 **Best approach for production** *(AI-native, multi-team & enterprise systems)* | **`:4300`** / **`:4100`** |
+| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | **Non-Coder / Basic Coding Knowledge** | **Vibe-Coding Only** *(Stage A: Frontend-First Sensory Demo `:3000`, `PROTOTYPE` → `DRAFT`)* | **Optional** *(`12` default Vibe commands — may or may not be used)* | ⚠️ **Not good for production** *(prototypes, demos & learning only)* | **`:4400`** / **`:4002`** |
+| **[`sdlc-framework/`](sdlc-framework/README.md)** | **Junior, Intermediate, Senior & Advanced Developer** | **Full SDLC** *(Plan → System Design → Frontend Design & Prototype → Backend Design → TDD → SAST & Release)* | **Mandatory** *(`20` canonical `*-ca-agent` commands)* | ✅ **Great approach for production** *(web apps, SaaS, APIs, DBs & auth)* | **`:4200`** / **`:4000`** |
+| **[`adlc-framework/`](adlc-framework/README.md)** | **Senior & Advanced Developer** | **Full Orchestration** *(4-Phase ADLC + 14-Team Ecosystem + Golden/Trajectory/Red-Team Evals + FDE + AI Security)* | **Mandatory** *(`35` `*-ca-agent` commands: `20` canonical + `15` team)* | 🏆 **Best approach for production** *(AI-native, multi-team & enterprise systems)* | **`:4300`** / **`:4100`** |
 
 ![SDD-Vibe 1-in-2 Executive Overview](docs/diagrams/workflow-executive-overview.svg)
-
-<details>
-<summary>Mermaid overview source (text fallback)</summary>
-
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef vibe fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef sdd fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef core fill:#0f172a,stroke:#64748b,stroke-width:1.5px,color:#f8fafc;
-
-    Start(["`**🧭 Tri-Framework Suite (Vibe · SDLC · ADLC)**`"]):::core --> Stage12
-
-    subgraph Stage12 ["STAGE A — VIBE DISCOVERY & FRONTEND SENSORY DEMO"]
-        direction LR
-        Phase1["`**🏛️ Phase 1: Architecture & Vibe**
-Domain + HLD/LLD + Aesthetic Tokens`"]:::core
-        Phase2["`**🎨 Phase 2: Frontend Sensory Demo**
-PROTOTYPE → DRAFT • Live UI (:3000)`"]:::vibe
-    end
-
-    subgraph Stage34 ["STAGE B — FORMAL SPEC LOCK, TDD & RELEASE"]
-        direction LR
-        Phase3["`**🧪 Phase 3: Spec Lock & TDD Cycle**
-APPROVED Spec • Red-Green-Refactor`"]:::sdd
-        Phase4["`**🚀 Phase 4: Quality Audit & Ship**
-Review • Verify • SAST • Release Gate`"]:::sdd
-    end
-
-    subgraph SharedCore ["🏛️ UNIFIED GOVERNANCE & MISSION CONTROL"]
-        direction LR
-        AgentEngine["`**🤖 .agents/ Asset Repository**
-9 Vibe • 17 SDLC • 32 ADLC Commands`"]:::core
-        DashboardEngine["`**🖥️ In-IDE Mission Control**
-Vibe (:4400) • SDLC (:4200) • ADLC (:4300)`"]:::core
-        DocGovernance["`**📑 docs/ Governance Engine**
-Plan, Prompts, Constitution, Spec & ADRs`"]:::core
-    end
-
-    Stage12 ==>|"Visual Sign-Off"| Stage34
-    Stage12 -->|"Governed By"| SharedCore
-    Stage34 ==>|"Enforced By"| SharedCore
-
-    style Stage12 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style Stage34 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style SharedCore fill:#0b1120,stroke:#475569,stroke-width:1.5px,color:#e2e8f0
-```
-
-</details>
 
 ### The 4 Foundational Directives of Agentic Engineering:
 > 1. **Never Code Speculatively:** Autonomous agents must first inspect repository governance, synthesize domain architecture, configure living documentation, and obtain explicit human sign-off before writing production code.
@@ -117,127 +67,13 @@ One unified starter blueprint (`sdlc-framework/`) that scales smoothly from rapi
 
 ![SDD-Vibe Prompt Workflow (Stage A -> Stage B)](docs/diagrams/workflow-prompt-pipeline.svg)
 
-<details>
-<summary>Mermaid workflow source (text fallback)</summary>
-
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef step fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef vibe fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef gate fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef red fill:#4c0519,stroke:#fb7185,stroke-width:2px,color:#fff1f2;
-    classDef green fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
-    classDef ship fill:#022c22,stroke:#10b981,stroke-width:2px,color:#d1fae5;
-
-    subgraph Row1 ["STAGE A — DISCOVERY & FRONTEND SENSORY PROTOTYPING"]
-        direction LR
-        subgraph P1 ["🏛️ PHASE 1: ARCHITECTURE & VIBE DISCOVERY"]
-            Setup(["`**⚙️ Setup**
-Copy sdlc-framework/`"]):::step
-            CmdCheck["`**🔍 Verify Commands**
-Check 17 *-ca-agent Contracts`"]:::gate
-            Prompt1["`**💡 Prompt 1: Architecture**
-Plan Mode • HLD/LLD • Tokens`"]:::step
-            HumanP1{"Design Approved?"}:::gate
-        end
-
-        subgraph P2 ["🎨 PHASE 2: FRONTEND SENSORY DEMO"]
-            Prompt2["`**🏗️ Prompt 2: UI Shell**
-PROTOTYPE Spec • Mock State`"]:::vibe
-            LiveDemo["`**🌐 Live Demo (/run-ca-agent)**
-Inspect at :3000 • Tune Vibe`"]:::vibe
-            VibeGate{"UI Approved?"}:::gate
-        end
-    end
-
-    subgraph Row2 ["STAGE B — FORMAL SPEC LOCK, TDD & PRODUCTION SHIP"]
-        direction LR
-        subgraph P3 ["🧪 PHASE 3: SPEC LOCK & TDD CYCLE"]
-            LockSpec["`**📋 Prompt 3: Spec Lock**
-IN REVIEW → APPROVED`"]:::step
-            RedPhase["`**🔴 RED: Failing Tests**
-/testing-ca-agent`"]:::red
-            GreenPhase["`**🟢 GREEN: Backend & Auth**
-/tdd-ca-agent • /implement`"]:::green
-            NextFeature{"More Features?"}:::gate
-        end
-
-        subgraph P4 ["🚀 PHASE 4: QUALITY AUDIT & SHIP"]
-            Audits["`**🛡️ Pre-Flight Audits**
-/review • /verify • /security-audit`"]:::step
-            Release(["`**🎉 Production Ship**
-/release-check-ca-agent`"]):::ship
-        end
-    end
-
-    Setup -->|"Workspace Ready"| CmdCheck
-    CmdCheck -->|"Verified"| Prompt1
-    Prompt1 -->|"Submit Plan"| HumanP1
-    HumanP1 -->|"Revise"| Prompt1
-    HumanP1 -->|"Approved"| Prompt2
-
-    Prompt2 -->|"Launch Server"| LiveDemo
-    LiveDemo -->|"Tune UI"| VibeGate
-    VibeGate -->|"Iterate"| Prompt2
-    VibeGate ==>|"UI Signed Off"| LockSpec
-
-    LockSpec -->|"Contract"| RedPhase
-    RedPhase -->|"Minimal Code"| GreenPhase
-    GreenPhase -->|"All Green"| NextFeature
-    NextFeature -.->|"Yes: Next Spec"| Prompt2
-    NextFeature -->|"All Done"| Audits
-    Audits -->|"Gates Passed"| Release
-
-    style Row1 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style Row2 fill:#0b1120,stroke:#334155,stroke-width:1.5px,color:#e2e8f0
-    style P1 fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style P2 fill:#1e1b4b,stroke:#312e81,stroke-width:1px,color:#e0e7ff
-    style P3 fill:#0f172a,stroke:#1e293b,stroke-width:1px,color:#cbd5e1
-    style P4 fill:#064e3b,stroke:#065f46,stroke-width:1px,color:#d1fae5
-```
-
-</details>
-
 ---
 
 ## 🤖 Agentic Team Ecosystem Skill Workflow (First Choice)
 
-> **First-Choice Development Model (ADLC / Multi-Team):** Whole features in `adlc-framework/` are developed through the bundled [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **The 32 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
+> **First-Choice Development Model (ADLC / Multi-Team):** Whole features in `adlc-framework/` are developed through the bundled [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **The 35 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
 
-![14-Team Agentic Ecosystem 3D Topology](docs/diagrams/3d-agentic-ecosystem.svg)
-
-<details>
-<summary>Mermaid ecosystem source (text fallback)</summary>
-
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}, 'flowchart': {'curve': 'basis', 'useMaxWidth': true, 'diagramPadding': 12, 'padding': 12, 'nodeSpacing': 22, 'rankSpacing': 34}}}%%
-flowchart TB
-    classDef human fill:#451a03,stroke:#fbbf24,stroke-width:2px,color:#fffbeb;
-    classDef guide fill:#2e1065,stroke:#c084fc,stroke-width:1.5px,color:#faf5ff;
-    classDef grp fill:#082f49,stroke:#38bdf8,stroke-width:1.5px,color:#f0f9ff;
-    classDef sdd fill:#064e3b,stroke:#34d399,stroke-width:1.5px,color:#ecfdf5;
-
-    Dev(["`**👤 Developer**
-Invokes /team-ecosystem-ca-agent`"]):::human --> Orch["`**🤖 Main Agent + Team 14**
-Manual Workflow Guider & Domain Intake`"]:::guide
-
-    Orch --> G1["`**Group 1: Strategy & PM**
-Team 1 (Kanban) • Team 2 (Arch/REA)`"]:::grp
-    Orch --> G2["`**Group 2: Design & Build**
-Team 3 (UI/UX) • Team 4 (Dev/AI/OS)`"]:::grp
-    Orch --> G3["`**Group 3: Verify & Ops**
-Teams 5–8 (Test/Sec/Rev/QA) • 9–10 (Ops)`"]:::grp
-    Orch --> G4["`**Group 4: Docs & Growth**
-Team 11 (Docs) • 12 (BI) • 13 (Marketing)`"]:::grp
-
-    G1 -->|"Triggers"| S1["/plan-ca-agent • /task-ca-agent"]:::sdd
-    G2 -->|"Triggers"| S2["/implement-ca-agent • /run-ca-agent • /tdd-ca-agent"]:::sdd
-    G3 -->|"Triggers"| S3["/testing-ca-agent • /review-ca-agent • /security-audit-ca-agent • /release-check-ca-agent"]:::sdd
-    G4 -->|"Triggers"| S4["/dashboard-ca-agent • /handoff-ca-agent"]:::sdd
-```
-
-</details>
+![14-Team Agentic Ecosystem Topology](docs/diagrams/3d-agentic-ecosystem.svg)
 
 ### 1. Step-by-Step Development Flow (Steps 0–9) & SDD-Vibe Triggers
 
@@ -280,7 +116,7 @@ When adding any new custom feature during an active project or after launch, **A
 
 ### 4. Preset Multi-IDE Chat Tabs (Claude Code, Antigravity, Cursor, Windsurf, Codex, Copilot)
 
-Run `python scripts/sync_ide_adapters.py --ides all` (inside `sdlc-framework/` for `17` canonical `/-ca-agent` commands & `17` skills, or inside `adlc-framework/` for `32` commands & `21` skills) to preset commands, skills, and lifecycle hooks into every host IDE:
+Run `python scripts/sync_ide_adapters.py --ides all` (inside `sdlc-framework/` for `20` canonical `/-ca-agent` commands, or inside `adlc-framework/` for `35` commands) to preset commands, skills, and lifecycle hooks into every host IDE:
 - **Claude Code:** `.claude/commands/`, `.claude/skills/`, `.claude/settings.json`
 - **Antigravity:** `.agents/workflows/` + `.agents/hooks.json`
 - **Cursor / Windsurf / Codex / Copilot:** `.cursor/`, `.windsurf/`, `.codex/`, `.github/prompts/`
@@ -352,9 +188,9 @@ Inside your renamed project folder:
    - `python scripts/init_project.py --ides all --minimal` *(syncs only Core commands: `activate`, `plan`, `run`, `tdd`/`implement`, `verify`, `release-check`)*
    - **Graduate `vibe` → `sdlc` → `adlc` anytime:** `python ca-skills-guide/scripts/graduate_framework.py --target <project-dir> --to sdlc --ides all` *(preserves `docs/features/`, `docs/plan.md`, and `logs/`)*
 3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`:
-   - In **`vibe-code-framework/`**: verify all `9` optional `*-ca-agent` commands appear (`/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`).
-   - In **`sdlc-framework/`**: verify all `17` canonical `*-ca-agent` commands appear.
-   - In **`adlc-framework/`**: verify all `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear.
+   - In **`vibe-code-framework/`**: verify all `12` optional `*-ca-agent` commands appear (`/activate-ca-agent`, `/plan-ca-agent`, `/system-design-ca-agent`, `/frontend-design-ca-agent`, `/backend-design-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`).
+   - In **`sdlc-framework/`**: verify all `20` canonical `*-ca-agent` commands appear.
+   - In **`adlc-framework/`**: verify all `35` commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear.
 4. **Launch Mission Control Dashboard (Zero Port Conflict with `:3000` Project Frontend):**
    ```bash
    # vibe-code-framework (Vibe-Code) -> Frontend :4400, Backend :4002
@@ -381,9 +217,9 @@ Inside your renamed project folder:
 
 ---
 
-## 🛡️ The 17 Canonical Collision-Free Slash Commands (+ 15 ADLC Team Commands)
+## 🛡️ The 20 Canonical Collision-Free Slash Commands (+ 15 ADLC Team Commands)
 
-All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens (`17` canonical SDLC commands in `sdlc-framework/.agents/commands/`; `32` total in `adlc-framework/.agents/commands/`: `17` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands):
+All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens (`20` canonical SDLC commands in `sdlc-framework/.agents/commands/`; `35` total in `adlc-framework/.agents/commands/`: `20` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands):
 
 | Category | Slash Commands Available | Operational Scope |
 | :--- | :--- | :--- |
@@ -406,7 +242,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 - **[sdlc-Production-Guide-Universal.md](sdlc-framework/guides/sdlc-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
 - **[adlc-ADLC-vs-SDLC-and-FDE-Guide.md](adlc-framework/guides/adlc-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
 - **[sdlc-Suggestion-Agent-and-Deployment-Guide.md](sdlc-framework/guides/sdlc-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing, and Live Deployment.
-- **[sdlc-Custom-Slash-Command-Universal.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 17 canonical SDLC commands (see [adlc-Custom-Slash-Command-Universal.md](adlc-framework/guides/adlc-Custom-Slash-Command-Universal.md) for all 32 ADLC + 14-team commands).
+- **[sdlc-Custom-Slash-Command-Universal.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 20 canonical SDLC commands (see [adlc-Custom-Slash-Command-Universal.md](adlc-framework/guides/adlc-Custom-Slash-Command-Universal.md) for all 35 ADLC + 14-team commands).
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
 - **[sdlc-Custom-Slash-Command-SMS.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
@@ -420,10 +256,10 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `9` optional commands, `14` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `17` commands, `21` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `32` commands (`14`-Team Ecosystem), `25` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **17+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (32 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
+| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `12` optional commands, `14` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `20` commands, `21` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `35` commands (`14`-Team Ecosystem), `25` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **20+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (35 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, SEO/AEO/GEO/AIO/SXO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
 | **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
@@ -438,9 +274,9 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 <summary><strong>What is Agentic-SDD-Vibe and how do its three frameworks work?</strong></summary>
 
 **Agentic-SDD-Vibe** is a tri-framework suite organized by workflow rigor and production scope:
-- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `9` optional `*-ca-agent` commands, `14` Vibe skills, and `:4400/:4002` dashboard.
-- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `17` canonical commands, `21` skills, and `:4200/:4000` dashboard.
-- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `25` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
+- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `12` optional `*-ca-agent` commands, `14` Vibe skills, and `:4400/:4002` dashboard.
+- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `20` canonical commands, `21` skills, and `:4200/:4000` dashboard.
+- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `35` commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `25` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
 </details>
 
 <details>

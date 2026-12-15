@@ -106,6 +106,15 @@ def sync_claude(cmds: list[Path], dry_run: bool) -> int:
         existing["hooks"] = claude_hooks
         write_text(settings_path, json.dumps(existing, indent=2) + "\n", dry_run)
         count += 1
+    claude_md = ROOT / "CLAUDE.md"
+    if not claude_md.exists():
+        write_text(
+            claude_md,
+            "# CLAUDE.md\n\n> Canonical instructions live in `AGENTS.md` and `.agents/`.\n"
+            "> Custom commands: `.claude/commands/*-ca-agent.md` · Skills: `.claude/skills/`.\n",
+            dry_run,
+        )
+        count += 1
     return count
 
 
@@ -122,10 +131,21 @@ def sync_cursor(cmds: list[Path], dry_run: bool) -> int:
 
 
 def sync_copilot(cmds: list[Path], dry_run: bool) -> int:
+    count = 0
     for cmd in cmds:
         stem = cmd.stem
         write_text(ROOT / ".github" / "prompts" / f"{stem}.prompt.md", cmd.read_text(encoding="utf-8"), dry_run)
-    return len(cmds)
+        count += 1
+    copilot_md = ROOT / ".github" / "copilot-instructions.md"
+    if not copilot_md.exists():
+        write_text(
+            copilot_md,
+            "# Copilot Instructions\n\nFollow `AGENTS.md` and `.agents/` as the canonical workflow contract.\n"
+            "Use `.github/prompts/*-ca-agent.prompt.md` for collision-free slash commands.\n",
+            dry_run,
+        )
+        count += 1
+    return count
 
 
 def sync_codex(cmds: list[Path], dry_run: bool) -> int:

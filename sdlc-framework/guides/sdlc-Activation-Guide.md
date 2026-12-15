@@ -1,13 +1,15 @@
 # SDLC Complete Activation Guide (`activate ca agents`)
-### Zero-Conflict Bootstrap for All 17 Canonical Slash Commands, Skills, IDE Adapters, Hooks & `.py` Scripts
+### Zero-Conflict Bootstrap for All 20 Canonical Slash Commands, Skills, `.adlc-sdlc-vibe.json`, Runtime Configs & JIT Hooks
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![Cross-IDE Portability Engine 3D Sync Hub](../docs/diagrams/3d-cross-ide-portability.svg)
 
 <div align="center">
 
-[![Commands](https://img.shields.io/badge/Slash_Commands-17_*-ca--agent-blue?style=for-the-badge)](.)
-[![Skills](https://img.shields.io/badge/Skills-19_SDLC_Skills-indigo?style=for-the-badge)](.)
+[![Commands](https://img.shields.io/badge/Slash_Commands-20_*-ca--agent-blue?style=for-the-badge)](.)
+[![Skills](https://img.shields.io/badge/Skills-26_SDLC_Skills-indigo?style=for-the-badge)](.)
+
+> **Universal Project Runtime:** Activation writes `.adlc-sdlc-vibe.json`, activates JIT skill resolution & model/effort routing, generates `.prettierrc` / IDE adapters at runtime only when required, and supports `scripts/external_skills.py` & `scripts/prune_domain_scope.py`. Git/GitHub actions remain strictly opt-in.
 [![IDEs](https://img.shields.io/badge/IDEs-6_Adapters_Synced-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 

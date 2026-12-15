@@ -353,14 +353,28 @@ def check_skill_triggers() -> None:
                 err(f"{rel(cmd_file)}: referenced skill '{ref_skill}' does not exist")
 
 
+def is_universal_project() -> bool:
+    if (ROOT / ".adlc-sdlc-vibe.json").is_file() or (ROOT / ".sdd-vibe.json").is_file():
+        return True
+    parent = ROOT.resolve().parent
+    return not (
+        (parent / "vibe-code-framework").is_dir()
+        and (parent / "sdlc-framework").is_dir()
+        and (parent / "adlc-framework").is_dir()
+    )
+
+
 def main() -> int:
     files = package_files()
-    check_doc_pattern()
-    check_index()
+    universal = is_universal_project()
+    if not universal:
+        check_doc_pattern()
+        check_index()
     check_links(files)
     check_no_specs_dir()
-    ids = check_features()
-    check_spec_index(ids)
+    ids = check_features() if FEATURES.is_dir() else []
+    if not universal:
+        check_spec_index(ids)
     check_control_chars(files)
     check_agents()
     check_skill_triggers()

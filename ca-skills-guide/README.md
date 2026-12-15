@@ -40,19 +40,19 @@ Activate full **Agentic-SDD-Vibe** governance, `*-ca-agent` slash commands, skil
 
 ## 🧭 Tri-Framework Modes (`vibe` · `sdlc` · `adlc` · `auto`)
 
-Choose a mode explicitly or pass `--mode auto` to let `activate.py` inspect repository manifests (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `pubspec.yaml`) and existing `.sdd-vibe.json` state.
+Choose a mode explicitly or pass `--mode auto` to let `activate.py` inspect repository manifests (`package.json`, `pyproject.toml`, `requirements.txt`, `go.mod`, `Cargo.toml`, `pom.xml`, `pubspec.yaml`) and existing `.adlc-sdlc-vibe.json` state.
 
 | Mode | Target Developer & Project | Workflow Scope & Spec Discipline | Commands (`*-ca-agent`) | Bundled Skills | Dashboard Ports | Production Ready? |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
 | **`vibe`** | Non-coders, founders, rapid UI/UX demos | **Stage A Sensory Demo** (`:3000`), `PROTOTYPE` → `DRAFT`, no spec lock required | `9` *(optional)* | `16` | `:4400` / `:4002` | ⚠️ **No** *(prototypes & learning only)* |
 | **`sdlc`** | Junior–Senior devs, Web/SaaS, APIs, DBs, CLI, Mobile | **1-in-2 Single Workflow**: Architecture → UI Demo → `APPROVED` Spec Lock → Red-Green-Refactor TDD (`AC-*` → `TEST-*`) → SAST & Release Gate | `17` *(mandatory)* | `23` | `:4200` / `:4000` | ✅ **Yes** *(recommended for production apps)* |
 | **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `32` *(17 + 15 team)* | `27` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
-| **`auto`** | Any repository | Inspects `.sdd-vibe.json` first, then AI/ML signals → `adlc`, backend/test signals → `sdlc`, UI-only → `vibe` (defaults to `sdlc`) | Auto-matched | Auto-matched | Matches mode | Matches detected scope |
+| **`auto`** | Any repository | Inspects `.adlc-sdlc-vibe.json` first, then AI/ML signals → `adlc`, backend/test signals → `sdlc`, UI-only → `vibe` (defaults to `sdlc`) | Auto-matched | Auto-matched | Matches mode | Matches detected scope |
 
 ```mermaid
 flowchart LR
     Repo["Target Repository"] --> Auto{"activate.py --mode auto"}
-    Auto -->|"Existing .sdd-vibe.json"| State["Reuse Recorded Mode"]
+    Auto -->|"Existing .adlc-sdlc-vibe.json"| State["Reuse Recorded Mode"]
     Auto -->|"AI/ML Signals (langchain, openai, mcp, torch...)"| ADLC["ADLC Mode (32 cmds · 27 skills)"]
     Auto -->|"Backend/Test Signals (pytest, jest, fastapi, prisma...)"| SDLC["SDLC Mode (17 cmds · 23 skills)"]
     Auto -->|"UI-Only Signals (no backend/tests)"| Vibe["Vibe Mode (9 cmds · 16 skills)"]
@@ -101,9 +101,9 @@ python .agents/skills/ca-skills-guide/scripts/activate.py --mode sdlc --dry-run
 ```
 
 ### Step 3 — What `activate.py` Scaffolds Safely
-Existing user files are **never overwritten** unless you pass `--force` (`.sdd-vibe.json` is updated to reflect the active mode):
+Existing user files are **never overwritten** unless you pass `--force` (`.adlc-sdlc-vibe.json` is updated to reflect the active mode):
 
-- `.sdd-vibe.json` — lightweight state file recording `framework`, `mode`, `commands_count`, `skills_count`, `skill_path`, and `activated_at`.
+- `.adlc-sdlc-vibe.json` — lightweight state file recording `framework`, `mode`, `commands_count`, `skills_count`, `skill_path`, and `activated_at`.
 - `logs/.gitkeep` + appends `logs/*.log` to `.gitignore` if not already present.
 - `AGENTS.md` — mode-specific agent governance rules (from [templates/AGENTS.md.tmpl](templates/AGENTS.md.tmpl)).
 - `docs/plan.md` — living project plan (from [templates/docs-plan.md.tmpl](templates/docs-plan.md.tmpl)).
@@ -121,7 +121,7 @@ Expected output:
 [PASS] SKILL.md frontmatter valid (ca-skills-guide)
 [PASS] Internal markdown links resolved (0 broken)
 [PASS] No control characters or secret patterns in skill files
-[PASS] .sdd-vibe.json valid (mode: sdlc)
+[PASS] .adlc-sdlc-vibe.json valid (mode: sdlc)
 [PASS] AGENTS.md present
 [PASS] logs/ directory & .gitignore hygiene OK
 Result: 0 failures, 0 warnings. Ready!
@@ -134,7 +134,7 @@ Result: 0 failures, 0 warnings. Ready!
 All scripts live in `scripts/` and support `--help` for inline usage details.
 
 ### 1. `scripts/activate.py` — Bootstrap & Mode Activation
-Initializes repository governance, scaffolds starter docs, copies bundle assets, writes `.sdd-vibe.json`, and invokes `sync_ide.py`.
+Initializes repository governance, scaffolds starter docs, copies bundle assets, writes `.adlc-sdlc-vibe.json`, and invokes `sync_ide.py`.
 
 | Flag | Default | Description |
 | :--- | :--- | :--- |
@@ -150,7 +150,7 @@ Re-syncs `ca-skills-guide`, mode-matched `*-ca-agent` commands, and skills to on
 | Flag | Default | Description |
 | :--- | :--- | :--- |
 | `--target <path>` | Auto-detected | Target repository root. |
-| `--mode <mode>` | From `.sdd-vibe.json` | Override mode (`vibe`, `sdlc`, or `adlc`); defaults to `.sdd-vibe.json` or `sdlc`. |
+| `--mode <mode>` | From `.adlc-sdlc-vibe.json` | Override mode (`vibe`, `sdlc`, or `adlc`); defaults to `.adlc-sdlc-vibe.json` or `sdlc`. |
 | `--ides <list>` | `auto` | `auto`, `all`, `none`, or comma-separated subset of `antigravity,claude,cursor,windsurf,codex,copilot`. |
 | `--dry-run` | `False` | Preview sync operations without writing files. |
 
@@ -286,10 +286,10 @@ python -m unittest discover -s ca-skills-guide/tests -v
 ## ❓ Troubleshooting & FAQ
 
 - **Windows says `python` is not recognized:** Use `py -3 .agents/skills/ca-skills-guide/scripts/activate.py --mode auto`.
-- **Placed `ca-skills-guide/` in a custom folder:** Pass `--target .` from your repository root so `.sdd-vibe.json`, `AGENTS.md`, `docs/`, and `logs/` scaffold at the repository root.
+- **Placed `ca-skills-guide/` in a custom folder:** Pass `--target .` from your repository root so `.adlc-sdlc-vibe.json`, `AGENTS.md`, `docs/`, and `logs/` scaffold at the repository root.
 - **Want to validate only the `ca-skills-guide/` folder before distributing it?** Run `python ca-skills-guide/scripts/doctor.py --self-only --strict`.
 - **Existing `AGENTS.md` or `docs/` wasn't updated:** That is intentional brownfield protection. Review `templates/` or pass `--force` if you want to replace starter files.
-- **How do I check which mode is currently active?** Inspect `.sdd-vibe.json` in your repository root or run `python .agents/skills/ca-skills-guide/scripts/doctor.py`.
+- **How do I check which mode is currently active?** Inspect `.adlc-sdlc-vibe.json` in your repository root or run `python .agents/skills/ca-skills-guide/scripts/doctor.py`.
 
 ---
 

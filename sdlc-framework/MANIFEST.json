@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 468,
+  "file_count_excluding_manifest": 324,
   "files": [
     {
       "path": ".agents/README.md",
@@ -19,8 +19,12 @@
       "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
     },
     {
+      "path": ".agents/commands/backend-design-ca-agent.md",
+      "sha256": "a3f8258e03d5046d5241ff46b0c85280ae13ebd1e9dc0b89e65a489f461b06b1"
+    },
+    {
       "path": ".agents/commands/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
+      "sha256": "f20528b39370e4ebdb3008a9ee8a7894295e409d9e81429775c96ea4a12a0dd6"
     },
     {
       "path": ".agents/commands/dashboard-ca-agent.md",
@@ -29,6 +33,10 @@
     {
       "path": ".agents/commands/errorlogs-ca-agent.md",
       "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
+    },
+    {
+      "path": ".agents/commands/frontend-design-ca-agent.md",
+      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -40,11 +48,11 @@
     },
     {
       "path": ".agents/commands/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
+      "sha256": "ee0b63fceb9728ef4f502d4245dc8793fbd8dbcb9c2d820af4b6d86dbc3f107b"
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
+      "sha256": "33936790c0a18844326b064a2dbca19a3dd00aa995d7e3b79d5ccfe8a13bbb27"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
@@ -67,6 +75,10 @@
       "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
     },
     {
+      "path": ".agents/commands/system-design-ca-agent.md",
+      "sha256": "1157a4a6e189331fa75e82a18c03415e0e40a22ce5b3893389cad10b16c12c00"
+    },
+    {
       "path": ".agents/commands/task-ca-agent.md",
       "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
@@ -81,6 +93,10 @@
     {
       "path": ".agents/commands/verify-ca-agent.md",
       "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
+    },
+    {
+      "path": ".agents/domain-scopes.json",
+      "sha256": "4b534c9796da8f951dd4845336dd7e22975a8bca734ad8994ad6be95b8f7633c"
     },
     {
       "path": ".agents/hooks.json",
@@ -135,6 +151,10 @@
       "sha256": "f0fef48928283b7c330732913b805030891eb7329b8a9be73c63bc6e8ed6a5a6"
     },
     {
+      "path": ".agents/skills/external-skills-registry.json",
+      "sha256": "22b1046ce8878e1fcb275306ae6ac2b86ddbb7c0aaa43fb60a62a68a4ffe9cec"
+    },
+    {
       "path": ".agents/skills/harness2-self-improving/SKILL.md",
       "sha256": "06672c1738ba334f815ccbceaa9d7da6564071bf7b778774ac39450250fd1cd8"
     },
@@ -176,7 +196,7 @@
     },
     {
       "path": ".agents/skills/system-design-architect/SKILL.md",
-      "sha256": "a3c2f0dcd37c7b89dcafb641e466df08623380cbd6ff3c1fa94c0519f60a7913"
+      "sha256": "424b68c08aef97eb05b76029c7c1e6ceca419e7a3ff7931d5fe9aace4eac1f6c"
     },
     {
       "path": ".agents/skills/task-planner/SKILL.md",
@@ -192,7 +212,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b18e80a9b4c4e9a8dac0b955964d4525c2d20682077ab1f4a9b9854ca0259437"
+      "sha256": "aeee3483b7d480e1fe3b2cd38c11a87204b28f3063cad34cc9aa3686ea052307"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -263,6 +283,26 @@
       "sha256": "c9816c07c8567083e59b88976a4af30ccc4587c670524ce11b3ad2c7bc92bd89"
     },
     {
+      "path": ".agents/templates/configs/editorconfig",
+      "sha256": "0bf274e7d17b0a5102414a78a7261c8523b7f3fbb71e7ea3a4104cad66337b25"
+    },
+    {
+      "path": ".agents/templates/configs/eslintrc.json",
+      "sha256": "dc42689f9368502946681e7503090605808527c816be9a8156799838c263730e"
+    },
+    {
+      "path": ".agents/templates/configs/pre-commit-config.yaml",
+      "sha256": "f792cc17b0fe7b6d0cd48dea30769d30330bbe6b64ca4e20433efbd78740b49e"
+    },
+    {
+      "path": ".agents/templates/configs/prettierignore",
+      "sha256": "44e598e8568b9ccf76bd6baed36da8fa08a63dd2dfb6d7cc1f88baeebda25a77"
+    },
+    {
+      "path": ".agents/templates/configs/prettierrc.json",
+      "sha256": "2ac32fcaf054a8f05c248a76482f521506bf014c6089fe111f4aff9cc5625aaf"
+    },
+    {
       "path": ".agents/templates/deploy/Dockerfile",
       "sha256": "8491c4451093882557456d9d19a58c875e1e75220b645422a4c249f512db4cd9"
     },
@@ -279,8 +319,12 @@
       "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
     },
     {
+      "path": ".agents/workflows/backend-design-ca-agent.md",
+      "sha256": "a3f8258e03d5046d5241ff46b0c85280ae13ebd1e9dc0b89e65a489f461b06b1"
+    },
+    {
       "path": ".agents/workflows/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
+      "sha256": "f20528b39370e4ebdb3008a9ee8a7894295e409d9e81429775c96ea4a12a0dd6"
     },
     {
       "path": ".agents/workflows/dashboard-ca-agent.md",
@@ -289,6 +333,10 @@
     {
       "path": ".agents/workflows/errorlogs-ca-agent.md",
       "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
+    },
+    {
+      "path": ".agents/workflows/frontend-design-ca-agent.md",
+      "sha256": "feb8ed92f10d17f5da66da3d11f59cf0cd52a1924c866dcf1c05855e3b2c6e38"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -300,11 +348,11 @@
     },
     {
       "path": ".agents/workflows/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
+      "sha256": "ee0b63fceb9728ef4f502d4245dc8793fbd8dbcb9c2d820af4b6d86dbc3f107b"
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
+      "sha256": "33936790c0a18844326b064a2dbca19a3dd00aa995d7e3b79d5ccfe8a13bbb27"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
@@ -327,6 +375,10 @@
       "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
     },
     {
+      "path": ".agents/workflows/system-design-ca-agent.md",
+      "sha256": "1157a4a6e189331fa75e82a18c03415e0e40a22ce5b3893389cad10b16c12c00"
+    },
+    {
       "path": ".agents/workflows/task-ca-agent.md",
       "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
     },
@@ -343,488 +395,8 @@
       "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
-      "path": ".claude/commands/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
-    },
-    {
-      "path": ".claude/commands/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
-    },
-    {
-      "path": ".claude/commands/dashboard-ca-agent.md",
-      "sha256": "e615615a0ca4cb83693c3340490e39db8b840eb0c496b6f8ff9f05bdfafec6d2"
-    },
-    {
-      "path": ".claude/commands/errorlogs-ca-agent.md",
-      "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
-    },
-    {
-      "path": ".claude/commands/gitlogs-ca-agent.md",
-      "sha256": "bf30bcda6524670952af12bbf53ac360603ea2f4953ca9503c3d7bb46caa3d59"
-    },
-    {
-      "path": ".claude/commands/handoff-ca-agent.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
-    },
-    {
-      "path": ".claude/commands/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
-    },
-    {
-      "path": ".claude/commands/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
-    },
-    {
-      "path": ".claude/commands/release-check-ca-agent.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
-    },
-    {
-      "path": ".claude/commands/review-ca-agent.md",
-      "sha256": "79be98640d84f552e171921a2d72d57132699d1a7d7d9ffe7662fe6eb430794d"
-    },
-    {
-      "path": ".claude/commands/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
-    },
-    {
-      "path": ".claude/commands/security-audit-ca-agent.md",
-      "sha256": "caedb420ff907b998d960d0e2839309f248416e171a8ca93511e63d234867726"
-    },
-    {
-      "path": ".claude/commands/spec-check-ca-agent.md",
-      "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
-    },
-    {
-      "path": ".claude/commands/task-ca-agent.md",
-      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
-    },
-    {
-      "path": ".claude/commands/tdd-ca-agent.md",
-      "sha256": "21ae6cf08d0704d2a05019f342344844abf673cf592a7f95e0be5aa5240118e9"
-    },
-    {
-      "path": ".claude/commands/testing-ca-agent.md",
-      "sha256": "894fcdc16476918f90c87caf4ef9ad6cb67eb63e832fbcd4cc5b591a2b0dd725"
-    },
-    {
-      "path": ".claude/commands/verify-ca-agent.md",
-      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
-    },
-    {
-      "path": ".claude/settings.json",
-      "sha256": "cebe3d1d1e0ce5307a76d0af8c8d45e8dddc47061b63bebff1727cced0c622b8"
-    },
-    {
-      "path": ".claude/skills/accessibility-auditor/SKILL.md",
-      "sha256": "5f7b5860516045bb748ceb770f6eb2fc25feb0d9be66478c21b9fa972fecf7f3"
-    },
-    {
-      "path": ".claude/skills/andrej-karpathy-skill/SKILL.md",
-      "sha256": "cf3099a52a238e75ff87e591e42fdb631889e607cf1e364047c7120a412235c1"
-    },
-    {
-      "path": ".claude/skills/api-contract-review/SKILL.md",
-      "sha256": "9e096f024ed8384016cd5634bf7431f8d04bada49793c0e1646421d10799e591"
-    },
-    {
-      "path": ".claude/skills/architecture-review/SKILL.md",
-      "sha256": "67b0690b1e1c2919727be4d1789c5aa310f132a4ef1150a3040cf96b5a50d3c4"
-    },
-    {
-      "path": ".claude/skills/clean-room-bla/SKILL.md",
-      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
-    },
-    {
-      "path": ".claude/skills/code-reviewer/SKILL.md",
-      "sha256": "c4ffd46613a60e4b5a5623b18d5912c877fb79290d75bdac856c546cb6a3205b"
-    },
-    {
-      "path": ".claude/skills/database-migration-review/SKILL.md",
-      "sha256": "b36c51cdf6eaaace71cf25ecf1ea07d544484e0318abb9246deb5392954da55d"
-    },
-    {
-      "path": ".claude/skills/debugging-analyst/SKILL.md",
-      "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
-    },
-    {
-      "path": ".claude/skills/deepmind-agent-capabilities/SKILL.md",
-      "sha256": "3d16e2ea085f6a7712e2fbfd25ac1c45b5c7e791afef609166ffeb87d112167c"
-    },
-    {
-      "path": ".claude/skills/documentation-sync/SKILL.md",
-      "sha256": "9b227fa0eac489e452eaf548f0d1540fdab526495bcae3323cc2128316b5ddac"
-    },
-    {
-      "path": ".claude/skills/domain-driven-design/SKILL.md",
-      "sha256": "f0fef48928283b7c330732913b805030891eb7329b8a9be73c63bc6e8ed6a5a6"
-    },
-    {
-      "path": ".claude/skills/harness2-self-improving/SKILL.md",
-      "sha256": "06672c1738ba334f815ccbceaa9d7da6564071bf7b778774ac39450250fd1cd8"
-    },
-    {
-      "path": ".claude/skills/mnc-guardrail/SKILL.md",
-      "sha256": "4b6ac3ecd601c057aa084473184521cef335255f1abcfbd92ff1cca1c38fdd34"
-    },
-    {
-      "path": ".claude/skills/performance-profiler/SKILL.md",
-      "sha256": "fa4a9476142fa20a158f2a343a51678587d2a269e919a5d94fb8690dc33d4ac2"
-    },
-    {
-      "path": ".claude/skills/prd-writer/SKILL.md",
-      "sha256": "8561df94f1dff1547b3c57cb79f035f401cb1c646af59ae78d8bc2bae31a3398"
-    },
-    {
-      "path": ".claude/skills/prompt-builder/SKILL.md",
-      "sha256": "be2774bb04912cba4e20d986dee35534c706b2ff52c7213a9249dcb402904761"
-    },
-    {
-      "path": ".claude/skills/release-validator/SKILL.md",
-      "sha256": "20c209794542a5582505c3495563ea02faf7d0f1d6ea4f0f30aff6b7abfe16e1"
-    },
-    {
-      "path": ".claude/skills/requirements-analysis/SKILL.md",
-      "sha256": "355f157e0bd616fbb6b7b79d864727bbb36a15391c21ee3464c60fc15e54e1fc"
-    },
-    {
-      "path": ".claude/skills/security-auditor/SKILL.md",
-      "sha256": "077b1f94b3004d4afbcea431f3ff526e1db201e78ca30264c1dc6e4a6b3f7bce"
-    },
-    {
-      "path": ".claude/skills/spec-validator/SKILL.md",
-      "sha256": "d0ed2ef96980f063a999e8cbedccd2830e33beec3db610bac7ab076e30e2c4b6"
-    },
-    {
-      "path": ".claude/skills/system-design-architect/SKILL.md",
-      "sha256": "a3c2f0dcd37c7b89dcafb641e466df08623380cbd6ff3c1fa94c0519f60a7913"
-    },
-    {
-      "path": ".claude/skills/task-planner/SKILL.md",
-      "sha256": "cca315eeab5c6ca80a4cf7af23eeaba848e79e89292d32970712a7dd50797fa6"
-    },
-    {
-      "path": ".claude/skills/tdd-enforcer/SKILL.md",
-      "sha256": "5f779290ff3e87b0bdc2a6604c7bb9f282ae3f72793d881e85898a76d7cd3d49"
-    },
-    {
-      "path": ".claude/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "fcba3a74a2dc976939e7e2011d9d5a9ee89b1c4c2d40ad410122de0ee9d34b6e"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b18e80a9b4c4e9a8dac0b955964d4525c2d20682077ab1f4a9b9854ca0259437"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
-      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
-      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
-      "sha256": "347d12b555a41901127393fdb084914db6bbb1594eefb1bdf3fc9ccad661ec58"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "36e4d4aa8b889719d1c5216191dbb6a7b4711a221e737a57fdf74cd92f742e46"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
-      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
-      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
-    },
-    {
-      "path": ".claude/skills/ui-ux-design-expert/references/07-css-craft-hacks.md",
-      "sha256": "73e65f5b3453a264b43f6d9fc159bb16b6319ae1e476d43c10c2c13e64336628"
-    },
-    {
-      "path": ".claude/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "eee448ed90867b9f6b2fb3e9c2b1a3d5e7575aec97cebf649a68a223d693d5c1"
-    },
-    {
-      "path": ".codex/prompts/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
-    },
-    {
-      "path": ".codex/prompts/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
-    },
-    {
-      "path": ".codex/prompts/dashboard-ca-agent.md",
-      "sha256": "e615615a0ca4cb83693c3340490e39db8b840eb0c496b6f8ff9f05bdfafec6d2"
-    },
-    {
-      "path": ".codex/prompts/errorlogs-ca-agent.md",
-      "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
-    },
-    {
-      "path": ".codex/prompts/gitlogs-ca-agent.md",
-      "sha256": "bf30bcda6524670952af12bbf53ac360603ea2f4953ca9503c3d7bb46caa3d59"
-    },
-    {
-      "path": ".codex/prompts/handoff-ca-agent.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
-    },
-    {
-      "path": ".codex/prompts/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
-    },
-    {
-      "path": ".codex/prompts/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
-    },
-    {
-      "path": ".codex/prompts/release-check-ca-agent.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
-    },
-    {
-      "path": ".codex/prompts/review-ca-agent.md",
-      "sha256": "79be98640d84f552e171921a2d72d57132699d1a7d7d9ffe7662fe6eb430794d"
-    },
-    {
-      "path": ".codex/prompts/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
-    },
-    {
-      "path": ".codex/prompts/security-audit-ca-agent.md",
-      "sha256": "caedb420ff907b998d960d0e2839309f248416e171a8ca93511e63d234867726"
-    },
-    {
-      "path": ".codex/prompts/spec-check-ca-agent.md",
-      "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
-    },
-    {
-      "path": ".codex/prompts/task-ca-agent.md",
-      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
-    },
-    {
-      "path": ".codex/prompts/tdd-ca-agent.md",
-      "sha256": "21ae6cf08d0704d2a05019f342344844abf673cf592a7f95e0be5aa5240118e9"
-    },
-    {
-      "path": ".codex/prompts/testing-ca-agent.md",
-      "sha256": "894fcdc16476918f90c87caf4ef9ad6cb67eb63e832fbcd4cc5b591a2b0dd725"
-    },
-    {
-      "path": ".codex/prompts/verify-ca-agent.md",
-      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
-    },
-    {
-      "path": ".codex/skills/accessibility-auditor/SKILL.md",
-      "sha256": "5f7b5860516045bb748ceb770f6eb2fc25feb0d9be66478c21b9fa972fecf7f3"
-    },
-    {
-      "path": ".codex/skills/andrej-karpathy-skill/SKILL.md",
-      "sha256": "cf3099a52a238e75ff87e591e42fdb631889e607cf1e364047c7120a412235c1"
-    },
-    {
-      "path": ".codex/skills/api-contract-review/SKILL.md",
-      "sha256": "9e096f024ed8384016cd5634bf7431f8d04bada49793c0e1646421d10799e591"
-    },
-    {
-      "path": ".codex/skills/architecture-review/SKILL.md",
-      "sha256": "67b0690b1e1c2919727be4d1789c5aa310f132a4ef1150a3040cf96b5a50d3c4"
-    },
-    {
-      "path": ".codex/skills/clean-room-bla/SKILL.md",
-      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
-    },
-    {
-      "path": ".codex/skills/code-reviewer/SKILL.md",
-      "sha256": "c4ffd46613a60e4b5a5623b18d5912c877fb79290d75bdac856c546cb6a3205b"
-    },
-    {
-      "path": ".codex/skills/database-migration-review/SKILL.md",
-      "sha256": "b36c51cdf6eaaace71cf25ecf1ea07d544484e0318abb9246deb5392954da55d"
-    },
-    {
-      "path": ".codex/skills/debugging-analyst/SKILL.md",
-      "sha256": "facabcdf86b8f0ad1459d60b1f766d8648f5e07ccfc6f046c13a8d9e433dd1ec"
-    },
-    {
-      "path": ".codex/skills/deepmind-agent-capabilities/SKILL.md",
-      "sha256": "3d16e2ea085f6a7712e2fbfd25ac1c45b5c7e791afef609166ffeb87d112167c"
-    },
-    {
-      "path": ".codex/skills/documentation-sync/SKILL.md",
-      "sha256": "9b227fa0eac489e452eaf548f0d1540fdab526495bcae3323cc2128316b5ddac"
-    },
-    {
-      "path": ".codex/skills/domain-driven-design/SKILL.md",
-      "sha256": "f0fef48928283b7c330732913b805030891eb7329b8a9be73c63bc6e8ed6a5a6"
-    },
-    {
-      "path": ".codex/skills/harness2-self-improving/SKILL.md",
-      "sha256": "06672c1738ba334f815ccbceaa9d7da6564071bf7b778774ac39450250fd1cd8"
-    },
-    {
-      "path": ".codex/skills/mnc-guardrail/SKILL.md",
-      "sha256": "4b6ac3ecd601c057aa084473184521cef335255f1abcfbd92ff1cca1c38fdd34"
-    },
-    {
-      "path": ".codex/skills/performance-profiler/SKILL.md",
-      "sha256": "fa4a9476142fa20a158f2a343a51678587d2a269e919a5d94fb8690dc33d4ac2"
-    },
-    {
-      "path": ".codex/skills/prd-writer/SKILL.md",
-      "sha256": "8561df94f1dff1547b3c57cb79f035f401cb1c646af59ae78d8bc2bae31a3398"
-    },
-    {
-      "path": ".codex/skills/prompt-builder/SKILL.md",
-      "sha256": "be2774bb04912cba4e20d986dee35534c706b2ff52c7213a9249dcb402904761"
-    },
-    {
-      "path": ".codex/skills/release-validator/SKILL.md",
-      "sha256": "20c209794542a5582505c3495563ea02faf7d0f1d6ea4f0f30aff6b7abfe16e1"
-    },
-    {
-      "path": ".codex/skills/requirements-analysis/SKILL.md",
-      "sha256": "355f157e0bd616fbb6b7b79d864727bbb36a15391c21ee3464c60fc15e54e1fc"
-    },
-    {
-      "path": ".codex/skills/security-auditor/SKILL.md",
-      "sha256": "077b1f94b3004d4afbcea431f3ff526e1db201e78ca30264c1dc6e4a6b3f7bce"
-    },
-    {
-      "path": ".codex/skills/spec-validator/SKILL.md",
-      "sha256": "d0ed2ef96980f063a999e8cbedccd2830e33beec3db610bac7ab076e30e2c4b6"
-    },
-    {
-      "path": ".codex/skills/system-design-architect/SKILL.md",
-      "sha256": "a3c2f0dcd37c7b89dcafb641e466df08623380cbd6ff3c1fa94c0519f60a7913"
-    },
-    {
-      "path": ".codex/skills/task-planner/SKILL.md",
-      "sha256": "cca315eeab5c6ca80a4cf7af23eeaba848e79e89292d32970712a7dd50797fa6"
-    },
-    {
-      "path": ".codex/skills/tdd-enforcer/SKILL.md",
-      "sha256": "5f779290ff3e87b0bdc2a6604c7bb9f282ae3f72793d881e85898a76d7cd3d49"
-    },
-    {
-      "path": ".codex/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "fcba3a74a2dc976939e7e2011d9d5a9ee89b1c4c2d40ad410122de0ee9d34b6e"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b18e80a9b4c4e9a8dac0b955964d4525c2d20682077ab1f4a9b9854ca0259437"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
-      "sha256": "14e94d2ea39ce2368b9897f195a7e4ca23128a42caabf066c48fc6f4f861126b"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/02-pages-flows-conversion.md",
-      "sha256": "7ffb442f161623e688ef5f936555374c29468e735a26488fc13148a60f984f74"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/03-dashboards-data-empty-states.md",
-      "sha256": "347d12b555a41901127393fdb084914db6bbb1594eefb1bdf3fc9ccad661ec58"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "36e4d4aa8b889719d1c5216191dbb6a7b4711a221e737a57fdf74cd92f742e46"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
-      "sha256": "370087125349cde395630b1084b2a0d9a5e8827ed84b1e092da6024e0e340988"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/06-content-video-ai-digital-products.md",
-      "sha256": "06add65195c6b189a9b6ed19da05a682c4b7b971dc8042a8c120fa5064060e31"
-    },
-    {
-      "path": ".codex/skills/ui-ux-design-expert/references/07-css-craft-hacks.md",
-      "sha256": "73e65f5b3453a264b43f6d9fc159bb16b6319ae1e476d43c10c2c13e64336628"
-    },
-    {
-      "path": ".codex/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "eee448ed90867b9f6b2fb3e9c2b1a3d5e7575aec97cebf649a68a223d693d5c1"
-    },
-    {
-      "path": ".cursor/commands/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
-    },
-    {
-      "path": ".cursor/commands/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
-    },
-    {
-      "path": ".cursor/commands/dashboard-ca-agent.md",
-      "sha256": "e615615a0ca4cb83693c3340490e39db8b840eb0c496b6f8ff9f05bdfafec6d2"
-    },
-    {
-      "path": ".cursor/commands/errorlogs-ca-agent.md",
-      "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
-    },
-    {
-      "path": ".cursor/commands/gitlogs-ca-agent.md",
-      "sha256": "bf30bcda6524670952af12bbf53ac360603ea2f4953ca9503c3d7bb46caa3d59"
-    },
-    {
-      "path": ".cursor/commands/handoff-ca-agent.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
-    },
-    {
-      "path": ".cursor/commands/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
-    },
-    {
-      "path": ".cursor/commands/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
-    },
-    {
-      "path": ".cursor/commands/release-check-ca-agent.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
-    },
-    {
-      "path": ".cursor/commands/review-ca-agent.md",
-      "sha256": "79be98640d84f552e171921a2d72d57132699d1a7d7d9ffe7662fe6eb430794d"
-    },
-    {
-      "path": ".cursor/commands/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
-    },
-    {
-      "path": ".cursor/commands/security-audit-ca-agent.md",
-      "sha256": "caedb420ff907b998d960d0e2839309f248416e171a8ca93511e63d234867726"
-    },
-    {
-      "path": ".cursor/commands/spec-check-ca-agent.md",
-      "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
-    },
-    {
-      "path": ".cursor/commands/task-ca-agent.md",
-      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
-    },
-    {
-      "path": ".cursor/commands/tdd-ca-agent.md",
-      "sha256": "21ae6cf08d0704d2a05019f342344844abf673cf592a7f95e0be5aa5240118e9"
-    },
-    {
-      "path": ".cursor/commands/testing-ca-agent.md",
-      "sha256": "894fcdc16476918f90c87caf4ef9ad6cb67eb63e832fbcd4cc5b591a2b0dd725"
-    },
-    {
-      "path": ".cursor/commands/verify-ca-agent.md",
-      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
-    },
-    {
-      "path": ".editorconfig",
-      "sha256": "0bf274e7d17b0a5102414a78a7261c8523b7f3fbb71e7ea3a4104cad66337b25"
-    },
-    {
       "path": ".env.example",
       "sha256": "f18088b6946754d6232ca2b646eb45190dc60d9f759d17d06258331a922a97d6"
-    },
-    {
-      "path": ".eslintrc.json",
-      "sha256": "dc42689f9368502946681e7503090605808527c816be9a8156799838c263730e"
     },
     {
       "path": ".gitattributes",
@@ -851,84 +423,12 @@
       "sha256": "f295a8829a4f9e72256cbb6e5aee6e2bb1a75c665a9f9e23db6b44746d0fef64"
     },
     {
-      "path": ".github/copilot-instructions.md",
-      "sha256": "a48a4e2689446cd063eeb3be5facef38efc8a24e664babc2f6f989e4b8d3c5f1"
-    },
-    {
       "path": ".github/dependabot.yml",
       "sha256": "e56de5af9cf3e07bf995aa911a570aa99febed3cb1f956baf2fd4cc02719a42a"
     },
     {
       "path": ".github/instructions/agent-policy.instructions.md",
       "sha256": "b38e9a155aeb7bb7cb641fcb9c1a601c6b6e9f39faaf0961df7532dbb46bb294"
-    },
-    {
-      "path": ".github/prompts/activate-ca-agent.prompt.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
-    },
-    {
-      "path": ".github/prompts/change-request-ca-agent.prompt.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
-    },
-    {
-      "path": ".github/prompts/dashboard-ca-agent.prompt.md",
-      "sha256": "e615615a0ca4cb83693c3340490e39db8b840eb0c496b6f8ff9f05bdfafec6d2"
-    },
-    {
-      "path": ".github/prompts/errorlogs-ca-agent.prompt.md",
-      "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
-    },
-    {
-      "path": ".github/prompts/gitlogs-ca-agent.prompt.md",
-      "sha256": "bf30bcda6524670952af12bbf53ac360603ea2f4953ca9503c3d7bb46caa3d59"
-    },
-    {
-      "path": ".github/prompts/handoff-ca-agent.prompt.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
-    },
-    {
-      "path": ".github/prompts/implement-ca-agent.prompt.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
-    },
-    {
-      "path": ".github/prompts/plan-ca-agent.prompt.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
-    },
-    {
-      "path": ".github/prompts/release-check-ca-agent.prompt.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
-    },
-    {
-      "path": ".github/prompts/review-ca-agent.prompt.md",
-      "sha256": "79be98640d84f552e171921a2d72d57132699d1a7d7d9ffe7662fe6eb430794d"
-    },
-    {
-      "path": ".github/prompts/run-ca-agent.prompt.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
-    },
-    {
-      "path": ".github/prompts/security-audit-ca-agent.prompt.md",
-      "sha256": "caedb420ff907b998d960d0e2839309f248416e171a8ca93511e63d234867726"
-    },
-    {
-      "path": ".github/prompts/spec-check-ca-agent.prompt.md",
-      "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
-    },
-    {
-      "path": ".github/prompts/task-ca-agent.prompt.md",
-      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
-    },
-    {
-      "path": ".github/prompts/tdd-ca-agent.prompt.md",
-      "sha256": "21ae6cf08d0704d2a05019f342344844abf673cf592a7f95e0be5aa5240118e9"
-    },
-    {
-      "path": ".github/prompts/testing-ca-agent.prompt.md",
-      "sha256": "894fcdc16476918f90c87caf4ef9ad6cb67eb63e832fbcd4cc5b591a2b0dd725"
-    },
-    {
-      "path": ".github/prompts/verify-ca-agent.prompt.md",
-      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
     },
     {
       "path": ".github/workflows/README.md",
@@ -940,99 +440,15 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "5fb29c17609264014c602cfb793252b6f7b2ac3c7c880c3425d0f6934d6f04c8"
+      "sha256": "13ec55fcc666bc6a3728d9d37567ea79c86cdfc55582444e8d2432fb427bd8de"
     },
     {
       "path": ".gitleaksignore",
       "sha256": "d872496d86c0b3a9dcea4700688413ec47cfb2949deed36e0ddd5726ed455f2e"
     },
     {
-      "path": ".pre-commit-config.yaml",
-      "sha256": "f792cc17b0fe7b6d0cd48dea30769d30330bbe6b64ca4e20433efbd78740b49e"
-    },
-    {
-      "path": ".prettierignore",
-      "sha256": "44e598e8568b9ccf76bd6baed36da8fa08a63dd2dfb6d7cc1f88baeebda25a77"
-    },
-    {
-      "path": ".prettierrc",
-      "sha256": "2ac32fcaf054a8f05c248a76482f521506bf014c6089fe111f4aff9cc5625aaf"
-    },
-    {
-      "path": ".windsurf/workflows/activate-ca-agent.md",
-      "sha256": "7babfc1530741209ae4dc1f248ab7afa7368f74b9fedc81dcee301d3c3eaff27"
-    },
-    {
-      "path": ".windsurf/workflows/change-request-ca-agent.md",
-      "sha256": "9d729674845e5987401193ba76b9e48ea3a4ca2f62083030b9dfd95bd9a7150b"
-    },
-    {
-      "path": ".windsurf/workflows/dashboard-ca-agent.md",
-      "sha256": "e615615a0ca4cb83693c3340490e39db8b840eb0c496b6f8ff9f05bdfafec6d2"
-    },
-    {
-      "path": ".windsurf/workflows/errorlogs-ca-agent.md",
-      "sha256": "699601a8ccf84b6563d3773337d50bd0291a188833457adbc70a24f8081e2da8"
-    },
-    {
-      "path": ".windsurf/workflows/gitlogs-ca-agent.md",
-      "sha256": "bf30bcda6524670952af12bbf53ac360603ea2f4953ca9503c3d7bb46caa3d59"
-    },
-    {
-      "path": ".windsurf/workflows/handoff-ca-agent.md",
-      "sha256": "823e233dcc95ad2313b38bab40f8431deb0c564de3f021c5577dd09a90a55d77"
-    },
-    {
-      "path": ".windsurf/workflows/implement-ca-agent.md",
-      "sha256": "3341627c13e9f4d56105bde031a3fb1c1c2c0b49247f6724b332552220f50860"
-    },
-    {
-      "path": ".windsurf/workflows/plan-ca-agent.md",
-      "sha256": "bfe3ad1c6666f6d3afbbed9d5ca5576d1113f585ae25d494b7504d00076cfa5a"
-    },
-    {
-      "path": ".windsurf/workflows/release-check-ca-agent.md",
-      "sha256": "388c1c9481d1903be4599b3ff2e66d02b0909c55a88f3b1b0209ed3974b888fa"
-    },
-    {
-      "path": ".windsurf/workflows/review-ca-agent.md",
-      "sha256": "79be98640d84f552e171921a2d72d57132699d1a7d7d9ffe7662fe6eb430794d"
-    },
-    {
-      "path": ".windsurf/workflows/run-ca-agent.md",
-      "sha256": "488f2aca3be46cbf1efe1e5e3037a7cae02e45325c2aa3a64b8b7c9ea3c67caf"
-    },
-    {
-      "path": ".windsurf/workflows/security-audit-ca-agent.md",
-      "sha256": "caedb420ff907b998d960d0e2839309f248416e171a8ca93511e63d234867726"
-    },
-    {
-      "path": ".windsurf/workflows/spec-check-ca-agent.md",
-      "sha256": "55a588e0db2e8d69042e6342fc619ab44b2979f38459c2644adb28d9e9c65b9d"
-    },
-    {
-      "path": ".windsurf/workflows/task-ca-agent.md",
-      "sha256": "0d57f44e77828c1e08d036d60f946ae819c4ccb10d928ffbdaf777fef5d6ac8b"
-    },
-    {
-      "path": ".windsurf/workflows/tdd-ca-agent.md",
-      "sha256": "21ae6cf08d0704d2a05019f342344844abf673cf592a7f95e0be5aa5240118e9"
-    },
-    {
-      "path": ".windsurf/workflows/testing-ca-agent.md",
-      "sha256": "894fcdc16476918f90c87caf4ef9ad6cb67eb63e832fbcd4cc5b591a2b0dd725"
-    },
-    {
-      "path": ".windsurf/workflows/verify-ca-agent.md",
-      "sha256": "24b90da7ceced8430ae46ff317c564fa3731d4dd9d6de15a35cde78477cd9d27"
-    },
-    {
       "path": "AGENTS.md",
       "sha256": "3f0cc4c0d48bfe24159a45b05dab67062c908081d53914635ccc00fb418a9bf5"
-    },
-    {
-      "path": "CLAUDE.md",
-      "sha256": "773d98a68e5822f6d6dbcb9e586a5274449354339b8752ce0a9281c06c512b01"
     },
     {
       "path": "GEMINI.md",
@@ -1164,55 +580,55 @@
     },
     {
       "path": "docs/diagrams/3d-agentic-ecosystem.svg",
-      "sha256": "9415f01240ebb741c90ac81d73030bff0287e8aca74980a8dc6c60e8f6a57643"
+      "sha256": "3bd740a891069ed6c59566c71b8448b456f3945f55bd37c1d104b49f231f5495"
     },
     {
       "path": "docs/diagrams/3d-api-gateway.svg",
-      "sha256": "0ae2cd16f6d170217533bc09bbfea52a9cd952bcdb0c9920eeca2d2802e34464"
+      "sha256": "d8eb097a4da4c6b9602b276ba185d41945d48eecadb4806763a6f3d081913389"
     },
     {
       "path": "docs/diagrams/3d-cross-ide-portability.svg",
-      "sha256": "488639f80dd5468b35cb40a8a475b40d011c50287076d7728971ec1fbbc4328d"
+      "sha256": "f6fe0442da32e3d7be3e9120d5b1de5c2e552fa38f3083813092c9491a5dcdb7"
     },
     {
       "path": "docs/diagrams/3d-database-persistence.svg",
-      "sha256": "acdd35e65661b45068f255e9283593178482b49574586edbac8d503c2898bf9c"
+      "sha256": "a457379ae7ca2899daf618841e7b5eeb33736d3466ab91fb1a16fff9e8bf49b8"
     },
     {
       "path": "docs/diagrams/3d-sdd-vibe-pipeline.svg",
-      "sha256": "b9e309c4b1284ad9e745f361595f25fc80fc9c18231e076f420931a0dc24a12a"
+      "sha256": "b8f8b863f64875cbea2b86ea0e9cd916dbe2ad8fccba8e39094389c66c15ad69"
     },
     {
       "path": "docs/diagrams/3d-security-defense.svg",
-      "sha256": "382ccfa704edd49c5d972814763ff0eda3e5ba9f11e13c4b5909c099e8e8b89a"
+      "sha256": "dd5e8d91d63c99b790ef1d8e10248d6d38b3fd4487f09562da4fa4a93163216c"
     },
     {
       "path": "docs/diagrams/3d-system-architecture.svg",
-      "sha256": "2a82c82bc6f7db8abede8b098728753f6a5a6940b720a9557ee9317726d63788"
+      "sha256": "e6495bef1282edd50f2c51c0ca92b1927baba6ee48c3b02dc2273a150570879d"
     },
     {
       "path": "docs/diagrams/3d-testing-pyramid.svg",
-      "sha256": "bd70f7e494e42a8564213919a3daa7e3ba3454120ea254571ac455a5a14d7b9b"
+      "sha256": "a0713b162760a9d1e251bc1581c42daf645d7b0ba620e8f2fd962fde387033dc"
     },
     {
       "path": "docs/diagrams/3d-token-optimization.svg",
-      "sha256": "732efc430db1d87135193292e62afe8dd105aa6066a2e7d452c4661810127769"
+      "sha256": "95e1535355df38c5805947636495b6e5e9c1e5647cf47c10462691409de13e45"
     },
     {
       "path": "docs/diagrams/flow-cicd-devops.svg",
-      "sha256": "86551131f6a155ec4e2c56c305a68aecbdff781024b619e221e2301bd1bc794d"
+      "sha256": "98bc1d71f931c01998c920b45f2b13fb35628a8876997c6685ea246875b600f2"
     },
     {
       "path": "docs/diagrams/flow-feature-lifecycle.svg",
-      "sha256": "b33d1aacc260085cf5b79313992d3212cedf9858684e23a2a6b928b5b5cdbac7"
+      "sha256": "8987e686e7440b49dcfcd64ab46f2552e34d3e9d6a8267c5ea7c015a6b001dc3"
     },
     {
       "path": "docs/diagrams/flow-mission-control-dashboard.svg",
-      "sha256": "112fd3949d1d5420da9e8838d7b9055fc7a8cb801bc52957a7cb7681587734d6"
+      "sha256": "59ecd574d15605cfa884c0c823e82dfcfba3696935b1be366f2885961e2e2d1b"
     },
     {
       "path": "docs/diagrams/gallery.html",
-      "sha256": "1604b41b27ffe892b9fd1146e0ff6794225098171b718f4c19e10d165abdf729"
+      "sha256": "bde63168342e28db31c17c7db3a624de1b23d707048b39a302c2f442d86270ab"
     },
     {
       "path": "docs/diagrams/style-guide.md",
@@ -1220,23 +636,23 @@
     },
     {
       "path": "docs/diagrams/workflow-5step-cyclic-loop.svg",
-      "sha256": "39522b96eff4fa6f03ce3a47105dfb4346919c4d1be9baa707043f227434c469"
+      "sha256": "e0e5eee07f4eac720ed517043012f344d8faa9c67133dd37db15fbeb146a716b"
     },
     {
       "path": "docs/diagrams/workflow-executive-overview.svg",
-      "sha256": "8757983df86e8df389034466c7c7becc52829d1253a1dfd3b44a57267f7c415c"
+      "sha256": "9d8462d27db938890809d0aac5ce65dfce2c3bcd12000848e076e2cee513162e"
     },
     {
       "path": "docs/diagrams/workflow-prompt-pipeline.svg",
-      "sha256": "0684d86ce8da58e6d7019cac18c45a641f3f6abbf75e5fa75c32c33c3a39f215"
+      "sha256": "481a589454c44aef3cef581b98ee771ea2ea0a8c0970246caed3a7fec8a86df1"
     },
     {
       "path": "docs/diagrams/workflow-staged-web-dev.svg",
-      "sha256": "a69a248601286a6bb5d7276ff936dbea193152a9f04ac22967f2cf61ac05a8ba"
+      "sha256": "78115646cd6fea9023c4257c50f6b90089022453a777662ad0a09a56b10d3286"
     },
     {
       "path": "docs/diagrams/workflow-traceability-contract.svg",
-      "sha256": "349da9f0fbfc2d7dd78dca850837c1e30b24699dfc9ede61313407b4f8687b25"
+      "sha256": "d55b1d268c3bf964a024c1570574f94039f1515c9f526086c0565594140a5908"
     },
     {
       "path": "docs/domains/README.md",
@@ -1364,7 +780,7 @@
     },
     {
       "path": "docs/system-architecture.md",
-      "sha256": "e42ad252834232bfb9d3cc255d0ee6b6183d580b5c53c4099a3d2cf7528ff4ff"
+      "sha256": "eec1b786097c4ee3d641426a21ed430ed0e4fc2e704f566ce9e348e94ceef265"
     },
     {
       "path": "docs/task.md",
@@ -1376,7 +792,7 @@
     },
     {
       "path": "guides/sdlc-Activation-Guide.md",
-      "sha256": "4e671dcf5f3ea56383601f37585e7aea82c9b720b2bbc8796b0b185d1fb7c068"
+      "sha256": "512eec713aff2b6601b112b6d6f19ca74cd0235100b41db170cbb24fc02cb33b"
     },
     {
       "path": "guides/sdlc-Custom-Slash-Command-RMS.md",
@@ -1468,7 +884,7 @@
     },
     {
       "path": "project-dashboard/.gitignore",
-      "sha256": "19a6b52c6a699241179cbbf22cd561c7916b6cc0ca1960c61186567fa62a9312"
+      "sha256": "e55f7eaa1ea28d11ea5e31d313ad2afa54833fb04dfb384537a78b5f70f9df0f"
     },
     {
       "path": "project-dashboard/GEMINI.md",
@@ -1536,7 +952,7 @@
     },
     {
       "path": "project-dashboard/backend/src/routes/helpers.ts",
-      "sha256": "731158bca1066bc22ff9509e239bd4e31ba5214d824b3e91a5eb76db78fda9db"
+      "sha256": "ab2ca430f7c3cbd8388d53b471b4108f58fcb349ccb99e393915285f8f4c8e0f"
     },
     {
       "path": "project-dashboard/backend/src/routes/meetingsRoutes.ts",
@@ -1592,7 +1008,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/workspaceScanner.ts",
-      "sha256": "daddf18c73881a0575baca6c25452e18bf96520f7ca8a22e195868d7a18fd8e4"
+      "sha256": "4a298ca146d9a265f8fc7674c9c89a14462a9937738374fcfb6e5fba714a5059"
     },
     {
       "path": "project-dashboard/backend/src/services/workspaceSync.ts",
@@ -1600,7 +1016,7 @@
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "270b343672aeba64f505195231d57f6ba353f446a81ccacc668c21414838bcac"
+      "sha256": "6838dd2911204f1f24ebe5ee4f9ce1aa81c6f7eb7d1919e0c5aa627bf56c0c7a"
     },
     {
       "path": "project-dashboard/backend/tests/chat.test.ts",
@@ -1732,7 +1148,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
-      "sha256": "b2da9d9d591bbbcf9a78b51b0e59be04f52d713cc4503b4a6bb1f4a7a4b7b399"
+      "sha256": "90366ef8a6e3309e0fd15116b9c750b365c27692c767d119cb0d6cdbbf244926"
     },
     {
       "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
@@ -1756,7 +1172,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/types/index.ts",
-      "sha256": "4a0a45310f13e5e59e9d940a10d48db04eeb834d79bf80148aa76bec3a934419"
+      "sha256": "07d1c72c34a11c100a29d3492e4b022f8c77ba984b32ad5193da23365f199266"
     },
     {
       "path": "project-dashboard/frontend/tailwind.config.ts",
@@ -1796,7 +1212,7 @@
     },
     {
       "path": "scripts/check_docs.py",
-      "sha256": "545cb03f10e01934c8b0888f1024054ac5026299b0d30b488d99a47c9f9a8398"
+      "sha256": "8b086fd68c17772d1c90647232721ef8ef797f3edd31510e394062c5c4fa5582"
     },
     {
       "path": "scripts/check_reasoning.py",
@@ -1807,24 +1223,28 @@
       "sha256": "d987f6c2c31468a940a25287b05eac0eb48c7000a2212407a2f87e5674a36412"
     },
     {
+      "path": "scripts/external_skills.py",
+      "sha256": "bb064e12a06ee6bed10b2b030c57fd48285ee53423dbd63096a0df9764b39f63"
+    },
+    {
       "path": "scripts/generate_3d_diagrams.py",
-      "sha256": "f449cce8e523379b02f566c52f8be8eb94363e2461bff937953a9a6ada3d490d"
+      "sha256": "83cc4e5aee99f4cb607ef3b539df5491e20bcee3826e7d6aabaa1f00c7eae024"
     },
     {
       "path": "scripts/hooks/post_edit_check.py",
-      "sha256": "4bd380fe524e4c7f77150a77044cc3204740211dcfe9ca5ff86a799bbc0be18d"
+      "sha256": "c82617a28c8ab96ad4a2eeeba53d026d67bbf6925402c47a00acc48077b50d61"
     },
     {
       "path": "scripts/hooks/pre_tool_guard.py",
-      "sha256": "0fd1fe3c88a88baa0fb84ade1c27cdbc37ae1568ede59e3bcde998dc1d600641"
+      "sha256": "5ad3c8f7463886250dca6d87d753eded4c06274ecb2ef06a048462a8e5a4f5b0"
     },
     {
       "path": "scripts/hooks/session_start.py",
-      "sha256": "b26dccf4585163c0a85140c2db8a5deb522226b0cf1e1c135d967094cfbda58b"
+      "sha256": "1f1034ce6d3b16adda7d1327b19cd8dbaa4a870d51e8585a983fb90302a9981f"
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "67339df108681455551f1ebc62b018906a83364e9b9ebae2f5c0a6f33c762ad6"
+      "sha256": "2da057f1c08e056102ce65766baf96609de69314835f9d911c886a2cdfac3860"
     },
     {
       "path": "scripts/log_telemetry.py",
@@ -1832,11 +1252,15 @@
     },
     {
       "path": "scripts/manifest.py",
-      "sha256": "f5584eac04fb1496b99f9c86163d4ec1e3d1905235773c9120b20c02efee9c02"
+      "sha256": "fc99f1fe05b9b6a8e259122febcf986fab4c0f5f5347e1ae5eb43127ea7c646b"
+    },
+    {
+      "path": "scripts/prune_domain_scope.py",
+      "sha256": "48749569b393f1c5f10d1576472fd9a223b22dfe2df19189d0801ee550ec1bc5"
     },
     {
       "path": "scripts/resolve_skills.py",
-      "sha256": "887fe08be57b0abf0369038593ce929db0a10e0090b03722231a38436a55c99b"
+      "sha256": "b801ca1cead2076d3ae865d5ae54d430cd1e44aa71b6f255686cd3a9c3745c06"
     },
     {
       "path": "scripts/route_model.py",
@@ -1852,11 +1276,11 @@
     },
     {
       "path": "scripts/sync_ide_adapters.py",
-      "sha256": "3e7610b4f393621756b408ac94127d06a9d0a22fef41eb67a4de35ff53d5e0f8"
+      "sha256": "d815e6b453a7367c804b76c6cb40325440856570f0014db283d639d9b9346ece"
     },
     {
       "path": "scripts/task_tracker.py",
-      "sha256": "0c9b95b56db4b7a69bcb54fa4118bd3149e15ec1ebc1ca144732ec4bb7ecb81b"
+      "sha256": "fa297f7b312e877e871d79aa1f3dd4c32f949038621a6b71e2177c4886147967"
     },
     {
       "path": "tests/README.md",
@@ -1876,7 +1300,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "50ad918235b63ae054e09e5acd0356d66454cfc4ab04ef2d4e69584204ad5bb3"
+      "sha256": "6827e42d7d7d50f297d01ffeea540480322fb113f229bfef6c46038191e0f4a3"
     }
   ]
 }

@@ -202,6 +202,9 @@ export async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanR
       inbox: activeScan.inbox,
       skillTriggersAvailable: activeScan.skillTriggersAvailable,
       aeoReady: activeScan.aeoReady,
+      domainScope: activeScan.domainScope,
+      jitActivated: activeScan.jitActivated,
+      hasTaskTracker: activeScan.hasTaskTracker,
       lastSyncedAt: activeScan.lastSyncedAt,
     },
   };

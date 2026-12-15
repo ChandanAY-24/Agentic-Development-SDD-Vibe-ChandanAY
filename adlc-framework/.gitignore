@@ -7,22 +7,53 @@
 **/node_modules/
 **/__pycache__/
 **/.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
 **/dist/
 **/build/
 **/coverage/
+**/.next/
+**/out/
+**/.vite/
+**/.eslintcache
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
 .DS_Store
+Thumbs.db
+Desktop.ini
+~$*.*
+*.tmp
+*.swp
+*.swo
+*~
 .idea/
 .vscode/*
 !.vscode/tasks.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Temporary runtime logs
+# Temporary runtime logs & local dashboard data
 **/.dashboard-state.json
 **/local-dashboard-logs/
+project-dashboard/backend/data/
 
 # Development logs (directory preserved via .gitkeep)
 logs/*.log
+**/logs/*.log
 !logs/.gitkeep
+!**/logs/.gitkeep
 
+# Locally installed external skill lockfile
+/skills-lock.json
 
 # Dashboard-generated draft approval records (local only until a human completes them)
 docs/approvals/approval-phase-*.md

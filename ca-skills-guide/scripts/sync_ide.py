@@ -22,13 +22,16 @@ ALL_IDES = ("antigravity", "claude", "cursor", "windsurf", "codex", "copilot")
 
 VIBE_COMMANDS = [
     "activate-ca-agent",
+    "backend-design-ca-agent",
     "dashboard-ca-agent",
     "errorlogs-ca-agent",
+    "frontend-design-ca-agent",
     "implement-ca-agent",
     "plan-ca-agent",
     "review-ca-agent",
     "run-ca-agent",
     "security-audit-ca-agent",
+    "system-design-ca-agent",
     "verify-ca-agent",
 ]
 SDLC_COMMANDS = VIBE_COMMANDS + [
@@ -74,14 +77,15 @@ def resolve_host_root(target: str | None = None) -> Path:
 def read_active_mode(host_root: Path, requested_mode: str | None = None) -> str:
     if requested_mode and requested_mode in ("vibe", "sdlc", "adlc"):
         return requested_mode
-    state_file = host_root / ".sdd-vibe.json"
-    if state_file.is_file():
-        try:
-            data = json.loads(state_file.read_text(encoding="utf-8"))
-            if data.get("mode") in ("vibe", "sdlc", "adlc"):
-                return str(data["mode"])
-        except (OSError, json.JSONDecodeError):
-            pass
+    for fname in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        state_file = host_root / fname
+        if state_file.is_file():
+            try:
+                data = json.loads(state_file.read_text(encoding="utf-8"))
+                if data.get("mode") in ("vibe", "sdlc", "adlc"):
+                    return str(data["mode"])
+            except (OSError, json.JSONDecodeError):
+                pass
     return "sdlc"
 
 
@@ -270,7 +274,7 @@ def sync(host_root: Path, mode: str, ides_arg: str = "auto", dry_run: bool = Fal
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Sync ca-skills-guide commands & skills to IDEs.")
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
-    parser.add_argument("--mode", choices=["vibe", "sdlc", "adlc"], help="Framework mode (defaults to .sdd-vibe.json or sdlc)")
+    parser.add_argument("--mode", choices=["vibe", "sdlc", "adlc"], help="Framework mode (defaults to .adlc-sdlc-vibe.json or sdlc)")
     parser.add_argument("--ides", default="auto", help="Comma-separated IDEs, 'auto', 'all', or 'none'")
     parser.add_argument("--prune", action="store_true", help="Prune unselected IDE adapter folders/files after sync")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without writing files")

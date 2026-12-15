@@ -1,14 +1,21 @@
 ---
-description: "Implement only explicitly approved task behavior; in SDD require test-first frontend-first sensory demo evidence."
+description: "Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence."
 argument-hint: "[TASK-### and FEAT-### version]"
 ---
 
 # /implement-ca-agent
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Vibe-Code 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![SDLC 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first frontend-first sensory demo evidence.
+**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence. *(Canonical command: `/implement-ca-agent`; also covers `/impliment-ca-agent` typo/alias.)*
+
+## Pre-Flight JIT Gate
+
+1. **MUST** run `python scripts/resolve_skills.py --command /implement-ca-agent --auto`.
+2. **MUST** run `python scripts/route_model.py --command /implement-ca-agent --job bounded-api` (automatically escalates to `high` / `deep-think` for auth, security, schema, or >200-line diffs).
+3. **MUST** verify prerequisite stage gates: Stage A frontend prototype requires Gate #3 (`FrontendDesign`); Stage B/C backend/BaaS implementation requires Gate #4 (`FrontendPrototype`) & Gate #5 (`BackendDesign`).
+4. **Git/GitHub Opt-In:** Never create branches, commit, or push automatically unless the developer explicitly requests Git/GitHub actions.
 
 ## When to run
 
@@ -23,8 +30,8 @@ argument-hint: "[TASK-### and FEAT-### version]"
 
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
-3. **MUST** perform only the approved operation: Implement only explicitly approved task behavior; in SDD require test-first frontend-first sensory demo evidence.
-   - **Skill Trigger:** Invoke `ui-ux-design-expert` (`.agents/skills/ui-ux-design-expert/SKILL.md`) and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes; for **SaaS, CRM, or business-oriented products**, consult only the matching `.agents/skills/ui-ux-design-expert/references/01-*.md`..`06-*.md` catalog files. Trigger `domain-driven-design` (`.agents/skills/domain-driven-design/SKILL.md`) for domain entities/aggregates/ACLs and `system-design-architect` (`.agents/skills/system-design-architect/SKILL.md`) for caching, rate limiting, queues, sharding, or circuit breakers.
+3. **MUST** perform only the approved operation: Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence.
+   - **Skill Trigger:** Invoke `domain-driven-design` (`.agents/skills/domain-driven-design/SKILL.md`) on domain/aggregate changes, `system-design-architect` (`.agents/skills/system-design-architect/SKILL.md`) on architecture/resilience changes, `api-contract-review` (`.agents/skills/api-contract-review/SKILL.md`) on API changes, `database-migration-review` (`.agents/skills/database-migration-review/SKILL.md`) on schema/migration changes, and `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`) on UI changes.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

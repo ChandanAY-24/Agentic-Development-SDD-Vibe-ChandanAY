@@ -39,11 +39,18 @@ def _emit_skill_advisory(edited_path: str | None) -> None:
     matches = resolve_for_file(edited_path, project_root=ROOT)
     if matches:
         names = ", ".join(m["name"] for m in matches)
-        print(
+        msg = (
             f"[skill-trigger] Advisory for {edited_path}: consider invoking {names} "
-            f"(python scripts/resolve_skills.py --file {edited_path} --auto)",
-            file=sys.stderr,
+            f"(python scripts/resolve_skills.py --file {edited_path} --auto)"
         )
+        print(msg, file=sys.stderr)
+        logs_dir = ROOT / "logs"
+        if logs_dir.is_dir():
+            try:
+                with (logs_dir / "dev.log").open("a", encoding="utf-8") as fh:
+                    fh.write(msg + "\n")
+            except OSError:
+                pass
 
 
 def main() -> int:

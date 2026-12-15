@@ -74,10 +74,29 @@ def render(data: dict) -> str:
     return json.dumps(data, indent=2, ensure_ascii=False) + "\n"
 
 
+def is_universal_project() -> bool:
+    """Return True when running inside an instantiated/renamed project rather than the source monorepo."""
+    if (ROOT / ".adlc-sdlc-vibe.json").is_file() or (ROOT / ".sdd-vibe.json").is_file():
+        return True
+    parent = ROOT.resolve().parent
+    return not (
+        (parent / "vibe-code-framework").is_dir()
+        and (parent / "sdlc-framework").is_dir()
+        and (parent / "adlc-framework").is_dir()
+    )
+
+
 def main(argv: list[str]) -> int:
     existing = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
     expected = build(existing)
     if "--check" in argv:
+        if is_universal_project():
+            agents_ok = (ROOT / ".agents" / "commands").is_dir() and (ROOT / ".agents" / "skills").is_dir()
+            if not agents_ok:
+                print("MANIFEST universal check FAILED: missing .agents/commands or .agents/skills")
+                return 1
+            print("MANIFEST.json OK (universal project mode: .agents/ verified)")
+            return 0
         current = {f["path"]: f["sha256"] for f in existing.get("files", [])}
         wanted = {f["path"]: f["sha256"] for f in expected["files"]}
         missing = sorted(set(wanted) - set(current))

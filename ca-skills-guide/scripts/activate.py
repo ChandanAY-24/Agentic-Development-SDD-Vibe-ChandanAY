@@ -62,10 +62,19 @@ MANIFEST_FILES = (
 )
 
 
+def find_state_file(host_root: Path) -> Path | None:
+    """Return .adlc-sdlc-vibe.json (or legacy .sdd-vibe.json) if present."""
+    for name in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        candidate = host_root / name
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def detect_mode(host_root: Path) -> str:
     """Heuristically detect vibe, sdlc, or adlc from repository signals."""
-    state_file = host_root / ".sdd-vibe.json"
-    if state_file.is_file():
+    state_file = find_state_file(host_root)
+    if state_file is not None:
         try:
             data = json.loads(state_file.read_text(encoding="utf-8"))
             if data.get("mode") in ("vibe", "sdlc", "adlc"):
@@ -145,16 +154,16 @@ def copy_bundle_assets(host_root: Path, force: bool, dry_run: bool) -> dict[str,
                 if status in ("written", "create", "overwrite"):
                     deployed["hooks"] += 1
 
-    triggers_src = BUNDLES_DIR / "skills" / "skill-triggers.json"
-    if triggers_src.is_file():
-        status = write_if_needed(
-            host_root / ".agents" / "skills" / "skill-triggers.json",
-            triggers_src.read_text(encoding="utf-8"),
-            force=force,
-            dry_run=dry_run,
-        )
-        if status in ("written", "create", "overwrite"):
-            deployed["scripts"] += 1
+    for rel_src, rel_dst in (
+        (Path("skills") / "skill-triggers.json", Path(".agents") / "skills" / "skill-triggers.json"),
+        (Path("skills") / "external-skills-registry.json", Path(".agents") / "skills" / "external-skills-registry.json"),
+        (Path("domain-scopes.json"), Path(".agents") / "domain-scopes.json"),
+    ):
+        src_p = BUNDLES_DIR / rel_src
+        if src_p.is_file():
+            status = write_if_needed(host_root / rel_dst, src_p.read_text(encoding="utf-8"), force=force, dry_run=dry_run)
+            if status in ("written", "create", "overwrite"):
+                deployed["scripts"] += 1
 
     scripts_src = BUNDLES_DIR / "scripts"
     if scripts_src.is_dir():
@@ -190,10 +199,75 @@ def ensure_gitignore(host_root: Path, dry_run: bool) -> str:
     return "updated"
 
 
+def generate_runtime_configs(host_root: Path, dry_run: bool = False) -> list[str]:
+    """Create Prettier / ESLint / pre-commit configs at runtime ONLY if required by the detected stack."""
+    created: list[str] = []
+    has_js_ts = (host_root / "package.json").is_file() or any(
+        (host_root / d).is_dir() for d in ("src", "app", "pages", "components")
+    )
+    if has_js_ts:
+        prettierrc = host_root / ".prettierrc"
+        if not prettierrc.exists():
+            write_if_needed(
+                prettierrc,
+                json.dumps({"semi": True, "singleQuote": True, "trailingComma": "es5", "printWidth": 100}, indent=2) + "\n",
+                force=False,
+                dry_run=dry_run,
+            )
+            created.append(".prettierrc")
+        prettierignore = host_root / ".prettierignore"
+        if not prettierignore.exists():
+            write_if_needed(
+                prettierignore,
+                "node_modules/\ndist/\nbuild/\n.next/\nlogs/\ntask-tracker/\n",
+                force=False,
+                dry_run=dry_run,
+            )
+            created.append(".prettierignore")
+        eslintrc = host_root / ".eslintrc.json"
+        if not eslintrc.exists():
+            write_if_needed(
+                eslintrc,
+                json.dumps({"env": {"node": True, "es2022": True}, "parserOptions": {"ecmaVersion": 2022}}, indent=2) + "\n",
+                force=False,
+                dry_run=dry_run,
+            )
+            created.append(".eslintrc.json")
+    if (host_root / ".git").exists():
+        precommit = host_root / ".pre-commit-config.yaml"
+        if not precommit.exists():
+            write_if_needed(
+                precommit,
+                "repos:\n  - repo: local\n    hooks:\n      - id: check-docs\n        name: Docs check\n        entry: python scripts/check_docs.py\n        language: system\n        pass_filenames: false\n",
+                force=False,
+                dry_run=dry_run,
+            )
+            created.append(".pre-commit-config.yaml")
+    return created
+
+
+def run_activation_jit(host_root: Path, mode: str, dry_run: bool = False) -> dict[str, object]:
+    """Activate JIT skill resolution and model/effort routing baseline during activation."""
+    if dry_run:
+        return {"jit_activated": True, "dry_run": True}
+    scripts_dir = str(host_root / "scripts")
+    if (host_root / "scripts" / "resolve_skills.py").is_file() and scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    jit_info: dict[str, object] = {"jit_activated": True}
+    try:
+        from resolve_skills import resolve_skills  # type: ignore[import-not-found]
+        resolved = resolve_skills(phase="phase-0-intake", track=mode.upper(), auto_detect=True, project_root=host_root)
+        jit_info["phase_0_skills"] = [s["name"] for s in resolved.get("active", [])]
+    except Exception:
+        jit_info["phase_0_skills"] = []
+    return jit_info
+
+
 def activate(
     host_root: Path,
     mode: str = "auto",
     ides: str = "auto",
+    domain: str | None = None,
     force: bool = False,
     dry_run: bool = False,
     no_prune: bool = False,
@@ -245,31 +319,32 @@ def activate(
         )
 
     actions["bundle_assets"] = copy_bundle_assets(host_root, force=force, dry_run=dry_run)
+    actions["runtime_configs"] = generate_runtime_configs(host_root, dry_run=dry_run)
+    jit_info = run_activation_jit(host_root, resolved_mode, dry_run=dry_run)
+    actions["jit"] = jit_info
 
-    state_payload = {
+    is_monorepo = sync_ide.is_source_monorepo(host_root)
+    state_payload: dict[str, object] = {
         "framework": "agentic-sdd-vibe",
+        "project_type": "monorepo" if is_monorepo else "universal",
         "mode": resolved_mode,
         "commands_count": commands_count,
         "skills_count": skills_count,
         "skill_path": skill_rel_path,
+        "jit_activated": True,
         "activated_at": activated_at,
     }
+    if domain:
+        state_payload["domain"] = domain.strip().lower()
     actions["state_file"] = write_if_needed(
-        host_root / ".sdd-vibe.json",
+        host_root / ".adlc-sdlc-vibe.json",
         json.dumps(state_payload, indent=2) + "\n",
         force=True,
         dry_run=dry_run,
     )
     actions["ide_sync"] = sync_ide.sync(host_root, mode=resolved_mode, ides_arg=ides, dry_run=dry_run)
-    ides_lower = ides.strip().lower()
-    if no_prune or ides_lower in ("all", "none"):
-        actions["pruned"] = []
-    elif sync_ide.is_source_monorepo(host_root):
-        print("[prune] skipped inside source Agentic-SDD-Vibe repository")
-        actions["pruned"] = []
-    else:
-        selected_ides = sync_ide.resolve_ides(host_root, ides)
-        actions["pruned"] = sync_ide.prune_unused_ides(host_root, selected_ides, dry_run=dry_run)
+    # Runtime-only config philosophy: do not auto-prune user files unless explicitly requested
+    actions["pruned"] = []
     return actions
 
 
@@ -308,7 +383,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
     parser.add_argument("--mode", default="auto", choices=["auto", "vibe", "sdlc", "adlc"], help="Framework scope")
     parser.add_argument("--ides", default="auto", help="IDEs to sync: auto, all, none, or comma-separated list")
-    parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .sdd-vibe.json")
+    parser.add_argument("--domain", help="Project domain scope (e.g., saas-webapp, ecommerce-brand, website-landing, software-app, ai-agents-rag, ml-llm-cv, os-systems)")
+    parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .adlc-sdlc-vibe.json")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--force", action="store_true", help="Overwrite existing AGENTS.md and starter docs/")
     parser.add_argument("--no-prune", action="store_true", help="Keep unselected IDE adapter folders/files")
@@ -321,7 +397,7 @@ def main(argv: list[str] | None = None) -> int:
             args.minimal = True
 
     host_root = sync_ide.resolve_host_root(args.target)
-    result = activate(host_root, mode=args.mode, ides=args.ides, force=args.force, dry_run=args.dry_run, no_prune=args.no_prune)
+    result = activate(host_root, mode=args.mode, ides=args.ides, domain=args.domain, force=args.force, dry_run=args.dry_run, no_prune=args.no_prune)
     print(f"Activated ca-skills-guide in {host_root}")
     print(f"  Mode:     {result['mode']} ({result['commands_count']} commands, {result['skills_count']} skills)")
     print(f"  IDEs:     {result['ide_sync']}")

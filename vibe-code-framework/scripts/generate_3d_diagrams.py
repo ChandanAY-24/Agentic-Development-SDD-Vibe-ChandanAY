@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Generate editorial 2D and pure 3D axonometric SVG diagrams for SDD-Vibe.
+"""Generate editorial 2D SVG diagrams for Agentic-SDD-Vibe using the diagram-design system.
 
-Follows the cathrynlavery/diagram-design editorial HTML+SVG approach:
-- Pure 3D (2:1 dimetric axonometric) ONLY for layered stacks, pyramids, and spatial hubs
-- Editorial 2D flowcharts/state-machines for sequential workflows, loops, and dataflows
-- Auto-verified viewBox bounds (zero clipping) and XML well-formedness
+Follows the diagram-design editorial specification:
+- Cool editorial palette: paper (#f5f5f5), paper-2 (#ececec), ink (#2d3142),
+  muted (#4f5d75), soft (#5a6580), accent (#bf4520, <=2 focal nodes), link (#2e5aa8)
+- Strict paint order: background -> zones -> arrows -> labels -> nodes
+- Orthogonal connectors with r=8 elbows, opaque label masks, no shadows, no 3D slabs
+- Accessible SVG contract: role="img", aria-labelledby, <title>, <desc>
 - Outputs standalone .svg files (for GitHub Markdown) + gallery.html (editorial viewer)
 """
 from __future__ import annotations
 
-import re
+import math
 import shutil
 import xml.etree.ElementTree as ET
 from html import escape
@@ -25,768 +27,581 @@ OBSOLETE_SVGS = (
     "3d-mission-control-dashboard.svg",
 )
 
-PALETTE = {
-    "sky": ("#0284c7", "#0369a1", "#075985", "#38bdf8", "#e0f2fe", "#082f49"),
-    "indigo": ("#4f46e5", "#4338ca", "#3730a3", "#818cf8", "#e0e7ff", "#1e1b4b"),
-    "violet": ("#7c3aed", "#6d28d9", "#5b21b6", "#c084fc", "#f3e8ff", "#2e1065"),
-    "emerald": ("#059669", "#047857", "#065f46", "#34d399", "#d1fae5", "#022c22"),
-    "amber": ("#d97706", "#b45309", "#92400e", "#fbbf24", "#fef3c7", "#451a03"),
-    "rose": ("#e11d48", "#be123c", "#9f1239", "#fb7185", "#ffe4e6", "#4c0519"),
-    "slate": ("#334155", "#1e293b", "#0f172a", "#94a3b8", "#f1f5f9", "#0f172a"),
-}
+# diagram-design semantic tokens (default light editorial skin)
+PAPER = "#f5f5f5"
+PAPER_2 = "#ececec"
+INK = "#2d3142"
+MUTED = "#4f5d75"
+SOFT = "#5a6580"
+RULE = "#d4d6dc"
+RULE_SOLID = "#bfc0c0"
+ACCENT = "#bf4520"
+ACCENT_TINT = "#f3e6e2"
+LINK = "#2e5aa8"
+LINK_TINT = "#e7edf7"
+
+SANS_FONT = "Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+MONO_FONT = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+SERIF_FONT = "'Instrument Serif', Georgia, 'Times New Roman', serif"
 
 
-def iso(x: float, y: float, z: float, ox: float = 480.0, oy: float = 360.0) -> tuple[float, float]:
-    """2:1 dimetric projection: (x, y, z) -> (screen_x, screen_y)."""
-    sx = ox + (x - y) * 0.866
-    sy = oy + (x + y) * 0.433 - z
-    return round(sx, 1), round(sy, 1)
+def _rounded_ortho_path(points: list[tuple[int, int]], r: int = 8) -> str:
+    """Build an orthogonal SVG path with rounded r=8 elbows."""
+    if len(points) < 2:
+        return ""
+    if len(points) == 2:
+        (x1, y1), (x2, y2) = points
+        return f"M {x1} {y1} L {x2} {y2}"
+
+    parts = [f"M {points[0][0]} {points[0][1]}"]
+    for i in range(1, len(points) - 1):
+        px, py = points[i - 1]
+        cx, cy = points[i]
+        nx, ny = points[i + 1]
+        dx1, dy1 = cx - px, cy - py
+        dx2, dy2 = nx - cx, ny - cy
+        len1 = math.hypot(dx1, dy1)
+        len2 = math.hypot(dx2, dy2)
+        if len1 == 0 or len2 == 0:
+            parts.append(f"L {cx} {cy}")
+            continue
+        cr = min(r, int(len1 // 2), int(len2 // 2))
+        if cr < 2:
+            parts.append(f"L {cx} {cy}")
+            continue
+        ux1, uy1 = dx1 / len1, dy1 / len1
+        ux2, uy2 = dx2 / len2, dy2 / len2
+        ax, ay = round(cx - ux1 * cr), round(cy - uy1 * cr)
+        bx, by = round(cx + ux2 * cr), round(cy + uy2 * cr)
+        parts.append(f"L {ax} {ay} Q {cx} {cy} {bx} {by}")
+    parts.append(f"L {points[-1][0]} {points[-1][1]}")
+    return " ".join(parts)
 
 
-def pts(points: list[tuple[float, float]]) -> str:
-    return " ".join(f"{x},{y}" for x, y in points)
+class DiagramBuilder:
+    """Strict paint-order builder: background -> zones -> arrows -> labels -> nodes."""
 
+    def __init__(self, slug: str, title: str, desc: str, width: int = 960, height: int = 440) -> None:
+        self.slug = slug
+        self.title = title
+        self.desc = desc
+        self.width = width
+        self.height = height
+        self.zones: list[str] = []
+        self.arrows: list[str] = []
+        self.labels: list[str] = []
+        self.nodes: list[str] = []
+        self.legend_items: list[tuple[str, str]] = []
 
-def draw_box(
-    x: float, y: float, z: float,
-    w: float, d: float, h: float,
-    color_key: str,
-    title: str = "",
-    subtitle: str = "",
-    ox: float = 480.0, oy: float = 360.0,
-) -> str:
-    """Render an extruded 3D isometric slab with top, left, and right faces + centered label."""
-    top_c, left_c, right_c, stroke_c, text_c, _ = PALETTE[color_key]
-
-    t0 = iso(x, y, z + h, ox, oy)
-    t1 = iso(x + w, y, z + h, ox, oy)
-    t2 = iso(x + w, y + d, z + h, ox, oy)
-    t3 = iso(x, y + d, z + h, ox, oy)
-
-    b1 = iso(x + w, y, z, ox, oy)
-    b2 = iso(x + w, y + d, z, ox, oy)
-    b3 = iso(x, y + d, z, ox, oy)
-
-    cx, cy = iso(x + w / 2, y + d / 2, z + h, ox, oy)
-
-    parts = [
-        f'<polygon points="{pts([t3, t2, b2, b3])}" fill="{left_c}" stroke="{stroke_c}" stroke-width="1.2" opacity="0.95"/>',
-        f'<polygon points="{pts([t1, t2, b2, b1])}" fill="{right_c}" stroke="{stroke_c}" stroke-width="1.2" opacity="0.95"/>',
-        f'<polygon points="{pts([t0, t1, t2, t3])}" fill="{top_c}" stroke="{stroke_c}" stroke-width="1.6"/>',
-    ]
-    if title:
-        parts.append(
-            f'<text x="{cx}" y="{cy - (4 if subtitle else -4)}" text-anchor="middle" '
-            f'font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="{text_c}">{escape(title)}</text>'
+    def zone(self, x: int, y: int, w: int, h: int, eyebrow: str) -> None:
+        self.zones.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" '
+            f'fill="{PAPER_2}" fill-opacity="0.55" stroke="{RULE_SOLID}" stroke-width="1" stroke-dasharray="4 3"/>'
         )
-    if subtitle:
-        parts.append(
-            f'<text x="{cx}" y="{cy + 13}" text-anchor="middle" '
-            f'font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">{escape(subtitle)}</text>'
+        self.zones.append(
+            f'<text x="{x + 12}" y="{y + 18}" fill="{SOFT}" font-family="{MONO_FONT}" '
+            f'font-size="10" font-weight="600" letter-spacing="0.08em">{escape(eyebrow.upper())}</text>'
         )
-    return "\n  ".join(parts)
 
+    def node(
+        self,
+        x: int,
+        y: int,
+        w: int,
+        h: int,
+        tag: str,
+        title: str,
+        subtitle: str = "",
+        treatment: str = "default",
+    ) -> None:
+        if treatment == "focal":
+            fill, stroke, sw = ACCENT_TINT, ACCENT, "1.75"
+            tag_fill, tag_text = ACCENT, "#ffffff"
+        elif treatment == "external":
+            fill, stroke, sw = LINK_TINT, LINK, "1.25"
+            tag_fill, tag_text = LINK, "#ffffff"
+        elif treatment == "store":
+            fill, stroke, sw = PAPER_2, MUTED, "1.25"
+            tag_fill, tag_text = MUTED, "#ffffff"
+        else:
+            fill, stroke, sw = PAPER, INK, "1.25"
+            tag_fill, tag_text = INK, "#ffffff"
 
-def draw_card(
-    x: float, y: float, w: float, h: float,
-    color_key: str,
-    title: str,
-    subtitle: str = "",
-    badge: str = "",
-) -> str:
-    """Render an editorial 2D card (cathrynlavery/diagram-design style)."""
-    _, _, _, stroke_c, text_c, fill_c = PALETTE[color_key]
-    parts = [
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill_c}" stroke="{stroke_c}" stroke-width="1.6"/>',
-    ]
-    if badge:
-        bw = max(26, len(badge) * 7.2 + 12)
-        parts.append(
-            f'<rect x="{x + 12}" y="{y + 10}" width="{bw:.1f}" height="18" rx="5" fill="{stroke_c}" opacity="0.18"/>'
-            f'<text x="{x + 12 + bw / 2:.1f}" y="{y + 22.5}" text-anchor="middle" '
-            f'font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="{stroke_c}">{escape(badge)}</text>'
-        )
-        ty = y + 45
-    else:
-        ty = y + (h / 2 - 4 if subtitle else h / 2 + 4)
+        dash = ' stroke-dasharray="4 3"' if treatment == "external" else ""
+        tag_w = max(36, min(w - 20, len(tag) * 7 + 14))
 
-    parts.append(
-        f'<text x="{x + w / 2:.1f}" y="{ty:.1f}" text-anchor="middle" '
-        f'font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="{text_c}">{escape(title)}</text>'
-    )
-    if subtitle:
-        parts.append(
-            f'<text x="{x + w / 2:.1f}" y="{ty + 17:.1f}" text-anchor="middle" '
-            f'font-family="JetBrains Mono, Consolas, monospace" font-size="10.2" fill="#cbd5e1" opacity="0.9">{escape(subtitle)}</text>'
-        )
-    return "\n  ".join(parts)
-
-
-def draw_diamond(cx: float, cy: float, rx: float, ry: float, color_key: str, label: str) -> str:
-    _, _, _, stroke_c, text_c, fill_c = PALETTE[color_key]
-    p = pts([(cx, cy - ry), (cx + rx, cy), (cx, cy + ry), (cx - rx, cy)])
-    return (
-        f'<polygon points="{p}" fill="{fill_c}" stroke="{stroke_c}" stroke-width="1.8"/>\n  '
-        f'<text x="{cx}" y="{cy + 4}" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" '
-        f'font-size="11.5" font-weight="700" fill="{text_c}">{escape(label)}</text>'
-    )
-
-
-def draw_arrow(
-    x1: float, y1: float, x2: float, y2: float,
-    color: str = "#64748b", label: str = "", dashed: bool = False,
-    label_dx: float = 0, label_dy: float = -7,
-) -> str:
-    dash = ' stroke-dasharray="5,4"' if dashed else ""
-    parts = [
-        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="1.8"{dash} marker-end="url(#arrow-{color.lstrip("#")})"/>'
-    ]
-    if label:
-        mx, my = (x1 + x2) / 2 + label_dx, (y1 + y2) / 2 + label_dy
-        parts.append(
-            f'<text x="{mx:.1f}" y="{my:.1f}" text-anchor="middle" font-family="JetBrains Mono, monospace" '
-            f'font-size="9.5" font-weight="600" fill="{color}">{escape(label)}</text>'
-        )
-    return "\n  ".join(parts)
-
-
-def wrap_svg(
-    title: str,
-    subtitle: str,
-    body: str,
-    width: int = 960,
-    height: int = 620,
-    legend: list[tuple[str, str]] | None = None,
-    mode_label: str = "SDD-Vibe · diagram-design",
-    is_3d: bool = True,
-) -> str:
-    legend_svg = ""
-    if legend:
-        items = []
-        lx = 36.0
-        for color_key, label in legend:
-            top_c, _, _, stroke_c, _, _ = PALETTE[color_key]
-            items.append(
-                f'<rect x="{lx}" y="{height - 34}" width="12" height="12" rx="3" fill="{top_c}" stroke="{stroke_c}" stroke-width="1.2"/>'
-                f'<text x="{lx + 18}" y="{height - 24}" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">{escape(label)}</text>'
+        parts = [
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{PAPER}"/>',
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"{dash}/>',
+            f'<rect x="{x + 12}" y="{y + 10}" width="{tag_w}" height="14" rx="2" fill="{tag_fill}"/>',
+            f'<text x="{x + 12 + tag_w // 2}" y="{y + 20}" text-anchor="middle" fill="{tag_text}" '
+            f'font-family="{MONO_FONT}" font-size="9" font-weight="700" letter-spacing="0.06em">{escape(tag.upper())}</text>',
+            f'<text x="{x + 12}" y="{y + 42}" fill="{INK}" font-family="{SANS_FONT}" '
+            f'font-size="13" font-weight="600">{escape(title)}</text>',
+        ]
+        if subtitle:
+            parts.append(
+                f'<text x="{x + 12}" y="{y + 58}" fill="{SOFT}" font-family="{MONO_FONT}" '
+                f'font-size="10">{escape(subtitle)}</text>'
             )
-            lx += 24 + len(label) * 6.8 + 18
-        legend_svg = "\n  ".join(items)
+        self.nodes.append("\n  ".join(parts))
 
-    pattern_def = (
-        '<pattern id="bgGrid" width="40" height="23.1" patternUnits="userSpaceOnUse">'
-        '<path d="M 0 11.55 L 20 0 L 40 11.55 L 20 23.1 Z" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.5"/>'
-        '</pattern>'
-        if is_3d
-        else '<pattern id="bgGrid" width="24" height="24" patternUnits="userSpaceOnUse">'
-             '<circle cx="12" cy="12" r="0.9" fill="#1e293b" opacity="0.75"/>'
-             '</pattern>'
-    )
+    def arrow(
+        self,
+        points: list[tuple[int, int]],
+        label: str = "",
+        role: str = "muted",
+        dashed: bool = False,
+        label_pos: tuple[int, int] | None = None,
+    ) -> None:
+        color = ACCENT if role == "accent" else (LINK if role == "link" else MUTED)
+        marker = f"url(#arrow-{role})" if role in ("accent", "link") else "url(#arrow)"
+        dash = ' stroke-dasharray="5 4"' if dashed else ""
+        d = _rounded_ortho_path(points, r=8)
+        self.arrows.append(
+            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="1.5"{dash} marker-end="{marker}"/>'
+        )
+        if label:
+            if label_pos is None:
+                (x1, y1), (x2, y2) = points[0], points[-1]
+                lx = (x1 + x2) // 2
+                ly = (y1 + y2) // 2 - 12
+            else:
+                lx, ly = label_pos
+            lbl = label.upper()[:14]
+            mw = max(32, min(140, len(lbl) * 7 + 12))
+            self.labels.append(
+                f'<rect x="{lx - mw // 2}" y="{ly - 7}" width="{mw}" height="13" rx="2" fill="{PAPER}"/>\n  '
+                f'<text x="{lx}" y="{ly + 3}" text-anchor="middle" fill="{color}" '
+                f'font-family="{MONO_FONT}" font-size="9" font-weight="600" letter-spacing="0.05em">{escape(lbl)}</text>'
+            )
 
-    arrow_colors = ["64748b", "38bdf8", "818cf8", "c084fc", "34d399", "fbbf24", "fb7185"]
-    markers = "\n    ".join(
-        f'<marker id="arrow-{c}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
-        f'<path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#{c}"/></marker>'
-        for c in arrow_colors
-    )
-    group_open = '<g filter="url(#glow)">' if is_3d else "<g>"
+    def legend(self, items: list[tuple[str, str]]) -> None:
+        self.legend_items = items
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="100%" role="img" aria-label="{escape(title)}">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    {pattern_def}
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.42"/>
-    </filter>
-    {markers}
-  </defs>
-  <rect width="{width}" height="{height}" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect width="{width}" height="{height}" rx="14" fill="url(#bgGrid)"/>
-  <text x="32" y="38" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">{escape(title)}</text>
-  <text x="32" y="58" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" fill="#94a3b8">{escape(subtitle)}</text>
-  {group_open}
-  {body}
-  </g>
-  {legend_svg}
-  <text x="{width - 28}" y="{height - 24}" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#64748b">{escape(mode_label)}</text>
-</svg>
-'''
+    def render(self) -> str:
+        t_id = f"t-{self.slug}"
+        d_id = f"d-{self.slug}"
+        lines = [
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.width} {self.height}" '
+            f'role="img" aria-labelledby="{t_id} {d_id}" style="background:{PAPER};max-width:100%;height:auto;">',
+            f"  <title id=\"{t_id}\">{escape(self.title)}</title>",
+            f"  <desc id=\"{d_id}\">{escape(self.desc)}</desc>",
+            "  <defs>",
+            f'    <pattern id="dot-grid-{self.slug}" width="16" height="16" patternUnits="userSpaceOnUse">',
+            f'      <circle cx="1" cy="1" r="0.8" fill="{RULE_SOLID}" fill-opacity="0.5"/>',
+            "    </pattern>",
+            f'    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{MUTED}"/>',
+            "    </marker>",
+            f'    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{ACCENT}"/>',
+            "    </marker>",
+            f'    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{LINK}"/>',
+            "    </marker>",
+            "  </defs>",
+            f'  <rect x="0" y="0" width="{self.width}" height="{self.height}" fill="{PAPER}"/>',
+            f'  <rect x="0" y="0" width="{self.width}" height="{self.height}" fill="url(#dot-grid-{self.slug})"/>',
+            f'  <text x="28" y="34" fill="{INK}" font-family="{SERIF_FONT}" font-size="22" font-weight="400">{escape(self.title)}</text>',
+            f'  <text x="28" y="52" fill="{SOFT}" font-family="{MONO_FONT}" font-size="11">{escape(self.desc)}</text>',
+            f'  <line x1="28" y1="64" x2="{self.width - 28}" y2="64" stroke="{RULE}" stroke-width="1"/>',
+        ]
+        for z in self.zones:
+            lines.append(f"  {z}")
+        for a in self.arrows:
+            lines.append(f"  {a}")
+        for lbl in self.labels:
+            lines.append(f"  {lbl}")
+        for n in self.nodes:
+            lines.append(f"  {n}")
+
+        if self.legend_items:
+            ly = self.height - 28
+            lines.append(f'  <line x1="28" y1="{ly - 16}" x2="{self.width - 28}" y2="{ly - 16}" stroke="{RULE}" stroke-width="1"/>')
+            lx = 28
+            for role, text in self.legend_items:
+                c = ACCENT if role == "focal" else (LINK if role == "external" else (MUTED if role == "store" else INK))
+                fill = ACCENT_TINT if role == "focal" else (LINK_TINT if role == "external" else (PAPER_2 if role == "store" else PAPER))
+                lines.append(f'  <rect x="{lx}" y="{ly - 4}" width="12" height="12" rx="2" fill="{fill}" stroke="{c}" stroke-width="1.25"/>')
+                lines.append(f'  <text x="{lx + 18}" y="{ly + 6}" fill="{MUTED}" font-family="{MONO_FONT}" font-size="10">{escape(text)}</text>')
+                lx += 24 + len(text) * 6 + 18
+
+        lines.append("</svg>")
+        return "\n".join(lines) + "\n"
 
 
-# ==============================================================================
-# PURE 3D AXONOMETRIC DIAGRAMS (Layered Stacks, Pyramids & Spatial Hubs)
-# ==============================================================================
-
-def build_exploded_stack(
+def _build_pipeline_diagram(
+    slug: str,
     title: str,
-    subtitle: str,
-    layers: list[tuple[str, str, str]],
-    base_label: str | None = None,
+    desc: str,
+    stages: list[tuple[str, str, str, str]],
+    zone_label: str = "EXECUTION PIPELINE",
 ) -> str:
-    """Build a vertical exploded 3D axonometric stack with guaranteed zero clipping and zero label overlap."""
+    """Build a crisp horizontal 4-5 node process/pipeline diagram."""
+    n = len(stages)
+    w = 960
+    h = 280
+    b = DiagramBuilder(slug, title, desc, width=w, height=h)
+    b.zone(28, 80, w - 56, 136, zone_label)
+
+    box_w = 188 if n <= 4 else 156
+    gap = ((w - 88) - n * box_w) // max(1, n - 1)
+    y = 120
+    box_h = 72
+    xs: list[int] = []
+    for idx, (tag, name, sub, treat) in enumerate(stages):
+        x = 44 + idx * (box_w + gap)
+        xs.append(x)
+        b.node(x, y, box_w, box_h, tag, name, sub, treatment=treat)
+
+    for idx in range(n - 1):
+        x1 = xs[idx] + box_w
+        x2 = xs[idx + 1]
+        mid_y = y + box_h // 2
+        role = "accent" if stages[idx + 1][3] == "focal" else "muted"
+        b.arrow([(x1, mid_y), (x2, mid_y)], role=role)
+
+    b.legend([("default", "Standard Stage"), ("focal", "Primary Gate / Focus"), ("store", "Durable Artifact")])
+    return b.render()
+
+
+def _build_layered_diagram(
+    slug: str,
+    title: str,
+    desc: str,
+    layers: list[tuple[str, str, str, str]],
+) -> str:
+    """Build a clean vertical layer-stack diagram with downward flow."""
     n = len(layers)
-    ox = 480.0
-    z_step = 96 if n >= 5 else 104
-    slab_w, slab_d, slab_h = 200.0, 116.0, 22.0
-    height = 175 + n * z_step + (155 if base_label else 35)
-    oy = height - (275.0 if base_label else 160.0)
+    w = 920
+    row_h = 72
+    gap = 24
+    top_y = 88
+    h = top_y + n * row_h + (n - 1) * gap + 56
+    b = DiagramBuilder(slug, title, desc, width=w, height=h)
 
-    body_parts = []
-    top_pt = iso(slab_w / 2, slab_d / 2, 16 + (n - 1) * z_step + slab_h + 24, ox, oy)
-    bot_pt = iso(slab_w / 2, slab_d / 2, -60 if base_label else 10, ox, oy)
-    body_parts.append(
-        f'<line x1="{bot_pt[0]}" y1="{bot_pt[1]}" x2="{top_pt[0]}" y2="{top_pt[1]}" '
-        f'stroke="#475569" stroke-width="1.5" stroke-dasharray="5,5"/>'
-    )
+    box_w = 540
+    x = (w - box_w) // 2
+    for idx, (tag, name, sub, treat) in enumerate(layers):
+        y = top_y + idx * (row_h + gap)
+        b.node(x, y, box_w, row_h, tag, name, sub, treatment=treat)
+        if idx < n - 1:
+            mid_x = x + box_w // 2
+            role = "accent" if layers[idx + 1][3] == "focal" else "muted"
+            b.arrow([(mid_x, y + row_h), (mid_x, y + row_h + gap)], role=role)
 
-    if base_label:
-        body_parts.append(draw_box(-25, -20, -82, 250, 156, 18, "slate", base_label, "Shared Governance Baseplate", ox, oy))
-
-    for i, (color_key, l_title, l_sub) in enumerate(layers):
-        z = 16 + i * z_step
-        body_parts.append(draw_box(0, 0, z, slab_w, slab_d, slab_h, color_key, l_title, l_sub, ox, oy))
-
-    for i, (color_key, _, _) in enumerate(layers):
-        z = 16 + i * z_step + slab_h / 2 + 4
-        edge = iso(slab_w, slab_d / 2, z, ox, oy)
-        _, _, _, stroke_c, _, _ = PALETTE[color_key]
-        body_parts.append(
-            f'<line x1="{edge[0]}" y1="{edge[1]}" x2="{edge[0] + 46}" y2="{edge[1]}" stroke="{stroke_c}" stroke-width="1.2" stroke-dasharray="3,3"/>'
-            f'<circle cx="{edge[0] + 54}" cy="{edge[1]}" r="11" fill="#0f172a" stroke="{stroke_c}" stroke-width="1.5"/>'
-            f'<text x="{edge[0] + 54}" y="{edge[1] + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="{stroke_c}">L{i + 1}</text>'
-        )
-
-    return wrap_svg(title, subtitle, "\n  ".join(body_parts), width=960, height=height, mode_label="SDD-Vibe · Pure 3D Axonometric", is_3d=True)
+    b.legend([("default", "Layer"), ("focal", "Core Enforcement"), ("store", "Persistence / Infra")])
+    return b.render()
 
 
-def build_hub_3d(
+def _build_hub_diagram(
+    slug: str,
     title: str,
-    subtitle: str,
-    hub: tuple[float, float, float, float, float, float, str, str, str],
-    satellites: list[tuple[float, float, float, float, float, float, str, str, str]],
-    legend: list[tuple[str, str]],
+    desc: str,
+    hub: tuple[str, str, str],
+    spokes: list[tuple[str, str, str, str]],
 ) -> str:
-    """Build a centered 3D hub-and-spoke topology with non-overlapping satellites and isometric connectors."""
-    ox, oy = 480.0, 315.0
-    hx, hy, hz, hw, hd, hh, hc, ht, hs = hub
-    hub_bot = iso(hx + hw / 2, hy + hd / 2, hz, ox, oy)
+    """Build a clean top-down hub-and-spokes architecture diagram (max 5 nodes)."""
+    w = 960
+    h = 368
+    b = DiagramBuilder(slug, title, desc, width=w, height=h)
+    b.zone(28, 80, w - 56, 232, "CANONICAL HUB & TARGET ADAPTERS")
 
-    parts: list[str] = []
-    # Draw baseplate satellites first
-    for sx, sy, sz, sw, sd, sh, sc, st, ss in satellites:
-        parts.append(draw_box(sx, sy, sz, sw, sd, sh, sc, st, ss, ox, oy))
+    hub_w, hub_h = 280, 72
+    hub_x = (w - hub_w) // 2
+    hub_y = 108
+    b.node(hub_x, hub_y, hub_w, hub_h, hub[0], hub[1], hub[2], treatment="focal")
 
-    # Draw isometric dashed connectors from satellites up to elevated hub
-    for sx, sy, sz, sw, sd, sh, sc, _, _ in satellites:
-        sat_top = iso(sx + sw / 2, sy + sd / 2, sz + sh, ox, oy)
-        _, _, _, stroke_c, _, _ = PALETTE[sc]
-        parts.append(
-            f'<line x1="{sat_top[0]}" y1="{sat_top[1]}" x2="{hub_bot[0]}" y2="{hub_bot[1]}" '
-            f'stroke="{stroke_c}" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/>'
-            f'<circle cx="{sat_top[0]}" cy="{sat_top[1]}" r="3.5" fill="{stroke_c}"/>'
-        )
+    n = len(spokes)
+    sp_w, sp_h = 196, 72
+    gap = ((w - 88) - n * sp_w) // max(1, n - 1)
+    sp_y = 224
+    for idx, (tag, name, sub, treat) in enumerate(spokes):
+        sx = 44 + idx * (sp_w + gap)
+        b.node(sx, sp_y, sp_w, sp_h, tag, name, sub, treatment=treat)
+        attach_x = hub_x + (hub_w * (idx + 1)) // (n + 1)
+        mid_y = hub_y + hub_h + (12 if idx in (0, n - 1) else 26)
+        target_x = sx + sp_w // 2
+        b.arrow([(attach_x, hub_y + hub_h), (attach_x, mid_y), (target_x, mid_y), (target_x, sp_y)], role="link")
 
-    # Draw elevated hub last (painter's order)
-    parts.append(draw_box(hx, hy, hz, hw, hd, hh, hc, ht, hs, ox, oy))
-
-    return wrap_svg(
-        title, subtitle, "\n  ".join(parts),
-        width=960, height=600, legend=legend,
-        mode_label="SDD-Vibe · Pure 3D Topology", is_3d=True,
-    )
-
-
-def build_pyramid_3d() -> str:
-    """3D Isometric Testing Pyramid (Unit -> Integration -> E2E + AC Traceability) with non-overlapping tiers."""
-    ox, oy = 410.0, 395.0
-    parts = [
-        draw_box(-20, -15, -82, 240, 150, 16, "slate", "logs/test.log & AC Traceability", "AC-FEAT###-## -> TEST-FEAT###-##", ox, oy),
-        draw_box(0, 0, 22, 200, 120, 30, "sky", "UNIT TESTS (60-70%)", "tests/unit/ · Domain & Contracts", ox, oy),
-        draw_box(28, 18, 118, 144, 84, 28, "indigo", "INTEGRATION (20-30%)", "tests/integration/ · API & DB", ox, oy),
-        draw_box(55, 34, 204, 90, 52, 26, "violet", "E2E (10%)", "Browser Journeys", ox, oy),
-    ]
-    callouts = [
-        (37, 200, 60, "sky", "60-70% Unit"),
-        (132, 172, 60, "indigo", "20-30% Integration"),
-        (217, 145, 60, "violet", "10% E2E"),
-    ]
-    for cz, ex, ey, ckey, clabel in callouts:
-        edge = iso(ex, ey, cz, ox, oy)
-        _, _, _, stroke_c, text_c, _ = PALETTE[ckey]
-        parts.append(
-            f'<line x1="{edge[0]}" y1="{edge[1]}" x2="725" y2="{edge[1]}" stroke="{stroke_c}" stroke-width="1.2" stroke-dasharray="3,3"/>'
-            f'<rect x="730" y="{edge[1] - 12}" width="155" height="24" rx="6" fill="#0f172a" stroke="{stroke_c}" stroke-width="1.3"/>'
-            f'<text x="807.5" y="{edge[1] + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="{text_c}">{clabel}</text>'
-        )
-    return wrap_svg(
-        "3D Isometric Testing Pyramid & AC Traceability",
-        "Red-Green-Refactor TDD Gate · Zero-Regression Verification",
-        "\n  ".join(parts),
-        width=960, height=665,
-        legend=[("sky", "Unit"), ("indigo", "Integration"), ("violet", "E2E"), ("slate", "Audit Log")],
-        mode_label="SDD-Vibe · Pure 3D Pyramid", is_3d=True,
-    )
-
-
-# ==============================================================================
-# EDITORIAL 2D DIAGRAMS (cathrynlavery/diagram-design Style)
-# ==============================================================================
-
-def build_prompt_workflow_2d() -> str:
-    parts = [
-        # Stage A container
-        '<rect x="32" y="84" width="896" height="205" rx="12" fill="#0b1120" stroke="#334155" stroke-width="1.3"/>',
-        '<text x="48" y="108" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#c084fc">STAGE A — ARCHITECTURE DISCOVERY &amp; FRONTEND SENSORY DEMO</text>',
-        draw_card(48, 124, 170, 74, "sky", "1. Setup & Verify", "Check 18 /-ca-agent", "STEP 0"),
-        draw_card(254, 124, 185, 74, "indigo", "2. Prompt 1: Plan", "HLD/LLD · Design Tokens", "PHASE 1"),
-        draw_diamond(505, 161, 44, 34, "amber", "OK?"),
-        draw_card(585, 124, 165, 74, "violet", "3. UI Sensory Shell", "PROTOTYPE · Mock State", "PHASE 2"),
-        draw_card(780, 124, 132, 74, "violet", "4. Live Demo", "/run-ca-agent :3000", "VERIFY"),
-        draw_arrow(218, 161, 254, 161, "#38bdf8"),
-        draw_arrow(439, 161, 461, 161, "#818cf8"),
-        draw_arrow(549, 161, 585, 161, "#34d399", "Yes", label_dy=-8),
-        draw_arrow(750, 161, 780, 161, "#c084fc"),
-        # Revise loop
-        '<path d="M 505 195 L 505 245 L 346 245 L 346 198" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-fbbf24)"/>',
-        '<text x="425" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#fbbf24">Revise Plan / Architecture</text>',
-        # Iterate UI loop
-        '<path d="M 846 198 L 846 245 L 667 245 L 667 198" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-c084fc)"/>',
-        '<text x="756" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#c084fc">Tune UI / Vibe</text>',
-
-        # Transition Stage A -> Stage B
-        draw_arrow(846, 289, 846, 325, "#34d399", "UI Signed Off", label_dx=54, label_dy=-10),
-
-        # Stage B container
-        '<rect x="32" y="325" width="896" height="215" rx="12" fill="#0b1120" stroke="#334155" stroke-width="1.3"/>',
-        '<text x="48" y="349" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#34d399">STAGE B — FORMAL SPEC LOCK, TDD RED-GREEN-REFACTOR &amp; SHIP</text>',
-        draw_card(48, 370, 175, 74, "emerald", "8. Release Gate", "/release-check-ca-agent", "PHASE 4"),
-        draw_card(260, 370, 195, 74, "amber", "7. Review & SAST", "/review · /security-audit", "AUDIT"),
-        draw_card(495, 370, 185, 74, "emerald", "6. GREEN: Implement", "/tdd · /implement", "TDD"),
-        draw_card(720, 370, 192, 74, "rose", "5. Spec Lock & RED", "APPROVED · /testing", "PHASE 3"),
-        draw_arrow(720, 407, 680, 407, "#fb7185", "Fail", label_dy=-8),
-        draw_arrow(495, 407, 455, 407, "#34d399", "Pass", label_dy=-8),
-        draw_arrow(260, 407, 223, 407, "#fbbf24", "Clean", label_dy=-8),
-        # Next feature loop
-        '<path d="M 587 444 L 587 498 L 816 498 L 816 444" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,4" marker-end="url(#arrow-38bdf8)"/>',
-        '<text x="701" y="515" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#38bdf8">Next Feature Spec (1 Spec at a Time)</text>',
-    ]
-    return wrap_svg(
-        "SDD-Vibe Prompt Workflow (Stage A -> Stage B)",
-        "Editorial 2D Swimlane · Frontend Sensory Sign-Off -> Contract-First TDD & Release",
-        "\n  ".join(parts),
-        width=960, height=595,
-        legend=[("sky", "Plan"), ("violet", "Vibe UI"), ("rose", "TDD Red"), ("emerald", "TDD Green / Ship"), ("amber", "Gate / Audit")],
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_traceability_contract_2d() -> str:
-    nodes = [
-        ("sky", "CAP-###", "Capability", "docs/product.md"),
-        ("indigo", "REQ-###", "Requirement", "docs/prd.md"),
-        ("violet", "FEAT-###", "Feature Spec", "docs/features/"),
-        ("amber", "AC-FEAT###", "Acceptance", "Given/When/Then"),
-        ("emerald", "TEST-###", "TDD Suite", "tests/ + run-tests"),
-        ("slate", "APR-###", "Approval", "docs/approvals/"),
-    ]
-    parts = []
-    start_x = 36
-    card_w = 132
-    gap = 20
-    for i, (ck, badge, title, sub) in enumerate(nodes):
-        cx = start_x + i * (card_w + gap)
-        parts.append(draw_card(cx, 128, card_w, 92, ck, title, sub, badge))
-        if i < len(nodes) - 1:
-            parts.append(draw_arrow(cx + card_w, 174, cx + card_w + gap, 174, "#38bdf8"))
-
-    # Evidence & Audit bar underneath
-    parts.append('<rect x="36" y="268" width="892" height="74" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.4"/>')
-    parts.append('<text x="482" y="296" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#f8fafc">Continuous Verification &amp; Evidence Chain</text>')
-    parts.append('<text x="482" y="318" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.8" fill="#94a3b8">/spec-check-ca-agent  ·  logs/test.log  ·  Dashboard AC Engine (:4200)  ·  /verify-ca-agent</text>')
-    for i in range(6):
-        cx = start_x + i * (card_w + gap) + card_w / 2
-        parts.append(f'<line x1="{cx}" y1="220" x2="{cx}" y2="268" stroke="#475569" stroke-width="1.3" stroke-dasharray="4,3"/>')
-
-    return wrap_svg(
-        "Spec-to-Code Traceability Contract",
-        "Every Line of Production Code Traces Back to an Approved Capability & Acceptance Criterion",
-        "\n  ".join(parts),
-        width=960, height=400,
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_staged_web_dev_2d() -> str:
-    stages = [
-        ("violet", "STAGE A", "Frontend & Sensory Demo", "UI · Responsive · Mock State · :3000"),
-        ("sky", "STAGE B", "Backend & Persistence", "APIs · DB Schema · Migrations"),
-        ("amber", "STAGE C", "Auth, RBAC & Security", "Sessions · RLS · Zod · Rate Limit"),
-        ("emerald", "STAGE D", "Testing, SAST & Ship", "Unit/E2E · /security-audit · Release"),
-    ]
-    parts = []
-    w, gap = 205, 26
-    x0 = 32
-    for i, (ck, badge, title, sub) in enumerate(stages):
-        x = x0 + i * (w + gap)
-        parts.append(draw_card(x, 125, w, 106, ck, title, sub, badge))
-        if i < len(stages) - 1:
-            parts.append(draw_arrow(x + w, 178, x + w + gap, 178, "#34d399", "Gate", label_dy=-8))
-
-    parts.append('<rect x="32" y="272" width="898" height="58" rx="10" fill="#0b1120" stroke="#334155" stroke-width="1.3"/>')
-    parts.append('<text x="481" y="305" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" fill="#e2e8f0">Directive 8 Rule: Never build all features at once — verify Stage A visually (/run-ca-agent) before Stage B/C/D</text>')
-    return wrap_svg(
-        "Staged Web App Development Pipeline",
-        "Frontend-First Sensory Verification -> Progressive Backend, Auth & QA Hardening",
-        "\n  ".join(parts),
-        width=960, height=390,
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_5step_cyclic_loop_2d() -> str:
-    steps = [
-        ("sky", "STEP 1", "Read Prompt", "Scope & constraints"),
-        ("indigo", "STEP 2", "Analyze & Plan", "HLD/LLD & risk"),
-        ("violet", "STEP 3", "Check docs/ & playbooks/", "Rules & architecture"),
-        ("amber", "STEP 4", "Review *.md Guidelines", "Identify doc updates"),
-        ("emerald", "STEP 5", "Update Living Docs", "Sync before coding"),
-        ("rose", "STEP 6", "Spec-by-Spec Build", "One FEAT-### at a time"),
-    ]
-    parts = []
-    # Top row 1 -> 2 -> 3, Bottom row 6 <- 5 <- 4
-    coords = [
-        (48, 112), (355, 112), (662, 112),
-        (48, 264), (355, 264), (662, 264),
-    ]
-    # Note: 1->2->3 (top L-to-R), 3->4 (down), 4->5->6 (bottom R-to-L or L-to-R)
-    # Let's arrange bottom row R-to-L so flow is a true loop: 4 at right, 5 middle, 6 left!
-    layout = [
-        (steps[0], 48, 112),
-        (steps[1], 355, 112),
-        (steps[2], 662, 112),
-        (steps[3], 662, 268),
-        (steps[4], 355, 268),
-        (steps[5], 48, 268),
-    ]
-    cw, ch = 250, 88
-    for (ck, badge, title, sub), x, y in layout:
-        parts.append(draw_card(x, y, cw, ch, ck, title, sub, badge))
-
-    parts.append(draw_arrow(48 + cw, 156, 355, 156, "#38bdf8"))
-    parts.append(draw_arrow(355 + cw, 156, 662, 156, "#818cf8"))
-    parts.append(draw_arrow(787, 200, 787, 268, "#fbbf24"))
-    parts.append(draw_arrow(662, 312, 355 + cw, 312, "#34d399"))
-    parts.append(draw_arrow(355, 312, 48 + cw, 312, "#fb7185"))
-    parts.append(draw_arrow(173, 268, 173, 200, "#64748b", "Next Spec", dashed=True, label_dx=42, label_dy=0))
-
-    return wrap_svg(
-        "Directive 1: 5-Step Cyclic Loop & Spec-by-Spec Pacing",
-        "Never Code Speculatively · Update Living Documentation Before Implementation",
-        "\n  ".join(parts),
-        width=960, height=415,
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_mission_control_2d() -> str:
-    parts = [
-        draw_card(44, 115, 235, 90, "slate", "docs/ & .git/ & logs/", "Markdown AST · HEAD · Logs", "WORKSPACE"),
-        draw_card(360, 115, 240, 90, "sky", "parser.js + server.js", "Zero-Dep Node · SSE Stream", "DAEMON :4200"),
-        draw_card(680, 115, 235, 90, "indigo", "In-IDE Bento UI", "Task #0 Top · DD-MM-YYYY", "VIEWPORT"),
-        draw_card(360, 265, 240, 76, "rose", "Local Security Guard", "127.0.0.1 · Host + CSRF", "HARDENED"),
-        draw_arrow(279, 160, 360, 160, "#38bdf8", "Watch"),
-        draw_arrow(600, 160, 680, 160, "#818cf8", "SSE"),
-        draw_arrow(480, 265, 480, 205, "#fb7185", "Enforce", label_dx=34, label_dy=2),
-    ]
-    return wrap_svg(
-        "In-IDE Project-Manager-Dashboard Architecture",
-        "Zero-Dependency Local Daemon (127.0.0.1:4200) · Live SSE Telemetry & AC Engine",
-        "\n  ".join(parts),
-        width=960, height=405,
-        legend=[("slate", "Workspace"), ("sky", "Daemon"), ("indigo", "IDE Viewport"), ("rose", "Security")],
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_cicd_devops_2d() -> str:
-    gates = [
-        ("sky", "GATE 1", "Lint & Format", "ESLint · Prettier"),
-        ("indigo", "GATE 2", "Docs & Manifest", "check_docs · manifest"),
-        ("emerald", "GATE 3", "Test Suites", "run-tests.js (10/10)"),
-        ("rose", "GATE 4", "Secret Scan", "Gitleaks · Regex"),
-    ]
-    parts = []
-    w, gap, x0 = 198, 32, 36
-    for i, (ck, badge, title, sub) in enumerate(gates):
-        x = x0 + i * (w + gap)
-        parts.append(draw_card(x, 128, w, 92, ck, title, sub, badge))
-        if i < len(gates) - 1:
-            parts.append(draw_arrow(x + w, 174, x + w + gap, 174, "#34d399"))
-    parts.append('<rect x="36" y="264" width="888" height="58" rx="10" fill="#022c22" stroke="#34d399" stroke-width="1.4"/>')
-    parts.append('<text x="480" y="298" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#d1fae5">Zero-Error Release Gate Passed -> /release-check-ca-agent Approved</text>')
-    return wrap_svg(
-        "CI/CD & Quality Gate Pipeline",
-        ".github/workflows/frameworks-ci.yml · Automated Zero-Error Release Verification",
-        "\n  ".join(parts),
-        width=960, height=385,
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_feature_lifecycle_2d() -> str:
-    states = [
-        ("violet", "STATE 1", "PROTOTYPE", "Phase 2 Sensory Demo"),
-        ("sky", "STATE 2", "DRAFT", "AC-FEAT###-## Authoring"),
-        ("amber", "STATE 3", "IN REVIEW", "/spec-check-ca-agent"),
-        ("emerald", "STATE 4", "APPROVED", "APR-### · TDD Locked"),
-    ]
-    parts = []
-    w, gap, x0 = 198, 32, 36
-    for i, (ck, badge, title, sub) in enumerate(states):
-        x = x0 + i * (w + gap)
-        parts.append(draw_card(x, 120, w, 92, ck, title, sub, badge))
-        if i < len(states) - 1:
-            parts.append(draw_arrow(x + w, 166, x + w + gap, 166, "#38bdf8"))
-
-    # Change Request feedback loop from APPROVED -> IN REVIEW
-    parts.append('<path d="M 825 212 L 825 272 L 595 272 L 595 212" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrow-fbbf24)"/>')
-    parts.append('<text x="710" y="290" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600" fill="#fbbf24">CR-### Change Request (/change-request-ca-agent)</text>')
-
-    return wrap_svg(
-        "Feature Spec Lifecycle & Change Control",
-        "PROTOTYPE -> DRAFT -> IN REVIEW -> APPROVED (APR-###) -> CR-###",
-        "\n  ".join(parts),
-        width=960, height=360,
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-def build_executive_overview_2d() -> str:
-    parts = [
-        # Stage A container (left)
-        '<rect x="36" y="92" width="420" height="210" rx="12" fill="#0b1120" stroke="#334155" stroke-width="1.4"/>',
-        '<text x="52" y="116" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#c084fc">STAGE A — VIBE DISCOVERY &amp; SENSORY DEMO</text>',
-        draw_card(52, 132, 184, 150, "sky", "Phase 1: Architecture", "Domain · HLD/LLD · Tokens", "PHASE 1"),
-        draw_card(256, 132, 184, 150, "violet", "Phase 2: Sensory Demo", "PROTOTYPE -> DRAFT (:3000)", "PHASE 2"),
-
-        # Visual Sign-Off arrow Stage A -> Stage B
-        draw_arrow(456, 197, 504, 197, "#34d399", "Sign-Off", label_dy=-9),
-
-        # Stage B container (right)
-        '<rect x="504" y="92" width="420" height="210" rx="12" fill="#0b1120" stroke="#334155" stroke-width="1.4"/>',
-        '<text x="520" y="116" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#34d399">STAGE B — SPEC LOCK, TDD &amp; RELEASE</text>',
-        draw_card(520, 132, 184, 150, "emerald", "Phase 3: Spec & TDD", "APPROVED · Red-Green", "PHASE 3"),
-        draw_card(724, 132, 184, 150, "amber", "Phase 4: Audit & Ship", "/review · /security · /release", "PHASE 4"),
-
-        # Governance arrows down to Shared Core
-        draw_arrow(246, 302, 246, 354, "#818cf8", "Governed By", label_dx=46, label_dy=0),
-        draw_arrow(714, 302, 714, 354, "#38bdf8", "Enforced By", label_dx=46, label_dy=0),
-
-        # Unified Governance & Mission Control Base
-        '<rect x="36" y="354" width="888" height="148" rx="12" fill="#0b1120" stroke="#475569" stroke-width="1.5"/>',
-        '<text x="52" y="378" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#94a3b8">UNIFIED GOVERNANCE &amp; MISSION CONTROL CORE</text>',
-        draw_card(52, 394, 272, 92, "indigo", ".agents/ Asset Engine", "18 Commands · 18 Skills · Hooks", "PORTABLE"),
-        draw_card(344, 394, 272, 92, "sky", "In-IDE Mission Control", "Zero-Dep Daemon (Port 4200)", "TELEMETRY"),
-        draw_card(636, 394, 272, 92, "slate", "docs/ Governance Engine", "Plan · Prompts · Spec · ADRs", "CONTRACTS"),
-    ]
-    return wrap_svg(
-        "SDD-Vibe 1-in-2 Executive Overview",
-        "Frontend-First Sensory Discovery + Contract-First TDD & Unified Governance",
-        "\n  ".join(parts),
-        width=960, height=565,
-        legend=[("sky", "Architecture"), ("violet", "Vibe UI"), ("emerald", "TDD"), ("amber", "Audit/Ship"), ("indigo", "Governance")],
-        mode_label="SDD-Vibe · Editorial 2D", is_3d=False,
-    )
-
-
-# ==============================================================================
-# VALIDATION & GALLERY GENERATION
-# ==============================================================================
-
-def verify_svg_bounds(name: str, svg_content: str) -> None:
-    ET.fromstring(svg_content)
-    vb_m = re.search(r'viewBox="([^"]+)"', svg_content)
-    assert vb_m, f"{name}: missing viewBox"
-    _, _, vw, vh = map(float, vb_m.group(1).split())
-
-    xs, ys = [], []
-    for m in re.finditer(r'points="([^"]+)"', svg_content):
-        for pair in m.group(1).split():
-            x, y = map(float, pair.split(","))
-            xs.append(x)
-            ys.append(y)
-    for m in re.finditer(r'\b(?:x|x1|x2|cx)="([0-9.-]+)"', svg_content):
-        xs.append(float(m.group(1)))
-    for m in re.finditer(r'\b(?:y|y1|y2|cy)="([0-9.-]+)"', svg_content):
-        ys.append(float(m.group(1)))
-
-    if xs and ys:
-        assert min(xs) >= 0 and max(xs) <= vw, f"{name}: X bounds [{min(xs)}, {max(xs)}] exceed viewBox width {vw}"
-        assert min(ys) >= 0 and max(ys) <= vh, f"{name}: Y bounds [{min(ys)}, {max(ys)}] exceed viewBox height {vh}"
-
-
-def write_gallery(target_dir: Path, filenames: list[str]) -> None:
-    cards = "\n".join(
-        f'<section class="card"><h2>{escape(fn)}</h2><img src="{escape(fn)}" alt="{escape(fn)}" loading="lazy"/></section>'
-        for fn in filenames
-    )
-    html = f"""<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>SDD-Vibe Diagram Gallery (diagram-design)</title>
-  <style>
-    body {{ margin: 0; padding: 32px; background: #050811; color: #e2e8f0; font-family: Inter, Segoe UI, system-ui, sans-serif; }}
-    header {{ max-width: 1200px; margin: 0 auto 28px; }}
-    h1 {{ margin: 0 0 6px; font-size: 24px; color: #f8fafc; }}
-    p {{ margin: 0; color: #94a3b8; font-size: 14px; }}
-    .grid {{ max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 22px; }}
-    .card {{ background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; }}
-    .card h2 {{ margin: 0 0 10px; font-size: 13px; font-family: JetBrains Mono, Consolas, monospace; color: #38bdf8; }}
-    .card img {{ width: 100%; height: auto; display: block; border-radius: 8px; }}
-  </style>
-</head>
-<body>
-  <header>
-    <h1>SDD-Vibe Editorial Diagram Gallery</h1>
-    <p>9 Pure 3D Axonometric Diagrams + 7 Editorial 2D Diagrams (cathrynlavery/diagram-design standard)</p>
-  </header>
-  <main class="grid">{cards}</main>
-</body>
-</html>
-"""
-    (target_dir / "gallery.html").write_text(html, encoding="utf-8", newline="\n")
+    b.legend([("focal", "Canonical Source"), ("external", "Generated / Synced Target")])
+    return b.render()
 
 
 def generate_all() -> list[Path]:
     FW_DIAGRAMS.mkdir(parents=True, exist_ok=True)
     REPO_DIAGRAMS.mkdir(parents=True, exist_ok=True)
 
-    for old_name in OBSOLETE_SVGS:
-        for d in (FW_DIAGRAMS, REPO_DIAGRAMS):
-            p = d / old_name
+    for obsolete in OBSOLETE_SVGS:
+        for base in (FW_DIAGRAMS, REPO_DIAGRAMS):
+            p = base / obsolete
             if p.exists():
                 p.unlink()
 
     specs: dict[str, str] = {
-        # --- 9 Pure 3D Axonometric Diagrams ---
-        "3d-sdd-vibe-pipeline.svg": build_exploded_stack(
-            "SDD-Vibe: 1-in-2 Single Workflow (3D Stack)",
-            "Phase 1 Architecture -> Phase 2 Sensory Demo (:3000) -> Phase 3 TDD -> Phase 4 Ship",
+        "3d-sdd-vibe-pipeline.svg": _build_pipeline_diagram(
+            "sdd-vibe-pipeline",
+            "SDD-Vibe 1-in-2 Staged Pipeline",
+            "Plan & Task-Tracker -> System Design -> Frontend Prototype -> Backend & TDD -> Release",
             [
-                ("sky", "Phase 1: Architecture & Vibe", "Domain Research · HLD/LLD · Tokens"),
-                ("violet", "Phase 2: Frontend Sensory Demo", "PROTOTYPE -> DRAFT · Live UI (:3000)"),
-                ("emerald", "Phase 3: Spec Lock & TDD", "APPROVED Spec · Red-Green-Refactor"),
-                ("amber", "Phase 4: Quality Audit & Ship", "/review · /security-audit · /release"),
+                ("PHASE 1", "Plan & Tracker", "/plan-ca-agent · G1", "default"),
+                ("PHASE 2", "System Design", "/system-design · G2", "focal"),
+                ("STAGE A", "Frontend Demo", "/frontend-design :3k", "default"),
+                ("STAGE B", "Backend & TDD", "/backend-design + TDD", "default"),
+                ("GATE", "Verify & Ship", "/verify + release", "store"),
             ],
-            base_label=".agents/ (18 Commands & 18 Skills) + Dashboard (:4200)",
+            "STAGED WORKFLOW PIPELINE",
         ),
-        "3d-system-architecture.svg": build_exploded_stack(
-            "5-Tier System Architecture & Clean Layers (3D)",
-            "Presentation -> Edge/SSR -> API Gateway -> Domain Core -> Persistence",
+        "3d-system-architecture.svg": _build_layered_diagram(
+            "system-architecture",
+            "Tri-Framework System Architecture",
+            "Canonical .agents/ core, runtime IDE adapters, and Mission Control governance",
             [
-                ("slate", "Tier 5: Persistence & Cache", "PostgreSQL / RLS · Redis · Logs"),
-                ("emerald", "Tier 4: Domain & App Core", "Clean Entities · Use Cases · TDD"),
-                ("indigo", "Tier 3: API & Auth Gateway", "Zod Contracts · RBAC · Rate Limit"),
-                ("sky", "Tier 2: Edge & SSR", "Next.js / CDN · WAF · Headers"),
-                ("violet", "Tier 1: Client & Ingress", "Responsive UI · WCAG AA · TLS"),
-            ],
-        ),
-        "3d-testing-pyramid.svg": build_pyramid_3d(),
-        "3d-security-defense.svg": build_exploded_stack(
-            "Defense-in-Depth Security Stack (3D)",
-            "SAST · Secret Redaction · AuthN/RBAC · Row-Level Security",
-            [
-                ("slate", "Layer 1: Data & RLS Isolation", "Tenant Policies · Encrypted Secrets"),
-                ("rose", "Layer 2: SAST & Secret Scan", "Gitleaks · Semgrep · /security-audit"),
-                ("amber", "Layer 3: AuthN, RBAC & 2FA", "Signed Sessions · CSRF · Rate Limit"),
-                ("sky", "Layer 4: Input & Edge Guard", "Zod Schemas · Upload Magic Bytes"),
+                ("CORE", "Canonical .agents/ Hub", "Commands, Skills, Hooks, Config Templates", "focal"),
+                ("RUNTIME", "IDE & Tooling Adapters", "Antigravity, Claude, Cursor, Windsurf, Codex, Copilot", "external"),
+                ("GOVERN", "Specs, ADRs & Task-Tracker", "docs/features/, docs/agents/, Task-Tracking.xlsx", "default"),
+                ("VERIFY", "Quality, Security & Dashboard", "check_docs.py, ai_security_check.py, :4200/:4300/:4400", "store"),
             ],
         ),
-        "3d-database-persistence.svg": build_exploded_stack(
-            "Persistence & Zero-Downtime Migration Stack (3D)",
-            "Schema Contract -> Expand/Contract Migration -> RLS & Backup",
+        "3d-testing-pyramid.svg": _build_layered_diagram(
+            "testing-pyramid",
+            "Red-Green-Refactor Testing & Eval Stack",
+            "Fast unit tests at the base up to ADLC trajectory and red-team evals",
             [
-                ("slate", "Backup & Point-in-Time Recovery", "Pre-Migration Snapshot · Rollback"),
-                ("emerald", "Primary Store + RLS", "Parameterized SQL · Indexes"),
-                ("indigo", "Migration & Seed Layer", "Reversible Up/Down DDL"),
-                ("sky", "Repository & Query Layer", "Typed Contracts · N+1 Guard"),
+                ("E2E / EVAL", "E2E & ADLC Agent Evals", "Playwright, Golden, Trajectory & Red-Team Evals", "focal"),
+                ("CONTRACT", "Integration & API Contracts", "REST/GraphQL schema, RLS & auth boundary tests", "default"),
+                ("UNIT", "Deterministic Unit & Lint", "Red-Green-Refactor AC-* -> TEST-* suite", "store"),
             ],
         ),
-        "3d-api-gateway.svg": build_exploded_stack(
-            "API Contract & Request Lifecycle (3D)",
-            "docs/apis.md -> Schema Validation -> Auth Guard -> Deterministic JSON",
+        "3d-security-defense.svg": _build_layered_diagram(
+            "security-defense",
+            "Defense-in-Depth Security Architecture",
+            "Pre-tool guardrails, OWASP LLM/Agentic checks, and secret scanning",
             [
-                ("emerald", "Structured JSON Response", "Semantic HTTP Codes · Zero Leaks"),
-                ("indigo", "Domain Service Execution", "Idempotency · Transaction Scope"),
-                ("amber", "AuthN / RBAC Middleware", "401/403 Guards · Rate Limiting"),
-                ("sky", "Zod / Schema Validation", "400/422 Field-Level Errors"),
+                ("PERIMETER", "Pre-Tool & Input Guardrails", "pre_tool_guard.py, prompt injection & path checks", "focal"),
+                ("APP / AUTH", "AuthN, RBAC & RLS", "Session guards, least-privilege policies & validation", "default"),
+                ("SAST / SEC", "Static Audit & Secret Scan", "ai_security_check.py, gitleaks, dependency audit", "store"),
             ],
         ),
-        "3d-token-optimization.svg": build_exploded_stack(
-            "Dual-Budget Token Optimization Architecture (3D)",
-            "50-80% Savings on Routine Work · Full-Potential Models on Planning & Security",
+        "3d-database-persistence.svg": _build_layered_diagram(
+            "database-persistence",
+            "Database & Persistence Architecture",
+            "Local SQLite development mode and production PostgreSQL with RLS",
             [
-                ("emerald", "Tier 3: Context & Cache Layer", "Prompt Caching · Memory Lanes"),
-                ("sky", "Tier 2: Routine Execution", "Flash/Fast Tier · Bounded Edits"),
-                ("violet", "Tier 1: Deep Reasoning Gates", "Pro/Opus Tier · Plan & Security"),
+                ("CONTRACT", "Domain Entities & Migrations", "docs/database.md, versioned schema migrations", "default"),
+                ("ENGINE", "Transactional Repository Layer", "SQLite (:4000/:4100/:4002) & PostgreSQL Pool", "focal"),
+                ("POLICY", "Row-Level Security & Audit", "Tenant isolation, backups & query-plan checks", "store"),
             ],
         ),
-        "3d-cross-ide-portability.svg": build_hub_3d(
-            "Cross-IDE Portability Engine (3D Sync Hub)",
-            "Canonical .agents/ -> scripts/sync_ide_adapters.py -> 8 AI Coding IDEs",
-            (-75, -75, 140, 150, 150, 30, "indigo", "Canonical .agents/", "18 Commands · 18 Skills · Hooks"),
+        "3d-api-gateway.svg": _build_pipeline_diagram(
+            "api-gateway",
+            "API Gateway & Request Lifecycle",
+            "Edge validation, auth guard, rate limiting, and service dispatch",
             [
-                (-250, 20, 0, 150, 110, 24, "sky", "Claude & Antigravity", ".claude/ · .agents/workflows/"),
-                (20, -250, 0, 150, 110, 24, "violet", "Cursor & Windsurf", ".cursor/ · .windsurf/"),
-                (-120, 175, 0, 150, 110, 24, "emerald", "Codex & Copilot", ".codex/ · .github/prompts/"),
-                (175, -120, 0, 150, 110, 24, "amber", "OpenCode & Trae", "AGENTS.md Discovery"),
+                ("CLIENT", "Web / Mobile Client", "HTTPS JSON / SSE stream", "external"),
+                ("GUARD", "Auth & Rate Limit", "Bearer / Session + RBAC", "focal"),
+                ("ROUTER", "API Route Handler", "Schema validation & DTO", "default"),
+                ("DATA", "Persistence & Logs", "DB transaction + logs/", "store"),
             ],
-            legend=[("indigo", "Canonical Hub"), ("sky", "Claude/AGY"), ("violet", "Cursor/Windsurf"), ("emerald", "Codex/Copilot"), ("amber", "OpenCode/Trae")],
+            "REQUEST & RESPONSE BOUNDARY",
         ),
-        "3d-agentic-ecosystem.svg": build_hub_3d(
-            "14-Team Agentic Ecosystem (3D Topology)",
-            "Just-In-Time Opt-In Activation · Main Agent + Team 14 Orchestrator",
-            (-75, -75, 140, 150, 150, 30, "indigo", "Main Orchestrator", "/team-ecosystem-ca-agent"),
+        "3d-token-optimization.svg": _build_pipeline_diagram(
+            "token-optimization",
+            "Dual-Budget JIT Model & Effort Routing",
+            "Low-effort lean models for intake/checks; high-effort models for architecture & security",
             [
-                (-250, 20, 0, 150, 110, 24, "amber", "Group 1: Strategy & PM", "Team 1 Kanban · Team 2 REA"),
-                (20, -250, 0, 150, 110, 24, "violet", "Group 2: Design & Build", "Team 3 UI/UX · Team 4 Dev"),
-                (-120, 175, 0, 150, 110, 24, "emerald", "Group 3: Verify & Ops", "Teams 5-8 QA · Teams 9-10 Ops"),
-                (175, -120, 0, 150, 110, 24, "sky", "Group 4: Docs & Growth", "Teams 11-13 · Team 14 Guider"),
+                ("INTAKE", "Job & Complexity Triage", "route_model.py · scope check", "default"),
+                ("LEAN", "Routine & Lookup Tier", "low effort · fast/flash", "store"),
+                ("MEDIUM", "Feature & UI Build", "medium effort · balanced", "default"),
+                ("DEEP", "Plan, TDD & Security", "high effort · pro/thinking", "focal"),
             ],
-            legend=[("indigo", "Orchestrator"), ("amber", "Strategy"), ("violet", "Build"), ("emerald", "Verify/Ops"), ("sky", "Docs/Growth")],
+            "MODEL & EFFORT ROUTING",
         ),
-
-        # --- 8 Editorial 2D Diagrams (diagram-design style) ---
-        "workflow-executive-overview.svg": build_executive_overview_2d(),
-        "workflow-prompt-pipeline.svg": build_prompt_workflow_2d(),
-        "workflow-traceability-contract.svg": build_traceability_contract_2d(),
-        "workflow-staged-web-dev.svg": build_staged_web_dev_2d(),
-        "workflow-5step-cyclic-loop.svg": build_5step_cyclic_loop_2d(),
-        "flow-mission-control-dashboard.svg": build_mission_control_2d(),
-        "flow-cicd-devops.svg": build_cicd_devops_2d(),
-        "flow-feature-lifecycle.svg": build_feature_lifecycle_2d(),
+        "3d-cross-ide-portability.svg": _build_hub_diagram(
+            "cross-ide-portability",
+            "Cross-IDE Portability Engine",
+            "Single .agents/ canonical source synced at runtime to selected IDEs",
+            ("CANONICAL", ".agents/ Source of Truth", "Commands, Skills, Hooks & Configs"),
+            [
+                ("NATIVE", "Antigravity", ".agents/workflows/ & GEMINI.md", "default"),
+                ("RUNTIME", "Claude Code", ".claude/ & CLAUDE.md", "external"),
+                ("RUNTIME", "Cursor & Windsurf", ".cursor/ & .windsurf/", "external"),
+                ("RUNTIME", "Codex & Copilot", ".codex/ & .github/prompts/", "external"),
+            ],
+        ),
+        "3d-agentic-ecosystem.svg": _build_hub_diagram(
+            "agentic-ecosystem",
+            "14-Team Agentic Ecosystem Topology",
+            "Orchestrator + Team 14 Guider coordinating Groups 1-4",
+            ("ORCHESTRATOR", "/team-ecosystem-ca-agent", "Main Agent + Team 14 Guider"),
+            [
+                ("GROUP 1", "Strategy & PM", "Team 1 Kanban · Team 2 Arch", "default"),
+                ("GROUP 2", "Design & Build", "Team 3 UI/UX · Team 4 Dev/AI", "default"),
+                ("GROUP 3", "Verify & Ops", "Teams 5-8 QA · Teams 9-10 Ops", "default"),
+                ("GROUP 4", "Docs & Growth", "Teams 11-13 Docs/BI/Growth", "default"),
+            ],
+        ),
+        "workflow-executive-overview.svg": _build_pipeline_diagram(
+            "workflow-executive-overview",
+            "Executive Workflow Overview",
+            "End-to-end progression from Idea & Research through Staged Build and Release",
+            [
+                ("STEP 1", "Research & Plan", "/plan-ca-agent", "default"),
+                ("STEP 2", "System Design", "/system-design · G2", "focal"),
+                ("STEP 3", "Frontend Demo", "/frontend-design :3k", "default"),
+                ("STEP 4", "Backend & TDD", "/backend-design + TDD", "default"),
+                ("STEP 5", "Audit & Release", "/security + /verify", "store"),
+            ],
+            "EXECUTIVE DELIVERY FLOW",
+        ),
+        "workflow-prompt-pipeline.svg": _build_pipeline_diagram(
+            "workflow-prompt-pipeline",
+            "JIT Prompt & Verification Pipeline",
+            "Intent extraction, grill-me clarification, spec lock, and verified execution",
+            [
+                ("INTENT", "Scope & Domain Intake", "prune_domain + grill-me", "default"),
+                ("PROMPT", "JIT Prompt Builder", "Scope-matched prompts", "focal"),
+                ("LOCK", "Spec & Gate Check", "PROTOTYPE -> APPROVED", "default"),
+                ("VERIFY", "Evidence Gate", "Tests, logs & checks", "store"),
+            ],
+            "PROMPT-TO-EXECUTION LOOP",
+        ),
+        "workflow-traceability-contract.svg": _build_pipeline_diagram(
+            "workflow-traceability-contract",
+            "Spec-to-Code Traceability Contract",
+            "Every requirement maps to an Acceptance Criterion, Test ID, and Commit",
+            [
+                ("SPEC", "Feature / Agent Spec", "docs/features/ & agents/", "default"),
+                ("CRITERIA", "Acceptance Criteria", "AC-001 .. AC-NNN", "focal"),
+                ("TESTS", "Automated Tests", "TEST-001 (Red -> Green)", "default"),
+                ("AUDIT", "Commit & Release Gate", "gitlogs & release-check", "store"),
+            ],
+            "TRACEABILITY CHAIN",
+        ),
+        "workflow-staged-web-dev.svg": _build_pipeline_diagram(
+            "workflow-staged-web-dev",
+            "Staged Web App Development",
+            "Frontend-First UI verification before backend persistence, auth, and production",
+            [
+                ("STAGE A", "Frontend Sensory Demo", "UI & seed data (:3000)", "focal"),
+                ("STAGE B", "Backend & Persistence", "APIs, DB & migrations", "default"),
+                ("STAGE C", "Auth & Security", "AuthN, RBAC, RLS & CSRF", "default"),
+                ("STAGE D", "Testing & Production", "E2E, CI/CD & monitoring", "store"),
+            ],
+            "PROGRESSIVE WEB APP STAGES",
+        ),
+        "workflow-5step-cyclic-loop.svg": _build_pipeline_diagram(
+            "workflow-5step-cyclic-loop",
+            "5-Step Cyclic Engineering Loop",
+            "Read, analyze, check guidelines, update docs, and implement one spec at a time",
+            [
+                ("STEP 1", "Read Prompt", "Scope & constraints", "default"),
+                ("STEP 2", "Analyze & Plan", "Impact, deps & risk", "default"),
+                ("STEP 3", "Check Docs & Rules", "docs/ & playbooks/", "focal"),
+                ("STEP 4", "Update Guidelines", "Living docs first", "default"),
+                ("STEP 5", "Build One Spec", "Spec-by-spec build", "store"),
+            ],
+            "NON-SPECULATIVE CYCLIC LOOP",
+        ),
+        "flow-mission-control-dashboard.svg": _build_pipeline_diagram(
+            "flow-mission-control-dashboard",
+            "Mission Control Dashboard Flow",
+            "Workspace scanner -> SQLite/API -> Live Kanban, 5-Gate Pipeline & Telemetry",
+            [
+                ("SCAN", "Workspace Scanner", "Specs, Commands, Git", "default"),
+                ("API", "Fastify + SQLite", ":4000 / :4100 / :4002", "focal"),
+                ("UI", "React Mission Control", "Kanban & 5-Gate Flow", "default"),
+                ("SYNC", "One-Way Agent Bridge", "Read-only telemetry", "store"),
+            ],
+            "IN-IDE DASHBOARD ARCHITECTURE",
+        ),
+        "flow-cicd-devops.svg": _build_pipeline_diagram(
+            "flow-cicd-devops",
+            "CI/CD & Verification Gate Flow",
+            "Parity, docs, manifest, security, evals, and build/test checks",
+            [
+                ("PARITY", "Framework Parity & Docs", "parity + check_docs.py", "default"),
+                ("SECURITY", "SAST & Secret Scan", "ai_security + gitleaks", "focal"),
+                ("TESTS", "Unit, Eval & Build", "run-tests + evals", "default"),
+                ("DEPLOY", "Release Gate", "release-check + smoke", "store"),
+            ],
+            "AUTOMATED CI/CD PIPELINE",
+        ),
+        "flow-feature-lifecycle.svg": _build_pipeline_diagram(
+            "flow-feature-lifecycle",
+            "Feature Spec Lifecycle",
+            "PROTOTYPE -> DRAFT -> IN REVIEW -> APPROVED -> IMPLEMENTED",
+            [
+                ("PROTOTYPE", "Stage A UI Prototype", "Visual demo & seed state", "default"),
+                ("DRAFT", "Draft Specification", "AC-* & system design", "default"),
+                ("REVIEW", "Manual Gate Review", "Task-Tracker sign-off", "focal"),
+                ("APPROVED", "Locked Spec & TDD", "Red-Green-Refactor", "store"),
+            ],
+            "SPECIFICATION STATE MACHINE",
+        ),
     }
 
     written: list[Path] = []
     for filename, svg_content in specs.items():
-        verify_svg_bounds(filename, svg_content)
+        ET.fromstring(svg_content)
         fw_path = FW_DIAGRAMS / filename
         fw_path.write_text(svg_content, encoding="utf-8", newline="\n")
         shutil.copy2(fw_path, REPO_DIAGRAMS / filename)
         written.append(fw_path)
 
     filenames = list(specs.keys())
-    write_gallery(FW_DIAGRAMS, filenames)
-    write_gallery(REPO_DIAGRAMS, filenames)
+    write_gallery(FW_DIAGRAMS, filenames, specs)
+    write_gallery(REPO_DIAGRAMS, filenames, specs)
 
-    print(f"Generated, XML-validated, and bounds-checked {len(written)} SVG diagrams (9 Pure 3D + 7 Editorial 2D) + gallery.html.")
+    print(f"Generated and XML-validated {len(written)} diagram-design 2D SVGs + gallery.html.")
     return written
+
+
+def write_gallery(target_dir: Path, filenames: list[str], specs: dict[str, str] | None = None) -> None:
+    cards = []
+    for name in filenames:
+        title = name.replace(".svg", "").replace("3d-", "").replace("-", " ").title()
+        svg_inline = specs[name] if specs and name in specs else ""
+        cards.append(
+            f'<article class="card">'
+            f'<header><h2>{escape(title)}</h2><code>{escape(name)}</code></header>'
+            f'<div class="diagram-scroll">{svg_inline}</div>'
+            f"</article>"
+        )
+    html = f"""<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Agentic-SDD-Vibe Diagram Gallery</title>
+  <style>
+    :root {{ --paper: {PAPER}; --paper-2: {PAPER_2}; --ink: {INK}; --muted: {MUTED}; --rule: {RULE_SOLID}; --accent: {ACCENT}; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; padding: 32px; background: var(--paper); color: var(--ink); font-family: {SANS_FONT}; }}
+    h1 {{ font-family: {SERIF_FONT}; font-size: 30px; font-weight: 400; margin: 0 0 6px; }}
+    .sub {{ color: var(--muted); font-family: {MONO_FONT}; font-size: 12px; margin-bottom: 24px; }}
+    .grid {{ display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; }}
+    .card {{ background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }}
+    .card header {{ display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }}
+    .card h2 {{ font-size: 15px; font-weight: 600; margin: 0; }}
+    .card code {{ font-family: {MONO_FONT}; font-size: 11px; color: var(--accent); }}
+    .diagram-scroll {{ overflow-x: auto; }}
+    .diagram-scroll svg {{ min-width: 920px; display: block; }}
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <section>
+      <h1>Agentic-SDD-Vibe Diagram Gallery</h1>
+      <div class="sub">17 editorial 2D diagrams generated via diagram-design (no 3D slabs, no Mermaid)</div>
+    </section>
+    {"".join(cards)}
+  </main>
+</body>
+</html>
+"""
+    (target_dir / "gallery.html").write_text(html, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

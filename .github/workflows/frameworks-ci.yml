@@ -26,10 +26,10 @@ jobs:
         run: npm install --no-save eslint@8 prettier@3
       - name: ESLint check (${{ matrix.framework }})
         working-directory: ${{ matrix.framework }}
-        run: npx eslint scripts/ tests/ --max-warnings 0
+        run: npx eslint --config .agents/templates/configs/eslintrc.json scripts/ tests/ --max-warnings 0
       - name: Prettier format check (${{ matrix.framework }})
         working-directory: ${{ matrix.framework }}
-        run: npx prettier --check .eslintrc.json .prettierrc package.json scripts/run-tests.js tests/test_framework_scripts.js
+        run: npx prettier --config .agents/templates/configs/prettierrc.json --ignore-path .agents/templates/configs/prettierignore --check .agents/templates/configs/eslintrc.json .agents/templates/configs/prettierrc.json package.json scripts/run-tests.js tests/test_framework_scripts.js
 
   docs-and-specs:
     runs-on: ubuntu-latest

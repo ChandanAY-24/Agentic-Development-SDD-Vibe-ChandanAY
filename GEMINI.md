@@ -4,7 +4,7 @@
 > **Canonical System Instruction:** This document defines the primary behavioral contract for Google Antigravity, Gemini CLI, and autonomous coding agents operating within **`Agentic-SDD-Vibe`**.
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Cross-IDE Portability Engine 3D Sync Hub](docs/diagrams/3d-cross-ide-portability.svg)
+![Cross-IDE Portability Engine](docs/diagrams/3d-cross-ide-portability.svg)
 
 ---
 
@@ -18,17 +18,17 @@ This repository provides **3 standalone engineering frameworks** tailored by dev
 ---------------------------------------------------------------------------------------------
 1. vibe-code-framework/             Vibe-Coding Only (Frontend-First Sensory Demo :3000)
    * Audience: Non-Coder / Basic Coding Knowledge
-   * Commands: Optional (9 default *-ca-agent commands)
+   * Commands: Optional (12 default *-ca-agent commands)
    * Status:   WARNING - Not good for production (prototypes, demos & learning only)
 
 2. sdlc-framework/                  Full SDLC (Vibe UI + Formal Spec Lock + TDD + SAST)
    * Audience: Junior, Intermediate, Senior & Advanced Developers
-   * Commands: Mandatory (17 canonical *-ca-agent commands)
+   * Commands: Mandatory (20 canonical *-ca-agent commands)
    * Status:   Great approach for production (web apps, SaaS, APIs, DBs & auth)
 
 3. adlc-framework/                  Full Orchestration (ADLC + 14-Team Ecosystem + Evals + FDE)
    * Audience: Senior & Advanced Developers
-   * Commands: Mandatory (32 *-ca-agent commands: 17 canonical + 15 team commands)
+   * Commands: Mandatory (35 *-ca-agent commands: 20 canonical + 15 team commands)
    * Status:   Best approach for production (AI agents, RAG, MCP, ML/CV & enterprise)
 =============================================================================================
 ```
@@ -54,7 +54,7 @@ When an agent session begins, defer to the canonical framework instructions:
 
 ### Directive 2: Mandatory Step 0 Slash Command Activation
 Before creating any application code or directories:
-- **Chat Dropdown:** Verify that all `9` optional Vibe commands (`vibe-code-framework/`), `17` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `32` ADLC+Team commands (`adlc-framework/`: `17` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
+- **Chat Dropdown:** Verify that all `12` optional Vibe commands (`vibe-code-framework/`), `20` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `35` ADLC+Team commands (`adlc-framework/`: `20` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
 - **Terminal CLI:** Verify command contracts exist via `ls sdlc-framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
 
 ### Directive 3: Canonical Agent Authority & JIT External Resource Gate
@@ -109,14 +109,17 @@ Before creating any application code or directories:
 
 ---
 
-## 3. Collision-Free Slash Commands (17 SDLC · 32 ADLC+Team)
+## 3. Collision-Free Slash Commands (12 Vibe · 20 SDLC · 35 ADLC+Team)
 
 All custom slash commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens:
 
 | Slash Command | File Location | Operational Scope |
 |---|---|---|
-| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `17` SDLC commands (`sdlc-framework/`) or `32` ADLC+Team commands (`adlc-framework/`), skills, and hooks for the current IDE. |
-| `/plan-ca-agent` | `.agents/commands/plan-ca-agent.md` | Pre-development research, architecture proposal, and plan artifact generation in read-only mode. |
+| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `12` Vibe, `20` SDLC, or `35` ADLC+Team commands, skills, runtime configs, and JIT hooks for the current IDE. |
+| `/plan-ca-agent` | `.agents/commands/plan-ca-agent.md` | Deep web research, domain-scope pruning, feature selection, and Task-Tracker Gate #1. |
+| `/system-design-ca-agent` | `.agents/commands/system-design-ca-agent.md` | Dedicated System Design & Architecture (DDD, 17-Pillar, editorial 2D SVG via `diagram-design`) → Gate #2. |
+| `/frontend-design-ca-agent` | `.agents/commands/frontend-design-ca-agent.md` | Dedicated Frontend Research Team (Golden Rules, 2–3 concepts, Landing/Home/Login/Dashboard, seed prototype) → Gates #3/#4. |
+| `/backend-design-ca-agent` | `.agents/commands/backend-design-ca-agent.md` | Dedicated Backend / BaaS Design (API contracts, DB schema, AuthN/AuthZ, RLS) → Gate #5. |
 | `/run-ca-agent` | `.agents/commands/run-ca-agent.md` | Documented local startup and runtime verification; reports observed URLs. |
 | `/tdd-ca-agent` | `.agents/commands/tdd-ca-agent.md` | Red-Green-Refactor test-driven implementation cycle; requires approved spec version and failing tests. |
 | `/testing-ca-agent` | `.agents/commands/testing-ca-agent.md` | Targeted test suite execution and failure reporting without altering application code. |

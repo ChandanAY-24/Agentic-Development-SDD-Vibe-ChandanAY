@@ -8,9 +8,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **Separated Staged Design Commands (`12` Vibe / `20` SDLC / `35` ADLC):**
+  - Added `/system-design-ca-agent` (HLD/LLD, DDD, 17-Pillar architecture, `cathrynlavery/diagram-design` SVG-first / 3D / non-overlapping Mermaid diagrams), `/frontend-design-ca-agent` (Golden Rules of Design, 2–3 explored directions, MotionSites.ai / Mobbin / Pinterest / Awwwards references, Public Landing / Home / Login / Dashboard blueprints, seed-data prototype), and `/backend-design-ca-agent` (API contracts, DB schema, BaaS rules, RBAC/RLS) across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/`.
+- **Permission-Gated External Skill Installer & Domain-Scope Pruning:**
+  - Added `.agents/skills/external-skills-registry.json` and `scripts/external_skills.py` (`check`, `request-install`, `install --approved`) for `diagram-design`, `vercel-agent-skills`, `astryx`, `21st-dev`, `claude-frontend-design`, `modern-web-guidance`, `awesome-design-skills`, `ui-ux-pro-max`, `impeccable`, `emil-design-eng`, and `grill-me`.
+  - Added `.agents/domain-scopes.json` and `scripts/prune_domain_scope.py` to categorize requirements/files by domain (`saas-webapp`, `ecommerce-brand`, `website-landing`, `software-app`, `ai-agents-rag`, `ml-llm-cv`, `os-systems`) and prune irrelevant domain assets in universal projects.
+
+### Changed
+- **State File Rename & Universal Activation:**
+  - Renamed `.sdd-vibe.json` to `.adlc-sdlc-vibe.json` (with legacy read-fallback), added runtime-only config generation (`.prettierrc`, IDE adapters only when required), activated JIT hooks/skill resolution during activation, and fixed `manifest.py --check` & `check_docs.py` for universal/renamed projects.
+  - Updated `/plan-ca-agent` (working JIT `prompt-builder`, Task-Tracker Gate #1), `/change-request-ca-agent` (mid-flight `add-feature` / `modify-feature`), and `/implement-ca-agent` (staged gates + opt-in Git/GitHub).
 - **Portable Unified Skill Suite (`ca-skills-guide/`):**
   - Self-contained, zero-dependency Python `3.9+` skill suite (`activate.py`, `sync_ide.py`, `doctor.py`, `build_bundle.py`) supporting `auto`, `vibe`, `sdlc`, and `adlc` modes across Antigravity, Claude Code, Cursor, Windsurf, Codex, and GitHub Copilot.
-  - Deduplicated `ca-skills-guide/bundles/` (`87` unique assets: `9`/`17`/`32` commands, `16`/`23`/`27` skills, `11` templates, and `hooks.json`) with `unittest` coverage (`ca-skills-guide/tests/test_ca_skills_guide.py`).
+  - Deduplicated `ca-skills-guide/bundles/` (`111` unique assets: `12`/`20`/`35` commands, `22`/`26`/`30` skills, templates, `domain-scopes.json`, `external-skills-registry.json`, and `hooks.json`) with `unittest` coverage (`15` tests).
 - **Minimum Necessary Complexity (MNC), Reasoning, Routing & Task Tracking:**
   - Added `mnc-guardrail` skill and `docs/minimum-necessary-complexity.md` (3-Question Rule & 8-Point Overengineering Audit) across all three frameworks and `ca-skills-guide`.
   - Added `scripts/check_reasoning.py`, `scripts/route_model.py`, and `scripts/task_tracker.py` across all three frameworks and `ca-skills-guide`.

@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "skills": {
+    "diagram-design": {
+      "repo": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "install_cmd": "npx --yes skills add cathrynlavery/diagram-design --yes",
+      "surfaces": ["architecture", "system-design", "diagram"],
+      "local_names": ["diagram-design"],
+      "why_now": "54 editorial diagram types in self-contained HTML + SVG (no shadows, no Mermaid slop) for docs/system-architecture.md."
+    },
+    "vercel-agent-skills": {
+      "repo": "vercel-labs/agent-skills",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "install_cmd": "npx --yes skills add vercel-labs/agent-skills --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "react", "nextjs"],
+      "local_names": ["vercel-react-best-practices", "web-design-guidelines", "agent-skills"],
+      "why_now": "Official Vercel React, Next.js, and Web Interface Design guidelines for production-grade UI."
+    },
+    "astryx": {
+      "repo": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "install_cmd": "npx --yes skills add meta/astryx --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "design-system"],
+      "local_names": ["astryx"],
+      "why_now": "Customizable, agent-ready open-source design system for cohesive component tokens."
+    },
+    "21st-dev": {
+      "repo": "21st-dev/magic-mcp",
+      "url": "https://21st.dev",
+      "install_cmd": "npx --yes skills add 21st-dev/magic-mcp --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "components"],
+      "local_names": ["21st-dev", "magic-mcp"],
+      "why_now": "High-craft modern UI component patterns for Public Landing Pages, Home Pages, and Login Pages."
+    },
+    "claude-frontend-design": {
+      "repo": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "install_cmd": "npx --yes skills add anthropics/skills --skill frontend-design --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "local_names": ["frontend-design"],
+      "why_now": "Distinctive, intentional visual direction and typography avoiding generic AI-generated templates."
+    },
+    "modern-web-guidance": {
+      "repo": "modern-web-guidance",
+      "url": "https://github.com/vercel-labs/agent-skills",
+      "install_cmd": "npx --yes skills add vercel-labs/agent-skills --skill web-design-guidelines --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "local_names": ["modern-web-guidance", "web-design-guidelines"],
+      "why_now": "Modern web accessibility, layout, and interaction craft guidelines."
+    },
+    "awesome-design-skills": {
+      "repo": "bergside/awesome-design-skills",
+      "url": "https://github.com/bergside/awesome-design-skills",
+      "install_cmd": "npx --yes skills add bergside/awesome-design-skills --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "brand"],
+      "local_names": ["awesome-design-skills"],
+      "why_now": "Curated DESIGN.md and SKILL.md design-system references across SaaS, brand, and editorial products."
+    },
+    "ui-ux-pro-max": {
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "install_cmd": "npx --yes skills add nextlevelbuilder/ui-ux-pro-max-skill --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "local_names": ["ui-ux-pro-max-skill", "ui-ux-pro-max"],
+      "why_now": "80+ design styles, ~200 industry palettes, and 70+ font pairings."
+    },
+    "impeccable": {
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "install_cmd": "npx --yes skills add pbakaus/impeccable --yes",
+      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "local_names": ["impeccable"],
+      "why_now": "Heuristic UX/a11y critique, polish, and DESIGN.md direction."
+    },
+    "emil-design-eng": {
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "install_cmd": "npx --yes skills add emilkowalski/skills --yes",
+      "surfaces": ["landing", "home", "frontend", "animation", "3d"],
+      "local_names": ["emil-design-eng", "animate", "emilkowalski-skills"],
+      "why_now": "Production motion physics, easing, and tactile micro-interaction engineering."
+    },
+    "grill-me": {
+      "repo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "install_cmd": "npx --yes skills add mattpocock/skills --skill grill-me --yes",
+      "surfaces": ["plan", "architecture", "requirements"],
+      "local_names": ["grill-me", "grilling"],
+      "why_now": "Relentless pre-planning design interrogation to resolve ambiguities before coding."
+    }
+  },
+  "inspiration_references": [
+    {"name": "MotionSites.ai", "url": "https://motionsites.ai", "focus": "Animated, 3D, and interactive SaaS/landing references"},
+    {"name": "Mobbin", "url": "https://mobbin.com", "focus": "Real-world SaaS, mobile, onboarding, and login flows"},
+    {"name": "Pinterest", "url": "https://pinterest.com", "focus": "Visual moodboards, editorial layouts, typography, and color"},
+    {"name": "Awwwards", "url": "https://www.awwwards.com", "focus": "Award-winning portfolio, 3D, and motion-crafted sites"},
+    {"name": "Dribbble", "url": "https://dribbble.com", "focus": "Component micro-interactions and visual UI polish"},
+    {"name": "Godly", "url": "https://godly.website", "focus": "High-craft landing pages and creative direction"},
+    {"name": "Land-book", "url": "https://land-book.com", "focus": "Public landing page and hero composition benchmarks"}
+  ]
+}

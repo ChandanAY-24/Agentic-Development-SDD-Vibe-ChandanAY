@@ -8,7 +8,14 @@ argument-hint: "[TASK-### and FEAT-### version]"
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDLC 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence.
+**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence. *(Canonical command: `/implement-ca-agent`; also covers `/impliment-ca-agent` typo/alias.)*
+
+## Pre-Flight JIT Gate
+
+1. **MUST** run `python scripts/resolve_skills.py --command /implement-ca-agent --auto`.
+2. **MUST** run `python scripts/route_model.py --command /implement-ca-agent --job bounded-api` (automatically escalates to `high` / `deep-think` for auth, security, schema, or >200-line diffs).
+3. **MUST** verify prerequisite stage gates: Stage A frontend prototype requires Gate #3 (`FrontendDesign`); Stage B/C backend/BaaS implementation requires Gate #4 (`FrontendPrototype`) & Gate #5 (`BackendDesign`).
+4. **Git/GitHub Opt-In:** Never create branches, commit, or push automatically unless the developer explicitly requests Git/GitHub actions.
 
 ## When to run
 

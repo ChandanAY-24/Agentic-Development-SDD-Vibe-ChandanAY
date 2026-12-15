@@ -1,53 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 626" width="100%" role="img" aria-label="Persistence &amp; Zero-Downtime Migration Stack (3D)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 408" role="img" aria-labelledby="t-database-persistence d-database-persistence" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-database-persistence">Database &amp; Persistence Architecture</title>
+  <desc id="d-database-persistence">Local SQLite development mode and production PostgreSQL with RLS</desc>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    <pattern id="bgGrid" width="40" height="23.1" patternUnits="userSpaceOnUse"><path d="M 0 11.55 L 20 0 L 40 11.55 L 20 23.1 Z" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.5"/></pattern>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.42"/>
-    </filter>
-    <marker id="arrow-64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
-    <marker id="arrow-38bdf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/></marker>
-    <marker id="arrow-818cf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#818cf8"/></marker>
-    <marker id="arrow-c084fc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/></marker>
-    <marker id="arrow-34d399" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/></marker>
-    <marker id="arrow-fbbf24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/></marker>
-    <marker id="arrow-fb7185" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/></marker>
+    <pattern id="dot-grid-database-persistence" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
   </defs>
-  <rect width="960" height="626" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect width="960" height="626" rx="14" fill="url(#bgGrid)"/>
-  <text x="32" y="38" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">Persistence &amp; Zero-Downtime Migration Stack (3D)</text>
-  <text x="32" y="58" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" fill="#94a3b8">Schema Contract -&gt; Expand/Contract Migration -&gt; RLS &amp; Backup</text>
-  <g filter="url(#glow)">
-  <line x1="516.4" y1="524.4" x2="516.4" y2="160.4" stroke="#475569" stroke-width="1.5" stroke-dasharray="5,5"/>
-  <polygon points="379.5,478.2 552.7,564.8 552.7,586.8 379.5,500.2" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="653.2,514.6 552.7,564.8 552.7,586.8 653.2,536.6" fill="#0f172a" stroke="#94a3b8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="480.0,428.0 653.2,514.6 552.7,564.8 379.5,478.2" fill="#334155" stroke="#94a3b8" stroke-width="1.6"/>
-  <text x="516.4" y="492.4" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#f1f5f9">Backup &amp; Point-in-Time Recovery</text>
-  <text x="516.4" y="509.4" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Pre-Migration Snapshot · Rollback</text>
-  <polygon points="379.5,374.2 552.7,460.8 552.7,482.8 379.5,396.2" fill="#047857" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="653.2,410.6 552.7,460.8 552.7,482.8 653.2,432.6" fill="#065f46" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="480.0,324.0 653.2,410.6 552.7,460.8 379.5,374.2" fill="#059669" stroke="#34d399" stroke-width="1.6"/>
-  <text x="516.4" y="388.4" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#d1fae5">Primary Store + RLS</text>
-  <text x="516.4" y="405.4" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Parameterized SQL · Indexes</text>
-  <polygon points="379.5,270.2 552.7,356.8 552.7,378.8 379.5,292.2" fill="#4338ca" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="653.2,306.6 552.7,356.8 552.7,378.8 653.2,328.6" fill="#3730a3" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="480.0,220.0 653.2,306.6 552.7,356.8 379.5,270.2" fill="#4f46e5" stroke="#818cf8" stroke-width="1.6"/>
-  <text x="516.4" y="284.4" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff">Migration &amp; Seed Layer</text>
-  <text x="516.4" y="301.4" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Reversible Up/Down DDL</text>
-  <polygon points="379.5,166.2 552.7,252.8 552.7,274.8 379.5,188.2" fill="#0369a1" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="653.2,202.6 552.7,252.8 552.7,274.8 653.2,224.6" fill="#075985" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="480.0,116.0 653.2,202.6 552.7,252.8 379.5,166.2" fill="#0284c7" stroke="#38bdf8" stroke-width="1.6"/>
-  <text x="516.4" y="180.4" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0f2fe">Repository &amp; Query Layer</text>
-  <text x="516.4" y="197.4" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Typed Contracts · N+1 Guard</text>
-  <line x1="603.0" y1="546.7" x2="649.0" y2="546.7" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="657.0" cy="546.7" r="11" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/><text x="657.0" y="550.7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#94a3b8">L1</text>
-  <line x1="603.0" y1="442.7" x2="649.0" y2="442.7" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="657.0" cy="442.7" r="11" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/><text x="657.0" y="446.7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#34d399">L2</text>
-  <line x1="603.0" y1="338.7" x2="649.0" y2="338.7" stroke="#818cf8" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="657.0" cy="338.7" r="11" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/><text x="657.0" y="342.7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#818cf8">L3</text>
-  <line x1="603.0" y1="234.7" x2="649.0" y2="234.7" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="3,3"/><circle cx="657.0" cy="234.7" r="11" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/><text x="657.0" y="238.7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#38bdf8">L4</text>
-  </g>
-  
-  <text x="932" y="602" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#64748b">SDD-Vibe · Pure 3D Axonometric</text>
+  <rect x="0" y="0" width="920" height="408" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="920" height="408" fill="url(#dot-grid-database-persistence)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Database &amp; Persistence Architecture</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Local SQLite development mode and production PostgreSQL with RLS</text>
+  <line x1="28" y1="64" x2="892" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 460 160 L 460 184" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 256 L 460 280" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="202" y="98" width="70" height="14" rx="2" fill="#2d3142"/>
+  <text x="237" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CONTRACT</text>
+  <text x="202" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Domain Entities &amp; Migrations</text>
+  <text x="202" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">docs/database.md, versioned schema migrations</text>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="202" y="194" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="230" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">ENGINE</text>
+  <text x="202" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Transactional Repository Layer</text>
+  <text x="202" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">SQLite (:4000/:4100/:4002) &amp; PostgreSQL Pool</text>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="202" y="290" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">POLICY</text>
+  <text x="202" y="322" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Row-Level Security &amp; Audit</text>
+  <text x="202" y="338" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Tenant isolation, backups &amp; query-plan checks</text>
+  <line x1="28" y1="364" x2="892" y2="364" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="376" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Layer</text>
+  <rect x="100" y="376" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Core Enforcement</text>
+  <rect x="238" y="376" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="256" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence / Infra</text>
 </svg>

@@ -14,12 +14,12 @@ description: "Portable, all-in-one unified skill for Agentic-SDD-Vibe (Vibe, SDL
 When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any request to set up/follow Vibe, SDLC, or ADLC):
 
 1. **Check Active Scope:**
-   - Read `.sdd-vibe.json` in the repo root if present (`mode`: `"vibe" | "sdlc" | "adlc"`).
-   - If `.sdd-vibe.json` is absent, inspect `AGENTS.md` and `docs/spec.md`, or consult [references/tri-framework-matrix.md](references/tri-framework-matrix.md) to recommend the best mode and run `scripts/activate.py`.
+   - Read `.adlc-sdlc-vibe.json` (or legacy `.sdd-vibe.json`) in the repo root if present (`mode`: `"vibe" | "sdlc" | "adlc"`).
+   - If `.adlc-sdlc-vibe.json` is absent, inspect `AGENTS.md` and `docs/spec.md`, or consult [references/tri-framework-matrix.md](references/tri-framework-matrix.md) to recommend the best mode and run `scripts/activate.py`.
 2. **Load Only the Active Scope Reference (Context-Lean):**
-   - **Vibe (`vibe`):** Read [references/vibe-scope.md](references/vibe-scope.md) — Stage A Frontend-First Sensory Demo (`:3000`), `PROTOTYPE` → `DRAFT`, `9` optional `*-ca-agent` commands. *(Not for production.)*
-   - **SDLC (`sdlc`):** Read [references/sdlc-scope.md](references/sdlc-scope.md) — 1-in-2 Single Workflow, `APPROVED` spec lock, `AC-*` → `TEST-*` Red-Green-Refactor TDD, SAST & release gate, `17` mandatory `*-ca-agent` commands.
-   - **ADLC (`adlc`):** Read [references/adlc-scope.md](references/adlc-scope.md) — 4-Phase ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE overlay, AI Security, `32` mandatory `*-ca-agent` commands.
+   - **Vibe (`vibe`):** Read [references/vibe-scope.md](references/vibe-scope.md) — Stage A Frontend-First Sensory Demo (`:3000`), `PROTOTYPE` → `DRAFT`, `12` optional `*-ca-agent` commands. *(Not for production.)*
+   - **SDLC (`sdlc`):** Read [references/sdlc-scope.md](references/sdlc-scope.md) — 1-in-2 Single Workflow, `APPROVED` spec lock, `AC-*` → `TEST-*` Red-Green-Refactor TDD, SAST & release gate, `20` mandatory `*-ca-agent` commands.
+   - **ADLC (`adlc`):** Read [references/adlc-scope.md](references/adlc-scope.md) — 4-Phase ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE overlay, AI Security, `35` mandatory `*-ca-agent` commands.
 3. **Cross-Reference as Needed:**
    - Commands & Skills: [references/commands-and-skills-catalog.md](references/commands-and-skills-catalog.md)
    - Stack-Specific Setup (Web, API, CLI, Mobile, ML/AI, Monorepo): [references/universal-project-setup.md](references/universal-project-setup.md)
@@ -43,8 +43,10 @@ When this skill is triggered (via `/activate-ca-agent`, `/plan-ca-agent`, or any
 
 Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/skills/ca-skills-guide` or `./ca-skills-guide`):
 
-- **Activate / Upgrade Mode (deploys full `9`/`17`/`32` commands, `19`/`26`/`30` skills, templates & `hooks.json`):**
+- **Activate / Upgrade Mode (deploys full `12`/`20`/`35` commands, `22`/`26`/`30` skills, templates, runtime configs & `hooks.json`):**
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
+- **Permission-Gated External Skill Check:** `python <skill-dir>/scripts/external_skills.py check --surface landing,home,login,architecture`
+- **Domain-Scope Auto-Pruning:** `python <skill-dir>/scripts/prune_domain_scope.py --domain <scope> --apply`
 - **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides all`
 - **Verify Zero-Error Health:** `python <skill-dir>/scripts/doctor.py`
 - **JIT Model/Effort Router (Quality-First Token Optimization):** `python <skill-dir>/scripts/route_model.py --command <cmd> --job <job> [--files ...] [--diff-lines N]`

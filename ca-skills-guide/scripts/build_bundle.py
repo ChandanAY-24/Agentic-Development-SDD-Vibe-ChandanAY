@@ -135,9 +135,22 @@ def build_bundle_files() -> dict[str, bytes]:
     if triggers_src.is_file():
         raw_files["skills/skill-triggers.json"] = triggers_src
 
+    ext_reg_src = FRAMEWORKS["sdlc"] / "skills" / "external-skills-registry.json"
+    if ext_reg_src.is_file():
+        raw_files["skills/external-skills-registry.json"] = ext_reg_src
+
+    domain_scopes_src = FRAMEWORKS["sdlc"] / "domain-scopes.json"
+    if domain_scopes_src.is_file():
+        raw_files["domain-scopes.json"] = domain_scopes_src
+
     sdlc_scripts = REPO_ROOT / "sdlc-framework" / "scripts"
     for rel_script in (
         "resolve_skills.py",
+        "route_model.py",
+        "check_reasoning.py",
+        "external_skills.py",
+        "prune_domain_scope.py",
+        "task_tracker.py",
         "hooks/session_start.py",
         "hooks/post_edit_check.py",
         "hooks/pre_tool_guard.py",

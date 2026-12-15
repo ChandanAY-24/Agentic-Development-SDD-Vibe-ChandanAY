@@ -12,7 +12,8 @@ description: "Principal UI/UX Designer & Philosophy Predictor: diagnoses 5 proje
 
 ## Trigger
 
-- **MUST** invoke during `/plan-ca-agent` and `/run-ca-agent` (Stage A) whenever UI, frontend components, landing pages, dashboards, or `docs/design.md` are in scope.
+- **MUST** invoke during `/frontend-design-ca-agent` (and `/run-ca-agent` Stage A) whenever UI, frontend components, Public Landing Pages, Home Pages, Login Pages, dashboards, or `docs/design.md` are in scope.
+- **Pre-Flight External Skill Check:** Run `python scripts/external_skills.py check --surface landing,home,login,dashboard`. For any missing external design skill (`vercel-agent-skills`, `astryx`, `21st-dev`, `claude-frontend-design`, `modern-web-guidance`, `awesome-design-skills`, `ui-ux-pro-max`, `impeccable`, `emil-design-eng`), **ask developer permission** via `request-install` before installing and applying.
 - **Dormant** when a task is pure backend, CLI-only, or infrastructure with zero UI surface.
 
 ## Inputs
@@ -39,7 +40,10 @@ Using the **5-Signal Diagnosis** and `docs/design-patterns.md`, predict the cohe
   - **Conceptual UI Metaphor:** Choose one primary spatial model (*Tactile Desk & Paper*, *Precision Instrument / Workbench*, *Hard-Print Poster / Zine*, *Architectural Layered Glass*, or *Editorial Broadsheet*).
   - **Optical Light & Shadow Rules:** Lock a single `--light-angle` (`135deg` or `180deg`), use dual-layer `key + ambient` shadows for diffused styles, use luminance step-ups + `--surface-rim-dark` in Dark Mode, and preserve movement-authentic restraint (hard `0px`-blur offsets for Neo-Brutalism; hairlines for Swiss/Quiet Luxury).
 
-Apply core **UX Heuristics**:
+Apply core **Golden Rules of Design & UX Heuristics**:
+- **Rule of Thirds & Golden Ratio (`1.618`):** Structure hero focal points, editorial asymmetry, and typographic/container proportions around `1.618` and balanced thirds rather than flat uniform grids.
+- **Visual Hierarchy (F-Pattern & Z-Pattern):** Guide scanning on content-heavy pages (F-Pattern) and conversion/landing pages (Z-Pattern) with clear primary, secondary, and tertiary focal anchors.
+- **8pt Spacing Grid & White Space:** Base spacing on `4px`/`8px` increments with generous breathing room so dense SaaS/dashboard/e-commerce surfaces stay scannable.
 - **Fitts's Law:** Touch targets `>= 44px × 44px`; primary CTAs visually dominant and reachable.
 - **Hick's Law:** Progressive disclosure for complex forms/settings; max 1 primary CTA per viewport section.
 - **60-30-10 Color Balance & Contrast:** `60%` canvas, `30%` surface/structure, `10%` accent; WCAG AA `>= 4.5:1` body text.
@@ -62,7 +66,8 @@ Output a structured **Design Direction Proposal**:
      - [`meta/astryx`](https://github.com/meta/astryx) (`Tier 2` — Customizable, agent-ready open-source design system) & [`nexu-io/open-design`](https://github.com/nexu-io/open-design) (`Tier 3` — Collaborative AI design agent workspace with portable `DESIGN.md` & `tokens.css`).
      - [`lucasmarkes/hairline`](https://github.com/lucasmarkes/hairline) (`Tier 3` — Pointer-reactive isometric line figures for React & DOM) alongside `Three.js` (`mrdoob/three.js`) and `GSAP` (`greensock/GSAP`) for shaders, Scroll 3D, Image Trail, and Mask Reveals.
      - [`wasp-lang/open-saas`](https://github.com/wasp-lang/open-saas) (`Tier 2` — Full-stack SaaS + Shadcn UI boilerplate reference), [`payloadcms/payload`](https://github.com/payloadcms/payload) (`Tier 2` — Full-stack Next.js App Router CMS, Admin Panel & TypeScript backend), and `docs/design-patterns.md` inspiration links (Awwwards, Behance, Dribbble, Land-book, Godly, [Kombai Gallery](https://kombai.com/gallery/web/), [Jiro](https://jiro.build/), [DIXI](https://www.dixi.agency/), [Stacki](https://stacki.build/), [Visuelle](https://visuelle.co.uk/), [It's Nice That](https://www.itsnicethat.com/), [Cosmos](https://www.cosmos.so/explore/graphic-design)).
-   - **Active Visual Inspiration (When Required):** Do **not** treat **Mobbin** (`mobbin.com`), **Dribbble** (`dribbble.com`), and **Pinterest** (`pinterest.com`) as passive links only — actively consult them via web search or browser inspection whenever designing new UX flows/screen states (Mobbin), visual UI concepts & micro-interactions (Dribbble), or moodboards, typography & editorial layouts (Pinterest). Synthesize structure, hierarchy, and aesthetic direction cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
+   - **Active Visual Inspiration (Award-Winning, 3D & Animation References):** Do **not** treat **MotionSites.ai** (`motionsites.ai`), **Mobbin** (`mobbin.com`), **Dribbble** (`dribbble.com`), **Pinterest** (`pinterest.com`), **Awwwards** (`awwwards.com`), **Godly** (`godly.website`), and **Land-book** (`land-book.com`) as passive links only — actively consult them via web search or browser inspection whenever designing SaaS, webapps, websites, Public Landing Pages, Home Pages, Login Pages, portfolios, or 3D/animated experiences (`Three.js`, `GSAP`, `motion`). Synthesize structure, hierarchy, and aesthetic direction cleanly without verbatim asset copying or bypassing auth/CAPTCHAs.
+   - **Explore Multiple Directions:** Present **2–3 distinct production-grade design directions** before locking the final `docs/design.md` direction.
 4. **Designer/Developer Choice:** Explicitly invite the designer/developer to accept the #1 prediction, mix layers, or supply their own custom 4-Layer Stack.
 5. **Shadow-Mode Design Preview (Optional Stage A Exploration):** When comparing competing metaphor or elevation directions, stage `1–2` non-destructive parallel variants (via an isolated preview route or `[data-shadow-preview]` token override) without mutating `docs/design.md` until the developer selects a winner.
 

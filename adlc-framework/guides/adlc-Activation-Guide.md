@@ -168,3 +168,4 @@ All 18 /-ca-agent Commands + agentic-team-ecosystem Ready (JIT)`"]):::ready
   - `activate ca agents` and `init_project.py` are **100% idempotent**—re-running them safely refreshes IDE adapters without overwriting your `docs/product.md`, `docs/agents/`, or application code.
 - **Python not found on Windows:**
   - `activate-ca-agents.bat` automatically checks both `python` and `py -3`. Install Python 3.10+ if neither is on `PATH`.
+> **Universal Project Runtime:** Activation writes \.adlc-sdlc-vibe.json\, activates JIT skill resolution & model/effort routing, generates \.prettierrc\ / IDE adapters at runtime only when required, and supports \scripts/external_skills.py\ & \scripts/prune_domain_scope.py\. Staged commands include \/system-design-ca-agent\, \/frontend-design-ca-agent\, and \/backend-design-ca-agent\. Git/GitHub actions remain strictly opt-in.

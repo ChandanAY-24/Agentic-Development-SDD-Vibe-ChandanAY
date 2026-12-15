@@ -2,40 +2,1035 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>SDD-Vibe Diagram Gallery (diagram-design)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Agentic-SDD-Vibe Diagram Gallery</title>
   <style>
-    body { margin: 0; padding: 32px; background: #050811; color: #e2e8f0; font-family: Inter, Segoe UI, system-ui, sans-serif; }
-    header { max-width: 1200px; margin: 0 auto 28px; }
-    h1 { margin: 0 0 6px; font-size: 24px; color: #f8fafc; }
-    p { margin: 0; color: #94a3b8; font-size: 14px; }
-    .grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 22px; }
-    .card { background: #0b1120; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; }
-    .card h2 { margin: 0 0 10px; font-size: 13px; font-family: JetBrains Mono, Consolas, monospace; color: #38bdf8; }
-    .card img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    :root { --paper: #f5f5f5; --paper-2: #ececec; --ink: #2d3142; --muted: #4f5d75; --rule: #bfc0c0; --accent: #bf4520; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; background: var(--paper); color: var(--ink); font-family: Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    h1 { font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 400; margin: 0 0 6px; }
+    .sub { color: var(--muted); font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 24px; max-width: 1080px; margin: 0 auto; }
+    .card { background: #ffffff; border: 1px solid var(--rule); border-radius: 6px; padding: 16px; }
+    .card header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+    .card h2 { font-size: 15px; font-weight: 600; margin: 0; }
+    .card code { font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--accent); }
+    .diagram-scroll { overflow-x: auto; }
+    .diagram-scroll svg { min-width: 920px; display: block; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>SDD-Vibe Editorial Diagram Gallery</h1>
-    <p>9 Pure 3D Axonometric Diagrams + 7 Editorial 2D Diagrams (cathrynlavery/diagram-design standard)</p>
-  </header>
-  <main class="grid"><section class="card"><h2>3d-sdd-vibe-pipeline.svg</h2><img src="3d-sdd-vibe-pipeline.svg" alt="3d-sdd-vibe-pipeline.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-system-architecture.svg</h2><img src="3d-system-architecture.svg" alt="3d-system-architecture.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-testing-pyramid.svg</h2><img src="3d-testing-pyramid.svg" alt="3d-testing-pyramid.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-security-defense.svg</h2><img src="3d-security-defense.svg" alt="3d-security-defense.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-database-persistence.svg</h2><img src="3d-database-persistence.svg" alt="3d-database-persistence.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-api-gateway.svg</h2><img src="3d-api-gateway.svg" alt="3d-api-gateway.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-token-optimization.svg</h2><img src="3d-token-optimization.svg" alt="3d-token-optimization.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-cross-ide-portability.svg</h2><img src="3d-cross-ide-portability.svg" alt="3d-cross-ide-portability.svg" loading="lazy"/></section>
-<section class="card"><h2>3d-agentic-ecosystem.svg</h2><img src="3d-agentic-ecosystem.svg" alt="3d-agentic-ecosystem.svg" loading="lazy"/></section>
-<section class="card"><h2>workflow-executive-overview.svg</h2><img src="workflow-executive-overview.svg" alt="workflow-executive-overview.svg" loading="lazy"/></section>
-<section class="card"><h2>workflow-prompt-pipeline.svg</h2><img src="workflow-prompt-pipeline.svg" alt="workflow-prompt-pipeline.svg" loading="lazy"/></section>
-<section class="card"><h2>workflow-traceability-contract.svg</h2><img src="workflow-traceability-contract.svg" alt="workflow-traceability-contract.svg" loading="lazy"/></section>
-<section class="card"><h2>workflow-staged-web-dev.svg</h2><img src="workflow-staged-web-dev.svg" alt="workflow-staged-web-dev.svg" loading="lazy"/></section>
-<section class="card"><h2>workflow-5step-cyclic-loop.svg</h2><img src="workflow-5step-cyclic-loop.svg" alt="workflow-5step-cyclic-loop.svg" loading="lazy"/></section>
-<section class="card"><h2>flow-mission-control-dashboard.svg</h2><img src="flow-mission-control-dashboard.svg" alt="flow-mission-control-dashboard.svg" loading="lazy"/></section>
-<section class="card"><h2>flow-cicd-devops.svg</h2><img src="flow-cicd-devops.svg" alt="flow-cicd-devops.svg" loading="lazy"/></section>
-<section class="card"><h2>flow-feature-lifecycle.svg</h2><img src="flow-feature-lifecycle.svg" alt="flow-feature-lifecycle.svg" loading="lazy"/></section></main>
+  <main class="grid">
+    <section>
+      <h1>Agentic-SDD-Vibe Diagram Gallery</h1>
+      <div class="sub">17 editorial 2D diagrams generated via diagram-design (no 3D slabs, no Mermaid)</div>
+    </section>
+    <article class="card"><header><h2>Sdd Vibe Pipeline</h2><code>3d-sdd-vibe-pipeline.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-sdd-vibe-pipeline d-sdd-vibe-pipeline" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-sdd-vibe-pipeline">SDD-Vibe 1-in-2 Staged Pipeline</title>
+  <desc id="d-sdd-vibe-pipeline">Plan &amp; Task-Tracker -&gt; System Design -&gt; Frontend Prototype -&gt; Backend &amp; TDD -&gt; Release</desc>
+  <defs>
+    <pattern id="dot-grid-sdd-vibe-pipeline" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-sdd-vibe-pipeline)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">SDD-Vibe 1-in-2 Staged Pipeline</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Plan &amp; Task-Tracker -&gt; System Design -&gt; Frontend Prototype -&gt; Backend &amp; TDD -&gt; Release</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">STAGED WORKFLOW PIPELINE</text>
+  <path d="M 200 156 L 223 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 379 156 L 402 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 558 156 L 581 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 737 156 L 760 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="87" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PHASE 1</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Plan &amp; Tracker</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/plan-ca-agent · G1</text>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="235" y="130" width="63" height="14" rx="2" fill="#bf4520"/>
+  <text x="266" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PHASE 2</text>
+  <text x="235" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">System Design</text>
+  <text x="235" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/system-design · G2</text>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="414" y="130" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="445" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE A</text>
+  <text x="414" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Frontend Demo</text>
+  <text x="414" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/frontend-design :3k</text>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="593" y="130" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="624" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE B</text>
+  <text x="593" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Backend &amp; TDD</text>
+  <text x="593" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/backend-design + TDD</text>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="772" y="130" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="793" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GATE</text>
+  <text x="772" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Verify &amp; Ship</text>
+  <text x="772" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/verify + release</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>System Architecture</h2><code>3d-system-architecture.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 504" role="img" aria-labelledby="t-system-architecture d-system-architecture" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-system-architecture">Tri-Framework System Architecture</title>
+  <desc id="d-system-architecture">Canonical .agents/ core, runtime IDE adapters, and Mission Control governance</desc>
+  <defs>
+    <pattern id="dot-grid-system-architecture" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="504" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="920" height="504" fill="url(#dot-grid-system-architecture)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Tri-Framework System Architecture</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Canonical .agents/ core, runtime IDE adapters, and Mission Control governance</text>
+  <line x1="28" y1="64" x2="892" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 460 160 L 460 184" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 256 L 460 280" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 352 L 460 376" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="202" y="98" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="223" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CORE</text>
+  <text x="202" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Canonical .agents/ Hub</text>
+  <text x="202" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Commands, Skills, Hooks, Config Templates</text>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="202" y="194" width="63" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="233" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">RUNTIME</text>
+  <text x="202" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">IDE &amp; Tooling Adapters</text>
+  <text x="202" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Antigravity, Claude, Cursor, Windsurf, Codex, Copilot</text>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="202" y="290" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GOVERN</text>
+  <text x="202" y="322" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Specs, ADRs &amp; Task-Tracker</text>
+  <text x="202" y="338" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">docs/features/, docs/agents/, Task-Tracking.xlsx</text>
+  <rect x="190" y="376" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="376" width="540" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="202" y="386" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="230" y="396" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">VERIFY</text>
+  <text x="202" y="418" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Quality, Security &amp; Dashboard</text>
+  <text x="202" y="434" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">check_docs.py, ai_security_check.py, :4200/:4300/:4400</text>
+  <line x1="28" y1="460" x2="892" y2="460" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="472" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="482" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Layer</text>
+  <rect x="100" y="472" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="482" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Core Enforcement</text>
+  <rect x="238" y="472" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="256" y="482" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence / Infra</text>
+</svg>
+</div></article><article class="card"><header><h2>Testing Pyramid</h2><code>3d-testing-pyramid.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 408" role="img" aria-labelledby="t-testing-pyramid d-testing-pyramid" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-testing-pyramid">Red-Green-Refactor Testing &amp; Eval Stack</title>
+  <desc id="d-testing-pyramid">Fast unit tests at the base up to ADLC trajectory and red-team evals</desc>
+  <defs>
+    <pattern id="dot-grid-testing-pyramid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="408" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="920" height="408" fill="url(#dot-grid-testing-pyramid)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Red-Green-Refactor Testing &amp; Eval Stack</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Fast unit tests at the base up to ADLC trajectory and red-team evals</text>
+  <line x1="28" y1="64" x2="892" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 460 160 L 460 184" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 256 L 460 280" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="202" y="98" width="84" height="14" rx="2" fill="#bf4520"/>
+  <text x="244" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">E2E / EVAL</text>
+  <text x="202" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">E2E &amp; ADLC Agent Evals</text>
+  <text x="202" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Playwright, Golden, Trajectory &amp; Red-Team Evals</text>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="202" y="194" width="70" height="14" rx="2" fill="#2d3142"/>
+  <text x="237" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CONTRACT</text>
+  <text x="202" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Integration &amp; API Contracts</text>
+  <text x="202" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">REST/GraphQL schema, RLS &amp; auth boundary tests</text>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="202" y="290" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="223" y="300" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">UNIT</text>
+  <text x="202" y="322" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Deterministic Unit &amp; Lint</text>
+  <text x="202" y="338" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Red-Green-Refactor AC-* -&gt; TEST-* suite</text>
+  <line x1="28" y1="364" x2="892" y2="364" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="376" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Layer</text>
+  <rect x="100" y="376" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Core Enforcement</text>
+  <rect x="238" y="376" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="256" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence / Infra</text>
+</svg>
+</div></article><article class="card"><header><h2>Security Defense</h2><code>3d-security-defense.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 408" role="img" aria-labelledby="t-security-defense d-security-defense" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-security-defense">Defense-in-Depth Security Architecture</title>
+  <desc id="d-security-defense">Pre-tool guardrails, OWASP LLM/Agentic checks, and secret scanning</desc>
+  <defs>
+    <pattern id="dot-grid-security-defense" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="408" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="920" height="408" fill="url(#dot-grid-security-defense)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Defense-in-Depth Security Architecture</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Pre-tool guardrails, OWASP LLM/Agentic checks, and secret scanning</text>
+  <line x1="28" y1="64" x2="892" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 460 160 L 460 184" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 256 L 460 280" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="202" y="98" width="77" height="14" rx="2" fill="#bf4520"/>
+  <text x="240" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PERIMETER</text>
+  <text x="202" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Pre-Tool &amp; Input Guardrails</text>
+  <text x="202" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">pre_tool_guard.py, prompt injection &amp; path checks</text>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="202" y="194" width="84" height="14" rx="2" fill="#2d3142"/>
+  <text x="244" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">APP / AUTH</text>
+  <text x="202" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">AuthN, RBAC &amp; RLS</text>
+  <text x="202" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Session guards, least-privilege policies &amp; validation</text>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="202" y="290" width="84" height="14" rx="2" fill="#4f5d75"/>
+  <text x="244" y="300" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SAST / SEC</text>
+  <text x="202" y="322" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Static Audit &amp; Secret Scan</text>
+  <text x="202" y="338" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">ai_security_check.py, gitleaks, dependency audit</text>
+  <line x1="28" y1="364" x2="892" y2="364" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="376" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Layer</text>
+  <rect x="100" y="376" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Core Enforcement</text>
+  <rect x="238" y="376" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="256" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence / Infra</text>
+</svg>
+</div></article><article class="card"><header><h2>Database Persistence</h2><code>3d-database-persistence.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 408" role="img" aria-labelledby="t-database-persistence d-database-persistence" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-database-persistence">Database &amp; Persistence Architecture</title>
+  <desc id="d-database-persistence">Local SQLite development mode and production PostgreSQL with RLS</desc>
+  <defs>
+    <pattern id="dot-grid-database-persistence" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="920" height="408" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="920" height="408" fill="url(#dot-grid-database-persistence)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Database &amp; Persistence Architecture</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Local SQLite development mode and production PostgreSQL with RLS</text>
+  <line x1="28" y1="64" x2="892" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <path d="M 460 160 L 460 184" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 256 L 460 280" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="88" width="540" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="202" y="98" width="70" height="14" rx="2" fill="#2d3142"/>
+  <text x="237" y="108" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CONTRACT</text>
+  <text x="202" y="130" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Domain Entities &amp; Migrations</text>
+  <text x="202" y="146" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">docs/database.md, versioned schema migrations</text>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="184" width="540" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="202" y="194" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="230" y="204" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">ENGINE</text>
+  <text x="202" y="226" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Transactional Repository Layer</text>
+  <text x="202" y="242" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">SQLite (:4000/:4100/:4002) &amp; PostgreSQL Pool</text>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="190" y="280" width="540" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="202" y="290" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="230" y="300" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">POLICY</text>
+  <text x="202" y="322" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Row-Level Security &amp; Audit</text>
+  <text x="202" y="338" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Tenant isolation, backups &amp; query-plan checks</text>
+  <line x1="28" y1="364" x2="892" y2="364" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="376" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Layer</text>
+  <rect x="100" y="376" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="118" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Core Enforcement</text>
+  <rect x="238" y="376" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="256" y="386" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Persistence / Infra</text>
+</svg>
+</div></article><article class="card"><header><h2>Api Gateway</h2><code>3d-api-gateway.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-api-gateway d-api-gateway" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-api-gateway">API Gateway &amp; Request Lifecycle</title>
+  <desc id="d-api-gateway">Edge validation, auth guard, rate limiting, and service dispatch</desc>
+  <defs>
+    <pattern id="dot-grid-api-gateway" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-api-gateway)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">API Gateway &amp; Request Lifecycle</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Edge validation, auth guard, rate limiting, and service dispatch</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">REQUEST &amp; RESPONSE BOUNDARY</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CLIENT</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Web / Mobile Client</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">HTTPS JSON / SSE stream</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="284" y="130" width="49" height="14" rx="2" fill="#bf4520"/>
+  <text x="308" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GUARD</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Auth &amp; Rate Limit</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Bearer / Session + RBAC</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="540" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">ROUTER</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">API Route Handler</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Schema validation &amp; DTO</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="761" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DATA</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Persistence &amp; Logs</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">DB transaction + logs/</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Token Optimization</h2><code>3d-token-optimization.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-token-optimization d-token-optimization" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-token-optimization">Dual-Budget JIT Model &amp; Effort Routing</title>
+  <desc id="d-token-optimization">Low-effort lean models for intake/checks; high-effort models for architecture &amp; security</desc>
+  <defs>
+    <pattern id="dot-grid-token-optimization" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-token-optimization)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Dual-Budget JIT Model &amp; Effort Routing</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Low-effort lean models for intake/checks; high-effort models for architecture &amp; security</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">MODEL &amp; EFFORT ROUTING</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">INTAKE</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Job &amp; Complexity Triage</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">route_model.py · scope check</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="284" y="130" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="305" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">LEAN</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Routine &amp; Lookup Tier</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">low effort · fast/flash</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="540" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">MEDIUM</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Feature &amp; UI Build</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">medium effort · balanced</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="740" y="130" width="42" height="14" rx="2" fill="#bf4520"/>
+  <text x="761" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DEEP</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Plan, TDD &amp; Security</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">high effort · pro/thinking</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Cross Ide Portability</h2><code>3d-cross-ide-portability.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" role="img" aria-labelledby="t-cross-ide-portability d-cross-ide-portability" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-cross-ide-portability">Cross-IDE Portability Engine</title>
+  <desc id="d-cross-ide-portability">Single .agents/ canonical source synced at runtime to selected IDEs</desc>
+  <defs>
+    <pattern id="dot-grid-cross-ide-portability" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="368" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="368" fill="url(#dot-grid-cross-ide-portability)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Cross-IDE Portability Engine</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Single .agents/ canonical source synced at runtime to selected IDEs</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="232" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">CANONICAL HUB &amp; TARGET ADAPTERS</text>
+  <path d="M 396 180 L 396 186 Q 396 192 390 192 L 150 192 Q 142 192 142 200 L 142 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 452 180 L 452 198 Q 452 206 444 206 L 375 206 Q 367 206 367 214 L 367 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 508 180 L 508 198 Q 508 206 516 206 L 584 206 Q 592 206 592 214 L 592 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 564 180 L 564 186 Q 564 192 570 192 L 809 192 Q 817 192 817 200 L 817 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="352" y="118" width="77" height="14" rx="2" fill="#bf4520"/>
+  <text x="390" y="128" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CANONICAL</text>
+  <text x="352" y="150" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">.agents/ Source of Truth</text>
+  <text x="352" y="166" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Commands, Skills, Hooks &amp; Configs</text>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="234" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">NATIVE</text>
+  <text x="56" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Antigravity</text>
+  <text x="56" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">.agents/workflows/ &amp; GEMINI.md</text>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="281" y="234" width="63" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="312" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">RUNTIME</text>
+  <text x="281" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Claude Code</text>
+  <text x="281" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">.claude/ &amp; CLAUDE.md</text>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="506" y="234" width="63" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="537" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">RUNTIME</text>
+  <text x="506" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Cursor &amp; Windsurf</text>
+  <text x="506" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">.cursor/ &amp; .windsurf/</text>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <rect x="731" y="234" width="63" height="14" rx="2" fill="#2e5aa8"/>
+  <text x="762" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">RUNTIME</text>
+  <text x="731" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Codex &amp; Copilot</text>
+  <text x="731" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">.codex/ &amp; .github/prompts/</text>
+  <line x1="28" y1="324" x2="932" y2="324" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="336" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Canonical Source</text>
+  <rect x="166" y="336" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="184" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Generated / Synced Target</text>
+</svg>
+</div></article><article class="card"><header><h2>Agentic Ecosystem</h2><code>3d-agentic-ecosystem.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" role="img" aria-labelledby="t-agentic-ecosystem d-agentic-ecosystem" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-agentic-ecosystem">14-Team Agentic Ecosystem Topology</title>
+  <desc id="d-agentic-ecosystem">Orchestrator + Team 14 Guider coordinating Groups 1-4</desc>
+  <defs>
+    <pattern id="dot-grid-agentic-ecosystem" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="368" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="368" fill="url(#dot-grid-agentic-ecosystem)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">14-Team Agentic Ecosystem Topology</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Orchestrator + Team 14 Guider coordinating Groups 1-4</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="232" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">CANONICAL HUB &amp; TARGET ADAPTERS</text>
+  <path d="M 396 180 L 396 186 Q 396 192 390 192 L 150 192 Q 142 192 142 200 L 142 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 452 180 L 452 198 Q 452 206 444 206 L 375 206 Q 367 206 367 214 L 367 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 508 180 L 508 198 Q 508 206 516 206 L 584 206 Q 592 206 592 214 L 592 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 564 180 L 564 186 Q 564 192 570 192 L 809 192 Q 817 192 817 200 L 817 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="352" y="118" width="98" height="14" rx="2" fill="#bf4520"/>
+  <text x="401" y="128" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">ORCHESTRATOR</text>
+  <text x="352" y="150" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">/team-ecosystem-ca-agent</text>
+  <text x="352" y="166" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Main Agent + Team 14 Guider</text>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="87" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 1</text>
+  <text x="56" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Strategy &amp; PM</text>
+  <text x="56" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Team 1 Kanban · Team 2 Arch</text>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="281" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="312" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 2</text>
+  <text x="281" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Design &amp; Build</text>
+  <text x="281" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Team 3 UI/UX · Team 4 Dev/AI</text>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="506" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="537" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 3</text>
+  <text x="506" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Verify &amp; Ops</text>
+  <text x="506" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Teams 5-8 QA · Teams 9-10 Ops</text>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="731" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="762" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 4</text>
+  <text x="731" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Docs &amp; Growth</text>
+  <text x="731" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Teams 11-13 Docs/BI/Growth</text>
+  <line x1="28" y1="324" x2="932" y2="324" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="336" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Canonical Source</text>
+  <rect x="166" y="336" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="184" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Generated / Synced Target</text>
+</svg>
+</div></article><article class="card"><header><h2>Workflow Executive Overview</h2><code>workflow-executive-overview.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-workflow-executive-overview d-workflow-executive-overview" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-workflow-executive-overview">Executive Workflow Overview</title>
+  <desc id="d-workflow-executive-overview">End-to-end progression from Idea &amp; Research through Staged Build and Release</desc>
+  <defs>
+    <pattern id="dot-grid-workflow-executive-overview" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-workflow-executive-overview)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Executive Workflow Overview</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">End-to-end progression from Idea &amp; Research through Staged Build and Release</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">EXECUTIVE DELIVERY FLOW</text>
+  <path d="M 200 156 L 223 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 379 156 L 402 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 558 156 L 581 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 737 156 L 760 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 1</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Research &amp; Plan</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/plan-ca-agent</text>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="235" y="130" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="263" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 2</text>
+  <text x="235" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">System Design</text>
+  <text x="235" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/system-design · G2</text>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="414" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="442" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 3</text>
+  <text x="414" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Frontend Demo</text>
+  <text x="414" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/frontend-design :3k</text>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="593" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="621" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 4</text>
+  <text x="593" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Backend &amp; TDD</text>
+  <text x="593" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/backend-design + TDD</text>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="772" y="130" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="800" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 5</text>
+  <text x="772" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Audit &amp; Release</text>
+  <text x="772" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">/security + /verify</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Workflow Prompt Pipeline</h2><code>workflow-prompt-pipeline.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-workflow-prompt-pipeline d-workflow-prompt-pipeline" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-workflow-prompt-pipeline">JIT Prompt &amp; Verification Pipeline</title>
+  <desc id="d-workflow-prompt-pipeline">Intent extraction, grill-me clarification, spec lock, and verified execution</desc>
+  <defs>
+    <pattern id="dot-grid-workflow-prompt-pipeline" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-workflow-prompt-pipeline)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">JIT Prompt &amp; Verification Pipeline</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Intent extraction, grill-me clarification, spec lock, and verified execution</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">PROMPT-TO-EXECUTION LOOP</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">INTENT</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Scope &amp; Domain Intake</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">prune_domain + grill-me</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="284" y="130" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="312" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PROMPT</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">JIT Prompt Builder</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Scope-matched prompts</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="42" height="14" rx="2" fill="#2d3142"/>
+  <text x="533" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">LOCK</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Spec &amp; Gate Check</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">PROTOTYPE -&gt; APPROVED</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="768" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">VERIFY</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Evidence Gate</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Tests, logs &amp; checks</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Workflow Traceability Contract</h2><code>workflow-traceability-contract.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-workflow-traceability-contract d-workflow-traceability-contract" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-workflow-traceability-contract">Spec-to-Code Traceability Contract</title>
+  <desc id="d-workflow-traceability-contract">Every requirement maps to an Acceptance Criterion, Test ID, and Commit</desc>
+  <defs>
+    <pattern id="dot-grid-workflow-traceability-contract" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-workflow-traceability-contract)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Spec-to-Code Traceability Contract</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Every requirement maps to an Acceptance Criterion, Test ID, and Commit</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">TRACEABILITY CHAIN</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="42" height="14" rx="2" fill="#2d3142"/>
+  <text x="77" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SPEC</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Feature / Agent Spec</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">docs/features/ &amp; agents/</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="284" y="130" width="70" height="14" rx="2" fill="#bf4520"/>
+  <text x="319" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">CRITERIA</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Acceptance Criteria</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AC-001 .. AC-NNN</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="536" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">TESTS</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Automated Tests</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">TEST-001 (Red -&gt; Green)</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="49" height="14" rx="2" fill="#4f5d75"/>
+  <text x="764" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">AUDIT</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Commit &amp; Release Gate</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">gitlogs &amp; release-check</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Workflow Staged Web Dev</h2><code>workflow-staged-web-dev.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-workflow-staged-web-dev d-workflow-staged-web-dev" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-workflow-staged-web-dev">Staged Web App Development</title>
+  <desc id="d-workflow-staged-web-dev">Frontend-First UI verification before backend persistence, auth, and production</desc>
+  <defs>
+    <pattern id="dot-grid-workflow-staged-web-dev" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-workflow-staged-web-dev)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Staged Web App Development</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Frontend-First UI verification before backend persistence, auth, and production</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">PROGRESSIVE WEB APP STAGES</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="56" y="130" width="63" height="14" rx="2" fill="#bf4520"/>
+  <text x="87" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE A</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Frontend Sensory Demo</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">UI &amp; seed data (:3000)</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="284" y="130" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="315" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE B</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Backend &amp; Persistence</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">APIs, DB &amp; migrations</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="543" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE C</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Auth &amp; Security</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AuthN, RBAC, RLS &amp; CSRF</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="63" height="14" rx="2" fill="#4f5d75"/>
+  <text x="771" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STAGE D</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Testing &amp; Production</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">E2E, CI/CD &amp; monitoring</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Workflow 5Step Cyclic Loop</h2><code>workflow-5step-cyclic-loop.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-workflow-5step-cyclic-loop d-workflow-5step-cyclic-loop" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-workflow-5step-cyclic-loop">5-Step Cyclic Engineering Loop</title>
+  <desc id="d-workflow-5step-cyclic-loop">Read, analyze, check guidelines, update docs, and implement one spec at a time</desc>
+  <defs>
+    <pattern id="dot-grid-workflow-5step-cyclic-loop" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-workflow-5step-cyclic-loop)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">5-Step Cyclic Engineering Loop</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Read, analyze, check guidelines, update docs, and implement one spec at a time</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">NON-SPECULATIVE CYCLIC LOOP</text>
+  <path d="M 200 156 L 223 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 379 156 L 402 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 558 156 L 581 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 737 156 L 760 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 1</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Read Prompt</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Scope &amp; constraints</text>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="223" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="235" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="263" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 2</text>
+  <text x="235" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Analyze &amp; Plan</text>
+  <text x="235" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Impact, deps &amp; risk</text>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="402" y="120" width="156" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="414" y="130" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="442" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 3</text>
+  <text x="414" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Check Docs &amp; Rules</text>
+  <text x="414" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">docs/ &amp; playbooks/</text>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="581" y="120" width="156" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="593" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="621" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 4</text>
+  <text x="593" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Update Guidelines</text>
+  <text x="593" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Living docs first</text>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="760" y="120" width="156" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="772" y="130" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="800" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">STEP 5</text>
+  <text x="772" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Build One Spec</text>
+  <text x="772" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Spec-by-spec build</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Flow Mission Control Dashboard</h2><code>flow-mission-control-dashboard.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-flow-mission-control-dashboard d-flow-mission-control-dashboard" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-flow-mission-control-dashboard">Mission Control Dashboard Flow</title>
+  <desc id="d-flow-mission-control-dashboard">Workspace scanner -&gt; SQLite/API -&gt; Live Kanban, 5-Gate Pipeline &amp; Telemetry</desc>
+  <defs>
+    <pattern id="dot-grid-flow-mission-control-dashboard" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-flow-mission-control-dashboard)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Mission Control Dashboard Flow</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Workspace scanner -&gt; SQLite/API -&gt; Live Kanban, 5-Gate Pipeline &amp; Telemetry</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">IN-IDE DASHBOARD ARCHITECTURE</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="42" height="14" rx="2" fill="#2d3142"/>
+  <text x="77" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SCAN</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Workspace Scanner</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Specs, Commands, Git</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="284" y="130" width="36" height="14" rx="2" fill="#bf4520"/>
+  <text x="302" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">API</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Fastify + SQLite</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">:4000 / :4100 / :4002</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="36" height="14" rx="2" fill="#2d3142"/>
+  <text x="530" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">UI</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">React Mission Control</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Kanban &amp; 5-Gate Flow</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="42" height="14" rx="2" fill="#4f5d75"/>
+  <text x="761" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SYNC</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">One-Way Agent Bridge</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Read-only telemetry</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Flow Cicd Devops</h2><code>flow-cicd-devops.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-flow-cicd-devops d-flow-cicd-devops" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-flow-cicd-devops">CI/CD &amp; Verification Gate Flow</title>
+  <desc id="d-flow-cicd-devops">Parity, docs, manifest, security, evals, and build/test checks</desc>
+  <defs>
+    <pattern id="dot-grid-flow-cicd-devops" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-flow-cicd-devops)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">CI/CD &amp; Verification Gate Flow</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Parity, docs, manifest, security, evals, and build/test checks</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">AUTOMATED CI/CD PIPELINE</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="56" height="14" rx="2" fill="#2d3142"/>
+  <text x="84" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PARITY</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Framework Parity &amp; Docs</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">parity + check_docs.py</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="284" y="130" width="70" height="14" rx="2" fill="#bf4520"/>
+  <text x="319" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">SECURITY</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">SAST &amp; Secret Scan</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">ai_security + gitleaks</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="512" y="130" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="536" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">TESTS</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Unit, Eval &amp; Build</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">run-tests + evals</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="56" height="14" rx="2" fill="#4f5d75"/>
+  <text x="768" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DEPLOY</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Release Gate</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">release-check + smoke</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article><article class="card"><header><h2>Flow Feature Lifecycle</h2><code>flow-feature-lifecycle.svg</code></header><div class="diagram-scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 280" role="img" aria-labelledby="t-flow-feature-lifecycle d-flow-feature-lifecycle" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-flow-feature-lifecycle">Feature Spec Lifecycle</title>
+  <desc id="d-flow-feature-lifecycle">PROTOTYPE -&gt; DRAFT -&gt; IN REVIEW -&gt; APPROVED -&gt; IMPLEMENTED</desc>
+  <defs>
+    <pattern id="dot-grid-flow-feature-lifecycle" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="280" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="280" fill="url(#dot-grid-flow-feature-lifecycle)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">Feature Spec Lifecycle</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">PROTOTYPE -&gt; DRAFT -&gt; IN REVIEW -&gt; APPROVED -&gt; IMPLEMENTED</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="136" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">SPECIFICATION STATE MACHINE</text>
+  <path d="M 232 156 L 272 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M 460 156 L 500 156" fill="none" stroke="#bf4520" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <path d="M 688 156 L 728 156" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="130" width="77" height="14" rx="2" fill="#2d3142"/>
+  <text x="94" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">PROTOTYPE</text>
+  <text x="56" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Stage A UI Prototype</text>
+  <text x="56" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Visual demo &amp; seed state</text>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="272" y="120" width="188" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="284" y="130" width="49" height="14" rx="2" fill="#2d3142"/>
+  <text x="308" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">DRAFT</text>
+  <text x="284" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Draft Specification</text>
+  <text x="284" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">AC-* &amp; system design</text>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="500" y="120" width="188" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="512" y="130" width="56" height="14" rx="2" fill="#bf4520"/>
+  <text x="540" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">REVIEW</text>
+  <text x="512" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Manual Gate Review</text>
+  <text x="512" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Task-Tracker sign-off</text>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="728" y="120" width="188" height="72" rx="6" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <rect x="740" y="130" width="70" height="14" rx="2" fill="#4f5d75"/>
+  <text x="775" y="140" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">APPROVED</text>
+  <text x="740" y="162" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Locked Spec &amp; TDD</text>
+  <text x="740" y="178" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Red-Green-Refactor</text>
+  <line x1="28" y1="236" x2="932" y2="236" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="248" width="12" height="12" rx="2" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <text x="46" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Standard Stage</text>
+  <rect x="154" y="248" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="172" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Primary Gate / Focus</text>
+  <rect x="316" y="248" width="12" height="12" rx="2" fill="#ececec" stroke="#4f5d75" stroke-width="1.25"/>
+  <text x="334" y="258" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Durable Artifact</text>
+</svg>
+</div></article>
+  </main>
 </body>
 </html>

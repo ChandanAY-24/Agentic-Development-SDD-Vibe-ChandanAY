@@ -37,12 +37,64 @@ examples/
 # Local-only resources and agent memory (never pushed to GitHub)
 My Resources/
 
-# Python bytecode & test caches
+# Python bytecode, virtualenvs & test caches
 __pycache__/
 **/__pycache__/
 *.pyc
+*.pyo
+*.pyd
 .pytest_cache/
 **/.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Build, bundle, coverage & cache outputs
+**/dist/
+**/build/
+**/coverage/
+**/.next/
+**/out/
+**/.vite/
+**/.eslintcache
+**/.stylelintcache
+*.tsbuildinfo
+
+# Package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE local settings
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/extensions.json
+
+# Locally installed root external skills (frameworks keep their own <framework>/.agents/)
+/.agents/
+/skills-lock.json
+
+# Local developer task-tracker workbook & draft approvals
+**/task-tracker/
+**/docs/approvals/approval-phase-*.md
+**/project-dashboard/backend/data/
 
 
 

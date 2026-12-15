@@ -1,4 +1,4 @@
-# Complete Commands (`9` / `17` / `32`) & Skills Catalog
+# Complete Commands (`12` / `20` / `35`) & Skills Catalog
 
 All custom slash commands use the **`*-ca-agent`** suffix so they never collide with built-in IDE commands.
 
@@ -6,12 +6,15 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 
 ## 1. Command Matrix by Mode
 
-### Tier 1 — Vibe Commands (`9` commands — optional in `vibe`, mandatory in `sdlc` & `adlc`)
+### Tier 1 — Vibe Commands (`12` commands — optional in `vibe`, mandatory in `sdlc` & `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |
-| `/activate-ca-agent` | Bootstrap framework mode (`vibe`/`sdlc`/`adlc`), `logs/`, and IDE adapters |
-| `/plan-ca-agent` | Research, domain/HLD synthesis, and `docs/plan.md` generation (read-only) |
+| `/activate-ca-agent` | Bootstrap framework mode (`vibe`/`sdlc`/`adlc`), `.adlc-sdlc-vibe.json`, `logs/`, and IDE adapters |
+| `/plan-ca-agent` | Deep web research, domain-scope pruning, feature selection, and Task-Tracker Gate #1 |
+| `/system-design-ca-agent` | Dedicated System Design & Architecture (DDD, 17-Pillar, SVG-first/3D/non-overlapping Mermaid) → Gate #2 |
+| `/frontend-design-ca-agent` | Dedicated Frontend Research Team (Golden Rules, 2–3 concepts, Landing/Home/Login/Dashboard, seed prototype) → Gates #3/#4 |
+| `/backend-design-ca-agent` | Dedicated Backend / BaaS Design (API contracts, DB schema, AuthN/AuthZ, RLS) → Gate #5 |
 | `/run-ca-agent` | Start local server / Stage A demo and verify observed URLs |
 | `/implement-ca-agent` | Implement scoped UI or approved feature code |
 | `/review-ca-agent` | Pre-commit diff, lint, and secret-leak review |
@@ -20,7 +23,7 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 | `/dashboard-ca-agent` | Launch/verify project dashboard (`:4400` Vibe / `:4200` SDLC / `:4300` ADLC) |
 | `/errorlogs-ca-agent` | Analyze `logs/error.log` and runtime diagnostics |
 
-### Tier 2 — SDLC Additions (`+8` = `17` commands — mandatory in `sdlc` & `adlc`)
+### Tier 2 — SDLC Additions (`+8` = `20` commands — mandatory in `sdlc` & `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |
@@ -33,7 +36,7 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 | `/handoff-ca-agent` | Generate verifiable engineering handoff summary |
 | `/gitlogs-ca-agent` | Validate commit history & traceability against task/spec IDs |
 
-### Tier 3 — ADLC Additions (`+15` = `32` commands — mandatory in `adlc`)
+### Tier 3 — ADLC Additions (`+15` = `35` commands — mandatory in `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |
@@ -44,8 +47,8 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 
 ## 2. Core Skills Included in the Tri-Framework Suite
 
-- **Vibe (`19`):** `accessibility-auditor`, `andrej-karpathy-skill`, `clean-room-bla`, `code-reviewer`, `debugging-analyst`, `deepmind-agent-capabilities`, `documentation-sync`, `domain-driven-design`, `harness2-self-improving`, `mnc-guardrail`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `system-design-architect`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
-- **SDLC (`26` = Vibe 19 + `7`):** `api-contract-review`, `architecture-review`, `database-migration-review`, `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
+- **Vibe (`22`):** `accessibility-auditor`, `andrej-karpathy-skill`, `api-contract-review`, `architecture-review`, `clean-room-bla`, `code-reviewer`, `database-migration-review`, `debugging-analyst`, `deepmind-agent-capabilities`, `documentation-sync`, `domain-driven-design`, `harness2-self-improving`, `mnc-guardrail`, `prd-writer`, `prompt-builder`, `requirements-analysis`, `security-auditor`, `system-design-architect`, `task-planner`, `ui-fidelity-review`, `ui-ux-design-expert`, `workflow-deployment-guider`.
+- **SDLC (`26` = Vibe 22 + `4`):** `performance-profiler`, `release-validator`, `spec-validator`, `tdd-enforcer`.
 - **ADLC (`30` = SDLC 26 + `4`):** `adlc-evals`, `agentic-team-ecosystem`, `fde-engagement`, `ml-evaluation`.
 
 ---

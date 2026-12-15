@@ -1,61 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" role="img" aria-label="14-Team Agentic Ecosystem (3D Topology)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 368" role="img" aria-labelledby="t-agentic-ecosystem d-agentic-ecosystem" style="background:#f5f5f5;max-width:100%;height:auto;">
+  <title id="t-agentic-ecosystem">14-Team Agentic Ecosystem Topology</title>
+  <desc id="d-agentic-ecosystem">Orchestrator + Team 14 Guider coordinating Groups 1-4</desc>
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090d16"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#111827"/>
-    </linearGradient>
-    <pattern id="bgGrid" width="40" height="23.1" patternUnits="userSpaceOnUse"><path d="M 0 11.55 L 20 0 L 40 11.55 L 20 23.1 Z" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.5"/></pattern>
-    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.42"/>
-    </filter>
-    <marker id="arrow-64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
-    <marker id="arrow-38bdf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/></marker>
-    <marker id="arrow-818cf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#818cf8"/></marker>
-    <marker id="arrow-c084fc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/></marker>
-    <marker id="arrow-34d399" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/></marker>
-    <marker id="arrow-fbbf24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/></marker>
-    <marker id="arrow-fb7185" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/></marker>
+    <pattern id="dot-grid-agentic-ecosystem" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.8" fill="#bfc0c0" fill-opacity="0.5"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#4f5d75"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#bf4520"/>
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2e5aa8"/>
+    </marker>
   </defs>
-  <rect width="960" height="600" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
-  <rect width="960" height="600" rx="14" fill="url(#bgGrid)"/>
-  <text x="32" y="38" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">14-Team Agentic Ecosystem (3D Topology)</text>
-  <text x="32" y="58" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" fill="#94a3b8">Just-In-Time Opt-In Activation · Main Agent + Team 14 Orchestrator</text>
-  <g filter="url(#glow)">
-  <polygon points="150.9,239.0 280.8,304.0 280.8,328.0 150.9,263.0" fill="#b45309" stroke="#fbbf24" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="376.1,256.4 280.8,304.0 280.8,328.0 376.1,280.4" fill="#92400e" stroke="#fbbf24" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="246.2,191.4 376.1,256.4 280.8,304.0 150.9,239.0" fill="#d97706" stroke="#fbbf24" stroke-width="1.6"/>
-  <text x="263.5" y="243.7" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7">Group 1: Strategy &amp; PM</text>
-  <text x="263.5" y="260.7" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Team 1 Kanban · Team 2 REA</text>
-  <polygon points="618.6,239.0 748.5,304.0 748.5,328.0 618.6,263.0" fill="#6d28d9" stroke="#c084fc" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="843.7,256.4 748.5,304.0 748.5,328.0 843.7,280.4" fill="#5b21b6" stroke="#c084fc" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="713.8,191.4 843.7,256.4 748.5,304.0 618.6,239.0" fill="#7c3aed" stroke="#c084fc" stroke-width="1.6"/>
-  <text x="731.1" y="243.7" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#f3e8ff">Group 2: Design &amp; Build</text>
-  <text x="731.1" y="260.7" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Team 3 UI/UX · Team 4 Dev</text>
-  <polygon points="129.3,362.4 259.2,427.4 259.2,451.4 129.3,386.4" fill="#047857" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="354.4,379.8 259.2,427.4 259.2,451.4 354.4,403.8" fill="#065f46" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="224.5,314.8 354.4,379.8 259.2,427.4 129.3,362.4" fill="#059669" stroke="#34d399" stroke-width="1.6"/>
-  <text x="241.8" y="367.1" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#d1fae5">Group 3: Verify &amp; Ops</text>
-  <text x="241.8" y="384.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Teams 5-8 QA · Teams 9-10 Ops</text>
-  <polygon points="640.2,362.4 770.1,427.4 770.1,451.4 640.2,386.4" fill="#0369a1" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="865.4,379.8 770.1,427.4 770.1,451.4 865.4,403.8" fill="#075985" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="735.5,314.8 865.4,379.8 770.1,427.4 640.2,362.4" fill="#0284c7" stroke="#38bdf8" stroke-width="1.6"/>
-  <text x="752.8" y="367.1" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0f2fe">Group 4: Docs &amp; Growth</text>
-  <text x="752.8" y="384.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">Teams 11-13 · Team 14 Guider</text>
-  <line x1="263.5" y1="247.7" x2="480.0" y2="175.0" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="263.5" cy="247.7" r="3.5" fill="#fbbf24"/>
-  <line x1="731.1" y1="247.7" x2="480.0" y2="175.0" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="731.1" cy="247.7" r="3.5" fill="#c084fc"/>
-  <line x1="241.8" y1="371.1" x2="480.0" y2="175.0" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="241.8" cy="371.1" r="3.5" fill="#34d399"/>
-  <line x1="752.8" y1="371.1" x2="480.0" y2="175.0" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="752.8" cy="371.1" r="3.5" fill="#38bdf8"/>
-  <polygon points="350.1,145.0 480.0,209.9 480.0,239.9 350.1,175.0" fill="#4338ca" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="609.9,145.0 480.0,209.9 480.0,239.9 609.9,175.0" fill="#3730a3" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
-  <polygon points="480.0,80.1 609.9,145.0 480.0,209.9 350.1,145.0" fill="#4f46e5" stroke="#818cf8" stroke-width="1.6"/>
-  <text x="480.0" y="141.0" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff">Main Orchestrator</text>
-  <text x="480.0" y="158.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">/team-ecosystem-ca-agent</text>
-  </g>
-  <rect x="36.0" y="566" width="12" height="12" rx="3" fill="#4f46e5" stroke="#818cf8" stroke-width="1.2"/><text x="54.0" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Orchestrator</text>
-  <rect x="159.6" y="566" width="12" height="12" rx="3" fill="#d97706" stroke="#fbbf24" stroke-width="1.2"/><text x="177.6" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Strategy</text>
-  <rect x="256.0" y="566" width="12" height="12" rx="3" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/><text x="274.0" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Build</text>
-  <rect x="332.0" y="566" width="12" height="12" rx="3" fill="#059669" stroke="#34d399" stroke-width="1.2"/><text x="350.0" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Verify/Ops</text>
-  <rect x="442.0" y="566" width="12" height="12" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/><text x="460.0" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Docs/Growth</text>
-  <text x="932" y="576" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#64748b">SDD-Vibe · Pure 3D Topology</text>
+  <rect x="0" y="0" width="960" height="368" fill="#f5f5f5"/>
+  <rect x="0" y="0" width="960" height="368" fill="url(#dot-grid-agentic-ecosystem)"/>
+  <text x="28" y="34" fill="#2d3142" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="22" font-weight="400">14-Team Agentic Ecosystem Topology</text>
+  <text x="28" y="52" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Orchestrator + Team 14 Guider coordinating Groups 1-4</text>
+  <line x1="28" y1="64" x2="932" y2="64" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="80" width="904" height="232" rx="6" fill="#ececec" fill-opacity="0.55" stroke="#bfc0c0" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="40" y="98" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" letter-spacing="0.08em">CANONICAL HUB &amp; TARGET ADAPTERS</text>
+  <path d="M 396 180 L 396 186 Q 396 192 390 192 L 150 192 Q 142 192 142 200 L 142 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 452 180 L 452 198 Q 452 206 444 206 L 375 206 Q 367 206 367 214 L 367 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 508 180 L 508 198 Q 508 206 516 206 L 584 206 Q 592 206 592 214 L 592 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <path d="M 564 180 L 564 186 Q 564 192 570 192 L 809 192 Q 817 192 817 200 L 817 224" fill="none" stroke="#2e5aa8" stroke-width="1.5" marker-end="url(#arrow-link)"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="340" y="108" width="280" height="72" rx="6" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.75"/>
+  <rect x="352" y="118" width="98" height="14" rx="2" fill="#bf4520"/>
+  <text x="401" y="128" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">ORCHESTRATOR</text>
+  <text x="352" y="150" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">/team-ecosystem-ca-agent</text>
+  <text x="352" y="166" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Main Agent + Team 14 Guider</text>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="44" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="56" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="87" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 1</text>
+  <text x="56" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Strategy &amp; PM</text>
+  <text x="56" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Team 1 Kanban · Team 2 Arch</text>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="269" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="281" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="312" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 2</text>
+  <text x="281" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Design &amp; Build</text>
+  <text x="281" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Team 3 UI/UX · Team 4 Dev/AI</text>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="494" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="506" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="537" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 3</text>
+  <text x="506" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Verify &amp; Ops</text>
+  <text x="506" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Teams 5-8 QA · Teams 9-10 Ops</text>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#f5f5f5"/>
+  <rect x="719" y="224" width="196" height="72" rx="6" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.25"/>
+  <rect x="731" y="234" width="63" height="14" rx="2" fill="#2d3142"/>
+  <text x="762" y="244" text-anchor="middle" fill="#ffffff" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="0.06em">GROUP 4</text>
+  <text x="731" y="266" fill="#2d3142" font-family="Geist, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600">Docs &amp; Growth</text>
+  <text x="731" y="282" fill="#5a6580" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Teams 11-13 Docs/BI/Growth</text>
+  <line x1="28" y1="324" x2="932" y2="324" stroke="#d4d6dc" stroke-width="1"/>
+  <rect x="28" y="336" width="12" height="12" rx="2" fill="#f3e6e2" stroke="#bf4520" stroke-width="1.25"/>
+  <text x="46" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Canonical Source</text>
+  <rect x="166" y="336" width="12" height="12" rx="2" fill="#e7edf7" stroke="#2e5aa8" stroke-width="1.25"/>
+  <text x="184" y="346" fill="#4f5d75" font-family="'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10">Generated / Synced Target</text>
 </svg>

@@ -26,24 +26,25 @@ If you have never used an AI coding framework before, think of **`Agentic-SDD-Vi
 
 Instead of letting an AI guess what you want and break your project, this repository gives you **3 ready-to-use project blueprints** plus **1 portable drop-in folder (`ca-skills-guide/`)**:
 
-```mermaid
-flowchart TD
-    Start(["What are you building today?"]) --> Q1{"Do you already have an existing project folder?"}
-    Q1 -->|"Yes (Brownfield / Any Stack)"| CSG["Use ca-skills-guide/ (Track 4)<br/>Drop into .agents/skills/ca-skills-guide/<br/>Run activate.py --mode auto"]
-    Q1 -->|"No (Brand New Project)"| Q2{"What is your goal & experience level?"}
-    Q2 -->|"1. Just exploring, learning, or making a quick UI demo<br/>(Non-coder / Layman)"| Vibe["Use vibe-code-framework/ (Track 1)<br/>9 optional commands · Stage A UI (:3000)<br/>Dashboard :4400 / :4002"]
-    Q2 -->|"2. Building a real production web app, SaaS, API, or mobile app<br/>(Junior to Senior Dev)"| SDLC["Use sdlc-framework/ (Track 2)<br/>17 mandatory commands · Spec Lock + TDD + SAST<br/>Dashboard :4200 / :4000"]
-    Q2 -->|"3. Building AI Agents, RAG, MCP, ML/CV, or multi-team systems<br/>(Senior / Advanced Dev)"| ADLC["Use adlc-framework/ (Track 3)<br/>32 commands (14 Teams) · Evals + AI Security<br/>Dashboard :4300 / :4100"]
-```
+![Agentic-SDD-Vibe Executive Workflow](docs/diagrams/workflow-executive-overview.svg)
 
 ### At-a-Glance Comparison
 
 | Option | Best For | Commands (`*-ca-agent`) | Skills | Dashboard Ports | Production Ready? |
 | :--- | :--- | :---: | :---: | :---: | :--- |
-| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | Non-coders, founders, quick UI mockups | `9` *(optional)* | `16` | `:4400` / `:4002` | ⚠️ **Prototypes & learning only** |
-| **[`sdlc-framework/`](sdlc-framework/README.md)** | Junior–Senior devs, Web/SaaS, APIs, DBs, Mobile | `17` *(mandatory)* | `23` | `:4200` / `:4000` | ✅ **Yes (recommended for production)** |
-| **[`adlc-framework/`](adlc-framework/README.md)** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV | `32` *(17 + 15 team)* | `27` | `:4300` / `:4100` | 🏆 **Best for AI-native & enterprise** |
-| **[`ca-skills-guide/`](ca-skills-guide/README.md)** | **Any existing or new repo** (all 3 modes in 1 folder) | `9` / `17` / `32` *(auto)* | `16` / `23` / `27` | Matches mode | ✅ **Matches active mode** |
+| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | Non-coders, founders, quick UI mockups | `12` *(optional)* | `22` | `:4400` / `:4002` | ⚠️ **Prototypes & learning only** |
+| **[`sdlc-framework/`](sdlc-framework/README.md)** | Junior–Senior devs, Web/SaaS, APIs, DBs, Mobile | `20` *(mandatory)* | `26` | `:4200` / `:4000` | ✅ **Yes (recommended for production)** |
+| **[`adlc-framework/`](adlc-framework/README.md)** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV | `35` *(20 + 15 team)* | `30` | `:4300` / `:4100` | 🏆 **Best for AI-native & enterprise** |
+| **[`ca-skills-guide/`](ca-skills-guide/README.md)** | **Any existing or new repo** (all 3 modes in 1 folder) | `12` / `20` / `35` *(auto)* | `22` / `26` / `30` | Matches mode | ✅ **Matches active mode** |
+
+### Staged Workflow & Gates (Universal Across SaaS, Web, App & Software)
+
+1. **Rename / Activate (`/activate-ca-agent`):** Writes `.adlc-sdlc-vibe.json`, activates JIT hooks & model/effort routing, and generates runtime configs (IDE adapters, `.prettierrc`, etc.) only when required.
+2. **Research & Plan (`/plan-ca-agent`):** Deep web research, `grill-me`, working JIT `prompt-builder`, domain-scope categorization/pruning (`prune_domain_scope.py`), feature selection, and `task-tracker/Task-Tracking.xlsx` → **Manual Verification Gate #1**.
+3. **System Design (`/system-design-ca-agent`):** HLD/LLD, DDD, 17-Pillar topology, and `diagram-design` editorial 2D SVG visualizations → **Developer Confirmation Gate #2**.
+4. **Frontend Design & Seed Prototype (`/frontend-design-ca-agent` + `/run-ca-agent`):** Golden Rules of Design (Rule of Thirds, Golden Ratio `1.618`, 60-30-10), 2–3 explored directions, MotionSites.ai / Mobbin / Pinterest / Awwwards references, permission-gated `external_skills.py` install, Public Landing / Home / Login / Dashboard blueprints → **Gate #3** → Seed-data Prototype → **Gate #4**.
+5. **Backend / BaaS Design (`/backend-design-ca-agent`):** API contracts, DB schema, BaaS rules, AuthN/AuthZ, RBAC/RLS (gated on Gate #4) → **Gate #5**.
+6. **Implement, TDD, Verify & Release (`/implement-ca-agent`, `/tdd-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`):** Mid-flight feature add/modify via `/change-request-ca-agent`; Git/GitHub actions remain strictly opt-in.
 
 > **Good News for Beginners:** You can start in **`vibe`** to see your app on screen in minutes, and later **upgrade** the exact same project to **`sdlc`** or **`adlc`** without throwing away any code!
 
@@ -138,8 +139,8 @@ Open the terminal inside `my-first-app/` and run:
    activate ca agents
    ```
    *(Or type `/activate-ca-agent`.)*
-2. Type `/` in the chat box to verify the **`9` Vibe commands** appear:
-   `/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`.
+2. Type `/` in the chat box to verify the **`12` Vibe commands** appear:
+   `/activate-ca-agent`, `/plan-ca-agent`, `/system-design-ca-agent`, `/frontend-design-ca-agent`, `/backend-design-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`.
 3. **Build Your Prototype (Plain English or Slash Commands):**
    - Type `/plan-ca-agent` (or just describe your app idea in plain English) to align on the UI layout.
    - Type `/implement-ca-agent` to build the Stage A frontend UI with mock data.
@@ -172,7 +173,7 @@ Open the terminal inside `my-first-app/` and run:
   ```
 
 ### Step 3 — Run the Full 4-Phase Workflow in AI Chat
-Type `/` in your AI chat and confirm all **`17` canonical `*-ca-agent` commands** are visible. Run them in order:
+Type `/` in your AI chat and confirm all **`20` canonical `*-ca-agent` commands** are visible. Run them in order:
 
 1. **Phase 1 — Architecture & Domain Synthesis:**
    - Run `/plan-ca-agent` — establishes domain vocabulary, HLD/LLD, and updates `docs/plan.md`.
@@ -208,8 +209,8 @@ Type `/` in your AI chat and confirm all **`17` canonical `*-ca-agent` commands*
   python scripts/run_agent_evals.py
   ```
 
-### Step 3 — Orchestrate All 32 Commands in AI Chat
-Type `/` in chat and verify all **`32` commands** appear (`17` canonical + `/team-ecosystem-ca-agent` + `/team-1-ca-agent` through `/team-14-ca-agent`):
+### Step 3 — Orchestrate All 35 Commands in AI Chat
+Type `/` in chat and verify all **`35` commands** appear (`20` canonical + `/team-ecosystem-ca-agent` + `/team-1-ca-agent` through `/team-14-ca-agent`):
 
 1. **Plan & Agent Contracts:** `/plan-ca-agent` — defines `docs/agents/AGENT-###` contracts, tool boundaries, and token/autonomy budgets.
 2. **14-Team Orchestration:**

@@ -6,9 +6,16 @@ argument-hint: "[TASK-### and FEAT-### version]"
 # /implement-ca-agent
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-<!-- Diagram: ADLC 1-in-2 Single Workflow 3D Stack (3d-sdd-vibe-pipeline.svg) -->
+<!-- Diagram: SDLC 1-in-2 Single Workflow 3D Stack (3d-sdd-vibe-pipeline.svg) -->
 
-**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence.
+**Purpose:** Implement only explicitly approved task behavior; in SDD require test-first red-green-refactor evidence. *(Canonical command: `/implement-ca-agent`; also covers `/impliment-ca-agent` typo/alias.)*
+
+## Pre-Flight JIT Gate
+
+1. **MUST** run `python scripts/resolve_skills.py --command /implement-ca-agent --auto`.
+2. **MUST** run `python scripts/route_model.py --command /implement-ca-agent --job bounded-api` (automatically escalates to `high` / `deep-think` for auth, security, schema, or >200-line diffs).
+3. **MUST** verify prerequisite stage gates: Stage A frontend prototype requires Gate #3 (`FrontendDesign`); Stage B/C backend/BaaS implementation requires Gate #4 (`FrontendPrototype`) & Gate #5 (`BackendDesign`).
+4. **Git/GitHub Opt-In:** Never create branches, commit, or push automatically unless the developer explicitly requests Git/GitHub actions.
 
 ## When to run
 
@@ -28,14 +35,10 @@ argument-hint: "[TASK-### and FEAT-### version]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 5` → **Team 4** (`/team-4-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
-- **Best Git Reference (Rank #1):** [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`) & [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`)
-
 ## JIT Prompt Suggestion & Reference
 
 - **SHOULD** invoke `.agents/skills/prompt-builder/SKILL.md` (and consult `docs/prompts.md`) when the developer's input is short/ambiguous or long/unstructured:
-  - **Scope-Matched:** Pre-fill active `FEAT-###` / `AGENT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
+  - **Scope-Matched:** Pre-fill active `FEAT-###`, `TASK-###`, stack (`docs/tech-stacks.md`), and phase/stage (`docs/phases.md`).
   - **Justified Options (Non-Blocking):** Offer **Option A (Recommended Quick-Fire)**, **Option B (Detailed ChatGPT / Claude XML)** with a 1-line step justification, and **Option C (Your Own Prompt)** so the developer can always run or edit their own prompt.
 
 ## Stop conditions

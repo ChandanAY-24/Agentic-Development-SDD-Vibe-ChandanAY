@@ -4,7 +4,7 @@
 Preserves existing `docs/features/`, `docs/plan.md`, `logs/`, and application source,
 while adding missing governance docs (`docs/spec.md`, `docs/approvals/`, `docs/agents/`),
 syncing target-tier commands/skills from `ca-skills-guide` bundles (or `--source`),
-and updating `.sdd-vibe.json` + IDE adapters.
+and updating `.adlc-sdlc-vibe.json` + IDE adapters.
 
 Usage:
     python graduate_framework.py --target /path/to/project --to sdlc
@@ -33,15 +33,16 @@ TIER_ORDER = {"vibe": 0, "sdlc": 1, "adlc": 2}
 
 def detect_current_tier(project_root: Path) -> str:
     """Detect whether project_root is currently vibe, sdlc, or adlc."""
-    state_file = project_root / ".sdd-vibe.json"
-    if state_file.is_file():
-        try:
-            data = json.loads(state_file.read_text(encoding="utf-8"))
-            mode = data.get("mode")
-            if mode in TIER_ORDER:
-                return str(mode)
-        except (OSError, json.JSONDecodeError):
-            pass
+    for fname in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        state_file = project_root / fname
+        if state_file.is_file():
+            try:
+                data = json.loads(state_file.read_text(encoding="utf-8"))
+                mode = data.get("mode")
+                if mode in TIER_ORDER:
+                    return str(mode)
+            except (OSError, json.JSONDecodeError):
+                pass
 
     if (project_root / "docs" / "agents").is_dir() or (project_root / "evals").is_dir():
         return "adlc"
@@ -123,12 +124,14 @@ def graduate(
     # Copy any missing bundle assets without overwriting customized user files
     actions["bundle_assets"] = activator.copy_bundle_assets(project_root, force=False, dry_run=dry_run)
 
-    # Update .sdd-vibe.json with graduated tier and history
-    state_file = project_root / ".sdd-vibe.json"
+    # Update .adlc-sdlc-vibe.json with graduated tier and history
+    state_file = project_root / ".adlc-sdlc-vibe.json"
+    legacy_file = project_root / ".sdd-vibe.json"
     state_payload: dict[str, object] = {}
-    if state_file.is_file():
+    read_src = state_file if state_file.is_file() else legacy_file
+    if read_src.is_file():
         try:
-            state_payload = json.loads(state_file.read_text(encoding="utf-8"))
+            state_payload = json.loads(read_src.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             state_payload = {}
 

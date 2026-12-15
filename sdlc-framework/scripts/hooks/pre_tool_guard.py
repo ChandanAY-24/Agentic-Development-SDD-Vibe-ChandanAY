@@ -18,6 +18,12 @@ BLOCKED_PATTERNS = [
 ]
 
 
+SENSITIVE_PATH_RE = re.compile(
+    r"\b(?:auth|security|permission|rbac|abac|rls|migration|schema|firestore\.rules|\.sql|crypto|token|secret)\b",
+    re.IGNORECASE,
+)
+
+
 def main() -> int:
     raw = sys.stdin.read().strip()
     if not raw:
@@ -32,6 +38,13 @@ def main() -> int:
         if pattern.search(text):
             print(message, file=sys.stderr)
             return 2
+
+    if SENSITIVE_PATH_RE.search(text):
+        print(
+            "[jit-effort] Sensitive path/operation detected: escalate reasoning effort to 'high' or 'deep-think' "
+            "(python scripts/route_model.py --job security-audit).",
+            file=sys.stderr,
+        )
     return 0
 
 

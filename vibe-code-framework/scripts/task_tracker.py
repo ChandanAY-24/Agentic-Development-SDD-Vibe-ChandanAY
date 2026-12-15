@@ -389,12 +389,14 @@ def parse_docs_tasks(root: Path) -> list[dict[str, Any]]:
 
 def _build_summary(root: Path, tasks: list[dict[str, Any]]) -> list[list[Any]]:
     mode = "sdlc"
-    sdd_vibe = root / ".sdd-vibe.json"
-    if sdd_vibe.is_file():
-        try:
-            mode = json.loads(sdd_vibe.read_text(encoding="utf-8")).get("mode", mode)
-        except (OSError, json.JSONDecodeError):
-            pass
+    for fname in (".adlc-sdlc-vibe.json", ".sdd-vibe.json"):
+        state_file = root / fname
+        if state_file.is_file():
+            try:
+                mode = json.loads(state_file.read_text(encoding="utf-8")).get("mode", mode)
+                break
+            except (OSError, json.JSONDecodeError):
+                pass
 
     total = len(tasks)
     done = sum(1 for t in tasks if str(t.get("Status", "")).upper() == "DONE")

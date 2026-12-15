@@ -108,6 +108,9 @@ export interface WorkspaceScanResult {
   hasProjectDashboard: boolean;
   skillTriggersAvailable: boolean;
   aeoReady: boolean;
+  domainScope?: string;
+  jitActivated: boolean;
+  hasTaskTracker: boolean;
   lastSyncedAt: string;
 }
 
@@ -584,6 +587,12 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     fs.existsSync(path.join(workspaceRoot, 'llms.txt')) ||
     fs.existsSync(path.join(workspaceRoot, '..', 'llms.txt')) ||
     fs.existsSync(path.join(workspaceRoot, '.agents', 'templates', 'aeo'));
+  const universalState = safeReadJson<{ domain?: string; jit_activated?: boolean }>(
+    path.join(workspaceRoot, '.adlc-sdlc-vibe.json')
+  );
+  const domainScope = universalState?.domain?.trim() || undefined;
+  const jitActivated = Boolean(universalState?.jit_activated ?? skillTriggersAvailable);
+  const hasTaskTracker = fs.existsSync(path.join(workspaceRoot, 'task-tracker', 'Task-Tracking.xlsx'));
 
   return {
     workspaceRoot,
@@ -617,6 +626,9 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,
     aeoReady,
+    domainScope,
+    jitActivated,
+    hasTaskTracker,
     lastSyncedAt: new Date().toISOString(),
   };
 }
