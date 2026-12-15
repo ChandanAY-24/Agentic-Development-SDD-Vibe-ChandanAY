@@ -4,15 +4,15 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 378,
+  "file_count_excluding_manifest": 432,
   "files": [
     {
       "path": ".agents/README.md",
-      "sha256": "dc336d583810d518725c978f31a2eba2f104e87d4d4a90adf23e29595a53d9af"
+      "sha256": "8855c78ab130dfcbeafc1429863a7f9e0f1242707bd66496162f6d20f1d2f58d"
     },
     {
       "path": ".agents/commands/README.md",
-      "sha256": "f720f228d155150547bb2cf8501a70550ab9e8c1b19f5dad5e08246c62eb41ba"
+      "sha256": "7fcd9708eaac78f993b59ec0d709d4bf862f0f75dbe057d3ad576b3c38d23a1c"
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
@@ -676,7 +676,7 @@
     },
     {
       "path": "docs/adrs/README.md",
-      "sha256": "a89300f547a3617ac213876517da0a3b2d1a50816bd6a1c13655a4b305f2f3fe"
+      "sha256": "5d53d247ddf7923c85f423738f55ce2bbc2bfd49d773c524acb34a0c5ed26131"
     },
     {
       "path": "docs/agent-capabilities.md",
@@ -764,7 +764,7 @@
     },
     {
       "path": "docs/design.md",
-      "sha256": "69a737cbf2218a89568b4ea0fd40d4bcf990a7ddd80a56a85fe1a8f5f0e68402"
+      "sha256": "07cd7aeb6402132e5978ff900da9324f2a19fc0c818d57e3e3f8ee08916366ec"
     },
     {
       "path": "docs/developer-resources.md",
@@ -811,6 +811,122 @@
       "sha256": "95e1535355df38c5805947636495b6e5e9c1e5647cf47c10462691409de13e45"
     },
     {
+      "path": "docs/diagrams/adr-lifecycle.svg",
+      "sha256": "496ab1cd0f4c74408df189f97dc9b7ca789cca6ee372820d37c09c4a0e7ab5e9"
+    },
+    {
+      "path": "docs/diagrams/agents-discovery-17.svg",
+      "sha256": "78046c1d3bd2c803811971111ce3c733eca0db24199b5656253a3ca281168b57"
+    },
+    {
+      "path": "docs/diagrams/agents-discovery-9.svg",
+      "sha256": "7d16f461108e7c8f024774406bae369bbbe3f778b2379b34a0c6a7a3328c0981"
+    },
+    {
+      "path": "docs/diagrams/agents-portability-adlc.svg",
+      "sha256": "aca8849e494b42e25091ba6f85252b4e5f001beb07b00d59831a12926f8b74c9"
+    },
+    {
+      "path": "docs/diagrams/agents-portability-sdlc.svg",
+      "sha256": "c06bf10a5c589aaef21572ae78e44a6ac9afa5bf713e60f469b63373bdd4aefc"
+    },
+    {
+      "path": "docs/diagrams/ca-skills-workflow.svg",
+      "sha256": "e1f365e1c08cc47691860fc312469ba38a8041aae3651f000441b8696ef3ede1"
+    },
+    {
+      "path": "docs/diagrams/cmd-execution-pipeline.svg",
+      "sha256": "a2781f5cc1acddef2f1060ef4f9f39a963679db8175b903757f145063f813858"
+    },
+    {
+      "path": "docs/diagrams/cmd-lifecycle-adlc.svg",
+      "sha256": "8cd9985c19c816f7d8c4728b2733daddd14a848f2138167e7b31f8b3e11ee7e3"
+    },
+    {
+      "path": "docs/diagrams/cmd-lifecycle-sdlc.svg",
+      "sha256": "a9b25b107a20539ae3f9d3ca4e2cc0d6992435b8540860cb591e4cbaee608ee4"
+    },
+    {
+      "path": "docs/diagrams/dash-control-flow-api.svg",
+      "sha256": "c1a8c2d1ca05ea8a018099604ac84b1456a9f69c1a963077667c78703ab4160d"
+    },
+    {
+      "path": "docs/diagrams/dash-control-flow-bootstrap.svg",
+      "sha256": "86ccee30c383bc0efc19d4bc8ce9adc1d212934086975cbc0ce4c2209efb4366"
+    },
+    {
+      "path": "docs/diagrams/dash-dfd-context.svg",
+      "sha256": "e1e0f0427c002a6892fab8e64df6fa18dab84ad1f5feae1bfcdc7d95bb270f70"
+    },
+    {
+      "path": "docs/diagrams/dash-dfd-level1.svg",
+      "sha256": "2c47b7e5186ea52e7f234d682cb0bf5816bacb8cdcc716c3b1d845dfbff05e4d"
+    },
+    {
+      "path": "docs/diagrams/dash-dfd-telemetry-seq.svg",
+      "sha256": "4a6eb95a122adf677d252fd4d4bcf70b89ff986bc5f2364be9b9dfce572c4865"
+    },
+    {
+      "path": "docs/diagrams/dash-hld-adlc.svg",
+      "sha256": "d3c351831011201031afe7386d577f0c6c87b92f4631d324d3ef07667240f30a"
+    },
+    {
+      "path": "docs/diagrams/dash-hld-sdlc.svg",
+      "sha256": "5dbac3e1d4e6929df49248c90b43773fabf2e96146b9df22ba885dff4fd0b03f"
+    },
+    {
+      "path": "docs/diagrams/dash-hld-vibe.svg",
+      "sha256": "e2fca3a049f4aeb5b8d8633bcb76f6a6f0932ae9e227c53f593894c207eccfb6"
+    },
+    {
+      "path": "docs/diagrams/dash-lld-er.svg",
+      "sha256": "0501fba3f30f8d4db83b50e15d8718125d327cd33579a463bedab4f8d22b56f0"
+    },
+    {
+      "path": "docs/diagrams/dash-uml-class.svg",
+      "sha256": "5f12a682608b726b8ccfd7fb958d79b46a9aa38528f5f60ad5e4222a5cb1637c"
+    },
+    {
+      "path": "docs/diagrams/dash-uml-kanban-seq.svg",
+      "sha256": "fa93912bd8f98daff14f81cd67daa6681924c16967c0a5cfba0acdd8c50a76b6"
+    },
+    {
+      "path": "docs/diagrams/dash-use-cases.svg",
+      "sha256": "8e0a5936b595b4c880acb6bcadb4ebda5d703141b3cde99ba1791ad165de2787"
+    },
+    {
+      "path": "docs/diagrams/dash-workflow-lifecycle.svg",
+      "sha256": "f80311785f6d189b7c61ac51eea39f931fafa307b143ad5d1c413de1df1e6804"
+    },
+    {
+      "path": "docs/diagrams/dash-workflow-spec-states.svg",
+      "sha256": "535db22a850862941b683ace7af046254615743a303f924481126376100580d8"
+    },
+    {
+      "path": "docs/diagrams/design-responsive-breakpoints.svg",
+      "sha256": "53f12b3dcbbe625ecf8f4c142b81b7b8a040504b08af08c8e67e3f1ab2378fab"
+    },
+    {
+      "path": "docs/diagrams/domains-extension-hierarchy.svg",
+      "sha256": "540b21c041362689a0b405012d0de7c5a62855cd2ae04b083199c6e5591f52e4"
+    },
+    {
+      "path": "docs/diagrams/error-tracker-lifecycle.svg",
+      "sha256": "4ffda1ad41536779b824ea6a736871e4309dfa0ac7d4f8cce9dcfdc05413022d"
+    },
+    {
+      "path": "docs/diagrams/features-format-selection.svg",
+      "sha256": "875bf82e1fc9eb4dab6d52f8fe06c10e9ca4d88cf0a3d8534e2a5747424474d5"
+    },
+    {
+      "path": "docs/diagrams/features-spec-states.svg",
+      "sha256": "959d4e27d894cd6ae65695e60facf4b8fe21207b0890f9a698481b0f0dd8f9d4"
+    },
+    {
+      "path": "docs/diagrams/features-tdd-loop.svg",
+      "sha256": "b3063b5dca9185e7c592463eb08db95a631da57f8e587b7f1748ac29c86c2468"
+    },
+    {
       "path": "docs/diagrams/flow-cicd-devops.svg",
       "sha256": "98bc1d71f931c01998c920b45f2b13fb35628a8876997c6685ea246875b600f2"
     },
@@ -823,12 +939,108 @@
       "sha256": "59ecd574d15605cfa884c0c823e82dfcfba3696935b1be366f2885961e2e2d1b"
     },
     {
+      "path": "docs/diagrams/gallery-converted.html",
+      "sha256": "ae13c3a7786951849296267cff16560fefee6b40aa6a8831c13caed3e47be0a5"
+    },
+    {
       "path": "docs/diagrams/gallery.html",
       "sha256": "bde63168342e28db31c17c7db3a624de1b23d707048b39a302c2f442d86270ab"
     },
     {
+      "path": "docs/diagrams/granular-workflow-adlc.svg",
+      "sha256": "df5bb9dc36d5775a3c24938ed718518a8efc899e4b2392a4c53b1948db8a1d72"
+    },
+    {
+      "path": "docs/diagrams/granular-workflow-sdlc.svg",
+      "sha256": "e048f47aebb0e8ae3f071798f9ce5d6aa789eac97753cd47b6717371e7b776c3"
+    },
+    {
+      "path": "docs/diagrams/granular-workflow-vibe.svg",
+      "sha256": "e319d78c3a3f0285080d0cf319f2e5036fb528424efd788268476b1e48154643"
+    },
+    {
+      "path": "docs/diagrams/guide-activation-adlc.svg",
+      "sha256": "a0b6613986ab5e70df0d71c0b04ce33f59a2bdd860fee9e93efed5dd55623403"
+    },
+    {
+      "path": "docs/diagrams/guide-activation-standard.svg",
+      "sha256": "b4c29fce61c60d1630078af448e5b30b953ae9b07be97fbcf19f4bf5bb17f8ed"
+    },
+    {
+      "path": "docs/diagrams/guide-production-universal.svg",
+      "sha256": "32430165c4f22c2f4de046b2bbd286f321218d62c6244f4bc699491d4feb7575"
+    },
+    {
+      "path": "docs/diagrams/guide-production-vibe.svg",
+      "sha256": "95b66fd46a28c05cbefae48ca68534f24ca2131539840922ae85f61be6a85bac"
+    },
+    {
+      "path": "docs/diagrams/guide-rms-adlc.svg",
+      "sha256": "0baf0687d30d15f3ee52d211a54e22559da52268cf9c6f1f92f58acca140e52d"
+    },
+    {
+      "path": "docs/diagrams/guide-rms-sdlc.svg",
+      "sha256": "f9c4740714e410cd9933673d2d3f5949e43a1ee7f46d975166889fb14f0de84c"
+    },
+    {
+      "path": "docs/diagrams/guide-sms-adlc.svg",
+      "sha256": "c3d86b54e3037c0594fc4065d13a9ada0ba15a2633a8b9fa378b364f36e8d4ac"
+    },
+    {
+      "path": "docs/diagrams/guide-sms-sdlc.svg",
+      "sha256": "e232ddab473b3e6ff33c2a682508911d844683a0d916c20247b392fedeea64ae"
+    },
+    {
+      "path": "docs/diagrams/guide-team-14-topology.svg",
+      "sha256": "f0f55bcb73d11c61024093d0e6ab8a1dfa010e4b8baed67fa2c6fd0114a12e4c"
+    },
+    {
+      "path": "docs/diagrams/guide-team-orchestration.svg",
+      "sha256": "d3e20fc17dfc24c50c9344e6d9f17aaf0da7f1eb373a50454982472f0cc7abc7"
+    },
+    {
+      "path": "docs/diagrams/guide-token-opt-4200.svg",
+      "sha256": "046713dd2e0b7a04000f29468ba0fdda12fb8ce9acc653436a741d0502eeaa64"
+    },
+    {
+      "path": "docs/diagrams/guide-token-opt-4300.svg",
+      "sha256": "3b911cae9c2e1413d764b3a2a94db743a2db3a06b06c6dfcad30ef139f9adec5"
+    },
+    {
+      "path": "docs/diagrams/guide-token-opt-4400.svg",
+      "sha256": "2f00a672516160f67b6e11ee73171a6cafc0fd5c7c1eee14944c1b8575697c95"
+    },
+    {
+      "path": "docs/diagrams/sdlc-readme-anatomy.svg",
+      "sha256": "aad922b3caa646bf4840afd9c5cd09f65c828bd85a1f3b24023e6166c5df842b"
+    },
+    {
+      "path": "docs/diagrams/sdlc-readme-pipeline.svg",
+      "sha256": "13d28668441124af86b135861b737d6fb98165560faec69cbd44ca5f9e3a2b17"
+    },
+    {
+      "path": "docs/diagrams/sdlc-readme-traceability.svg",
+      "sha256": "a9529b39249f6bae324f3d2ef8bc5ccbf919cc1667162a86411c1ec33d00a743"
+    },
+    {
       "path": "docs/diagrams/style-guide.md",
       "sha256": "7897ab847256edd54eac438fa46ff23af578c1c06739acf89be9db934c678591"
+    },
+    {
+      "path": "docs/diagrams/sysarch-circuit-breaker.svg",
+      "sha256": "8da4d63bfcc69dda4e5c7749c08648ad0c99d060b8b35a3799702f8320594689"
+    },
+    {
+      "path": "docs/diagrams/sysarch-hld-topology.svg",
+      "sha256": "359fc136afbe38f2374c4da22a1993329685a607d8ef9dc1fd58200ac58c9887"
+    },
+    {
+      "path": "docs/diagrams/sysarch-idempotency-sequence.svg",
+      "sha256": "eaa40051e79598fecd751a37d3cb24ce5e6282e23aefccbfae91bb9f2c4498ff"
+    },
+    {
+      "path": "docs/diagrams/tests-pyramid-harness.svg",
+      "sha256": "bc7a10550913d4aacbbad3c4394ca827f876962c3b26b914991ed63a4f1547a7"
     },
     {
       "path": "docs/diagrams/workflow-5step-cyclic-loop.svg",
@@ -852,7 +1064,7 @@
     },
     {
       "path": "docs/domains/README.md",
-      "sha256": "248655f49575dbef429ca21eec09b773a042038e6a1cf45ed79a7c98d30d5bec"
+      "sha256": "8d4c1ace111cc414b80acfa026f740c55964d280e04db9f09ffa4c11fc45c3dc"
     },
     {
       "path": "docs/environments.md",
@@ -860,7 +1072,7 @@
     },
     {
       "path": "docs/error-tracker.md",
-      "sha256": "7df6305c89d9a4aec3061a62c4b0b8863bb89dec675591a2195396023c79b8f5"
+      "sha256": "a41382ffb2c0ec14287a21ee8409a830aa749561530c99023a98d7480526db5d"
     },
     {
       "path": "docs/feature-engineering.md",
@@ -872,7 +1084,7 @@
     },
     {
       "path": "docs/granular-feature-workflow.md",
-      "sha256": "b796128a23e8c8f15506a988db20ecbd0488d924fc6472b64b3968c7651c9807"
+      "sha256": "57ee234bed7d45e4cfc4493b386f4852c32a75c5b2c7c3508c2e97bff21bd69f"
     },
     {
       "path": "docs/guideline-CHANGELOG.md",
@@ -968,7 +1180,7 @@
     },
     {
       "path": "docs/system-architecture.md",
-      "sha256": "d74b245451d3bcf4d1024fe7d476e4189e9248c9332cf57d5556c339ba3cb099"
+      "sha256": "39bb486a2a8023a4def3017371008aca4aabd587c610c937bc98d14de1b51ef2"
     },
     {
       "path": "docs/task.md",
@@ -996,15 +1208,15 @@
     },
     {
       "path": "guides/adlc-Activation-Guide.md",
-      "sha256": "e0ab8d91a70fcb29305bad4217bff1ac10121475b89cb0bbe6ff1ebe85620fcc"
+      "sha256": "c413b71bd04b478fe83484a85e46357b8a220fe65884772d49deb9392a6d4608"
     },
     {
       "path": "guides/adlc-Custom-Slash-Command-RMS.md",
-      "sha256": "dd6776ff122b4fc453fe6f4e88f2ee4235f19a711988625e65ee9be88e59d04c"
+      "sha256": "500c5b80fad005063c10844c4d14913c9f260278f53164e516887217fe3b0751"
     },
     {
       "path": "guides/adlc-Custom-Slash-Command-SMS.md",
-      "sha256": "b639ad6903c7831c94b770eb5b69f0aa4e82e2769864eb7a318bc2b0447f2f6a"
+      "sha256": "cf57e542fb95f44a445f3076e917e7ea5b258f5d86cd39f7ae40c0c2d0a92c1c"
     },
     {
       "path": "guides/adlc-Custom-Slash-Command-Universal.md",
@@ -1020,7 +1232,7 @@
     },
     {
       "path": "guides/adlc-Production-Guide-Universal.md",
-      "sha256": "b031fc7c80dc055bc19519c3b17f76fe95ff9ab5e0274eab518e7d59e7a82c6a"
+      "sha256": "739b48d61bf7d52b1e89f6c6c1aa5eecbb2718fd4865215edf7b2a7f852a8a3f"
     },
     {
       "path": "guides/adlc-Suggestion-Agent-and-Deployment-Guide.md",
@@ -1028,7 +1240,7 @@
     },
     {
       "path": "guides/adlc-Team-Based-Guide.md",
-      "sha256": "77f813d4a5f0ba8c12418442ba744870dbb9a997a4c6d84e537f8d73b5eeef35"
+      "sha256": "02ebe921bc3568f7303dadf1d4eff2db8e71cbc8f8dd013567938a21d4f826d4"
     },
     {
       "path": "guides/adlc-Time-Estimation-Guide.md",
@@ -1036,7 +1248,7 @@
     },
     {
       "path": "guides/adlc-Token-Optimization-Guide.md",
-      "sha256": "131cc5fa12c18ccca286fcea0b55465e167e77fd9aa38f64b42e14b4cabfc9d0"
+      "sha256": "465477fd5225bf6bc20ac0e52ef2618f06cdcb03a2713d29a7af26dcc7476c1f"
     },
     {
       "path": "logs/.gitkeep",
@@ -1240,7 +1452,7 @@
     },
     {
       "path": "project-dashboard/docs/architecture/CONTROL_FLOW.md",
-      "sha256": "8e2cc0370c7d84ef289c733fe60be26683cc6ab9e425dbe5b1011af081fe8051"
+      "sha256": "609d791be0b988a9da92ee214e749fe65f51ce03a4f04e61487035822f200061"
     },
     {
       "path": "project-dashboard/docs/architecture/COUPLING_COHESION.md",
@@ -1248,27 +1460,27 @@
     },
     {
       "path": "project-dashboard/docs/architecture/DFD.md",
-      "sha256": "08741b39a19c1cf4857103020ec0a48eadd509e3743eb52bf4b2343379c5c779"
+      "sha256": "6df97ac46507275af903100118289b2ca9f0222670f6e1097edc38f65fd1c247"
     },
     {
       "path": "project-dashboard/docs/architecture/HLD.md",
-      "sha256": "3a67bce4cb456a92956c58504e6566511bffc43f02a48ba25c9cb81d68ddd40c"
+      "sha256": "2c6be3c2ff81b888291201f8b589c40ddcd2b39dd5cfa77c43ad28d3a736b266"
     },
     {
       "path": "project-dashboard/docs/architecture/LLD.md",
-      "sha256": "bc15ba175732de7e3ac899d35e31c21bcdc095bc051d944b0610c997540a17d8"
+      "sha256": "6c90958c2e6a96a8bf7b07af513dc21efb4214986a25f3d6856d8f87dde9ab34"
     },
     {
       "path": "project-dashboard/docs/architecture/UML.md",
-      "sha256": "f7671af5a566def9bc7dae6a4a44cfaed05bb5c0ba82137596be33b7fbf4a3e4"
+      "sha256": "0565ca20df6e34dbad22b2e42a8c44264730e65e59f7206281f2dea91805b073"
     },
     {
       "path": "project-dashboard/docs/architecture/USE_CASES.md",
-      "sha256": "7712016d92cc32d0a29eb649b31e07f56c09632f9899e41ceac7986ac68a6bbd"
+      "sha256": "f8249c563758d49e8ddc3c4804ca2988dc72afc99ae6f2f41223a08d5b43fb87"
     },
     {
       "path": "project-dashboard/docs/architecture/WORKFLOW.md",
-      "sha256": "961b81ae94cd903f65116288722f0d04a9b92e6bd71f954b464993852439047e"
+      "sha256": "0e9d3d5446da5844fe99fa8fa14467d9d67012243d8592d76746270a556449ac"
     },
     {
       "path": "project-dashboard/docs/features/001-project-dashboard.md",
@@ -1443,6 +1655,10 @@
       "sha256": "83cc4e5aee99f4cb607ef3b539df5491e20bcee3826e7d6aabaa1f00c7eae024"
     },
     {
+      "path": "scripts/generate_mermaid_conversions.py",
+      "sha256": "3fc38ea6d0dd2bc15f3c91f6b3f8b9c82b4f6bd76da718292d97fe9efa1a1b13"
+    },
+    {
       "path": "scripts/hooks/post_edit_check.py",
       "sha256": "c82617a28c8ab96ad4a2eeeba53d026d67bbf6925402c47a00acc48077b50d61"
     },
@@ -1500,7 +1716,7 @@
     },
     {
       "path": "tests/README.md",
-      "sha256": "91407591b663b507e1bdeb0d5c152a8cc058345516bce00394c9d57a35ceba08"
+      "sha256": "906eda3e13281df9b181514d08edceb190da2a16c2a06fc49faf580e2e98a9e6"
     },
     {
       "path": "tests/fixtures/docs/error-tracker.md",
