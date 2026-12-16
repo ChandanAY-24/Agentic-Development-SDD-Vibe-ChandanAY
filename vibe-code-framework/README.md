@@ -13,7 +13,7 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-Vibe--Code_Prototyping-9333ea?style=for-the-badge&logo=sparkles)](.)
-[![Release](https://img.shields.io/badge/Version-3.1.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Commands-12_Optional_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
 [![Skills](https://img.shields.io/badge/Skills-23_Vibe_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![Features](https://img.shields.io/badge/Features-Flat_Mode_Only-teal?style=for-the-badge)](docs/features/README.md)

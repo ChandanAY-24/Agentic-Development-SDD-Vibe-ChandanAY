@@ -1,6 +1,6 @@
 {
   "name": "adlc-framework",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Agentic Development Framework: ADLC, Multi-Agent 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE, AI Security & Project Dashboard",
   "private": true,
   "scripts": {

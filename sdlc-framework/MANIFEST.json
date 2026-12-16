@@ -464,7 +464,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "df14e027b736d0a08a476ed03369e915eb7ab61bedeb8fd078cfa2f3c4da5ddf"
+      "sha256": "367900ef2000cf18fc40206f51c01e47cfb21b90bc72c43680610f008be9f6c2"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -1056,7 +1056,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "0c4b4916700c0834d61035cbb3fe856719632db8723f0bb8f777a21154475fb1"
+      "sha256": "21cbc8cf7db7ea5ce5f82e413765597ed02bb92b1e48f76008b96eca09d69cf8"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",

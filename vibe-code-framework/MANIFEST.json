@@ -372,7 +372,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "a244bd538de930761f14daf101aea522d95b014c3f11e87b9a67790ecc35700a"
+      "sha256": "5f5651086ffe0a5cc4514e6ff69412047dfcd6bd782c9c4eddb432565ea726dd"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -836,11 +836,11 @@
     },
     {
       "path": "guides/vibe-code-Activation-Guide.md",
-      "sha256": "f8c2f786effb54a880efed927b35d1477336b52a28423a6dbb31c5d022beb2fb"
+      "sha256": "c281affc2d1dbeeca5e2f01fcf0d10e86fb2cd373854d4ab811d2c8c5410ce73"
     },
     {
       "path": "guides/vibe-code-Custom-Slash-Command-Universal.md",
-      "sha256": "6dcb43827966922cfdbf2f0cdb6e70bf381a78a6b1f45466443d369f8a268654"
+      "sha256": "29f3d6f8c1708d73d146fce954c413e5717e294d30dba6a08a94bda18778c6aa"
     },
     {
       "path": "guides/vibe-code-External-Skills-Guide.md",
@@ -872,7 +872,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "5531504e6bcdeae50ae8c7415f0c5840da855ff6400dc981c8a18c28103f203d"
+      "sha256": "a7a2f1ae761e9d15a431a8f89cc7b5589ab4927f0df624ae11da7e538f0fafc1"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",

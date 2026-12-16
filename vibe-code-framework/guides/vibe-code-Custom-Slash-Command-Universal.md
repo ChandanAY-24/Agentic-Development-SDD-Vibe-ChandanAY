@@ -6,7 +6,7 @@
 
 **Framework:** Vibe-Code (`vibe-code-framework/`)  
 **Author / Engineering Lead:** Chandan Adhikary  
-**Version:** 3.1.0 (Vibe-Coding Release)  
+**Version:** 3.2.0 (Vibe-Coding Release)  
 **Applies to:** Claude Code, Cursor, Windsurf, Antigravity, GitHub Copilot, Codex, Trae, VS Code with AI Agents  
 
 ---

@@ -9,7 +9,7 @@
 [![Vibe](https://img.shields.io/badge/Vibe-vibe--code--framework-9333ea?style=for-the-badge)](vibe-code-framework/README.md)
 [![SDLC](https://img.shields.io/badge/SDLC-sdlc--framework-0284c7?style=for-the-badge)](sdlc-framework/README.md)
 [![ADLC](https://img.shields.io/badge/ADLC-adlc--framework-7c3aed?style=for-the-badge)](adlc-framework/README.md)
-[![Release](https://img.shields.io/badge/Version-3.1.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.2.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
@@ -366,5 +366,5 @@ node scripts/run-tests.js
 
 - **Security Policy:** See [`.github/SECURITY.md`](.github/SECURITY.md) for vulnerability reporting and secret-redaction rules. Never commit API keys, credentials, or unsanitized logs.
 - **Contributing:** Keep shared scripts and dashboard files in sync across all three frameworks (`check_framework_parity.py`), update `MANIFEST.json` (`manifest.py`) and `ca-skills-guide/bundles/` (`build_bundle.py`) when modifying `.agents/` assets, and verify all CI checks pass before opening a PR.
-- **Current Release:** **`v3.1.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
+- **Current Release:** **`v3.2.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
 - **License:** This repository and all three frameworks are distributed under the [MIT License](LICENSE.md). All projects instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.
