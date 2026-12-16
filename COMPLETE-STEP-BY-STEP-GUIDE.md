@@ -47,6 +47,8 @@ Instead of letting an AI guess what you want and break your project, this reposi
 6. **Implement, TDD, Verify & Release (`/implement-ca-agent`, `/tdd-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`):** Mid-flight feature add/modify via `/change-request-ca-agent`; Git/GitHub actions remain strictly opt-in.
 
 > **Good News for Beginners:** You can start in **`vibe`** to see your app on screen in minutes, and later **upgrade** the exact same project to **`sdlc`** or **`adlc`** without throwing away any code!
+>
+> **Download Only What You Need (or Full Repo):** Grab a standalone 1-click ZIP from [GitHub Releases](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest) — [`vibe-code-framework.zip`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/vibe-code-framework.zip), [`sdlc-framework.zip`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/sdlc-framework.zip), [`adlc-framework.zip`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/adlc-framework.zip), or [`ca-skills-guide.zip`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/ca-skills-guide.zip) — or use `npx degit ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/<folder> my-app`, `git sparse-checkout`, or **Code → Download ZIP** for the full repository.
 
 ---
 

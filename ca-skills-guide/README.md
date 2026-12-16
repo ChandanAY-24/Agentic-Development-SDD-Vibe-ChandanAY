@@ -57,8 +57,18 @@ See [references/tri-framework-matrix.md](references/tri-framework-matrix.md) for
 
 ## ⚡ Quick Start (Under 60 Seconds)
 
-### Step 1 — Place `ca-skills-guide/` in Your Repository
-Copy the `ca-skills-guide/` directory into your target repository using whichever placement fits your team:
+### Step 1 — Download & Place `ca-skills-guide/` in Your Repository
+Download **only `ca-skills-guide/`** (without cloning the full repository) via 1-click [`ca-skills-guide.zip`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/ca-skills-guide.zip) or one terminal command:
+
+```bash
+# Option A: Scaffold directly into .agents/skills/ca-skills-guide (no .git history)
+npx degit ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/ca-skills-guide .agents/skills/ca-skills-guide
+
+# Option B: Direct tar.gz download + extract (macOS / Linux)
+curl -L https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/ca-skills-guide.tar.gz | tar -xz
+```
+
+Then place the `ca-skills-guide/` directory into your target repository using whichever placement fits your team:
 
 | Placement | Best For | Target Path in Your Repo |
 | :--- | :--- | :--- |

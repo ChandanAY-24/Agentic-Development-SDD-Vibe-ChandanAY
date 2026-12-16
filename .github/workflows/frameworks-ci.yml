@@ -67,6 +67,10 @@ jobs:
           python "ca-skills-guide/scripts/build_bundle.py" --check
           python "ca-skills-guide/scripts/doctor.py" --self-only --strict
           python -m unittest discover -s ca-skills-guide/tests -v
+      - name: Separable release packaging check
+        run: |
+          python ".github/scripts/package_frameworks.py" --check
+          python -m unittest discover -s .github/scripts -p "test_*.py" -v
 
   tests:
     runs-on: ubuntu-latest

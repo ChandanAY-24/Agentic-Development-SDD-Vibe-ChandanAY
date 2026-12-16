@@ -1,0 +1,68 @@
+name: release-packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v3.1.0). Leave empty to read version from sdlc-framework/package.json."
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  package-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate parity, bundle, and packaging checks
+        run: |
+          python .github/scripts/check_framework_parity.py
+          python ca-skills-guide/scripts/build_bundle.py --check
+          python -m unittest discover -s .github/scripts -p "test_*.py" -v
+
+      - name: Build separable framework archives
+        run: python .github/scripts/package_frameworks.py --output dist/releases
+
+      - name: Resolve release tag
+        id: resolve_tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+            if [ -z "$TAG" ]; then
+              VERSION=$(python -c "import json; print(json.load(open('sdlc-framework/package.json'))['version'])")
+              TAG="v${VERSION}"
+            fi
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release with separable archives
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.resolve_tag.outputs.tag }}
+          name: "Agentic-SDD-Vibe ${{ steps.resolve_tag.outputs.tag }}"
+          generate_release_notes: true
+          files: |
+            dist/releases/vibe-code-framework.zip
+            dist/releases/vibe-code-framework.tar.gz
+            dist/releases/sdlc-framework.zip
+            dist/releases/sdlc-framework.tar.gz
+            dist/releases/adlc-framework.zip
+            dist/releases/adlc-framework.tar.gz
+            dist/releases/ca-skills-guide.zip
+            dist/releases/ca-skills-guide.tar.gz
+            dist/releases/SHA256SUMS.txt

@@ -172,9 +172,42 @@ python --version   # or: py -3 --version (Windows)
 node --version     # >= v18.0.0
 ```
 
-### Download / Clone / Fork Options
-- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract **`vibe-code-framework/`** (Vibe-Coding prototyping), **`sdlc-framework/`** (deterministic SDLC), or **`adlc-framework/`** (ADLC + 14-Team + FDE), and work 100% locally.
-- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository ([`ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY)), click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
+### Download / Clone / Fork Options (Separable or Full Repo)
+
+You do **not** have to download the entire `Agentic-SDD-Vibe` repository if you only need one framework or `ca-skills-guide/`. Choose either a **1-click separable download**, a **1-command terminal download**, or the **full repository**:
+
+#### Option 1 — 1-Click Browser Download (Only What You Need, No Git Required)
+Download the standalone `.zip` (or `.tar.gz` from [GitHub Releases](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest)) for just the package you want:
+
+| Package | Who It Is For | Direct 1-Click ZIP | Alternate `.tar.gz` |
+| :--- | :--- | :--- | :--- |
+| **`vibe-code-framework/`** | Non-coders & rapid Stage A UI prototypes | [**Download `vibe-code-framework.zip`**](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/vibe-code-framework.zip) | [`vibe-code-framework.tar.gz`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/vibe-code-framework.tar.gz) |
+| **`sdlc-framework/`** | Production web apps, SaaS, APIs & DBs | [**Download `sdlc-framework.zip`**](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/sdlc-framework.zip) | [`sdlc-framework.tar.gz`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/sdlc-framework.tar.gz) |
+| **`adlc-framework/`** | AI agents, RAG, MCP, evals & 14-team enterprise | [**Download `adlc-framework.zip`**](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/adlc-framework.zip) | [`adlc-framework.tar.gz`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/adlc-framework.tar.gz) |
+| **`ca-skills-guide/`** | Portable single-folder suite for any existing repo | [**Download `ca-skills-guide.zip`**](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/ca-skills-guide.zip) | [`ca-skills-guide.tar.gz`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/ca-skills-guide.tar.gz) |
+
+#### Option 2 — 1-Command Terminal Download (Single Folder Only)
+Replace `sdlc-framework` with `vibe-code-framework`, `adlc-framework`, or `ca-skills-guide` as needed:
+
+```bash
+# A. Direct archive download + extract (macOS / Linux — no Git or Node required)
+curl -L https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/sdlc-framework.tar.gz | tar -xz
+
+# B. Scaffold directly into a new folder with degit (no .git history)
+npx degit ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/sdlc-framework my-app
+
+# C. Git sparse-checkout (downloads only the chosen folder via Git)
+git clone --filter=blob:none --sparse https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git && cd Agentic-Development-SDD-Vibe-ChandanAY && git sparse-checkout set sdlc-framework
+```
+
+```powershell
+# Windows PowerShell — direct ZIP download + extract (no Git or Node required)
+Invoke-WebRequest -Uri "https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest/download/sdlc-framework.zip" -OutFile "sdlc-framework.zip"; Expand-Archive -Path "sdlc-framework.zip" -DestinationPath "."
+```
+
+#### Option 3 — Full Repository Download / Clone / Fork / Template
+- **Full ZIP (All Frameworks + Guides + Diagrams):** Click **Code → Download ZIP** on GitHub (or download the full source archive on [GitHub Releases](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/releases/latest)).
+- **GitHub Fork / Template / Clone:** **Fork** [`ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY`](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY), click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git`.
 
 ---
 
