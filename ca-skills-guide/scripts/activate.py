@@ -199,13 +199,32 @@ def ensure_gitignore(host_root: Path, dry_run: bool) -> str:
     return "updated"
 
 
-def generate_runtime_configs(host_root: Path, dry_run: bool = False) -> list[str]:
-    """Create Prettier / ESLint / pre-commit configs at runtime ONLY if required by the detected stack."""
+def _package_json_deps(host_root: Path) -> set[str]:
+    pkg = host_root / "package.json"
+    if not pkg.is_file():
+        return set()
+    try:
+        data = json.loads(pkg.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    deps: set[str] = set()
+    for section in ("dependencies", "devDependencies", "peerDependencies"):
+        block = data.get(section)
+        if isinstance(block, dict):
+            deps.update(str(k).lower() for k in block.keys())
+    return deps
+
+
+def generate_runtime_configs(
+    host_root: Path,
+    dry_run: bool = False,
+    install_precommit: bool = False,
+    with_runtime_configs: bool = False,
+) -> list[str]:
+    """Create Prettier / ESLint / pre-commit configs at runtime ONLY when declared or explicitly opted in."""
     created: list[str] = []
-    has_js_ts = (host_root / "package.json").is_file() or any(
-        (host_root / d).is_dir() for d in ("src", "app", "pages", "components")
-    )
-    if has_js_ts:
+    deps = _package_json_deps(host_root)
+    if with_runtime_configs or "prettier" in deps:
         prettierrc = host_root / ".prettierrc"
         if not prettierrc.exists():
             write_if_needed(
@@ -224,6 +243,7 @@ def generate_runtime_configs(host_root: Path, dry_run: bool = False) -> list[str
                 dry_run=dry_run,
             )
             created.append(".prettierignore")
+    if with_runtime_configs or "eslint" in deps:
         eslintrc = host_root / ".eslintrc.json"
         if not eslintrc.exists():
             write_if_needed(
@@ -233,7 +253,7 @@ def generate_runtime_configs(host_root: Path, dry_run: bool = False) -> list[str
                 dry_run=dry_run,
             )
             created.append(".eslintrc.json")
-    if (host_root / ".git").exists():
+    if install_precommit:
         precommit = host_root / ".pre-commit-config.yaml"
         if not precommit.exists():
             write_if_needed(
@@ -271,6 +291,8 @@ def activate(
     force: bool = False,
     dry_run: bool = False,
     no_prune: bool = False,
+    install_precommit: bool = False,
+    with_runtime_configs: bool = False,
 ) -> dict[str, object]:
     manifest = sync_ide.load_bundle_manifest()
     resolved_mode = detect_mode(host_root) if mode == "auto" else mode
@@ -319,7 +341,12 @@ def activate(
         )
 
     actions["bundle_assets"] = copy_bundle_assets(host_root, force=force, dry_run=dry_run)
-    actions["runtime_configs"] = generate_runtime_configs(host_root, dry_run=dry_run)
+    actions["runtime_configs"] = generate_runtime_configs(
+        host_root,
+        dry_run=dry_run,
+        install_precommit=install_precommit,
+        with_runtime_configs=with_runtime_configs,
+    )
     jit_info = run_activation_jit(host_root, resolved_mode, dry_run=dry_run)
     actions["jit"] = jit_info
 
@@ -343,8 +370,12 @@ def activate(
         dry_run=dry_run,
     )
     actions["ide_sync"] = sync_ide.sync(host_root, mode=resolved_mode, ides_arg=ides, dry_run=dry_run)
-    # Runtime-only config philosophy: do not auto-prune user files unless explicitly requested
-    actions["pruned"] = []
+    ides_lower = ides.strip().lower()
+    if not is_monorepo and not no_prune and ides_lower not in ("all", "none"):
+        selected_ides = sync_ide.resolve_ides(host_root, ides)
+        actions["pruned"] = sync_ide.prune_unused_ides(host_root, selected_ides, dry_run=dry_run)
+    else:
+        actions["pruned"] = []
     return actions
 
 
@@ -382,12 +413,14 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Activate ca-skills-guide (Vibe / SDLC / ADLC) in any repository.")
     parser.add_argument("--target", help="Target repository root (auto-detected if omitted)")
     parser.add_argument("--mode", default="auto", choices=["auto", "vibe", "sdlc", "adlc"], help="Framework scope")
-    parser.add_argument("--ides", default="all", help="IDEs to sync: all, auto, none, or comma-separated list")
+    parser.add_argument("--ides", default="auto", help="IDEs to sync: auto, all, none, or comma-separated list")
     parser.add_argument("--domain", help="Project domain scope (e.g., saas-webapp, ecommerce-brand, website-landing, software-app, ai-agents-rag, ml-llm-cv, os-systems)")
     parser.add_argument("--minimal", action="store_true", help="Record minimal onboarding profile in .adlc-sdlc-vibe.json")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--force", action="store_true", help="Overwrite existing AGENTS.md and starter docs/")
     parser.add_argument("--no-prune", action="store_true", help="Keep unselected IDE adapter folders/files")
+    parser.add_argument("--with-runtime-configs", action="store_true", help="Opt-in: generate .prettierrc and .eslintrc.json")
+    parser.add_argument("--install-git-hooks", action="store_true", help="Opt-in: generate .pre-commit-config.yaml")
     parser.add_argument("--dry-run", action="store_true", help="Preview actions without modifying files")
     args = parser.parse_args(argv)
 
@@ -397,7 +430,17 @@ def main(argv: list[str] | None = None) -> int:
             args.minimal = True
 
     host_root = sync_ide.resolve_host_root(args.target)
-    result = activate(host_root, mode=args.mode, ides=args.ides, domain=args.domain, force=args.force, dry_run=args.dry_run, no_prune=args.no_prune)
+    result = activate(
+        host_root,
+        mode=args.mode,
+        ides=args.ides,
+        domain=args.domain,
+        force=args.force,
+        dry_run=args.dry_run,
+        no_prune=args.no_prune,
+        install_precommit=args.install_git_hooks,
+        with_runtime_configs=args.with_runtime_configs,
+    )
     print(f"Activated ca-skills-guide in {host_root}")
     print(f"  Mode:     {result['mode']} ({result['commands_count']} commands, {result['skills_count']} skills)")
     print(f"  IDEs:     {result['ide_sync']}")

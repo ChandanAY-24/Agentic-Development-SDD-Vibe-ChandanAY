@@ -5,7 +5,7 @@
 >
 > **Mandatory Custom Commands (`17` `*-ca-agent`, `23` Skills):** Developers using `sdlc-framework/` **MUST** execute the `17` canonical `*-ca-agent` custom commands (`/plan-ca-agent`, `/run-ca-agent`, `/spec-check-ca-agent`, `/testing-ca-agent`, `/tdd-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/release-check-ca-agent`, etc.). For non-coder Vibe-only prototyping (not for production), direct users to `vibe-code-framework/`.
 >
-> **Zero-Touch Chat Activation:** When the developer types **`activate`** (or **`activate ca agents`** / **`/activate-ca-agent`**) in chat, immediately execute `.agents/commands/activate-ca-agent.md` (`python scripts/init_project.py --ides all`, `check_docs.py`, `manifest.py --check`, verify `logs/`), self-resolve any activation errors automatically, and announce **"Your codebase is ready! Now you can develop like this:"** with concrete next steps. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
+> **Zero-Touch Chat Activation:** When the developer types **`activate`** (or **`activate ca agents`** / **`/activate-ca-agent`**) in chat, immediately execute `.agents/commands/activate-ca-agent.md` (`python scripts/init_project.py --ides auto`, `check_docs.py`, `manifest.py --check`, verify `logs/`), self-resolve any activation errors automatically, and announce **"Your codebase is ready! Now you can develop like this:"** with concrete next steps. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![Cross-IDE Portability Engine 3D Sync Hub](docs/diagrams/3d-cross-ide-portability.svg)

@@ -22,8 +22,8 @@ argument-hint: "[optional flags, e.g. --ides antigravity,claude | --no-prune | -
 
 1. **Detect Workspace & `logs/` Hygiene:**
    - Confirm the workspace root name (e.g., `my-project/`) and verify `logs/.gitkeep` exists (creating `logs/` if missing).
-2. **Sync All IDE Adapters (Idempotent `.py` Runner):**
-   - Run `python scripts/init_project.py --ides all` (preserves `.agents/`, `AGENTS.md`, and all existing `docs/`, and syncs Antigravity, Claude Code, Codex, Windsurf, Cursor, and Copilot adapters; only prunes if `--prune` is explicitly passed).
+2. **Sync Active IDE Adapter (Idempotent `.py` Runner):**
+   - Run `python scripts/init_project.py --ides auto` (or pass `--ides <active-ide>`, e.g., `--ides antigravity`, `--ides claude`, `--ides codex`; preserves `.agents/`, `AGENTS.md`, and all existing `docs/`, syncs only the active/detected IDE, prunes unused IDE adapters unless `--no-prune` is passed, and only creates Prettier/ESLint/pre-commit configs if declared in `package.json` or opted in via `--install-git-hooks` / `--with-runtime-configs`). Pass `--ides all` only when multi-IDE adapters are explicitly desired.
 3. **Validate Docs, Specs & Manifest (Self-Resolve Errors):**
    - Run `python scripts/check_docs.py` and `python scripts/manifest.py --check`.
    - **Self-Healing Rule:** If any error occurs during `init_project.py`, `check_docs.py`, or `manifest.py --check`, resolve it yourself automatically (e.g., create missing `logs/.gitkeep`, sync adapters, repair runtime configs) and re-run until all checks pass.

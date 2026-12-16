@@ -14,7 +14,7 @@ description: "Portable, all-in-one unified skill for Agentic-SDD-Vibe (Vibe, SDL
 When this skill is triggered (via bare **`activate`** in chat, `activate ca agents`, `/activate-ca-agent`, `/plan-ca-agent`, or any request to set up/follow Vibe, SDLC, or ADLC):
 
 0. **Zero-Touch Auto-Activation (when user types `activate` in chat):**
-   - Immediately locate `<skill-dir>/scripts/activate.py` and run `python <skill-dir>/scripts/activate.py --mode auto --ides all` followed by `python <skill-dir>/scripts/doctor.py`.
+   - Immediately locate `<skill-dir>/scripts/activate.py` and run `python <skill-dir>/scripts/activate.py --mode auto --ides auto` (or `--ides <active-ide>`, e.g., `antigravity`, `claude`, `codex`; never force `--ides all` unless requested) followed by `python <skill-dir>/scripts/doctor.py`.
    - If any error occurs during activation or `doctor.py` checks, resolve it automatically yourself (e.g., create missing `logs/.gitkeep`, fix `.gitignore`, re-run sync) and re-verify until `0 failures, 0 warnings`.
    - Once verified, announce **"Your codebase is ready! Now you can develop like this:"** with the detected mode, synced commands/skills across IDEs, and immediate next steps (`/plan-ca-agent` or `/plan`).
 
@@ -52,7 +52,7 @@ Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/sk
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
 - **Permission-Gated External Skill Check:** `python <skill-dir>/scripts/external_skills.py check --surface landing,home,login,architecture`
 - **Domain-Scope Auto-Pruning:** `python <skill-dir>/scripts/prune_domain_scope.py --domain <scope> --apply`
-- **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides all`
+- **Sync IDE Commands & Skills:** `python <skill-dir>/scripts/sync_ide.py --ides auto` (or `--ides all` for multi-IDE)
 - **Verify Zero-Error Health:** `python <skill-dir>/scripts/doctor.py`
 - **JIT Model/Effort Router (Quality-First Token Optimization):** `python <skill-dir>/scripts/route_model.py --command <cmd> --job <job> [--files ...] [--diff-lines N]`
 - **Reasoning Adequacy Gate:** `python <skill-dir>/scripts/check_reasoning.py --job <job> --effort-used <effort> [--artifact <path>] --strict`

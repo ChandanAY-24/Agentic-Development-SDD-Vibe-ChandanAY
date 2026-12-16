@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-16
+
+### Added
+- **Universal `readme-architect` Skill & Documentation Standard:**
+  - Added `readme-architect` across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/` (with `docs/readme-guide.md`) and wired it into `documentation-sync`, `/handoff-ca-agent`, `/release-check-ca-agent`, and `/verify-ca-agent`.
+- **Contemporary Web Design Intelligence (`004-design-guide` Part 22):**
+  - Expanded `ui-ux-design-expert`, `ui-fidelity-review`, `FRONTEND-DESIGN-BLUEPRINT.md`, `docs/design-patterns.md`, `/frontend-design-ca-agent`, `/team-3-ca-agent`, and `02-discovery-design-dev-teams.md` with the 13-Step Creative Decision Process, 8-role Hyper-Color architecture, 5-category Visual Effects, 4-level Transitions (11-property spec), Brand Identity (10 touchpoints + Logo-Removed Recognizability Test), Non-Repetitive Section Composition, 8-point Custom Component Spec, and 10-question Part 22 Visual Design Validation across all three frameworks and `ca-skills-guide/`.
+
+### Changed
+- **Active-IDE Auto-Detection & Unused-IDE Pruning (`--ides auto`):**
+  - Defaulted `init_project.py`, `activate.py`, `sync_ide.py`, `/activate-ca-agent`, `AGENTS.md`, `GEMINI.md`, `session_start.py`, and all `README.md` guides to `--ides auto` (detecting the active IDE, pruning unused IDE folders/files unless `--no-prune`, and generating `.prettierrc`, `.eslintrc.json`, `.editorconfig`, and `.pre-commit-config.yaml` only when declared in `package.json` or opted in via `--with-runtime-configs` / `--install-git-hooks`).
+- **Workflow & Manifest Sync:**
+  - Synced `.agents/workflows/` parity in `sdlc-framework/` and `vibe-code-framework/`, updated `ca-skills-guide/README.md` bundle counts (`116` unique files; `12`/`20`/`35` commands and `23`/`27`/`31` skills), and bumped all framework `package.json` manifests to `3.1.0`.
+
 ## [3.0.0] - 2026-12-15
 
 ### Added

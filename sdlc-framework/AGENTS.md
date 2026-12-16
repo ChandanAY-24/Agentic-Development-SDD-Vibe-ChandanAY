@@ -14,7 +14,7 @@ Canonical `.agents/` contracts (`.agents/commands/`, `.agents/skills/`) serve as
 
 ## Sovereign Agent Configuration & Commands
 
-- **MUST** treat **`activate`** (one-word chat prompt), **`activate ca agents`**, or **`/activate-ca-agent`** as the immediate zero-touch workspace activation command: run `python scripts/init_project.py --ides all`, `python scripts/check_docs.py`, and `python scripts/manifest.py --check`, verify `logs/`, self-resolve any activation/doc/sync errors automatically, and once green, announce **"Your codebase is ready! Now you can develop like this:"** with next steps (`/plan-ca-agent`, `/dashboard-ca-agent`) and a 1-line optional `--clean-samples` note.
+- **MUST** treat **`activate`** (one-word chat prompt), **`activate ca agents`**, or **`/activate-ca-agent`** as the immediate zero-touch workspace activation command: run `python scripts/init_project.py --ides auto`, `python scripts/check_docs.py`, and `python scripts/manifest.py --check`, verify `logs/`, self-resolve any activation/doc/sync errors automatically, and once green, announce **"Your codebase is ready! Now you can develop like this:"** with next steps (`/plan-ca-agent`, `/dashboard-ca-agent`) and a 1-line optional `--clean-samples` note.
 - **MUST** verify custom slash commands (`.agents/commands/*-ca-agent.md`) in the chat dropdown and terminal CLI before creating or altering application code.
 - **MUST** maintain proper development log files (`*.log`) during all development, test runs, and debugging inside a separate `logs/` directory.
 - **MUST** establish complete domain knowledge and system design before Step 5 (First Prompting); if not manually prepared, ask the agent to formulate system design during planning and integrate it into Prompt 1.

@@ -13,13 +13,13 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-ADLC_Full_Orchestration-7c3aed?style=for-the-badge&logo=shield)](.)
-[![Release](https://img.shields.io/badge/Version-3.0.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.1.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Slash_Commands-35_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
 [![Skills](https://img.shields.io/badge/Skills-31_ADLC_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4300_%2F_4100-teal?style=for-the-badge)](project-dashboard/README.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
-**Framework Lead:** Chandan Adhikary · **Release:** `v3.0.0` (Production-Grade Universal)  
+**Framework Lead:** Chandan Adhikary · **Release:** `v3.1.0` (Production-Grade Universal)  
 **Target Domains:** Multi-Agent AI · RAG & MCP Platforms · LLM Fine-Tuning · Enterprise SaaS · Forward Deployed Engineering (FDE)  
 **Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` (see [`docs/model-compatibility.md`](docs/model-compatibility.md))
 
@@ -45,7 +45,7 @@
 4. **ML / LLM Fine-Tuning & FDE ([`docs/llm-fine-tuning.md`](docs/llm-fine-tuning.md), [`docs/feature-engineering.md`](docs/feature-engineering.md), [`docs/forward-deployed-engineering.md`](docs/forward-deployed-engineering.md)):**
    - `SFT`/`LoRA`/`QLoRA`/`DPO`/`RLHF` specs, leakage/drift guards, and Field-to-Core FDE engagement templates.
 5. **Intentional UI/UX Design Expert & Developer Resources ([`docs/design-patterns.md`](docs/design-patterns.md), [`docs/developer-resources.md`](docs/developer-resources.md)):**
-   - 5-signal project diagnosis and 4-Layer Design Stack replacing generic AI defaults, backed by 28 curated checklists and GitHub skill references (`scripts/resolve_skills.py`).
+   - 5-signal project diagnosis, 4-Layer Design Stack, 8-role Hyper-Color, 5-category Visual Effects, 4-level Transitions, Brand Identity (10 touchpoints + Logo-Removed Test), and Non-Repetitive Section Composition replacing generic AI defaults, backed by 28 curated checklists and GitHub skill references (`scripts/resolve_skills.py`).
 6. **Mission Control Dashboard ([`project-dashboard/`](project-dashboard/README.md)):**
    - Live workspace scanner tracking `docs/agents/`, `docs/adlc.md`, `docs/approvals/`, `docs/task.md`, `logs/`, and `.git/` (Frontend **`:4300`** · Backend **`:4100`**).
 
@@ -72,15 +72,15 @@
 
 ### Adding New Custom Features & Multi-IDE Sync
 - **New Custom Features:** Run `/change-request-ca-agent` if touching an `APPROVED` contract, then invoke `/team-ecosystem-ca-agent` so **Team 14** guides it end-to-end.
-- **Multi-IDE Sync:** Run `python scripts/sync_ide_adapters.py --ides all` (or `python scripts/init_project.py --ides all`) to sync all `35` commands and `31` skills across `.claude/`, `.codex/`, `.cursor/`, `.github/prompts/`, `.windsurf/`, and `.agents/workflows/`.
+- **IDE Sync:** Run `python scripts/sync_ide_adapters.py --ides auto` (or `python scripts/init_project.py --ides auto`; pass `--ides all` for multi-IDE) to sync all `35` commands and `31` skills for your active IDE across `.claude/`, `.codex/`, `.cursor/`, `.github/prompts/`, `.windsurf/`, and `.agents/workflows/`.
 
 ---
 
 ## ⚡ Quick Start
 
 ```bash
-# 1. Initialize workspace & sync all IDE adapters
-python scripts/init_project.py --ides all
+# 1. Initialize workspace & sync active IDE adapter (pass --ides all for multi-IDE)
+python scripts/init_project.py --ides auto
 
 # 2. Validate docs, agent contracts, manifest, AEO & AI security
 python scripts/check_docs.py

@@ -2,7 +2,7 @@
 
 > **Entity Summary:** Agentic-SDD-Vibe is an open-source, zero-dependency, MIT-licensed tri-framework engineering suite created by Chandan Adhikary. It pairs `vibe-code-framework/` (Stage A frontend-first sensory prototyping, 12 optional commands), `sdlc-framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD, 20 commands), and `adlc-framework/` (ADLC, 14-Team Ecosystem, 35 commands, Golden/Trajectory/Red-Team Evals, FDE, and OWASP LLM/Agentic Top-10 AI Security) across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
 
-- **Version:** `3.0.0`
+- **Version:** `3.1.0`
 - **License:** MIT (`LICENSE.md`)
 - **Author / GitHub Profile:** [Chandan Adhikary](https://github.com/ChandanAY-24)
 - **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/

@@ -13,7 +13,7 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-Vibe--Code_Prototyping-9333ea?style=for-the-badge&logo=sparkles)](.)
-[![Release](https://img.shields.io/badge/Version-3.0.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.1.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Commands](https://img.shields.io/badge/Commands-12_Optional_*-ca--agent-blue?style=for-the-badge)](.agents/commands/README.md)
 [![Skills](https://img.shields.io/badge/Skills-23_Vibe_Skills-purple?style=for-the-badge)](docs/skills.md)
 [![Features](https://img.shields.io/badge/Features-Flat_Mode_Only-teal?style=for-the-badge)](docs/features/README.md)
@@ -31,7 +31,7 @@
 ## 🌟 What Is Included
 
 1. **Intentional UI/UX Design ([`docs/design.md`](docs/design.md), [`docs/design-patterns.md`](docs/design-patterns.md)):**
-   - 4-Layer Design Stack and anti-AI-slop guardrails powered by `ui-ux-design-expert` and `ui-fidelity-review`.
+   - 4-Layer Design Stack, 8-role Hyper-Color, 5-category Visual Effects, Brand Identity (Logo-Removed Test), Non-Repetitive Section Composition, and anti-AI-slop guardrails powered by `ui-ux-design-expert` and `ui-fidelity-review`.
 2. **Just-In-Time Prompting ([`docs/prompts.md`](docs/prompts.md), `prompt-builder`):**
    - Helps builders turn short ideas into structured, high-clarity UI and feature prompts.
 3. **Strictly Flat Mode Feature Notes ([`docs/features/`](docs/features/README.md)):**
@@ -67,8 +67,8 @@
 ## ⚡ Quick Start
 
 ```bash
-# 1. (Optional) Activate IDE adapters across Claude, Cursor, Windsurf, Codex & Copilot
-python scripts/init_project.py --ides all
+# 1. (Optional) Activate IDE adapters (auto-detects active IDE; pass --ides all for multi-IDE)
+python scripts/init_project.py --ides auto
 
 # 2. Validate docs (Flat Mode), manifest & AEO
 python scripts/check_docs.py

@@ -9,7 +9,7 @@
 [![Vibe](https://img.shields.io/badge/Vibe-vibe--code--framework-9333ea?style=for-the-badge)](vibe-code-framework/README.md)
 [![SDLC](https://img.shields.io/badge/SDLC-sdlc--framework-0284c7?style=for-the-badge)](sdlc-framework/README.md)
 [![ADLC](https://img.shields.io/badge/ADLC-adlc--framework-7c3aed?style=for-the-badge)](adlc-framework/README.md)
-[![Release](https://img.shields.io/badge/Version-3.0.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.1.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
@@ -116,7 +116,7 @@ When adding any new custom feature during an active project or after launch, **A
 
 ### 4. Preset Multi-IDE Chat Tabs (Claude Code, Antigravity, Cursor, Windsurf, Codex, Copilot)
 
-Run `python scripts/sync_ide_adapters.py --ides all` (inside `sdlc-framework/` for `20` canonical `/-ca-agent` commands, or inside `adlc-framework/` for `35` commands) to preset commands, skills, and lifecycle hooks into every host IDE:
+Run `python scripts/sync_ide_adapters.py --ides auto` (or `--ides all` for multi-IDE; inside `sdlc-framework/` for `20` canonical `/-ca-agent` commands, or inside `adlc-framework/` for `35` commands) to preset commands, skills, and lifecycle hooks into your active host IDE:
 - **Claude Code:** `.claude/commands/`, `.claude/skills/`, `.claude/settings.json`
 - **Antigravity:** `.agents/workflows/` + `.agents/hooks.json`
 - **Cursor / Windsurf / Codex / Copilot:** `.cursor/`, `.windsurf/`, `.codex/`, `.github/prompts/`
@@ -190,11 +190,11 @@ node --version     # >= v18.0.0
 
 ### Step 2: One-Word Chat Activation (`activate`), Verification & Dashboard
 Inside your renamed project folder:
-1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`, self-resolves any setup errors, and announces your codebase is ready. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
-2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), `python scripts/init_project.py --ides all`, or use the interactive onboarding wizard / Core-5 minimal mode:
+1. **In AI Chat (Zero-Friction):** Just type **`activate`** (or `activate ca agents` / `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides auto` (detecting your active IDE, pruning unused IDE adapters unless `--no-prune`, and generating Prettier/ESLint/pre-commit configs only when declared in `package.json` or opted in via `--with-runtime-configs` / `--install-git-hooks`), verifies `logs/`, `check_docs.py`, and `manifest.py --check`, self-resolves any setup errors, and announces your codebase is ready. *(In terminal/shell scripts, keep collision-free `activate-ca-agents` / `activate-ca-agents.bat` to avoid Python `venv` conflicts.)*
+2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), `python scripts/init_project.py --ides auto` (pass `--ides all` for multi-IDE), or use the interactive onboarding wizard / Core-5 minimal mode:
    - `python scripts/init_project.py --wizard` *(3-question setup + starter prompt)*
-   - `python scripts/init_project.py --ides all --minimal` *(syncs only Core commands: `activate`, `plan`, `run`, `tdd`/`implement`, `verify`, `release-check`)*
-   - **Graduate `vibe` → `sdlc` → `adlc` anytime:** `python ca-skills-guide/scripts/graduate_framework.py --target <project-dir> --to sdlc --ides all` *(preserves `docs/features/`, `docs/plan.md`, and `logs/`)*
+   - `python scripts/init_project.py --ides auto --minimal` *(syncs only Core commands: `activate`, `plan`, `run`, `tdd`/`implement`, `verify`, `release-check`)*
+   - **Graduate `vibe` → `sdlc` → `adlc` anytime:** `python ca-skills-guide/scripts/graduate_framework.py --target <project-dir> --to sdlc --ides auto` *(preserves `docs/features/`, `docs/plan.md`, and `logs/`)*
 3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`:
    - In **`vibe-code-framework/`**: verify all `12` optional `*-ca-agent` commands appear (`/activate-ca-agent`, `/plan-ca-agent`, `/system-design-ca-agent`, `/frontend-design-ca-agent`, `/backend-design-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent`).
    - In **`sdlc-framework/`**: verify all `20` canonical `*-ca-agent` commands appear.
@@ -231,7 +231,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Category | Slash Commands Available | Operational Scope |
 | :--- | :--- | :--- |
-| **Workspace Activation** | `/activate-ca-agent` | Initializes multi-IDE adapters (`--ides all`), verifies `logs/`, and checks docs & manifest |
+| **Workspace Activation** | `/activate-ca-agent` | Initializes active IDE adapters (`--ides auto`; `--ides all` for multi-IDE), verifies `logs/`, and checks docs & manifest |
 | **Planning & Specs** | `/plan-ca-agent` · `/task-ca-agent` · `/spec-check-ca-agent` · `/change-request-ca-agent` | Discovery research, post-planning `docs/*.md` handoff, task harness initialization, spec validation, change impact assessment |
 | **Execution & TDD** | `/testing-ca-agent` · `/tdd-ca-agent` · `/implement-ca-agent` · `/run-ca-agent` | Failing test execution, Red-Green-Refactor, bounded implementation, Phase 2 sensory demo & dev server startup |
 | **Quality & Security** | `/review-ca-agent` · `/verify-ca-agent` · `/security-audit-ca-agent` · `/release-check-ca-agent` | Git diff review, criteria verification scorecard, SAST security scan, production release gate |
@@ -333,5 +333,5 @@ node scripts/run-tests.js
 
 - **Security Policy:** See [`.github/SECURITY.md`](.github/SECURITY.md) for vulnerability reporting and secret-redaction rules. Never commit API keys, credentials, or unsanitized logs.
 - **Contributing:** Keep shared scripts and dashboard files in sync across all three frameworks (`check_framework_parity.py`), update `MANIFEST.json` (`manifest.py`) and `ca-skills-guide/bundles/` (`build_bundle.py`) when modifying `.agents/` assets, and verify all CI checks pass before opening a PR.
-- **Current Release:** **`v3.0.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
+- **Current Release:** **`v3.1.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
 - **License:** This repository and all three frameworks are distributed under the [MIT License](LICENSE.md). All projects instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.

@@ -15,7 +15,7 @@
 2. **Strictly Flat Mode (`docs/features/NNN-kebab-name.md`):**
    - Author prototype feature notes (`PROTOTYPE` → `DRAFT`) as single `.md` files directly inside `docs/features/`. Modular feature subfolders are not permitted (`scripts/check_docs.py` enforces Flat Mode).
 3. **Optional `9` `*-ca-agent` Commands & `16` Vibe Skills (One-Word `activate`):**
-   - Typing **`activate`** (or `activate ca agents` / `/activate-ca-agent`) in chat immediately runs `python scripts/init_project.py --ides all`, `check_docs.py`, and `manifest.py --check`, auto-resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
+   - Typing **`activate`** (or `activate ca agents` / `/activate-ca-agent`) in chat immediately runs `python scripts/init_project.py --ides auto`, `check_docs.py`, and `manifest.py --check`, auto-resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
    - `/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent` are available **and optional** — assist naturally with plain-English prompts too.
    - Resolve active skills and GitHub skill references via `python scripts/resolve_skills.py`.
 4. **Just-In-Time (JIT) Prompt Support:**

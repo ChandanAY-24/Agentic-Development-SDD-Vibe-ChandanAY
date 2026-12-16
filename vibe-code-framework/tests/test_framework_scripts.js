@@ -355,12 +355,12 @@ const PYTHON = resolvePython();
     '  (r / ".agents/templates/configs/eslintrc.json").write_text("{}\\n", encoding="utf-8")',
     '  (r / "package.json").write_text("{}\\n", encoding="utf-8")',
     '  (r / ".git").mkdir()',
-    '  created = init_project.generate_runtime_configs(r, dry_run=False)',
+    '  default_created = init_project.generate_runtime_configs(r, dry_run=False)',
+    '  assert default_created == [], f"Unexpected unrequested configs: {default_created}"',
+    '  assert init_project.resolve_auto_ides(r) == ["antigravity"]',
+    '  (r / "package.json").write_text("{\\"devDependencies\\":{\\"prettier\\":\\"^3.0.0\\",\\"eslint\\":\\"^9.0.0\\"}}", encoding="utf-8")',
+    '  created = init_project.generate_runtime_configs(r, dry_run=False, install_precommit=True)',
     '  assert ".prettierrc" in created and ".eslintrc.json" in created and ".pre-commit-config.yaml" in created',
-    'with tempfile.TemporaryDirectory() as py_tmp:',
-    '  pr = pathlib.Path(py_tmp)',
-    '  py_created = init_project.generate_runtime_configs(pr, dry_run=False)',
-    '  assert ".prettierrc" not in py_created and ".eslintrc.json" not in py_created',
   ].join('\n');
   execFileSync(PYTHON, ['-c', rtCheck], { cwd: ROOT, encoding: 'utf8' });
 }

@@ -322,6 +322,42 @@ Motion is part of the design, not a decorative afterthought. For every interacti
 
 ---
 
+## 11. Contemporary Web Design Intelligence, Visual Effects, Brand Experience & Composition (`004-design-guide` Part 22)
+
+Think like a creative web design studio combining brand strategy, art direction, color, typography, composition, UI components, visual effects, and motion into one cohesive digital brand experience rather than assembled UI library blocks.
+
+### 11.1 Contemporary Web Design & 9-Dimension Trend Research
+- Distinguish between a *visually attractive site*, *professionally art-directed site*, *conversion-oriented commercial site*, *experimental creative site*, and *functional enterprise app*—choose based on product, audience, and business objective.
+- Research live contemporary websites and studio case studies across **9 dimensions**: *(1) visual distinction, (2) brand communication, (3) color usage, (4) typography structure, (5) composition effectiveness, (6) transition handling, (7) component patterns, (8) mobile behavior, (9) transferable principles without copying*.
+
+### 11.2 Hyper-Color & 8-Role Color Architecture
+- Explore intentional color systems beyond generic primary-secondary-accent: *hyper-color concepts, high-chroma palettes, vibrant color blocking, neon/electric accents, duotone/tritone, gradient mesh, multi-dimensional gradients, monochromatic/analogous/complementary/split-complementary, warm/cool tension, and tonal layering*.
+- Never default automatically to purple gradients, blue SaaS palettes, or generic black-and-white.
+- Establish all **8 color roles** per project: *(1) Brand-defining colors, (2) Supporting color relationships, (3) Background & surface colors, (4) Typography contrast, (5) Interactive accent colors, (6) Gradient & FX colors, (7) Semantic colors, (8) Accessible contrast combinations (WCAG AA)*.
+
+### 11.3 5-Category Advanced Web Visual Effects (Performance-Budgeted)
+Select **only** effects that strengthen visual depth, atmosphere, or storytelling without sacrificing maintainability or frame rate:
+- **A. Background FX:** Animated gradients, gradient mesh, radial light, noise/film grain, atmospheric lighting, abstract geometry, animated color fields, layered backgrounds, SVG FX.
+- **B. Image FX:** Masking, clip-path reveals, morphing, duotone, blend modes, overlays, hover transforms, image-to-video, fullscreen expansion, parallax.
+- **C. Interactive FX:** Magnetic buttons, cursor-following, spotlight, hover distortion, interactive gradients, perspective transforms, 3D card interactions, dynamic borders, animated outlines, scroll-reactive elements.
+- **D. Surface FX:** Glass-like surfaces, frosted backgrounds, translucent layers, soft shadows, layered surfaces, subtle borders, depth-based hierarchy.
+- **E. Advanced Graphical FX:** WebGL, 3D scenes, shaders, Canvas animations, particle systems, SVG animations, interactive 3D product presentations (lazy-loaded with static reduced-motion fallbacks).
+
+### 11.4 4-Level Transitions & 11-Property Transition Spec
+Treat transitions as a connected system across **4 levels**: **Page Transitions** (fade, slide, scale, reveal, mask, shared-element, route choreography), **Section Transitions** (full-bleed, background color shifts, overlapping, sticky scenes, scroll-based scene changes), **Component Transitions** (dropdowns, menus, accordions, modals, tabs, drawers, card expansion, search), and **Microinteractions** (button press, nav indicators, icon morphs, input focus, validation, counters, progress).
+For every transition, define **11 properties**: *Initial state · Trigger · Intermediate states · Final state · Duration · Easing · Direction · Transform origin · Stagger/delay · Interruption behavior · `prefers-reduced-motion` alternative*.
+
+### 11.5 Brand Identity, Logo-Removed Test & Non-Repetitive Section Composition
+- **Brand Foundations & 10 Touchpoints:** Establish positioning, personality, differentiation, audience perception, values, emotional direction, visual identity, communication style, and digital brand experience across *logo placement, typography, color, graphic language, iconography, imagery, illustration, motion identity, component language, and messaging*. **Test:** The brand must remain recognizable even if the logo is temporarily removed.
+- **Non-Repetitive Section Composition:** Vary section structures across *split-screen, asymmetric, full-width visual, editorial, overlapping, layered, image-led, typography-led, interactive product showcase, bento, horizontal scroll, sticky storytelling, immersive, and minimal*—defining each section's *primary focal point, hierarchy, balance, negative space, image placement, type relationship, background, and exit transition*.
+- **Custom Component Customization:** Study *shadcn/ui, Radix UI, React Bits, Aceternity UI, Magic UI, Animate UI, Material Design, Apple HIG, Mobbin, Refero, The Component Gallery*, and customize to the brand (never let a library dictate visual identity). Define **8 design-to-code specs** per custom component: *anatomy, variants, properties, responsive behavior, interaction states, accessibility, animation, reusability*.
+
+### 11.6 13-Step Creative Decision Process & 10-Question Visual Validation
+1. **13-Step Process:** *(1) Understand product/brand → (2) Research contemporary sites → (3) Identify relevant trends → (4) Develop visual direction → (5) Define brand color strategy → (6) Establish typography & composition → (7) Select UI component patterns → (8) Define visual effects → (9) Create transition & interaction plan → (10) Establish design system → (11) Implement → (12) Validate rendered browser output → (13) Refine visual quality*.
+2. **10-Question Rendered Validation:** Verify *contemporary quality, recognizable brand identity, intentional color, connected transitions, value-adding FX, cohesive components, sufficient visual depth, non-repetitive composition, polished interactions, and preserved mobile intent*.
+
+---
+
 ## Evidence and change control
 
 - **MUST** record the chosen 4-Layer Design Stack (or custom override) in `docs/design.md` Section 0 before Stage A UI implementation.

@@ -38,7 +38,8 @@
 ## Phase 05 — Design System, Motion Storyboard & Device Responsiveness Matrix
 - **Fluid Typography (`clamp()`):** Display, H1, H2, Body, Caption, Mono (personality-matched; no automatic `Inter`/`Roboto`/`Arial`).
 - **4px/8px Spacing Scale:** `--size-1` (`4px`) to `--size-16` (`64px`).
-- **Motion Storyboard & 11-Field Timeline Spec:** `[Minimal stack: CSS -> Motion -> GSAP -> Lenis; 8-question per-animation spec; start/end/trigger/range/duration/delay/easing/stagger/layer/overlap/exit; prefers-reduced-motion]`
+- **Motion Storyboard & 11-Field Timeline Spec:** `[Minimal stack: CSS -> Motion -> GSAP -> Lenis; 8-question per-animation spec; 4-level transitions (Page/Section/Component/Microinteraction) + 11-property transition spec; start/end/trigger/range/duration/delay/easing/stagger/layer/overlap/exit; prefers-reduced-motion]`
+- **Brand Identity & Section Rhythm (`004-design-guide` Part 22 §§6–7):** `[10 brand touchpoints + Logo-Removed Recognizability Test; non-repetitive section compositions (split-screen, asymmetric, editorial, bento, sticky storytelling) + 5-category FX budget]`
 - **CSS Micro-Craft Tokens (`docs/design.md` §1.6 & `references/07-css-craft-hacks.md`):** Alpha borders, paired SVG `stroke-width`, `oklch` gradients, `object-fit`/`object-position`, `mix-blend-mode` + `isolation: isolate`, `text-underline-offset`, `100dvh`/`100svh`, `filter: drop-shadow()` vs `box-shadow`, `inset` avatar rings, and native `accent-color`.
 - **Device Breakpoint Architecture (Zero Horizontal Overflow):**
   - **Mobile (`375px–639px`):** Single-column / tabbed views, `>= 44px × 44px` touch targets (`--size-11`), drawer/bottom nav.

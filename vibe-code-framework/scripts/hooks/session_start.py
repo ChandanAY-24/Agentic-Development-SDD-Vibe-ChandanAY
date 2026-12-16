@@ -91,7 +91,7 @@ def main() -> int:
         status["activation_hint"] = (
             "Type 'activate' (or 'activate ca agents' / /activate-ca-agent) in chat, "
             "or run .\\activate-ca-agents.bat / ./activate-ca-agents "
-            "(or python scripts/init_project.py --ides all) in terminal."
+            "(or python scripts/init_project.py --ides auto) in terminal."
         )
     if missing:
         print(f"[session_start] WARN ({framework}): missing {', '.join(missing)}", file=sys.stderr)

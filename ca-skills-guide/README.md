@@ -5,7 +5,7 @@
 ### One Portable Folder · Three Engineering Modes (`Vibe` · `SDLC` · `ADLC`) · Zero External Dependencies
 
 [![Modes](https://img.shields.io/badge/Modes-Vibe_%7C_SDLC_%7C_ADLC-7c3aed?style=for-the-badge)](references/tri-framework-matrix.md)
-[![Bundle](https://img.shields.io/badge/Bundle-87_Unique_Files-0284c7?style=for-the-badge)](bundles/bundle-manifest.json)
+[![Bundle](https://img.shields.io/badge/Bundle-116_Unique_Files-0284c7?style=for-the-badge)](bundles/bundle-manifest.json)
 [![Python](https://img.shields.io/badge/Python-3.9%2B_Stdlib_Only-16a34a?style=for-the-badge)](scripts/activate.py)
 [![Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-0d9488?style=for-the-badge)](SKILL.md)
 [![Tests](https://img.shields.io/badge/Health_Check-doctor.py_Verified-2563eb?style=for-the-badge)](scripts/doctor.py)
@@ -44,9 +44,9 @@ Choose a mode explicitly or pass `--mode auto` to let `activate.py` inspect repo
 
 | Mode | Target Developer & Project | Workflow Scope & Spec Discipline | Commands (`*-ca-agent`) | Bundled Skills | Dashboard Ports | Production Ready? |
 | :--- | :--- | :--- | :---: | :---: | :---: | :--- |
-| **`vibe`** | Non-coders, founders, rapid UI/UX demos | **Stage A Sensory Demo** (`:3000`), `PROTOTYPE` → `DRAFT`, no spec lock required | `9` *(optional)* | `16` | `:4400` / `:4002` | ⚠️ **No** *(prototypes & learning only)* |
-| **`sdlc`** | Junior–Senior devs, Web/SaaS, APIs, DBs, CLI, Mobile | **1-in-2 Single Workflow**: Architecture → UI Demo → `APPROVED` Spec Lock → Red-Green-Refactor TDD (`AC-*` → `TEST-*`) → SAST & Release Gate | `17` *(mandatory)* | `23` | `:4200` / `:4000` | ✅ **Yes** *(recommended for production apps)* |
-| **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `32` *(17 + 15 team)* | `27` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
+| **`vibe`** | Non-coders, founders, rapid UI/UX demos | **Stage A Sensory Demo** (`:3000`), `PROTOTYPE` → `DRAFT`, no spec lock required | `12` *(optional)* | `23` | `:4400` / `:4002` | ⚠️ **No** *(prototypes & learning only)* |
+| **`sdlc`** | Junior–Senior devs, Web/SaaS, APIs, DBs, CLI, Mobile | **1-in-2 Single Workflow**: Architecture → UI Demo → `APPROVED` Spec Lock → Red-Green-Refactor TDD (`AC-*` → `TEST-*`) → SAST & Release Gate | `20` *(mandatory)* | `27` | `:4200` / `:4000` | ✅ **Yes** *(recommended for production apps)* |
+| **`adlc`** | Senior/Advanced devs, AI Agents, RAG, MCP, ML/CV, Enterprise | **4-Phase ADLC** + **14-Team Ecosystem** + Golden/Trajectory/Red-Team Evals + FDE + AI Security | `35` *(20 + 15 team)* | `31` | `:4300` / `:4100` | 🏆 **Best** *(AI-native & enterprise systems)* |
 | **`auto`** | Any repository | Inspects `.adlc-sdlc-vibe.json` first, then AI/ML signals → `adlc`, backend/test signals → `sdlc`, UI-only → `vibe` (defaults to `sdlc`) | Auto-matched | Auto-matched | Matches mode | Matches detected scope |
 
 ![CA Skills Guide Auto-Detection & Upgrade](docs/diagrams/ca-skills-workflow.svg)
@@ -70,7 +70,7 @@ Copy the `ca-skills-guide/` directory into your target repository using whicheve
 > **Prerequisite:** Python `3.9+` (`python`, `python3`, or `py -3` on Windows). Zero third-party packages required.
 
 ### Step 2 — One-Word Chat Activation (`activate`) or Terminal CLI
-**Fastest (Chat Area):** Once `ca-skills-guide/` is in your repository, just type **`activate`** in your AI IDE chat area. The agent automatically runs `activate.py --mode auto --ides all` + `doctor.py`, resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
+**Fastest (Chat Area):** Once `ca-skills-guide/` is in your repository, just type **`activate`** in your AI IDE chat area. The agent automatically runs `activate.py --mode auto --ides auto` + `doctor.py`, resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
 
 **Or run from a terminal** at your **repository root**:
 
@@ -79,8 +79,8 @@ Copy the `ca-skills-guide/` directory into your target repository using whicheve
 # Auto-detect the best framework mode and sync detected IDEs
 python .agents/skills/ca-skills-guide/scripts/activate.py --mode auto
 
-# Or specify an explicit mode and sync all 6 supported IDEs
-python .agents/skills/ca-skills-guide/scripts/activate.py --mode sdlc --ides all
+# Or specify an explicit mode and active IDE auto-detection (pass --ides all for all 6 IDEs)
+python .agents/skills/ca-skills-guide/scripts/activate.py --mode sdlc --ides auto
 ```
 
 **macOS / Linux (`bash` / `zsh`):**
@@ -102,7 +102,7 @@ Existing user files are **never overwritten** unless you pass `--force` (`.adlc-
 - `docs/plan.md` — living project plan (from [templates/docs-plan.md.tmpl](templates/docs-plan.md.tmpl)).
 - `docs/spec.md` & `docs/features/FEAT-001-example.md` — created for `sdlc` and `adlc` modes (from [templates/docs-spec.md.tmpl](templates/docs-spec.md.tmpl) and [templates/feature-spec.md.tmpl](templates/feature-spec.md.tmpl)).
 - `.agents/templates/` & `.agents/hooks.json` — framework templates (`DEVELOPER-INTENT-BRIEF.md`, `AGENT-SPEC-TEMPLATE.md`, `AGENT-TASK-CONTRACT.md`, `AGENT-COMPLETION-REPORT.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `FRONTEND-DESIGN-BLUEPRINT.md`, `JIT-PROMPT-BUILDER.md`, `aeo/*`) and hook definitions.
-- Mode-matched `*-ca-agent` commands (`9` / `17` / `32`) and skills (`16` / `23` / `27`) synced to selected IDEs via `sync_ide.py`.
+- Mode-matched `*-ca-agent` commands (`12` / `20` / `35`) and skills (`23` / `27` / `31`) synced to selected IDEs via `sync_ide.py`.
 
 ### Step 4 — Verify Zero-Error Health (`doctor.py`)
 ```bash
@@ -257,10 +257,10 @@ Never discard code when a prototype matures into a production application. Run `
 
 ```bash
 # Upgrade a Vibe prototype to Full SDLC
-python .agents/skills/ca-skills-guide/scripts/activate.py --mode sdlc --ides all
+python .agents/skills/ca-skills-guide/scripts/activate.py --mode sdlc --ides auto
 
 # Upgrade an SDLC project to Full ADLC + 14-Team Orchestration
-python .agents/skills/ca-skills-guide/scripts/activate.py --mode adlc --ides all
+python .agents/skills/ca-skills-guide/scripts/activate.py --mode adlc --ides auto
 ```
 
 ### Brownfield Safety

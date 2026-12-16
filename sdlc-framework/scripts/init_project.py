@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -60,6 +61,15 @@ def prune_unused_ides(root: Path, selected_ides: list[str], dry_run: bool) -> li
             pruned.append(rel)
 
     if "copilot" not in selected:
+        copilot_md = root / ".github" / "copilot-instructions.md"
+        if copilot_md.is_file():
+            rel = copilot_md.relative_to(root).as_posix()
+            if dry_run:
+                print(f"[dry-run] prune {rel}")
+            else:
+                copilot_md.unlink()
+                print(f"pruned unused IDE file: {rel}")
+            pruned.append(rel)
         prompts_dir = root / ".github" / "prompts"
         if prompts_dir.is_dir():
             for prompt_file in sorted(prompts_dir.glob("*-ca-agent.prompt.md")):
@@ -166,15 +176,62 @@ def _write_config_from_template(
     created.append(dst_name)
 
 
-def generate_runtime_configs(root: Path, dry_run: bool = False, install_precommit: bool = False) -> list[str]:
-    """Create Prettier, ESLint, EditorConfig, and pre-commit configs at runtime ONLY when required."""
+def _package_json_deps(root: Path) -> set[str]:
+    """Return declared dependency names from root/package.json, if present."""
+    pkg = root / "package.json"
+    if not pkg.is_file():
+        return set()
+    try:
+        data = json.loads(pkg.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    deps: set[str] = set()
+    for section in ("dependencies", "devDependencies", "peerDependencies"):
+        block = data.get(section)
+        if isinstance(block, dict):
+            deps.update(str(k).lower() for k in block.keys())
+    return deps
+
+
+def resolve_auto_ides(root: Path) -> list[str]:
+    """Detect the active IDE(s) from environment signals or existing markers, defaulting to antigravity."""
+    env_map = (
+        ("claude", ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")),
+        ("cursor", ("CURSOR_TRACE_ID", "CURSOR_AGENT")),
+        ("windsurf", ("WINDSURF_SESSION", "CODEIUM_API_KEY")),
+        ("codex", ("CODEX_HOME", "CODEX_SANDBOX")),
+        ("antigravity", ("ANTIGRAVITY_AGENT", "GEMINI_CLI")),
+    )
+    env_detected = [ide for ide, keys in env_map if any(os.environ.get(k) for k in keys)]
+    if env_detected:
+        return env_detected
+
+    detected = ["antigravity"]
+    markers = {
+        "claude": ".claude",
+        "cursor": ".cursor",
+        "windsurf": ".windsurf",
+        "codex": ".codex",
+        "copilot": str(Path(".github") / "prompts"),
+    }
+    for ide, folder in markers.items():
+        if (root / folder).exists() and ide not in detected:
+            detected.append(ide)
+    return detected
+
+
+def generate_runtime_configs(
+    root: Path,
+    dry_run: bool = False,
+    install_precommit: bool = False,
+    with_runtime_configs: bool = False,
+) -> list[str]:
+    """Create Prettier, ESLint, EditorConfig, and pre-commit configs ONLY when declared or explicitly opted in."""
     if is_source_monorepo(root):
         return []
     created: list[str] = []
-    has_js_ts = (root / "package.json").is_file() or (root / "tsconfig.json").is_file() or any(
-        (root / d).is_dir() for d in ("src", "app", "pages", "components")
-    )
-    if has_js_ts:
+    deps = _package_json_deps(root)
+    if with_runtime_configs or "prettier" in deps:
         _write_config_from_template(
             root,
             "prettierrc.json",
@@ -191,6 +248,7 @@ def generate_runtime_configs(root: Path, dry_run: bool = False, install_precommi
             dry_run,
             created,
         )
+    if with_runtime_configs or "eslint" in deps:
         _write_config_from_template(
             root,
             "eslintrc.json",
@@ -199,7 +257,7 @@ def generate_runtime_configs(root: Path, dry_run: bool = False, install_precommi
             dry_run,
             created,
         )
-    if (root / ".git").exists() or install_precommit:
+    if install_precommit:
         _write_config_from_template(
             root,
             "pre-commit-config.yaml",
@@ -208,14 +266,15 @@ def generate_runtime_configs(root: Path, dry_run: bool = False, install_precommi
             dry_run,
             created,
         )
-    _write_config_from_template(
-        root,
-        "editorconfig",
-        ".editorconfig",
-        "root = true\n\n[*]\ncharset = utf-8\nend_of_line = lf\ninsert_final_newline = true\nindent_style = space\nindent_size = 2\n",
-        dry_run,
-        created,
-    )
+    if with_runtime_configs:
+        _write_config_from_template(
+            root,
+            "editorconfig",
+            ".editorconfig",
+            "root = true\n\n[*]\ncharset = utf-8\nend_of_line = lf\ninsert_final_newline = true\nindent_style = space\nindent_size = 2\n",
+            dry_run,
+            created,
+        )
     return created
 
 
@@ -277,8 +336,8 @@ def ensure_universal_runtime(dry_run: bool) -> None:
 def run_wizard() -> tuple[str, bool]:
     """Interactive 3-question onboarding wizard returning (ides, minimal)."""
     print("\n=== Agentic-SDD-Vibe Onboarding Wizard ===")
-    ide_ans = input("1. Target IDEs [antigravity/claude/cursor/windsurf/codex/copilot/all] (default: all): ").strip()
-    ides = ide_ans or "all"
+    ide_ans = input("1. Target IDEs [auto/antigravity/claude/cursor/windsurf/codex/copilot/all] (default: auto): ").strip()
+    ides = ide_ans or "auto"
     mode_ans = input("2. Onboarding profile? [1] Minimal Core Commands (Recommended)  [2] Full Command Suite (default: 1): ").strip()
     minimal = mode_ans != "2"
     clean_ans = input("3. Print first starter prompt after setup? [Y/n] (default: Y): ").strip().lower()
@@ -291,15 +350,16 @@ def run_wizard() -> tuple[str, bool]:
 
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Initialize framework in a target project.")
-    parser.add_argument("--ides", default="all", help="Comma-separated IDEs for sync_ide_adapters.py (or 'all' / 'auto')")
+    parser.add_argument("--ides", default="auto", help="Comma-separated IDEs for sync_ide_adapters.py ('auto', 'all', or list)")
     parser.add_argument("--domain", help="Project domain scope (saas-webapp, ecommerce-brand, website-landing, software-app, ai-agents-rag, ml-llm-cv, os-systems)")
     parser.add_argument("--minimal", action="store_true", help="Sync only Core onboarding commands")
     parser.add_argument("--wizard", action="store_true", help="Run interactive 3-question onboarding wizard")
     parser.add_argument("--clean-samples", action="store_true", help="Remove sample features and sample approvals")
     parser.add_argument("--keep-samples", action="store_true", help="Keep sample features and sample approvals")
-    parser.add_argument("--prune", action="store_true", help="Prune unselected IDE adapter folders/files")
+    parser.add_argument("--prune", action="store_true", help="Prune unselected IDE adapter folders/files (default when --ides != all)")
     parser.add_argument("--no-prune", action="store_true", help="Keep unselected IDE adapter folders/files and samples")
-    parser.add_argument("--install-git-hooks", action="store_true", help="Opt-in: install .git/hooks/pre-commit runner")
+    parser.add_argument("--with-runtime-configs", action="store_true", help="Opt-in: generate .prettierrc, .eslintrc.json, and .editorconfig")
+    parser.add_argument("--install-git-hooks", action="store_true", help="Opt-in: install .git/hooks/pre-commit and .pre-commit-config.yaml")
     parser.add_argument("--dry-run", action="store_true", help="Preview changes without modifying files")
     args = parser.parse_args(argv)
 
@@ -316,7 +376,16 @@ def main(argv: list[str]) -> int:
             file=sys.stderr,
         )
 
-    ides_arg = "all" if args.ides.strip().lower() == "auto" else args.ides
+    ides_lower = args.ides.strip().lower()
+    if ides_lower == "auto":
+        resolved_ides = resolve_auto_ides(ROOT)
+        ides_arg = ",".join(resolved_ides)
+    elif ides_lower == "all":
+        resolved_ides = []
+        ides_arg = "all"
+    else:
+        resolved_ides = [x.strip().lower() for x in ides_lower.split(",") if x.strip()]
+        ides_arg = ",".join(resolved_ides)
     sync_cmd = [sys.executable, str(ROOT / "scripts" / "sync_ide_adapters.py"), "--ides", ides_arg]
     if args.minimal:
         sync_cmd.append("--minimal")
@@ -325,7 +394,12 @@ def main(argv: list[str]) -> int:
     subprocess.run(sync_cmd, cwd=ROOT, check=True)
 
     ensure_universal_runtime(args.dry_run)
-    generate_runtime_configs(ROOT, args.dry_run, install_precommit=args.install_git_hooks)
+    generate_runtime_configs(
+        ROOT,
+        args.dry_run,
+        install_precommit=args.install_git_hooks,
+        with_runtime_configs=args.with_runtime_configs,
+    )
     ensure_universal_state(ROOT, args.domain, args.dry_run)
 
     # Activate JIT skill resolution & model/effort routing during activation
@@ -333,16 +407,14 @@ def main(argv: list[str]) -> int:
         subprocess.run([sys.executable, str(ROOT / "scripts" / "resolve_skills.py"), "--phase", "phase-0-intake", "--auto"], cwd=ROOT, check=False)
 
     in_monorepo = is_source_monorepo(ROOT)
-    ides_lower = args.ides.strip().lower()
     if args.clean_samples:
         clean_samples(args.dry_run)
 
-    # Only prune unselected IDEs if explicitly requested with --prune (runtime-only philosophy)
+    # Prune unselected IDE adapters in instantiated projects unless --no-prune or --ides all
     if in_monorepo:
         print("[prune] skipped inside source Agentic-SDD-Vibe repository")
-    elif args.prune and not args.no_prune and ides_lower != "all":
-        selected_ides = [x.strip().lower() for x in ides_lower.split(",") if x.strip()]
-        prune_unused_ides(ROOT, selected_ides, args.dry_run)
+    elif not args.no_prune and ides_lower != "all":
+        prune_unused_ides(ROOT, resolved_ides, args.dry_run)
 
     if args.install_git_hooks:
         install_git_hooks(git_root, args.dry_run)

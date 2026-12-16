@@ -257,9 +257,9 @@ class TestCaSkillsGuide(unittest.TestCase):
             (root / "CLAUDE.md").write_text("# Claude\n", encoding="utf-8")
             (root / "GEMINI.md").write_text("# Gemini\n", encoding="utf-8")
 
-            # Multi-IDE: keep antigravity + claude, explicit prune removes codex/cursor/windsurf/copilot
-            activate.activate(root, mode="sdlc", ides="antigravity,claude")
-            pruned_multi = sync_ide.prune_unused_ides(root, ["antigravity", "claude"])
+            # Multi-IDE: keep antigravity + claude, auto-prune removes codex/cursor/windsurf/copilot
+            res_multi = activate.activate(root, mode="sdlc", ides="antigravity,claude")
+            pruned_multi = res_multi["pruned"]
             self.assertTrue((root / ".agents").is_dir())
             self.assertTrue((root / "AGENTS.md").is_file())
             self.assertTrue((root / ".claude").is_dir())
@@ -366,6 +366,28 @@ class TestCaSkillsGuide(unittest.TestCase):
                 self.assertIn("domain-driven-design", active)
                 if mode in ("sdlc", "adlc"):
                     self.assertIn("database-migration-review", active)
+
+    def test_auto_ides_and_runtime_config_gating(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "package.json").write_text('{"name":"demo-app"}', encoding="utf-8")
+            (root / ".git").mkdir()
+            res = activate.activate(root, mode="sdlc", ides="auto")
+            self.assertEqual(list(res["ide_sync"].keys()), ["antigravity"])
+            self.assertTrue((root / ".agents" / "commands").is_dir())
+            for unused in (".claude", ".windsurf", ".cursor", ".codex", ".github"):
+                self.assertFalse((root / unused).exists())
+            for unrequested in (".prettierrc", ".prettierignore", ".eslintrc.json", ".pre-commit-config.yaml"):
+                self.assertFalse((root / unrequested).exists())
+
+            # Switching to explicit single IDE prunes leftover IDE folders automatically
+            (root / ".codex").mkdir()
+            (root / ".claude").mkdir()
+            res_single = activate.activate(root, mode="sdlc", ides="antigravity")
+            self.assertIn(".codex", res_single["pruned"])
+            self.assertIn(".claude", res_single["pruned"])
+            self.assertFalse((root / ".codex").exists())
+            self.assertFalse((root / ".claude").exists())
 
 
 if __name__ == "__main__":

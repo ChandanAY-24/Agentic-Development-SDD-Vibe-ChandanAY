@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -96,6 +97,17 @@ def resolve_ides(host_root: Path, ides_arg: str) -> list[str]:
     if arg == "all":
         return list(ALL_IDES)
     if arg == "auto":
+        env_map = (
+            ("claude", ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT")),
+            ("cursor", ("CURSOR_TRACE_ID", "CURSOR_AGENT")),
+            ("windsurf", ("WINDSURF_SESSION", "CODEIUM_API_KEY")),
+            ("codex", ("CODEX_HOME", "CODEX_SANDBOX")),
+            ("antigravity", ("ANTIGRAVITY_AGENT", "GEMINI_CLI")),
+        )
+        env_detected = [ide for ide, keys in env_map if any(os.environ.get(k) for k in keys)]
+        if env_detected:
+            return env_detected
+
         detected = ["antigravity"]
         markers = {
             "claude": ".claude",
@@ -191,6 +203,15 @@ def prune_unused_ides(host_root: Path, selected_ides: list[str], dry_run: bool =
             pruned.append(rel)
 
     if "copilot" not in selected:
+        copilot_md = host_root / ".github" / "copilot-instructions.md"
+        if copilot_md.is_file():
+            rel = copilot_md.relative_to(host_root).as_posix()
+            if dry_run:
+                print(f"[dry-run] prune {rel}")
+            else:
+                copilot_md.unlink()
+                print(f"pruned unused IDE file: {rel}")
+            pruned.append(rel)
         prompts_dir = host_root / ".github" / "prompts"
         if prompts_dir.is_dir():
             for prompt_file in sorted(prompts_dir.glob("*-ca-agent.prompt.md")):
