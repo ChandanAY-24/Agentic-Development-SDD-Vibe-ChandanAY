@@ -191,13 +191,13 @@ class DiagramBuilder:
             f'    <pattern id="dot-grid-{self.slug}" width="16" height="16" patternUnits="userSpaceOnUse">',
             f'      <circle cx="1" cy="1" r="0.8" fill="{RULE_SOLID}" fill-opacity="0.5"/>',
             "    </pattern>",
-            f'    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
             f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{MUTED}"/>',
             "    </marker>",
-            f'    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
             f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{ACCENT}"/>',
             "    </marker>",
-            f'    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
+            f'    <marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">',
             f'      <path d="M 1 1 L 9 5 L 1 9 z" fill="{LINK}"/>',
             "    </marker>",
             "  </defs>",
@@ -271,15 +271,22 @@ def _build_layered_diagram(
     title: str,
     desc: str,
     layers: list[tuple[str, str, str, str]],
+    zone_label: str = "",
+    arrow_labels: list[str] | None = None,
+    legend_items: list[tuple[str, str]] | None = None,
 ) -> str:
     """Build a clean vertical layer-stack diagram with downward flow."""
     n = len(layers)
     w = 920
     row_h = 72
-    gap = 24
-    top_y = 88
-    h = top_y + n * row_h + (n - 1) * gap + 56
+    gap = 32 if arrow_labels else 24
+    top_y = 112 if zone_label else 88
+    stack_h = n * row_h + (n - 1) * gap
+    h = top_y + stack_h + (76 if zone_label else 56)
     b = DiagramBuilder(slug, title, desc, width=w, height=h)
+
+    if zone_label:
+        b.zone(130, 80, w - 260, stack_h + 48, zone_label)
 
     box_w = 540
     x = (w - box_w) // 2
@@ -288,10 +295,17 @@ def _build_layered_diagram(
         b.node(x, y, box_w, row_h, tag, name, sub, treatment=treat)
         if idx < n - 1:
             mid_x = x + box_w // 2
+            y1 = y + row_h
+            y2 = y1 + gap
             role = "accent" if layers[idx + 1][3] == "focal" else "muted"
-            b.arrow([(mid_x, y + row_h), (mid_x, y + row_h + gap)], role=role)
+            lbl = arrow_labels[idx] if arrow_labels and idx < len(arrow_labels) else ""
+            lbl_pos = (mid_x, (y1 + y2) // 2) if lbl else None
+            b.arrow([(mid_x, y1), (mid_x, y2)], label=lbl, role=role, label_pos=lbl_pos)
 
-    b.legend([("default", "Layer"), ("focal", "Core Enforcement"), ("store", "Persistence / Infra")])
+    b.legend(
+        legend_items
+        or [("default", "Layer"), ("focal", "Core Enforcement"), ("store", "Persistence / Infra")]
+    )
     return b.render()
 
 
@@ -382,6 +396,13 @@ def generate_all() -> list[Path]:
                 ("PERIMETER", "Pre-Tool & Input Guardrails", "pre_tool_guard.py, prompt injection & path checks", "focal"),
                 ("APP / AUTH", "AuthN, RBAC & RLS", "Session guards, least-privilege policies & validation", "default"),
                 ("SAST / SEC", "Static Audit & Secret Scan", "ai_security_check.py, gitleaks, dependency audit", "store"),
+            ],
+            zone_label="DEFENSE-IN-DEPTH BOUNDARY",
+            arrow_labels=["SANITIZED", "AUTHORIZED"],
+            legend_items=[
+                ("focal", "Perimeter Guardrail"),
+                ("default", "App & Auth Layer"),
+                ("store", "Static Audit / Scan"),
             ],
         ),
         "3d-database-persistence.svg": _build_layered_diagram(

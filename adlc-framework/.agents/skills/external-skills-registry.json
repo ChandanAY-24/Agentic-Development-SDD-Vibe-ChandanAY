@@ -1,5 +1,6 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
+  "developer_reference_policy": "Developer-supplied references, design systems, and external GitHub repos ALWAYS take priority over agent-selected picks and must be vetted per My Resources/004-design-guide.md Part 21 Section 5 before execution.",
   "skills": {
     "diagram-design": {
       "repo": "cathrynlavery/diagram-design",
@@ -13,15 +14,15 @@
       "repo": "vercel-labs/agent-skills",
       "url": "https://github.com/vercel-labs/agent-skills",
       "install_cmd": "npx --yes skills add vercel-labs/agent-skills --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "react", "nextjs"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "onboarding", "error-pages", "frontend", "react", "nextjs"],
       "local_names": ["vercel-react-best-practices", "web-design-guidelines", "agent-skills"],
-      "why_now": "Official Vercel React, Next.js, and Web Interface Design guidelines for production-grade UI."
+      "why_now": "Official Vercel React, Next.js, and Web Interface Design guidelines for production-grade UI across all web surfaces."
     },
     "astryx": {
       "repo": "meta/astryx",
       "url": "https://github.com/meta/astryx",
       "install_cmd": "npx --yes skills add meta/astryx --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "design-system"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "design-system", "components"],
       "local_names": ["astryx"],
       "why_now": "Customizable, agent-ready open-source design system for cohesive component tokens."
     },
@@ -29,15 +30,15 @@
       "repo": "21st-dev/magic-mcp",
       "url": "https://21st.dev",
       "install_cmd": "npx --yes skills add 21st-dev/magic-mcp --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "components"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "onboarding", "frontend", "components"],
       "local_names": ["21st-dev", "magic-mcp"],
-      "why_now": "High-craft modern UI component patterns for Public Landing Pages, Home Pages, and Login Pages."
+      "why_now": "High-craft modern UI component patterns across landing, pricing, catalog, checkout, detail, settings, billing, admin, and search surfaces."
     },
     "claude-frontend-design": {
       "repo": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
       "install_cmd": "npx --yes skills add anthropics/skills --skill frontend-design --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "onboarding", "error-pages", "frontend"],
       "local_names": ["frontend-design"],
       "why_now": "Distinctive, intentional visual direction and typography avoiding generic AI-generated templates."
     },
@@ -45,41 +46,97 @@
       "repo": "modern-web-guidance",
       "url": "https://github.com/vercel-labs/agent-skills",
       "install_cmd": "npx --yes skills add vercel-labs/agent-skills --skill web-design-guidelines --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "icons", "error-pages", "frontend"],
       "local_names": ["modern-web-guidance", "web-design-guidelines"],
-      "why_now": "Modern web accessibility, layout, and interaction craft guidelines."
+      "why_now": "Modern web accessibility, layout, iconography contrast, and interaction craft guidelines."
     },
     "awesome-design-skills": {
       "repo": "bergside/awesome-design-skills",
       "url": "https://github.com/bergside/awesome-design-skills",
       "install_cmd": "npx --yes skills add bergside/awesome-design-skills --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend", "brand"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "brand"],
       "local_names": ["awesome-design-skills"],
-      "why_now": "Curated DESIGN.md and SKILL.md design-system references across SaaS, brand, and editorial products."
+      "why_now": "Curated DESIGN.md and SKILL.md design-system references across SaaS, e-commerce, brand, and editorial products."
     },
     "ui-ux-pro-max": {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "install_cmd": "npx --yes skills add nextlevelbuilder/ui-ux-pro-max-skill --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "onboarding", "icons", "frontend"],
       "local_names": ["ui-ux-pro-max-skill", "ui-ux-pro-max"],
-      "why_now": "80+ design styles, ~200 industry palettes, and 70+ font pairings."
+      "why_now": "80+ design styles, ~200 industry palettes, and 70+ font pairings tailored by domain."
     },
     "impeccable": {
       "repo": "pbakaus/impeccable",
       "url": "https://github.com/pbakaus/impeccable",
       "install_cmd": "npx --yes skills add pbakaus/impeccable --yes",
-      "surfaces": ["landing", "home", "login", "dashboard", "frontend"],
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "icons", "frontend"],
       "local_names": ["impeccable"],
-      "why_now": "Heuristic UX/a11y critique, polish, and DESIGN.md direction."
+      "why_now": "Heuristic UX/a11y critique, polish, and DESIGN.md direction across all multi-page surfaces."
     },
     "emil-design-eng": {
       "repo": "emilkowalski/skills",
       "url": "https://github.com/emilkowalski/skills",
       "install_cmd": "npx --yes skills add emilkowalski/skills --yes",
-      "surfaces": ["landing", "home", "frontend", "animation", "3d"],
+      "surfaces": ["landing", "home", "catalog", "checkout", "detail-view", "search", "dashboard", "frontend", "animation", "3d"],
       "local_names": ["emil-design-eng", "animate", "emilkowalski-skills"],
-      "why_now": "Production motion physics, easing, and tactile micro-interaction engineering."
+      "why_now": "Production motion physics, easing, drawer/toast choreography, and tactile micro-interaction engineering."
+    },
+    "designer-skills": {
+      "repo": "Owl-Listener/designer-skills",
+      "url": "https://github.com/Owl-Listener/designer-skills",
+      "install_cmd": "npx --yes skills add Owl-Listener/designer-skills --yes",
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "design-system"],
+      "local_names": ["designer-skills"],
+      "why_now": "Collection of agentic product design skills covering user research, interaction design, UI composition, and design systems."
+    },
+    "awesome-design-md": {
+      "repo": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "install_cmd": "npx --yes skills add VoltAgent/awesome-design-md --yes",
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "design-system", "brand"],
+      "local_names": ["awesome-design-md"],
+      "why_now": "Brand-analyzed DESIGN.md systems for consistent agentic UI generation."
+    },
+    "google-design-md": {
+      "repo": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md",
+      "install_cmd": "npx --yes skills add google-labs-code/design.md --yes",
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "design-system"],
+      "local_names": ["design.md", "google-design-md"],
+      "why_now": "Official Google Labs DESIGN.md format combining machine-readable YAML design tokens with human-readable rationale."
+    },
+    "open-design": {
+      "repo": "nexu-io/open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "install_cmd": "npx --yes skills add nexu-io/open-design --yes",
+      "surfaces": ["landing", "home", "login", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend", "design-system"],
+      "local_names": ["open-design"],
+      "why_now": "Collaborative AI design agent workspace with 150+ portable DESIGN.md and tokens.css systems."
+    },
+    "dimensional-drawing": {
+      "repo": "enesozturk/dimensional-drawing",
+      "url": "https://github.com/enesozturk/dimensional-drawing",
+      "install_cmd": "npx --yes skills add enesozturk/dimensional-drawing --yes",
+      "surfaces": ["landing", "home", "pricing", "catalog", "detail-view", "dashboard", "frontend", "design-system", "components"],
+      "local_names": ["dimensional-drawing"],
+      "why_now": "Generates monochrome Apple-style technical specification sheets with computed padding, gap, radius, and layer metrics."
+    },
+    "unslop": {
+      "repo": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "install_cmd": "npx --yes skills add heydamir/unslop --yes",
+      "surfaces": ["landing", "home", "pricing", "catalog", "checkout", "detail-view", "settings", "billing", "admin", "search", "dashboard", "frontend"],
+      "local_names": ["unslop"],
+      "why_now": "Redline UI & copy review to scrub generic AI defaults (never mix with taste-skill)."
+    },
+    "taste-skill": {
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "install_cmd": "npx --yes skills add Leonxlnx/taste-skill --yes",
+      "surfaces": ["landing", "home", "pricing", "catalog", "detail-view", "frontend", "brand"],
+      "local_names": ["taste-skill"],
+      "why_now": "Creative direction & visual taste calibration (never mix with unslop)."
     },
     "grill-me": {
       "repo": "mattpocock/skills",
@@ -90,13 +147,35 @@
       "why_now": "Relentless pre-planning design interrogation to resolve ambiguities before coding."
     }
   },
+  "component_and_icon_repositories": [
+    {"id": "shadcn-ui", "category": "components", "repo": "shadcn-ui/ui", "url": "https://github.com/shadcn-ui/ui", "focus": "Accessible copy-paste Tailwind + Radix/Base UI primitives for forms, tables, dialogs, drawers, command palettes, billing/settings"},
+    {"id": "radix-primitives", "category": "components", "repo": "radix-ui/primitives", "url": "https://github.com/radix-ui/primitives", "focus": "Battle-tested unstyled WCAG-compliant dialogs, popovers, selects, tabs, and keyboard navigation"},
+    {"id": "base-ui", "category": "components", "repo": "mui/base-ui", "url": "https://github.com/mui/base-ui", "focus": "Unstyled, accessible React UI components from the creators of Material UI and Radix"},
+    {"id": "react-aria", "category": "components", "repo": "adobe/react-spectrum", "url": "https://github.com/adobe/react-spectrum", "focus": "Enterprise-grade WCAG/ARIA, i18n, and complex grid/keyboard accessibility primitives (React Aria)"},
+    {"id": "ark-ui", "category": "components", "repo": "chakra-ui/ark", "url": "https://github.com/chakra-ui/ark", "focus": "Cross-framework (React, Vue, Solid) headless primitives powered by Zag.js state machines"},
+    {"id": "chakra-ui", "category": "components", "repo": "chakra-ui/chakra-ui", "url": "https://github.com/chakra-ui/chakra-ui", "focus": "Modular, accessible React component system"},
+    {"id": "react-bits", "category": "components", "repo": "DavidHDev/react-bits", "url": "https://github.com/DavidHDev/react-bits", "focus": "Animated React UI components for landing/showcase surfaces"},
+    {"id": "magic-ui", "category": "components", "repo": "magicuidesign/magicui", "url": "https://github.com/magicuidesign/magicui", "focus": "Landing, pricing, bento, and interactive product showcase components"},
+    {"id": "aceternity-ui", "category": "components", "repo": "aceternity/ui", "url": "https://ui.aceternity.com", "focus": "High-craft motion cards, spotlights, and hero sections"},
+    {"id": "animate-ui", "category": "components", "repo": "imskyleen/animate-ui", "url": "https://github.com/imskyleen/animate-ui", "focus": "Animated React primitives and micro-interaction components"},
+    {"id": "lucide", "category": "icons", "repo": "lucide-icons/lucide", "url": "https://github.com/lucide-icons/lucide", "focus": "Primary 24px 2px-stroke geometric SVG icon library (1,600+ icons, ISC, tree-shakable)"},
+    {"id": "phosphor-icons", "category": "icons", "repo": "phosphor-icons/homepage", "url": "https://github.com/phosphor-icons/homepage", "focus": "Multi-weight (Thin to Duotone, 6 weights) icons for brand, editorial, and e-commerce surfaces (MIT)"},
+    {"id": "tabler-icons", "category": "icons", "repo": "tabler/tabler-icons", "url": "https://github.com/tabler/tabler-icons", "focus": "6,500+ consistent stroke SVG icons for admin, billing, and analytics dashboards (MIT)"},
+    {"id": "heroicons", "category": "icons", "repo": "tailwindlabs/heroicons", "url": "https://github.com/tailwindlabs/heroicons", "focus": "Hand-crafted 24px Outline/Solid and 20px/16px Mini/Micro SVG icons for Tailwind UI (MIT)"},
+    {"id": "radix-icons", "category": "icons", "repo": "radix-ui/icons", "url": "https://github.com/radix-ui/icons", "focus": "15x15 crisp technical UI icons for dense SaaS, admin, and developer toolbars (MIT)"},
+    {"id": "iconify", "category": "icons", "repo": "iconify/iconify", "url": "https://github.com/iconify/iconify", "focus": "Unified meta-framework hosting 200,000+ open-source icons with on-demand loading"},
+    {"id": "remixicon", "category": "icons", "repo": "Remix-Design/RemixIcon", "url": "https://github.com/Remix-Design/RemixIcon", "focus": "Open-source neutral-style icon system for designers and developers"}
+  ],
   "inspiration_references": [
     {"name": "MotionSites.ai", "url": "https://motionsites.ai", "focus": "Animated, 3D, and interactive SaaS/landing references"},
-    {"name": "Mobbin", "url": "https://mobbin.com", "focus": "Real-world SaaS, mobile, onboarding, and login flows"},
+    {"name": "Mobbin", "url": "https://mobbin.com", "focus": "Real-world SaaS, mobile, onboarding, pricing, checkout, settings, and login flows"},
+    {"name": "Mobbin MCP", "url": "https://mobbin.com/griffin", "focus": "Mobbin design reference library & MCP integration guides for AI UI/UX workflows"},
+    {"name": "Awesome Design Systems", "url": "https://github.com/alexpate/awesome-design-systems", "focus": "Curated index of open-source design systems, pattern libraries, and style guides"},
+    {"name": "Penpot", "url": "https://github.com/penpot/penpot", "focus": "Open-source design & prototyping platform with SVG/CSS/design-token handoff"},
     {"name": "Pinterest", "url": "https://pinterest.com", "focus": "Visual moodboards, editorial layouts, typography, and color"},
     {"name": "Awwwards", "url": "https://www.awwwards.com", "focus": "Award-winning portfolio, 3D, and motion-crafted sites"},
     {"name": "Dribbble", "url": "https://dribbble.com", "focus": "Component micro-interactions and visual UI polish"},
     {"name": "Godly", "url": "https://godly.website", "focus": "High-craft landing pages and creative direction"},
-    {"name": "Land-book", "url": "https://land-book.com", "focus": "Public landing page and hero composition benchmarks"}
+    {"name": "Land-book", "url": "https://land-book.com", "focus": "Public landing page, pricing, and hero composition benchmarks"}
   ]
 }

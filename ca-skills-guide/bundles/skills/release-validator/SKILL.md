@@ -21,7 +21,7 @@ description: "Validate release readiness against docs/release-checklist.md, the 
 1. **MUST** state assumptions, required facts, authorization and intended output.
 2. **MUST** inspect authoritative source and project-specific constraints.
 3. **MUST** execute domain checks without inventing facts, specs or test evidence, including domain-gated readiness checks from `agentic-team-ecosystem/references/08-production-security-geo-checklist.md` when applicable:
-   - **Web / SaaS releases:** Verify pre-launch production checks, `robots.txt` / `sitemap.xml`, and optional GEO/AI-discoverability (`llms.txt`, JSON-LD).
+   - **Web / SaaS releases (`004-design-guide` Parts 24–26):** Verify pre-launch production checks, Google Lighthouse 4-category audit & Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, `TTFB <= 0.8s`), Technical SEO/GEO/AEO/AIO (`/robots.txt`, `/sitemap.xml`, validated Schema.org JSON-LD, Open Graph/Twitter cards, optional `/llms.txt`), and the **8-Category (`A–H`) Final Production Checklist** (disclosing anything untested; never claiming 100 Lighthouse or guaranteed AI visibility without evidence).
    - **Mobile releases:** Verify signed build artifact, closed-testing readiness, Data Safety vs. SDK permission parity, and reviewer demo credentials.
 4. **MUST** flag conflicts, incomplete acceptance criteria or high-risk side effects.
 5. **MUST** produce findings, evidence links, blocking status and next approved step.

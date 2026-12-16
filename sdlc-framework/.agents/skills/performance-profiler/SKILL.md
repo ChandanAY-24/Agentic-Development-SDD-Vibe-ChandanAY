@@ -21,9 +21,9 @@ description: "Measure and profile against approved NFR budgets in docs/performan
 ## Workflow
 
 1. **Baseline & Budget Mapping:**
-   - Extract target budgets from `docs/performance.md` (e.g., LCP `< 2.5s`, CLS `< 0.1`, API p95 latency, bundle size ceiling, memory limit).
-2. **Frontend & Bundle Profiling:**
-   - Measure JS/CSS bundle sizes, render-blocking assets, and Core Web Vitals (LCP, INP/FID, CLS) where applicable.
+   - Extract target budgets from `docs/performance.md` (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, `TTFB <= 0.8s` at p75, API p95 latency, bundle size ceiling, memory limit).
+2. **Frontend, Lighthouse & Bundle Profiling:**
+   - Run **Google Lighthouse** (Performance, Accessibility, Best Practices, SEO) across representative pages/viewports when available; measure JS/CSS bundle sizes, critical-rendering-path assets (never lazy-load primary LCP image; keep heavy 3D/shaders out of initial critical path), and Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`).
 3. **Backend, Query & Memory Profiling:**
    - Inspect database queries for N+1 patterns, missing indexes, or unbounded `SELECT *` scans.
    - Benchmark API p50/p95/p99 response times and check for unbounded in-memory caches or listener leaks.

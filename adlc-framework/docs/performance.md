@@ -21,14 +21,16 @@ Performance constraints and regression methods.
 ### 1. Budgets
 
 - **MUST** — Define project-appropriate response times, throughput, client experience, memory and availability targets.
+- **MUST** — For web frontends (`004-design-guide` Part 24), target **Core Web Vitals** at the 75th percentile: `LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, and `TTFB <= 0.8s`, and establish budgets for JS/CSS bundles, images (AVIF/WebP, never lazy-load primary LCP image), fonts (WOFF2 + `font-display`), third-party scripts, and 3D/shader assets (kept out of the critical rendering path).
 
 ### 2. Workloads
 
-- **MUST** — Describe representative traffic, datasets, devices and test environments.
+- **MUST** — Describe representative traffic, datasets, devices and test environments (Chrome, Edge, Firefox, Safari, Mobile Safari, Android Chrome).
 
 ### 3. Evaluation
 
 - **MUST** — Specify repeatable load, stress or soak checks as applicable and regression thresholds.
+- **MUST** — Run **Google Lighthouse** (Performance, Accessibility, Best Practices, SEO) across representative pages/viewports when available; never fabricate scores or claim Lighthouse ran if the environment was unavailable.
 - **SHOULD** — Consult [`developer-resources.md`](developer-resources.md) (*Vibe Coding Performance Checklist — 100 Checks*) before launch.
 
 ### 4. Remediation

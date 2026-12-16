@@ -36,7 +36,7 @@
     },
     {
       "path": ".agents/commands/frontend-design-ca-agent.md",
-      "sha256": "351046aac139b3a537f7a772c6a7ccbbfb6174c9ee2a8aef6891f24f1e7ec487"
+      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -116,7 +116,7 @@
     },
     {
       "path": ".agents/commands/team-3-ca-agent.md",
-      "sha256": "b9ec437b495c5eb1adaf0f9216ac670e10b2330b07a9930a5f22c38229a655be"
+      "sha256": "1cfe81f4fb0a748f8286c070dc4f3621dfd2e8a2e153029bd2d2847f21415cab"
     },
     {
       "path": ".agents/commands/team-4-ca-agent.md",
@@ -156,7 +156,7 @@
     },
     {
       "path": ".agents/domain-scopes.json",
-      "sha256": "4b534c9796da8f951dd4845336dd7e22975a8bca734ad8994ad6be95b8f7633c"
+      "sha256": "a3a95c67673e38eba5d8410e4a5a48c55d9b5bb8826ac1c65a323c101dd55abd"
     },
     {
       "path": ".agents/hooks.json",
@@ -176,7 +176,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "755b9cfe08ad00e2f9bbc5f9349fa1e910cb8fe9186c812c6d56fcd4b57c86fb"
+      "sha256": "2f0d305d1c23b303bac2821569f64a13e7aaa3b9eb2b55cbe1ff5bd4f520cbb3"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
@@ -184,11 +184,11 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "bace9b0ce744d055ed6d62fc20c29099f5311fe3556f10ea586525f9f7e70d10"
+      "sha256": "4183aeb43e12895c7460a09cf17bd417828d7acaf4d8c28da7efb30d841cd40b"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
-      "sha256": "dbc415ed93e21c660824ee9f0a363c4bb385fbbcf207d1fe77cc8cce120bc8d5"
+      "sha256": "f013946bae89c361f75c82d60c9ad65381fcbd6de2328f37c775dd264c543140"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
@@ -204,11 +204,11 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "be151619cceb1992a67a2ad31cc3a74f773d1ecdb330cff52335eb92dc9a4533"
+      "sha256": "ef36145c69ac5e371274f6b68b75042004b5d2df1d6b7ef97d1cf0d6abeed136"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
-      "sha256": "6bf17ac16894e01682c3330b7806f0c8873492325fb0e7837da428644097cc3c"
+      "sha256": "5e6ab9416747312fa05763169e1e92c73c8fc2f416b59cd2269e353e5bc5e49e"
     },
     {
       "path": ".agents/skills/andrej-karpathy-skill/SKILL.md",
@@ -252,7 +252,7 @@
     },
     {
       "path": ".agents/skills/external-skills-registry.json",
-      "sha256": "22b1046ce8878e1fcb275306ae6ac2b86ddbb7c0aaa43fb60a62a68a4ffe9cec"
+      "sha256": "4edeab311ba3c2463b57a2f5e75fe39c18bb9c6090e253dd8c1e0f3c4e891101"
     },
     {
       "path": ".agents/skills/fde-engagement/SKILL.md",
@@ -272,7 +272,7 @@
     },
     {
       "path": ".agents/skills/performance-profiler/SKILL.md",
-      "sha256": "fa4a9476142fa20a158f2a343a51678587d2a269e919a5d94fb8690dc33d4ac2"
+      "sha256": "0d7b960c40f53a9ccf461ed2b58c70c5674eb7b3e54ed8345f8e1f1e14005350"
     },
     {
       "path": ".agents/skills/prd-writer/SKILL.md",
@@ -288,7 +288,7 @@
     },
     {
       "path": ".agents/skills/release-validator/SKILL.md",
-      "sha256": "06977940999a150bde74c7cc72a1d9aeacff811cadf7ef08fab3cb7b884008ff"
+      "sha256": "16ad634f81c7568949f22afe3b6e6bd9785f1a8391f3be1aef28e0b21322c52c"
     },
     {
       "path": ".agents/skills/requirements-analysis/SKILL.md",
@@ -320,11 +320,11 @@
     },
     {
       "path": ".agents/skills/ui-fidelity-review/SKILL.md",
-      "sha256": "9b5d9f83c3dd11041743ee5cd43eeb1daff8f617fd9a7ad86c41e0b500680858"
+      "sha256": "90733eb6502e3359d4824d7b7ac05122ecc7335ae9da4ee0bbf36c0a6a18dfa6"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/SKILL.md",
-      "sha256": "b45ce0b962ce256a6e655ecbf506f52cf4cedf6cc2d8baf7b3675a99a2b53ef2"
+      "sha256": "bf0bacbd439c2263232d75c4a38184fefbb35cc86c83db21e47f3816c7d7d174"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/01-forms-search-inputs.md",
@@ -340,7 +340,7 @@
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/04-motion-3d-scroll-cursor.md",
-      "sha256": "d1038c13ff9f4b2a695d9d0a3813fc082a42092505bc8748a7b0602d72a583f8"
+      "sha256": "3c51cfa7c5a0dcc0c5ccf689663f75bd8d070e9cc61126f8be82cadd46ea6c72"
     },
     {
       "path": ".agents/skills/ui-ux-design-expert/references/05-popups-toasts-social-proof.md",
@@ -384,7 +384,7 @@
     },
     {
       "path": ".agents/templates/FRONTEND-DESIGN-BLUEPRINT.md",
-      "sha256": "daec8ff701115d90b99467ceea3634d51ea36c34abd16a8d57109d1fe17b8c45"
+      "sha256": "3ff363ebc9395144d5126a854331674fb14da7f86f6707bdb31648fa44efcdb3"
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
@@ -452,7 +452,7 @@
     },
     {
       "path": ".agents/workflows/frontend-design-ca-agent.md",
-      "sha256": "351046aac139b3a537f7a772c6a7ccbbfb6174c9ee2a8aef6891f24f1e7ec487"
+      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -532,7 +532,7 @@
     },
     {
       "path": ".agents/workflows/team-3-ca-agent.md",
-      "sha256": "b9ec437b495c5eb1adaf0f9216ac670e10b2330b07a9930a5f22c38229a655be"
+      "sha256": "1cfe81f4fb0a748f8286c070dc4f3621dfd2e8a2e153029bd2d2847f21415cab"
     },
     {
       "path": ".agents/workflows/team-4-ca-agent.md",
@@ -764,15 +764,15 @@
     },
     {
       "path": "docs/design-patterns.md",
-      "sha256": "12de629539ac536b66c5753a26291c1108f04785e322129497ce27577969b1a0"
+      "sha256": "71583fd0711a3fdbc4e6c0712c69160f60921b25258c87eff3e1fd65231a5646"
     },
     {
       "path": "docs/design.md",
-      "sha256": "cebe966b3174ef7ac760dc6da163b903cf0a2b44c6409d0aece96909ed981be6"
+      "sha256": "7413de81a96ebfaa978cb8aba3bfe4ea20c39cde58109ca776373d65d7e9fc6e"
     },
     {
       "path": "docs/developer-resources.md",
-      "sha256": "2b72371bf9b2363f2f6d5ec8813d7783c35156f564256fe612861290b5ef0b80"
+      "sha256": "de91b0cf84d95ee483a6e69fc5bc29337648a6e60d3cb3fe9277b62336741e18"
     },
     {
       "path": "docs/devops.md",
@@ -780,39 +780,39 @@
     },
     {
       "path": "docs/diagrams/3d-agentic-ecosystem.svg",
-      "sha256": "3bd740a891069ed6c59566c71b8448b456f3945f55bd37c1d104b49f231f5495"
+      "sha256": "ba2b196e3885e7d36e1b43ce38410ade2786d9458fdef5d8f4f7e48a863f3fcc"
     },
     {
       "path": "docs/diagrams/3d-api-gateway.svg",
-      "sha256": "d8eb097a4da4c6b9602b276ba185d41945d48eecadb4806763a6f3d081913389"
+      "sha256": "bcb7508f0abca5a0628d6d0bfaa086c993e9da37d9e6a28ef2e918f2d5aca3e5"
     },
     {
       "path": "docs/diagrams/3d-cross-ide-portability.svg",
-      "sha256": "f6fe0442da32e3d7be3e9120d5b1de5c2e552fa38f3083813092c9491a5dcdb7"
+      "sha256": "0830edd2143d3c87452f38de36f5dfcef102d5603b706c1fdfd64fab24c02ba9"
     },
     {
       "path": "docs/diagrams/3d-database-persistence.svg",
-      "sha256": "a457379ae7ca2899daf618841e7b5eeb33736d3466ab91fb1a16fff9e8bf49b8"
+      "sha256": "46f6e0246b38e2c10393a24e67a9f6b4b09ae74406320f3c6528458898f98daf"
     },
     {
       "path": "docs/diagrams/3d-sdd-vibe-pipeline.svg",
-      "sha256": "b8f8b863f64875cbea2b86ea0e9cd916dbe2ad8fccba8e39094389c66c15ad69"
+      "sha256": "8877a2e00edeea2dc9fbcea4bf6e85415ab2ccc905c99a150d2089dcc8edbfd5"
     },
     {
       "path": "docs/diagrams/3d-security-defense.svg",
-      "sha256": "dd5e8d91d63c99b790ef1d8e10248d6d38b3fd4487f09562da4fa4a93163216c"
+      "sha256": "037f5cfa4e6e2dde0987a3a6c337984d520f6261090988fe6eb16dfd3e784d9d"
     },
     {
       "path": "docs/diagrams/3d-system-architecture.svg",
-      "sha256": "e6495bef1282edd50f2c51c0ca92b1927baba6ee48c3b02dc2273a150570879d"
+      "sha256": "538aa01a219ea9b6f50e6580456cc333be8483d2b9a15c384c537acb1c59e9ce"
     },
     {
       "path": "docs/diagrams/3d-testing-pyramid.svg",
-      "sha256": "a0713b162760a9d1e251bc1581c42daf645d7b0ba620e8f2fd962fde387033dc"
+      "sha256": "2dc9a298272f2bbeca534a5240e05090fc1f966403676a14c558d70899a8992f"
     },
     {
       "path": "docs/diagrams/3d-token-optimization.svg",
-      "sha256": "95e1535355df38c5805947636495b6e5e9c1e5647cf47c10462691409de13e45"
+      "sha256": "154bc1a379b09eacb19e20ec177add0f56e33ba893c7c42777782889da7fa32c"
     },
     {
       "path": "docs/diagrams/adr-lifecycle.svg",
@@ -932,15 +932,15 @@
     },
     {
       "path": "docs/diagrams/flow-cicd-devops.svg",
-      "sha256": "98bc1d71f931c01998c920b45f2b13fb35628a8876997c6685ea246875b600f2"
+      "sha256": "c86b2c4789428f9438acd22ad562e921410e7fb23047dbd068f2f80f33104ae8"
     },
     {
       "path": "docs/diagrams/flow-feature-lifecycle.svg",
-      "sha256": "8987e686e7440b49dcfcd64ab46f2552e34d3e9d6a8267c5ea7c015a6b001dc3"
+      "sha256": "2eadccca1eb54d653ad609af4a7c3522e8fc59d74b1980887889e2353a0d0869"
     },
     {
       "path": "docs/diagrams/flow-mission-control-dashboard.svg",
-      "sha256": "59ecd574d15605cfa884c0c823e82dfcfba3696935b1be366f2885961e2e2d1b"
+      "sha256": "009bada8ec5e7a034645a2aa521c92f4a00c1cf0eb93b933fe49d7b90d847a95"
     },
     {
       "path": "docs/diagrams/gallery-converted.html",
@@ -948,7 +948,7 @@
     },
     {
       "path": "docs/diagrams/gallery.html",
-      "sha256": "bde63168342e28db31c17c7db3a624de1b23d707048b39a302c2f442d86270ab"
+      "sha256": "26c37714e230083f14aac7783d0d619c0c8bfeca6788c8c19152802f9a18caab"
     },
     {
       "path": "docs/diagrams/granular-workflow-adlc.svg",
@@ -1048,23 +1048,23 @@
     },
     {
       "path": "docs/diagrams/workflow-5step-cyclic-loop.svg",
-      "sha256": "e0e5eee07f4eac720ed517043012f344d8faa9c67133dd37db15fbeb146a716b"
+      "sha256": "a43fdc66da66c74e69a7cf6efd236891b168d53f2440adc8e96b816b5e055faf"
     },
     {
       "path": "docs/diagrams/workflow-executive-overview.svg",
-      "sha256": "9d8462d27db938890809d0aac5ce65dfce2c3bcd12000848e076e2cee513162e"
+      "sha256": "eabc87f0a4780df9faa862d9782ac435ac7903175c9e31f5bcf37f5e3857efff"
     },
     {
       "path": "docs/diagrams/workflow-prompt-pipeline.svg",
-      "sha256": "481a589454c44aef3cef581b98ee771ea2ea0a8c0970246caed3a7fec8a86df1"
+      "sha256": "98b4da939ab63a91cf68ad8b3086310c7ed7f1c235b7f2e90472bf3cd76d6ee0"
     },
     {
       "path": "docs/diagrams/workflow-staged-web-dev.svg",
-      "sha256": "78115646cd6fea9023c4257c50f6b90089022453a777662ad0a09a56b10d3286"
+      "sha256": "ae3043cc7cbc5e6d2c042a58401aa04a743ebf4d779dd2b194158dc742eaf622"
     },
     {
       "path": "docs/diagrams/workflow-traceability-contract.svg",
-      "sha256": "d55b1d268c3bf964a024c1570574f94039f1515c9f526086c0565594140a5908"
+      "sha256": "8c0ed98a3c1395afbc74758f15769b6f47d077637d8e8caa9c9bc369ac644dbf"
     },
     {
       "path": "docs/domains/README.md",
@@ -1124,7 +1124,7 @@
     },
     {
       "path": "docs/performance.md",
-      "sha256": "541fcd42a9fd588334d0d2b5ea82b3781351040f631c65cd31aa8a867c78c67c"
+      "sha256": "7b7ca16e1fae803c987677c391cc75d3034197304d7e3931b0ba5362251443a4"
     },
     {
       "path": "docs/phases.md",
@@ -1232,7 +1232,7 @@
     },
     {
       "path": "guides/adlc-External-Skills-Guide.md",
-      "sha256": "c94d50d69e5801778717906693e6e1cea565202586a9f92f7f151dde6850a411"
+      "sha256": "eb8b7ae1dc09ba6ced4b66b8474b545cc36d832553f958f20123b520bd4438d9"
     },
     {
       "path": "guides/adlc-Production-Guide-SMS.md",
@@ -1656,11 +1656,11 @@
     },
     {
       "path": "scripts/external_skills.py",
-      "sha256": "bb064e12a06ee6bed10b2b030c57fd48285ee53423dbd63096a0df9764b39f63"
+      "sha256": "79851789b49f766a95fa5219adfacdea98b01c8b73b4efd53ccb9a1dba69b593"
     },
     {
       "path": "scripts/generate_3d_diagrams.py",
-      "sha256": "83cc4e5aee99f4cb607ef3b539df5491e20bcee3826e7d6aabaa1f00c7eae024"
+      "sha256": "ed810f652f3d7f5eb7a3d7ca978cd5b36804322544da99640d292e12008edb80"
     },
     {
       "path": "scripts/generate_mermaid_conversions.py",

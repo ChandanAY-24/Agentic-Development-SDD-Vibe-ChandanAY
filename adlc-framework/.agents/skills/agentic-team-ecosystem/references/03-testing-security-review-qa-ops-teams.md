@@ -44,7 +44,7 @@
 
 **Scope:** Holistic **Product Quality** + **Code Quality** gatekeeper.
 
-- Verify all Acceptance Criteria (`AC-FEAT###-##`), UI/UX fidelity against Team 3's design, NFRs (latency, accessibility, responsiveness), and release checklist (`docs/release-checklist.md`).
+- Verify all Acceptance Criteria (`AC-FEAT###-##`), UI/UX fidelity against Team 3's design, NFRs (latency, accessibility, responsiveness), **Google Lighthouse 4-category audit** (Performance, Accessibility, Best Practices, SEO) & **Core Web Vitals** (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, `TTFB <= 0.8s`), cross-browser validation (Chrome, Edge, Firefox, Safari, Mobile Safari, Android Chrome), the **8-Category (`A–H`) Final Production Checklist** (`004-design-guide` Part 26), and release checklist (`docs/release-checklist.md`). Never fabricate scores or claim Lighthouse ran when unavailable.
 - Issue formal `QA SIGN-OFF` or `BLOCKED` report to Developer.
 
 ---

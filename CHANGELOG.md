@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Frontend Architecture, Performance, SEO/GEO & Production Gates (`004-design-guide` Parts 21, 23–26):**
+  - Updated `ui-ux-design-expert`, `ui-fidelity-review`, `performance-profiler`, `release-validator`, `FRONTEND-DESIGN-BLUEPRINT.md`, `docs/design-patterns.md`, `docs/design.md`, `docs/performance.md`, `docs/developer-resources.md`, `/frontend-design-ca-agent`, `/team-3-ca-agent`, `agentic-team-ecosystem` references (`02`, `03`, `07`, `08`), `external-skills-registry.json`, `domain-scopes.json`, `scripts/external_skills.py`, and `guides/*-External-Skills-Guide.md` across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/` with developer-supplied reference priority, explicit external skill briefing/permission prompts, SCSS 7-layer vs. Tailwind policy, single-owner animation orchestration, Core Web Vitals & Lighthouse 4-category targets, Technical SEO/GEO/AEO/AIO gates, and 14-point cross-page consistency & global loading rules.
+
+### Changed
+- **Editorial 2D Diagrams, Bundle & Manifest Sync:**
+  - Updated `scripts/generate_3d_diagrams.py`, `docs/diagrams/*.svg`, and `docs/diagrams/gallery.html` across root and all three frameworks.
+  - Rebuilt `ca-skills-guide/bundles/` (`117` files) and regenerated `MANIFEST.json` across `vibe-code-framework/` (`334` files), `sdlc-framework/` (`380` files), and `adlc-framework/` (`434` files).
+
 ## [3.1.0] - 2026-12-16
 
 ### Added

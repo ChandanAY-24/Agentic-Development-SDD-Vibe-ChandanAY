@@ -62,15 +62,15 @@ When launching MVPs or indie/SaaS apps with minimal burn, evaluate free/low-cost
 
 ---
 
-## 3. AI-Agent Discoverability (GEO) Checklist (Team 3 & Team 13)
+## 3. Technical SEO, GEO, AEO, AIO & AI-Agent Discoverability Checklist (Team 3 & Team 13 — `004-design-guide` Part 25)
 
-Ensure public web apps and SaaS sites are natively discoverable, readable, and citable by AI search engines and agents (ChatGPT, Perplexity, Claude, Gemini):
+Ensure public web apps and SaaS sites are natively discoverable, crawlable, and accurately understood by search engines, AI answer systems, and authorized browsing agents:
 
-1. **`llms.txt` (and optional `llms-full.txt`):** Serve a concise `/llms.txt` at the site root summarizing product purpose, key documentation links, pricing/API endpoints, and canonical URLs in clean Markdown.
-2. **Markdown Content Negotiation (Optional for Docs/Blogs):** Support `Accept: text/markdown` or `.md` URL variants on documentation/resource pages so AI agents ingest clean text without HTML boilerplate.
-3. **Structured Data (JSON-LD):** Include valid `Schema.org` JSON-LD (`SoftwareApplication`, `Organization`, `FAQPage`, `Article`) on landing and docs pages.
-4. **Semantic HTML & Crawler Access:** Verify `robots.txt` intentionally allows/disallows AI crawlers per policy, and `sitemap.xml` is fresh and linked.
-5. **Citation-Ready Fact Blocks:** Provide clear, verifiable product claims, benchmarks, and pricing tables in plain text/HTML (not trapped inside images or canvas).
+1. **Technical SEO Foundation:** Semantic HTML, logical heading hierarchy, unique page titles & meta descriptions, canonical URLs, Open Graph (`og:*`) + Twitter/X card metadata, clean URLs, and proper HTTP status codes/404s.
+2. **Robots.txt & Sitemap:** Serve `/robots.txt` and `/sitemap.xml` intentionally; never block required CSS, JS, or public image assets, and remember **`robots.txt` is not an access-control mechanism** (protect private routes via auth/authz).
+3. **Structured Data (Schema.org JSON-LD):** Include valid JSON-LD (`Organization`, `WebSite`, `WebPage`, `Article`, `BreadcrumbList`, `Product`, `Service`, `LocalBusiness`, `SoftwareApplication`, `Person`, `FAQPage`) matching visible page content; validate with Rich Results Test / Schema Markup Validator.
+4. **GEO, AEO & AIO Content Structure:** Provide clear entity descriptions, verifiable claims/citations, question-oriented headings with direct answers, comparison tables, FAQs, and consistent terminology—never fabricate authority or stuff keywords.
+5. **Optional `/llms.txt` & Markdown Negotiation:** Treat `/llms.txt` (and optional `Accept: text/markdown` docs variants) as an **optional emerging convention**, not a standardized requirement or guarantee of AI indexing; respect crawler policies and never promise rankings or guaranteed AI inclusion.
 
 ---
 

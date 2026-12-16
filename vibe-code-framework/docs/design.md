@@ -29,6 +29,7 @@ Before writing Stage A UI components, consult [`design-patterns.md`](design-patt
 | **3. Layout & Typography** | `[TBD: e.g., Modular Grid + Neo-Grotesque / Monospace]` | Establishes hierarchy and scannability |
 | **4. Motion System** | `[TBD: e.g., Microinteraction Design (150ms ease-out)]` | Functional feedback without decorative bloat |
 | **5. Conceptual Metaphor & Shadow Posture** | `[TBD: e.g., Precision Instrument (180deg light, hairline + tonal step)]` | Coherent spatial depth, light-source physics & dark-mode parity |
+| **6. Styling & Animation Ownership** | `[TBD: SCSS 7-layer (default) or Tailwind; single-owner CSS/Motion/GSAP/Lenis/Three.js]` | Prevents styling bloat & competing transform/opacity loops (`design-patterns.md` §12) |
 
 ---
 
@@ -173,6 +174,8 @@ Every interactive component MUST explicitly define and test the following 8 stat
 - **Screen Clarity (4 Questions):** Every screen must communicate: *(1) Where am I? (2) What can I do? (3) What should I do next? (4) What happened after my action?*
 - **Zero Placeholder Copy:** All headlines, CTAs, sample data, empty states, and error messages must use realistic, domain-authentic copy (no Lorem Ipsum).
 - **Design Director Critique & 12-Point Acceptance:** Before Stage A sign-off, pass `ui-fidelity-review` including the **13-category (`1–10`) Design Director Critique** screenshot refinement loop and **12-Point Final Acceptance Criteria** (do not claim unverified testing or performance results).
+- **Global Loading & Cross-Page Consistency (`004-design-guide` Part 26):** Align initial/route loaders, skeletons, and error/retry states with brand tokens and `prefers-reduced-motion` (never block available primary content or harm LCP); verify **14-point page-to-page visual consistency** and zero broken links/images/placeholder copy.
+- **Performance, SEO/GEO & 8-Category Production Gate (`004-design-guide` Parts 24–26):** Meet Core Web Vitals (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, `TTFB <= 0.8s`), run Google Lighthouse 4-category audits, validate semantic HTML + Schema.org JSON-LD + `/robots.txt` + `/sitemap.xml` (+ optional `/llms.txt`), and pass the **8-Category (`A–H`) Final Production Checklist** with observed evidence only.
 
 ---
 

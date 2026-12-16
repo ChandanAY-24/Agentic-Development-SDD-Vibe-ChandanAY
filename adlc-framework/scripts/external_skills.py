@@ -23,12 +23,21 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = ROOT / ".agents" / "skills" / "external-skills-registry.json"
+DOMAIN_SCOPES_PATH = ROOT / ".agents" / "domain-scopes.json"
 
 
 def load_registry() -> dict[str, Any]:
     if not REGISTRY_PATH.is_file():
-        return {"skills": {}, "inspiration_references": []}
+        return {"skills": {}, "component_and_icon_repositories": [], "inspiration_references": []}
     return json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+
+
+def load_domain_scope(domain: str, project_root: Path = ROOT) -> dict[str, Any]:
+    scopes_path = project_root / ".agents" / "domain-scopes.json"
+    if not scopes_path.is_file():
+        return {}
+    data = json.loads(scopes_path.read_text(encoding="utf-8"))
+    return data.get("domains", {}).get(domain, {})
 
 
 def find_local_skill(local_names: list[str], project_root: Path = ROOT, home_dir: Path | None = None) -> Path | None:
@@ -83,6 +92,7 @@ def check_skills(surfaces: list[str] | None = None, project_root: Path = ROOT) -
     return {
         "installed": installed,
         "missing": missing,
+        "component_and_icon_repositories": reg.get("component_and_icon_repositories", []),
         "inspiration_references": reg.get("inspiration_references", []),
     }
 
@@ -92,7 +102,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_check = sub.add_parser("check", help="Check installed vs missing external skills")
-    p_check.add_argument("--surface", default="", help="Comma-separated surfaces (e.g. landing,home,login,architecture)")
+    p_check.add_argument("--surface", default="", help="Comma-separated surfaces (e.g. landing,home,login,pricing,catalog,checkout,detail-view,settings,billing,admin,search,icons)")
+    p_check.add_argument("--domain", default="", help="Domain scope key from .agents/domain-scopes.json (e.g. saas-webapp, ecommerce-brand)")
+    p_check.add_argument("--include-icons", action="store_true", help="Include icon library references in output")
     p_check.add_argument("--json", action="store_true", help="Output JSON")
 
     p_req = sub.add_parser("request-install", help="Print developer permission request for a skill")
@@ -107,16 +119,38 @@ def main(argv: list[str] | None = None) -> int:
     skills = reg.get("skills", {})
 
     if args.cmd == "check":
-        surfaces = [s.strip() for s in args.surface.split(",") if s.strip()] if args.surface else None
-        res = check_skills(surfaces=surfaces, project_root=ROOT)
+        surfaces = [s.strip() for s in args.surface.split(",") if s.strip()] if args.surface else []
+        domain_cfg: dict[str, Any] = {}
+        if args.domain:
+            domain_cfg = load_domain_scope(args.domain, project_root=ROOT)
+            if not domain_cfg:
+                print(f"ERROR: unknown domain '{args.domain}'. Check .agents/domain-scopes.json.", file=sys.stderr)
+                return 1
+            for s in domain_cfg.get("design_surfaces", []):
+                if s not in surfaces:
+                    surfaces.append(s)
+        if args.include_icons and "icons" not in surfaces:
+            surfaces.append("icons")
+        res = check_skills(surfaces=surfaces or None, project_root=ROOT)
+        if domain_cfg:
+            res["domain"] = args.domain
+            res["design_surfaces"] = domain_cfg.get("design_surfaces", [])
+            res["required_components"] = domain_cfg.get("required_components", [])
+            res["icon_strategy"] = domain_cfg.get("icon_strategy", "")
         if args.json:
             print(json.dumps(res, indent=2))
         else:
+            if domain_cfg:
+                print(f"Domain ({args.domain}): surfaces={', '.join(res['design_surfaces'])}")
             print(f"Installed ({len(res['installed'])}): {', '.join(s['id'] for s in res['installed']) or 'none'}")
             print(f"Missing ({len(res['missing'])}):   {', '.join(s['id'] for s in res['missing']) or 'none'}")
             for m in res["missing"]:
                 print(f"  - {m['id']} ({m['repo']}): {m['why_now']}")
                 print(f"    Ask developer permission before running: {m['install_cmd']}")
+            if args.include_icons or "icons" in surfaces:
+                icons = [r for r in res.get("component_and_icon_repositories", []) if r.get("category") == "icons"]
+                if icons:
+                    print("Icon References: " + ", ".join(f"{i['id']} ({i['repo']})" for i in icons))
         return 0
 
     if args.skill not in skills:

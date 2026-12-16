@@ -31,8 +31,13 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 | **Playwright MCP & Skills (`microsoft/playwright-mcp`)** | Browser / E2E | Official browser automation MCP server and `@playwright/cli` skills for accessibility-tree inspection and E2E testing | https://github.com/microsoft/playwright-mcp |
 | **Awesome Design Skills (`bergside/awesome-design-skills`)** | UI/UX Skill | Curated collection of `DESIGN.md` and `SKILL.md` design-system references for AI coding agents | https://github.com/bergside/awesome-design-skills |
 | **Awesome DESIGN.md (`VoltAgent/awesome-design-md`)** | Design System | Collection of `DESIGN.md` files analyzed from popular brand design systems for agent UI generation | https://github.com/VoltAgent/awesome-design-md |
+| **DESIGN.md (`google-labs-code/design.md`)** | Design System Spec | Official Google Labs open-source `DESIGN.md` format combining YAML design tokens with human-readable rationale | https://github.com/google-labs-code/design.md |
+| **Awesome Design Systems (`alexpate/awesome-design-systems`)** | Design System Index | Comprehensive curated list of open-source design systems, pattern libraries, and style guides | https://github.com/alexpate/awesome-design-systems |
+| **Designer Skills Collection (`Owl-Listener/designer-skills`)** | UI/UX Skill | Agentic product design skills for user research, interaction design, UI composition, and design systems | https://github.com/Owl-Listener/designer-skills |
+| **Dimensional Drawing (`enesozturk/dimensional-drawing`)** | UI Spec Skill | Translates UI components into monochrome Apple-style technical spec sheets (paddings, gaps, radii, layers) | https://github.com/enesozturk/dimensional-drawing |
 | **Astryx (`meta/astryx`)** | Design System | Open-source design system that is fully customizable and agent-ready | https://github.com/meta/astryx |
 | **OpenDesign (`nexu-io/open-design`)** | AI Design Workspace | Collaborative AI design agent workspace & 150+ portable `DESIGN.md` / `tokens.css` systems | https://github.com/nexu-io/open-design |
+| **Penpot (`penpot/penpot`)** | Design & Prototyping | Open-source design & prototyping platform with SVG, CSS, and design-token developer handoff | https://github.com/penpot/penpot |
 
 ---
 
@@ -90,7 +95,7 @@ Catalog curated, free, practical developer checklists, security playbooks, UI/UX
 
 | Resource | Category | Focus & Key Checks | URL | Usage |
 |---|---|---|---|---|
-| **Mobbin** | Product UX Flows | Real-world iOS, Android & web UI screen flows and interaction patterns | https://mobbin.com/ | Active Inspiration (When Required — Stage A) |
+| **Mobbin / Mobbin MCP** | Product UX Flows & MCP | Real-world iOS, Android & web UI screen flows (`mobbin.com`) and Mobbin MCP design guides (`mobbin.com/griffin`) | https://mobbin.com/ · https://mobbin.com/griffin | Active Inspiration (When Required — Stage A) |
 | **Dribbble** | Visual Showcase | UI concepts, micro-interaction showcases & visual direction | https://dribbble.com/ | Active Inspiration (When Required — Stage A) |
 | **Pinterest** | Moodboards & Grids | Visual moodboards, typography, editorial layouts & color-palette exploration | https://www.pinterest.com/ | Active Inspiration (When Required — Stage A) |
 | **Kombai Gallery** | Web UI Inspiration | Curated real-world web UI design inspirations | https://kombai.com/gallery/web/ | Active Inspiration (When Required — Stage A) |

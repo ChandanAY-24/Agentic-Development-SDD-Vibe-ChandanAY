@@ -16,6 +16,11 @@
 - **Technical & Security Constraints:** `[Framework/stack, CSP/XSS/PII rules per My Resources/001-Spec-Security-guide.md]`
 
 ## Phase 03 — UX Blueprint, Information Architecture & Screen Clarity
+- **Domain-Scope Surface Matrix (`.agents/domain-scopes.json` + `004-design-guide` Part 11):** Check off all applicable surfaces beyond `landing`/`home`/`login`/`dashboard`:
+  - `[ ] pricing` · `[ ] catalog` · `[ ] checkout` · `[ ] detail-view` · `[ ] settings` · `[ ] billing` · `[ ] admin` · `[ ] search` · `[ ] onboarding` · `[ ] notifications` · `[ ] error-pages (404/403/500)`
+- **Universal UI Component & Icon Lock (`004-design-guide` Parts 6, 11, 20–22, 26):**
+  - Navigation (`top-nav`, `sidebar`, `breadcrumbs`, `tabs`, `Cmd+K`), Forms/Inputs, Data Display (`tables`, `cards`, `timelines`), Overlays (`modals`, `drawers`, `toasts`), and Domain Components (`facet-filters`, `cart-drawer`, `usage-meters`, `rbac-matrix`, `streaming-chat`/`trace-tree`).
+  - **Icon Library Lock:** `[Lucide | Phosphor | Radix Icons | Tabler | Heroicons]` — single family, `stroke-width` paired to typography, `>= 44px` icon-button hit targets, `aria-hidden="true"` on decorative icons.
 - **Navigation & Page Hierarchy:** `[Primary routes, mobile drawer/tabs, tablet/desktop shell]`
 - **Core Task Flows:** `[1–3 primary user journeys]`
 - **4-Question Screen Clarity Check:** Every screen answers: *Where am I? · What can I do? · What should I do next? · What happened after my action?*
@@ -39,6 +44,8 @@
 - **Fluid Typography (`clamp()`):** Display, H1, H2, Body, Caption, Mono (personality-matched; no automatic `Inter`/`Roboto`/`Arial`).
 - **4px/8px Spacing Scale:** `--size-1` (`4px`) to `--size-16` (`64px`).
 - **Motion Storyboard & 11-Field Timeline Spec:** `[Minimal stack: CSS -> Motion -> GSAP -> Lenis; 8-question per-animation spec; 4-level transitions (Page/Section/Component/Microinteraction) + 11-property transition spec; start/end/trigger/range/duration/delay/easing/stagger/layer/overlap/exit; prefers-reduced-motion]`
+- **Styling & Animation Ownership (`004-design-guide` Part 23):** `[SCSS 7-layer (Abstracts/Base/Layout/Components/Pages/Themes/Utilities) or Tailwind policy (never mix without reason); single-owner stack: CSS / Motion / GSAP (gsap.context() + ScrollTrigger cleanup) / Three.js+GLSL / Lenis OR Locomotive Scroll / Anime.js]`
+- **Global Loading Experience (`004-design-guide` Part 26):** `[Branded initial/route loaders, skeletons, Suspense fallbacks, error/retry states, reduced-motion fallbacks — never block primary content or harm LCP]`
 - **Brand Identity & Section Rhythm (`004-design-guide` Part 22 §§6–7):** `[10 brand touchpoints + Logo-Removed Recognizability Test; non-repetitive section compositions (split-screen, asymmetric, editorial, bento, sticky storytelling) + 5-category FX budget]`
 - **CSS Micro-Craft Tokens (`docs/design.md` §1.6 & `references/07-css-craft-hacks.md`):** Alpha borders, paired SVG `stroke-width`, `oklch` gradients, `object-fit`/`object-position`, `mix-blend-mode` + `isolation: isolate`, `text-underline-offset`, `100dvh`/`100svh`, `filter: drop-shadow()` vs `box-shadow`, `inset` avatar rings, and native `accent-color`.
 - **Device Breakpoint Architecture (Zero Horizontal Overflow):**
@@ -56,5 +63,5 @@
 ## Phases 07–10 — Execution & Verification Checklist
 - [ ] Phase 07: Incremental implementation using design tokens & reusable primitives (no ad-hoc hex/shadow literals)
 - [ ] Phase 08: API/auth integration & `loading`/`empty`/`error`/`success` states verified
-- [ ] Phase 09: `375px`, `768px`, `1280px`, `1920px+` responsiveness (`scrollWidth <= innerWidth`), CSS Micro-Craft audit, **13-Category (`1–10`) Design Director Critique** screenshot loop (`ui-fidelity-review`), 12-item Anti-Generic & 8-question Originality Audit, WCAG 2.2 AA contrast, `prefers-reduced-motion`, zero console errors, zero Lorem Ipsum
-- [ ] Phase 10: Passing build/test suite logged in `logs/test.log` + `walkthrough.md`
+- [ ] Phase 09: `375px`, `768px`, `1280px`, `1920px+` responsiveness (`scrollWidth <= innerWidth`), CSS Micro-Craft audit, **13-Category (`1–10`) Design Director Critique** screenshot loop (`ui-fidelity-review`), 12-item Anti-Generic & 8-question Originality Audit, **14-point Cross-Page Visual Consistency** & no LCP-blocking preloaders, **Google Lighthouse 4-category + CWV** (`LCP <= 2.5s`, `INP <= 200ms`, `CLS <= 0.1`, `FCP <= 1.8s`, `TTFB <= 0.8s`), **Technical SEO/GEO/AEO/AIO** (`/robots.txt`, `/sitemap.xml`, JSON-LD, optional `/llms.txt`), WCAG 2.2 AA contrast, `prefers-reduced-motion`, zero console errors, zero Lorem Ipsum
+- [ ] Phase 10: **8-Category (`A–H`) Final Production Checklist** verified across Chrome/Edge/Firefox/Safari/mobile, passing build/test suite logged in `logs/test.log` + `walkthrough.md` (disclose any untested items; never fabricate scores)

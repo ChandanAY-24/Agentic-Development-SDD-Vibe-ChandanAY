@@ -1,10 +1,29 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
+  "universal_ui_components": {
+    "navigation": ["top-nav", "sidebar-rail", "breadcrumbs", "tabs", "pagination", "command-palette"],
+    "forms_inputs": ["text-input", "select", "combobox", "date-picker", "file-upload", "otp-input", "inline-validation"],
+    "data_display": ["cards", "data-tables", "badges", "avatars", "tooltips", "accordions", "timelines"],
+    "feedback_overlays": ["modals", "drawers-sheets", "toasts", "alerts", "skeletons", "progress-loaders"],
+    "states": ["loading", "empty", "error-404-403-500", "success"]
+  },
+  "icon_references": [
+    {"id": "lucide", "repo": "lucide-icons/lucide", "url": "https://github.com/lucide-icons/lucide", "style": "1,600+ 24px 2px-stroke geometric icons, ISC, tree-shakable"},
+    {"id": "phosphor", "repo": "phosphor-icons/homepage", "url": "https://github.com/phosphor-icons/homepage", "style": "6 weights (Thin to Duotone) for editorial & brand surfaces, MIT"},
+    {"id": "tabler-icons", "repo": "tabler/tabler-icons", "url": "https://github.com/tabler/tabler-icons", "style": "6,500+ consistent stroke icons for admin/dashboards, MIT"},
+    {"id": "heroicons", "repo": "tailwindlabs/heroicons", "url": "https://github.com/tailwindlabs/heroicons", "style": "24px Outline/Solid + 20px/16px Mini/Micro for Tailwind UI, MIT"},
+    {"id": "radix-icons", "repo": "radix-ui/icons", "url": "https://github.com/radix-ui/icons", "style": "15x15 crisp UI primitive icons for dense SaaS/devtools, MIT"},
+    {"id": "iconify", "repo": "iconify/iconify", "url": "https://github.com/iconify/iconify", "style": "Unified meta-framework for 200,000+ icons with on-demand loading"},
+    {"id": "remixicon", "repo": "Remix-Design/RemixIcon", "url": "https://github.com/Remix-Design/RemixIcon", "style": "Open-source neutral-style icon system"}
+  ],
   "domains": {
     "saas-webapp": {
       "label": "SaaS & Web Application",
       "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/design.md", "docs/design-patterns.md", "docs/apis.md", "docs/database.md", "docs/security.md", "docs/accessibility.md"],
       "required_requirements": ["Multi-tenant isolation / RBAC", "WCAG AA accessibility", "AuthN/AuthZ + rate limiting", "Responsive 375px-1920px+ UI"],
+      "design_surfaces": ["landing", "home", "login", "pricing", "dashboard", "detail-view", "settings", "billing", "admin", "search", "onboarding", "notifications", "error-pages", "icons"],
+      "required_components": ["data-tables", "kanban", "command-palette", "plan-comparison", "usage-meters", "api-key-manager", "rbac-matrix", "audit-log-table", "modals-drawers", "toasts"],
+      "icon_strategy": "Single-family stroke icons (Lucide / Radix / Tabler) matched to body weight; >= 44px icon-button targets; aria-hidden on decorative icons.",
       "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
       "prune_dirs": ["docs/agents", "evals"],
       "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
@@ -13,6 +32,9 @@
       "label": "E-Commerce & Brand Storefront",
       "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/design.md", "docs/design-patterns.md", "docs/apis.md", "docs/database.md", "docs/security.md", "docs/accessibility.md"],
       "required_requirements": ["PCI-DSS / payment webhook idempotency", "Cart/checkout state integrity", "SEO/AEO & Core Web Vitals", "WCAG AA accessibility"],
+      "design_surfaces": ["landing", "home", "login", "catalog", "detail-view", "checkout", "search", "settings", "pricing", "admin", "error-pages", "icons"],
+      "required_components": ["facet-filters", "product-cards", "image-gallery-zoom", "variant-swatches", "cart-drawer", "multi-step-checkout", "order-timeline", "trust-badges", "search-autocomplete"],
+      "icon_strategy": "Brand-matched icon family (Phosphor / Lucide / Heroicons) for cart, wishlist, filter badges, shipping/trust seals; >= 44px mobile tap targets.",
       "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
       "prune_dirs": ["docs/agents", "evals"],
       "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
@@ -21,6 +43,9 @@
       "label": "Website & Public Landing / Portfolio",
       "required_docs": ["docs/product.md", "docs/design.md", "docs/design-patterns.md", "docs/accessibility.md", "docs/performance.md"],
       "required_requirements": ["CWV LCP <= 2.5s / CLS <= 0.1", "SEO/AEO metadata (llms.txt, sitemap, JSON-LD)", "WCAG AA accessibility"],
+      "design_surfaces": ["landing", "home", "pricing", "detail-view", "search", "error-pages", "icons"],
+      "required_components": ["hero-showcase", "bento-grid", "comparison-table", "testimonials", "faq-accordion", "lead-capture-form", "media-lightbox"],
+      "icon_strategy": "Editorial/brand-aligned SVG icons (Phosphor / Lucide) with crisp stroke parity and prefers-reduced-motion hover states.",
       "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md", "docs/database.md"],
       "prune_dirs": ["docs/agents", "evals"],
       "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
@@ -29,6 +54,9 @@
       "label": "Software, API, CLI & Mobile App",
       "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/apis.md", "docs/database.md", "docs/security.md"],
       "required_requirements": ["Deterministic contracts & error handling", "Unit & integration TDD", "Security & secret hygiene"],
+      "design_surfaces": ["landing", "login", "dashboard", "detail-view", "settings", "billing", "search", "admin", "error-pages", "icons"],
+      "required_components": ["split-panes", "inspector-drawers", "log-console-viewer", "command-palette", "keyboard-shortcut-modal", "api-key-manager"],
+      "icon_strategy": "High-legibility technical icons (Radix Icons / Lucide / Tabler) optimized for 15px-20px dense toolbars.",
       "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/forward-deployed-engineering.md"],
       "prune_dirs": ["docs/agents", "evals"],
       "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]
@@ -37,6 +65,9 @@
       "label": "AI Agents, MCP & RAG Systems",
       "required_docs": ["docs/product.md", "docs/prd.md", "docs/system-architecture.md", "docs/adlc.md", "docs/agents.md", "docs/ai-security.md", "docs/apis.md"],
       "required_requirements": ["Golden, trajectory & red-team evals", "Prompt-injection & tool-permission guardrails", "Cost & latency budgets"],
+      "design_surfaces": ["landing", "login", "dashboard", "detail-view", "pricing", "settings", "billing", "admin", "search", "error-pages", "icons"],
+      "required_components": ["streaming-message-list", "citation-chips", "prompt-editor", "trace-tree-inspector", "eval-scorecard", "token-usage-meter", "tool-approval-modal"],
+      "icon_strategy": "Semantic agent/tool/status icons (Lucide / Phosphor) with clear accessible labels for streaming, paused, and error states.",
       "prune_docs": [],
       "prune_dirs": [],
       "prune_scripts": []
@@ -45,6 +76,9 @@
       "label": "ML / Deep Learning / LLM Fine-Tuning / Computer Vision",
       "required_docs": ["docs/product.md", "docs/system-architecture.md", "docs/adlc.md", "docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/ai-security.md"],
       "required_requirements": ["Data contract & leakage prevention", "Reproducible training & eval baselines", "Model drift & rollback plan"],
+      "design_surfaces": ["dashboard", "catalog", "detail-view", "settings", "admin", "search", "error-pages", "icons"],
+      "required_components": ["metric-charts", "confusion-matrix", "dataset-preview-table", "artifact-diff-viewer", "run-comparison-grid"],
+      "icon_strategy": "Technical telemetry icons (Radix Icons / Lucide / Tabler) with color-blind-safe status pairing.",
       "prune_docs": [],
       "prune_dirs": [],
       "prune_scripts": []
@@ -53,6 +87,9 @@
       "label": "Operating System & Low-Level Systems",
       "required_docs": ["docs/product.md", "docs/system-architecture.md", "docs/performance.md", "docs/security.md"],
       "required_requirements": ["Memory safety & concurrency invariants", "Deterministic systems benchmarks"],
+      "design_surfaces": ["dashboard", "detail-view", "settings", "search", "icons"],
+      "required_components": ["telemetry-tables", "log-viewer", "system-health-cards"],
+      "icon_strategy": "Dormant unless web console is requested; use minimal crisp SVG icons (Radix / Lucide).",
       "prune_docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md", "docs/adlc.md", "docs/ai-security.md", "docs/design.md", "docs/design-patterns.md"],
       "prune_dirs": ["docs/agents", "evals"],
       "prune_scripts": ["scripts/ai_security_check.py", "scripts/run_agent_evals.py"]

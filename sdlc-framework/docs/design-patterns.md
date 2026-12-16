@@ -358,6 +358,72 @@ For every transition, define **11 properties**: *Initial state · Trigger · Int
 
 ---
 
+## 12. Frontend Technology Architecture & Animation Library Orchestration (`004-design-guide` Part 23)
+
+Select and orchestrate frontend technologies intentionally; never install or combine every animation or styling library automatically.
+
+### 12.1 Primary Styling Preference — SCSS First + Tailwind Policy
+- **SCSS-First Default:** Use SCSS/Sass modules and component-level SCSS with CSS custom properties, mixins, and semantic naming organized into **7 logical layers**: *(1) Abstracts* (variables, functions, mixins), *(2) Base* (reset, typography, globals), *(3) Layout* (containers, grids, nav), *(4) Components* (buttons, cards, forms), *(5) Pages*, *(6) Themes* (light, dark, brand), and *(7) Utilities*. Avoid enormous global SCSS files and deep nesting.
+- **Tailwind CSS Policy:** SCSS is the default preference, not an unconditional ban. Use Tailwind when the existing project already uses it, the framework/team depends on it, rapid utility dev provides a clear advantage, or the project explicitly requires it. Never migrate an existing styling system unnecessarily, and **never combine SCSS and Tailwind without a clear architectural reason**.
+
+### 12.2 Animation Library Selection Matrix & Conflict Prevention
+Choose the smallest suitable combination and assign **one clear owner per animation responsibility**:
+
+| Requirement | Preferred Technology | Mandatory Guardrails |
+|---|---|---|
+| Styling architecture | **SCSS** (or Tailwind per §12.1) | 7-layer modular structure; avoid specificity wars |
+| Complex sequences & scroll choreography | **GSAP** + `ScrollTrigger` (`gsap.context()`) | Named timelines + labels; scope to components; clean up on unmount/route change |
+| React component, layout & spring transitions | **Motion** (`motion.dev`) | Prefer for enter/exit, shared layout, gestures, modals/dialogs |
+| Interactive 3D & GPU shaders | **Three.js** / **GLSL** | Use R3F only if React integration adds clear value; respect mobile GPU/battery limits |
+| Smooth scrolling | **Lenis** *or* **Locomotive Scroll** | **Never install both** for the same scroll responsibility; prefer native scroll unless custom scroll adds value; honor `prefers-reduced-motion` |
+| Lightweight text / SVG timelines | **Anime.js** | Avoid duplicating GSAP/Motion responsibilities |
+| Simple hover & state transitions | **CSS** | Zero JS overhead; prefer `transform` & `opacity` |
+
+- **Animation Conflict Prevention:** Never let `GSAP` and `Motion` simultaneously control the same element's `transform` or `opacity` without an explicit synchronization strategy. Prevent duplicate scroll listeners, competing `requestAnimationFrame` loops, uncleaned `ScrollTrigger`s, and memory leaks.
+
+---
+
+## 13. Performance Engineering, Discoverability & Production Acceptance (`004-design-guide` Parts 24–26)
+
+### 13.1 Lighthouse & Core Web Vitals (Part 24)
+- **Mandatory Google Lighthouse Audit:** Run Performance, Accessibility, Best Practices, and SEO audits via Chrome DevTools, Lighthouse CLI, or CI across representative pages and viewports. Never claim Lighthouse ran when unavailable, and never fabricate scores.
+- **Core Web Vitals (p75 Field Targets):** `LCP <= 2.5s` · `INP <= 200ms` · `CLS <= 0.1` · `FCP <= 1.8s` · `TTFB <= 0.8s`.
+- **Rendering, Media, Font & JS Budgets:** Use SSR/SSG and critical CSS; **never lazy-load the primary LCP image** (`fetchpriority="high"` when justified); keep heavy 3D/shaders/animation libs out of the critical rendering path; serve AVIF/WebP with `srcset`/`sizes` + explicit `width`/`height`; use WOFF2 subsetted fonts with `font-display`; apply route-level code splitting, tree shaking, and bundle analysis; test across Chrome, Edge, Firefox, Safari, Mobile Safari, and Android Chrome.
+
+### 13.2 Technical SEO, GEO, AEO, AIO & AI/LLM Discoverability (Part 25)
+- **Technical SEO Foundation:** Semantic HTML, logical heading hierarchy, unique titles/meta descriptions, canonical URLs, `/sitemap.xml`, `/robots.txt` (*never* as an access-control mechanism; never block required CSS, JS, or public images), Open Graph + Twitter/X cards, and clean URLs/status codes.
+- **Structured Data (Schema.org JSON-LD):** Accurate, validated JSON-LD (`Organization`, `WebSite`, `WebPage`, `Article`, `BreadcrumbList`, `Product`, `Service`, `LocalBusiness`, `SoftwareApplication`, `Person`, `FAQPage`) matching visible page content.
+- **GEO / AEO / AIO & Agentic Browsing:** Provide clear entity descriptions, verifiable claims/citations, question-oriented headings with direct answers, comparison tables, and FAQs without keyword stuffing. Treat `/llms.txt` as an **optional emerging convention** (not a requirement or guarantee of AI indexing) and respect crawler/robots policies. Validate with Search Console, Bing Webmaster Tools, Rich Results Test, and Schema Markup Validator—never promise rankings or guaranteed AI inclusion.
+
+### 13.3 Global Loading Experience, Consistency & 8-Category Production Checklist (Part 26)
+- **Global Loading Experience:** Align loading states (initial branded loader only when justified, route transitions, skeletons, image placeholders, Suspense fallbacks, error/retry states) with brand tokens and `prefers-reduced-motion`. **Never** show an unnecessary full-screen preloader, delay meaningful content rendering just to finish an animation, or let a decorative loader hide available primary content or harm LCP.
+- **Page-to-Page Visual Consistency (14 Touchpoints) & Link/Content Audit:** Verify consistent *header, footer, nav, typography, color, components, buttons, forms, spacing, borders, icons, animations, loading states, and responsive behavior*, plus zero broken links/CTAs/images or placeholder text.
+- **8-Category Final Production Checklist (`A–H`):** Verify *(A) Responsive design*, *(B) Animations & interactions* (GSAP/ScrollTrigger cleanup, zero conflicting controllers), *(C) Performance* (Lighthouse, CWV, bundles), *(D) Content & functionality*, *(E) SEO & discoverability*, *(F) Accessibility* (WCAG 2.2 AA), *(G) Visual consistency*, and *(H) Browser & engineering quality* (zero console errors, no memory leaks, passing production build). Disclose anything untested and report only observed evidence.
+
+---
+
+## 14. Domain-Scope Surfaces, Universal UI Components & Iconography (`004-design-guide` Parts 6, 11, 20–22, 26)
+
+### 14.1 Page-by-Page Surface Playbook (Beyond Landing / Home / Login / Dashboard)
+Every surface selected from `.agents/domain-scopes.json` MUST satisfy the 9-point Part 11 contract (*Objective, User Intent, Content Hierarchy, Layout, Focal Point, Components, Interactions, Responsive Behavior, Loading/Empty/Error/Success States*) and inherit `docs/design.md` tokens:
+- **`pricing`:** Clear billing-cycle toggle (monthly/annual), 3–4 tier comparison, highlighted recommended tier, transparent feature matrix, FAQ accordion, and accessible CTA hierarchy.
+- **`catalog`:** Facet filters (collapsible drawer on mobile `375px`), sort/view toggles, consistent card aspect ratios (`object-fit` + `aspect-ratio`), pagination/infinite-scroll with URL state, and zero-results recovery.
+- **`checkout`:** Step-by-step progress indicator, inline validation, saved address/payment selection, order summary sticky/collapsible rail, PCI-DSS-safe input boundaries (no raw card logging), and clear failure/retry recovery.
+- **`detail-view` (PDP / Record / Trace Inspector):** Breadcrumb context, primary summary + media/preview, tabbed or sectioned metadata, contextual primary action, and split-pane or drawer support on desktop.
+- **`settings`:** Left-rail or tabbed IA (`Profile`, `Workspace`, `Security`, `API Keys`, `Notifications`), dirty-state unsaved-changes guard, and explicit confirmation for destructive actions.
+- **`billing`:** Current plan card, usage meters with threshold alerts, payment method management, downloadable invoice table, and self-serve upgrade/cancel flows.
+- **`admin`:** RBAC-gated navigation, dense data tables with sort/filter/bulk actions, audit log timeline, user/role matrix, and confirmation modals for privileged mutations.
+- **`search`:** Instant search + `Cmd+K` command palette, keyboard navigation (`ArrowUp`/`ArrowDown`/`Enter`/`Esc`), `aria-live="polite"` result counts, recent/suggested queries, and helpful empty states.
+- **`onboarding` / `notifications` / `error-pages`:** Progressive onboarding checklists, accessible notification center/toasts, and branded `404`/`403`/`500` recovery pages.
+
+### 14.2 Iconography & GitHub Component/Icon Orchestration (Part 21)
+- **Single-Family Icon Lock:** Choose one primary SVG icon library—[Lucide](https://github.com/lucide-icons/lucide), [Phosphor Icons](https://github.com/phosphor-icons/homepage), [Tabler Icons](https://github.com/tabler/tabler-icons), [Heroicons](https://github.com/tailwindlabs/heroicons), [Radix Icons](https://github.com/radix-ui/icons), [RemixIcon](https://github.com/Remix-Design/RemixIcon), or [Iconify](https://github.com/iconify/iconify) for unified on-demand loading—and match `stroke-width` to typography weight.
+- **Production UI Component & Headless Primitive References:** [shadcn/ui](https://github.com/shadcn-ui/ui), [Radix UI Primitives](https://github.com/radix-ui/primitives), [Base UI](https://github.com/mui/base-ui), [React Aria](https://github.com/adobe/react-spectrum), [Ark UI](https://github.com/chakra-ui/ark), [Chakra UI](https://github.com/chakra-ui/chakra-ui), [Magic UI](https://github.com/magicuidesign/magicui), [React Bits](https://github.com/DavidHDev/react-bits), [Animate UI](https://github.com/imskyleen/animate-ui), and [Aceternity UI](https://ui.aceternity.com).
+- **Accessibility & Touch Targets:** Decorative icons MUST use `aria-hidden="true"`; standalone icon buttons MUST have `aria-label` (or visually hidden text) and `>= 44px × 44px` hit targets.
+- **Developer-Supplied GitHub Repos First:** When the developer supplies external GitHub repos or component/icon libraries, inspect and prioritize them first (vetted per `004-design-guide` Part 21 §5) over default registry picks.
+
+---
+
 ## Evidence and change control
 
 - **MUST** record the chosen 4-Layer Design Stack (or custom override) in `docs/design.md` Section 0 before Stage A UI implementation.
