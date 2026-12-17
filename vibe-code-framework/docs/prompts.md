@@ -79,6 +79,20 @@ Best for complex multi-constraint UI prototypes and zero-ambiguity execution:
 - **Quick-Fire Short (1–2 lines):** Pre-filled with real `FEAT-###`, `TASK-###`, and target UI file paths so non-coders and beginners can run immediately without typing boilerplate.
 - **Long-Prompt Distiller & Scope Splitter:** When a user pastes a long/rambling prompt, distill it into ChatGPT or Claude XML structure, flag conflicts with `docs/product.md` Non-Goals, and offer to split flat-mode dumps into sequential `FEAT-001`, `FEAT-002` prototypes (1 at a time).
 
+#### D. Mixed-Pattern Runtime Composition & Key-Term Optimization
+At runtime, compose **Zero-Shot**, **Few-Shot**, **Chain-of-Thought (CoT)**, and **Role / ROSE-Based** (**R**ole, **O**bjective, **S**teps, **E**xpected Output) as dynamic layers rather than rigid single modes:
+- **`Zero-Shot + Role`** *(Fast Path)*: Simple, unambiguous single-target UI tasks.
+- **`ROSE + Few-Shot`** *(Pattern-Locked Path)*: Injects 2–3 verified repo examples (`<examples>`) when component layout or feature-note style consistency matters.
+- **`ROSE + CoT`** *(Deep Reasoning Path)*: Adds structured step-by-step verification for debugging or multi-screen flows.
+- **`ROSE + CoT + Few-Shot`** *(Full Rigor Path)*: Complex prototype flows needing persona boundaries, reasoning steps, and canonical examples.
+
+**5-Stage Key-Term Extraction & Keyword Optimization:**
+1. **Entity Preservation:** Lock `FEAT-###`, `TASK-###`, file paths, and `camelCase`/`snake_case` code symbols before tokenizing.
+2. **Noise Filtering:** Strip conversational filler while retaining action verbs and domain nouns.
+3. **Weighted Scoring:** Feature/Task IDs & paths (`3.0`) > Code symbols (`2.5`) > Domain nouns (`2.0`) > Action verbs (`1.5`).
+4. **Controlled Alias Expansion:** Expand shorthand (`ui` → `frontend, component, layout`; `perf` → `performance, latency, cache`) capped at `+2` aliases/term (max `10` terms).
+5. **Budget-Aware Context Packing:** Rank snippets by weighted hit score, deduplicate, redact secrets, and tag `[VERIFIED: <path>]`.
+
 ### 8. Just-In-Time (JIT) Prompt Suggestion Protocol & Developer Choice
 
 - **MUST** ground every JIT prompt suggestion in the **active project scope** (`docs/product.md`, `docs/tech-stacks.md`, `docs/phases.md`, `docs/features/`, `docs/task.md`, `DEVELOPER-INTENT-BRIEF.md`) — never suggest Stage B/C backend/auth prompts during Stage A Frontend-First demo, and never suggest `ADLC` overhead on pure `SDLC` apps.

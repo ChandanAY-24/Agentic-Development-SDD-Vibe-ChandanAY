@@ -1,4 +1,4 @@
-# Complete Commands (`12` / `20` / `35`) & Skills Catalog
+# Complete Commands (`13` / `21` / `36`) & Skills Catalog
 
 All custom slash commands use the **`*-ca-agent`** suffix so they never collide with built-in IDE commands.
 
@@ -6,12 +6,13 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 
 ## 1. Command Matrix by Mode
 
-### Tier 1 — Vibe Commands (`12` commands — optional in `vibe`, mandatory in `sdlc` & `adlc`)
+### Tier 1 — Vibe Commands (`13` commands — optional in `vibe`, mandatory in `sdlc` & `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |
 | `/activate-ca-agent` | Bootstrap framework mode (`vibe`/`sdlc`/`adlc`), `.adlc-sdlc-vibe.json`, `logs/`, and IDE adapters |
 | `/plan-ca-agent` | Deep web research, domain-scope pruning, feature selection, and Task-Tracker Gate #1 |
+| `/reverse-engineering-ca-agent` | Clean-room Reverse Engineering Architect (REA) workflow (`Observe → Analyze → Deconstruct → Reconstruct → Validate`) with `clean-room-bla` gates, adversarial BLA analysis, 2-step REA prompt, and `docs/provenance.md` |
 | `/system-design-ca-agent` | Dedicated System Design & Architecture (DDD, 17-Pillar, SVG-first/3D/non-overlapping Mermaid) → Gate #2 |
 | `/frontend-design-ca-agent` | Dedicated Frontend Research Team (Golden Rules, 5-pillar live research `>= 5` examples, 3 distinct creative directions, Design Director Critique, seed prototype) → Gates #3/#4 |
 | `/backend-design-ca-agent` | Dedicated Backend / BaaS Design (API contracts, DB schema, AuthN/AuthZ, RLS) → Gate #5 |
@@ -23,7 +24,7 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 | `/dashboard-ca-agent` | Launch/verify project dashboard (`:4400` Vibe / `:4200` SDLC / `:4300` ADLC) |
 | `/errorlogs-ca-agent` | Analyze `logs/error.log` and runtime diagnostics |
 
-### Tier 2 — SDLC Additions (`+8` = `20` commands — mandatory in `sdlc` & `adlc`)
+### Tier 2 — SDLC Additions (`+8` = `21` commands — mandatory in `sdlc` & `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |
@@ -36,7 +37,7 @@ All custom slash commands use the **`*-ca-agent`** suffix so they never collide 
 | `/handoff-ca-agent` | Generate verifiable engineering handoff summary |
 | `/gitlogs-ca-agent` | Validate commit history & traceability against task/spec IDs |
 
-### Tier 3 — ADLC Additions (`+15` = `35` commands — mandatory in `adlc`)
+### Tier 3 — ADLC Additions (`+15` = `36` commands — mandatory in `adlc`)
 
 | Command | Purpose |
 | :--- | :--- |

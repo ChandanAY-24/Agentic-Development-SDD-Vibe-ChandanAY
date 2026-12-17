@@ -1,7 +1,7 @@
 {
   "name": "sdlc-framework",
-  "version": "3.2.0",
-  "description": "SDD-Vibe 1-in-2 Single Workflow Framework: Vibe-Coding + Spec-Driven Development (SDD), TDD, Dual-Budget Token Telemetry & Grounded Project Chat",
+  "version": "3.3.0",
+  "description": "SDD-Vibe 1-in-2 Single Workflow Framework: Vibe-Coding + Spec-Driven Development (SDD), Clean-Room Reverse Engineering, TDD, Dual-Budget Token Telemetry & Grounded Project Chat",
   "private": true,
   "scripts": {
     "test": "node scripts/run-tests.js",

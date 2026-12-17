@@ -34,3 +34,8 @@ argument-hint: "[surface or FEAT-### scope]"
 ## Stop Conditions
 
 **MUST** stop if Gate #2 is unconfirmed, if external skills are installed without developer permission, or if backend/BaaS code is requested before Gate #4 prototype approval.
+
+## MNC Exception (Developer Choice — Informed Ask-First)
+
+- **MNC is NOT mandatory in the Frontend Design phase** (visual richness, 3D spatial depth, interaction, motion, and atmosphere naturally introduce complexity).
+- Apply `docs/minimum-necessary-complexity.md` / `mnc-guardrail` in Frontend Design **only** when the developer explicitly instructs, or after asking the developer—first briefly informing them (strictly according to design scope, nothing else) **how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design**.

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-17
+
+### Added
+- **Clean-Room Reverse Engineering Architect (`/reverse-engineering-ca-agent`):**
+  - Added `/reverse-engineering-ca-agent` command and workflow across `vibe-code-framework/`, `sdlc-framework/`, `adlc-framework/`, and `ca-skills-guide/` (`13` Vibe / `21` SDLC / `36` ADLC commands), plus `docs/PROVENANCE-TEMPLATE.md`, `clean-room-bla` reference guides, and expanded `scripts/check_bla.py` validation.
+- **Dashboard Prompt Optimizer & JIT Prompt Builder Upgrades:**
+  - Added `project-dashboard/backend/src/services/promptOptimizer.ts` and `tests/promptOptimizer.test.ts` across all three frameworks, integrated into `chatOrchestrator.ts` and `contextGraph.ts`.
+  - Updated `prompt-builder`, `JIT-PROMPT-BUILDER.md`, `docs/prompts.md`, `mnc-guardrail`, and `skill-triggers.json` across all three frameworks and `ca-skills-guide/`.
+
+### Changed
+- **Test, Bundle, Manifest & Release Sync:**
+  - Updated `project-dashboard/backend/tests/api.test.ts` command-count assertions (`13` Vibe / `21` SDLC / `36` ADLC) and `ca-skills-guide/tests/test_ca_skills_guide.py` + `references/commands-and-skills-catalog.md`.
+  - Rebuilt `ca-skills-guide/bundles/` (`121` files) and regenerated `MANIFEST.json` across `vibe-code-framework/`, `sdlc-framework/`, and `adlc-framework/`.
+  - Bumped all framework `package.json`, `README.md`, `docs/index.html`, `llms.txt`, and `llms-full.txt` metadata to `v3.3.0`.
+
 ## [3.2.0] - 2026-12-16
 
 ### Added

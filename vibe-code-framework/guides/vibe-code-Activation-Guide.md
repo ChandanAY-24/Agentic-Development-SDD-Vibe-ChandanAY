@@ -11,7 +11,7 @@
 [![IDEs](https://img.shields.io/badge/IDEs-6_Adapters_Synced-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
-**Engineering Lead:** Chandan Adhikary · **Release:** Vibe-Code 3.2.0 Universal
+**Engineering Lead:** Chandan Adhikary · **Release:** Vibe-Code 3.3.0 Universal
 
 </div>
 

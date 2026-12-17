@@ -21,6 +21,11 @@ import {
 } from './contextGraph.js';
 import { writeLog } from './logger.js';
 import { queryProjectHistory } from './projectHistory.js';
+import {
+  buildRuntimePromptEnvelope,
+  optimizePromptKeywords,
+  selectPromptingMode,
+} from './promptOptimizer.js';
 import { syncWorkspaceToDb } from './workspaceSync.js';
 
 export type ChatExecutionMode = 'deterministic' | 'cli' | 'llm';
@@ -579,24 +584,24 @@ export async function orchestrateChatMessage(
   const isSlashCmd = cleanedContent.startsWith('/');
   const providers = getAvailableProviders();
 
-  // 2. Build grounded system prompt for CLI or LLM if applicable
+  // 2. Build grounded mixed-pattern runtime system prompt for CLI or LLM if applicable
   const roleContract = loadAgentContractExcerpt(bundle.projectRoot, targetAgent);
-  const systemPrompt = [
-    `You are ${roleInfo.roleTitle} (@${targetAgent}) assisting a developer on project "${bundle.scan.projectName}" (${bundle.projectRoot}).`,
-    `STRICT ACCURACY RULES:`,
-    `1. Only cite file paths, symbols, and commits present in the provided context. Format file citations as [VERIFIED: relative/path#Lline] or Markdown links.`,
-    `2. Mark any unverified inference as [ASSUMPTION — NEEDS CONFIRMATION].`,
-    `3. Be concise, technical, and actionable.`,
-    roleContract ? `\nRole Contract:\n${roleContract}` : '',
-    `\nProject Context:\n- Branch: ${bundle.scan.gitBranch} (${bundle.scan.gitDirtyCount} modified)\n- Tech Stack: ${bundle.scan.techStack.join(', ')}\n- Specs: ${bundle.scan.features.map((f) => `${f.id}:${f.status}`).join(', ') || 'None'}`,
-    bundle.specExcerpt ? `\ndocs/spec.md:\n${bundle.specExcerpt}` : '',
-    bundle.memoryExcerpt ? `\ndocs/memory.md:\n${bundle.memoryExcerpt}` : '',
-    bundle.codeMatches.length > 0
-      ? `\nMatched Code Snippets:\n${bundle.codeMatches.map((m) => `${m.path}:${m.line}: ${m.snippet}`).join('\n')}`
-      : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
+  const modeDecision = selectPromptingMode(cleanedContent, targetAgent);
+  const optimizedKeywords = optimizePromptKeywords(cleanedContent);
+  const systemPrompt = buildRuntimePromptEnvelope({
+    roleTitle: roleInfo.roleTitle,
+    targetAgent,
+    projectName: bundle.scan.projectName,
+    projectRoot: bundle.projectRoot,
+    query: cleanedContent,
+    decision: modeDecision,
+    keywords: optimizedKeywords,
+    roleContract: roleContract || undefined,
+    projectSummary: `- Branch: ${bundle.scan.gitBranch} (${bundle.scan.gitDirtyCount} modified)\n- Tech Stack: ${bundle.scan.techStack.join(', ')}\n- Specs: ${bundle.scan.features.map((f) => `${f.id}:${f.status}`).join(', ') || 'None'}`,
+    specExcerpt: bundle.specExcerpt || undefined,
+    memoryExcerpt: bundle.memoryExcerpt || undefined,
+    codeMatches: bundle.codeMatches,
+  });
 
   // 3. Mode B: Local CLI execution (when selected or hybrid + natural language + CLI configured)
   if (!isSlashCmd && (pref === 'cli' || (pref === 'hybrid' && providers.cli && !providers.gemini && !providers.openai && !providers.anthropic))) {

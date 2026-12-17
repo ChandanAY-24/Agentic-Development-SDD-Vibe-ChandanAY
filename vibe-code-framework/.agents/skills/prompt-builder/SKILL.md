@@ -61,20 +61,42 @@ Expand terse prompts into **Option A (Quick-Fire)** and **Option B (Detailed)** 
 - **UI / Stage A:** Reference `docs/design.md` & `docs/design-patterns.md` (4-Layer Design Stack).
 - **Debugging / Errors:** Reference `logs/error.log`, `docs/error-tracker.md`, and `debugging-analyst`.
 
-### 4. JIT Prompt Suggestion Card (Output Format)
+### 4. Runtime Mixed-Pattern Composition & Key-Term Optimization
+
+When handling any user/developer prompt at runtime, compose the prompt dynamically using a **Mixed-Pattern** approach across 4 base techniques:
+1. **Zero-Shot** *(direct execution core)*: Single, unambiguous action with explicit target (`FEAT-###`, `TASK-###`, file paths).
+2. **Few-Shot** *(pattern-locked examples)*: Inject **2–3 canonical, verified repo examples** inside `<examples>` tags when UI layout, component style, or feature-note consistency matters.
+3. **Chain-of-Thought (CoT)** *(structured reasoning)*: Enforce step-by-step verification (`Inspect Evidence -> Root Cause / Constraints -> Trade-Offs -> Minimal Fix`) for debugging or multi-screen flows.
+4. **Role / ROSE-Based** *(persona + structured contract)*: Frame with **R**ole (authority/boundaries), **O**bjective (bounded goal), **S**teps (execution checklist), and **E**xpected Output (verifiable demo evidence).
+
+**Runtime Mixed Combinations:**
+- **`Zero-Shot + Role`** *(Fast Path)*: Simple, clear UI tweak routed to a specialist.
+- **`ROSE + Few-Shot`** *(Pattern-Locked Path)*: Component or feature-note task matching existing repo style.
+- **`ROSE + CoT`** *(Deep Reasoning Path)*: Debugging or multi-step flow design requiring step-by-step analysis.
+- **`ROSE + CoT + Few-Shot`** *(Full Rigor Path)*: Complex prototype flow needing persona boundaries, reasoning steps, and canonical examples.
+
+**5-Stage Key-Term Extraction & Keyword Optimization:**
+1. **Preserve Entities First:** Lock `FEAT-###`, `TASK-###`, file paths, and `camelCase`/`snake_case` code symbols before lowercasing or splitting.
+2. **Strip Conversational Filler:** Remove noise words (`"please"`, `"help me"`, `"can you"`) while keeping action verbs and domain nouns.
+3. **Weighted Scoring:** Prioritize Feature/Task IDs & file paths (`3.0`) > Code symbols (`2.5`) > Domain nouns (`2.0`) > Action verbs (`1.5`).
+4. **Controlled Alias Expansion:** Expand shorthand (e.g., `ui` -> `frontend, component, layout`; `perf` -> `performance, latency, cache`) capped at `+2` aliases/term (max `10` terms) to prevent search dilution.
+5. **Budget-Aware Packing:** Rank context snippets by weighted hit score, deduplicate, redact secrets, and tag `[VERIFIED: <path>]`.
+
+### 5. JIT Prompt Suggestion Card (Output Format)
 Present one concise, non-blocking card:
 ```markdown
 ### 💡 JIT Prompt Suggestion ([Command / Phase])
+- **Prompt Mode & Key Terms:** [e.g., `ROSE + Few-Shot` | Key Terms: `FEAT-001`, `design.md`, `ui`, `layout`]
 - **Prompt Health & Token Tip:** [e.g., Missing acceptance criteria & target files | Tip: Reference docs/features/001-auth.md instead of pasting code]
 - **Why This Step Matters (Reference):** [1-line justification citing docs/prompts.md, docs/phases.md, or AGENTS.md]
 - **Option A (Recommended — Quick-Fire):**
   > `<concise prompt pre-filled with active FEAT-###/TASK-###, stack, and allowed files>`
-- **Option B (Detailed — ChatGPT Delimited / Claude XML Pattern):**
-  > `<structured prompt with Role/Context/Task/Constraints/Acceptance Criteria/Output Format + Secret-Safety>`
+- **Option B (Detailed — Mixed-Pattern ROSE / ChatGPT / Claude XML):**
+  > `<structured prompt with Role/Objective/Steps/Expected Output + Few-Shot/CoT layers as needed + Secret-Safety>`
 - **Option C (Your Choice):** Reply with `"use my own prompt"` to run yours as-is, or reply `"Option A"` / `"Option B"` (or edit any line).
 ```
 
-### 5. Optional Prompt Versioning
+### 6. Optional Prompt Versioning
 When a chosen prompt produces strong, reusable results for a `FEAT-###`, offer to record its version and outcome in `docs/prompts.md` (§6 Iteration).
 
 ## Restrictions

@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 380,
+  "file_count_excluding_manifest": 388,
   "files": [
     {
       "path": ".agents/README.md",
@@ -36,7 +36,7 @@
     },
     {
       "path": ".agents/commands/frontend-design-ca-agent.md",
-      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
+      "sha256": "b37c11a3b287b778e43ca8352d53b83dede7bac8d3a8fcfbf7205e2ecf3457de"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -57,6 +57,10 @@
     {
       "path": ".agents/commands/release-check-ca-agent.md",
       "sha256": "744eecb218a0efc52d949ad68a9b643ac52ebd8e8009e5083c8cd517b2f41fc5"
+    },
+    {
+      "path": ".agents/commands/reverse-engineering-ca-agent.md",
+      "sha256": "13f21dd08e4f95ef5f67912948c71958a3f9e761c735a4336f62df9e3d4e5ac4"
     },
     {
       "path": ".agents/commands/review-ca-agent.md",
@@ -124,7 +128,19 @@
     },
     {
       "path": ".agents/skills/clean-room-bla/SKILL.md",
-      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+      "sha256": "810882dd0e78a0991724a27c668f3020b632b8c9a1a45efa2aca5181fd3378f4"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/adversarial-bla-analysis.md",
+      "sha256": "3d57c23fab88a766636ca6b1ce3f47c79ae421acb8e7d7b6890a199ec723fd99"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/rea-pipeline.md",
+      "sha256": "fe3a29666ce70810f79076a14b9557bf14ded1bb8a057a19f020f35f3c678eeb"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/rea-prompt-template.md",
+      "sha256": "c24e6dbfff6b68a860e37a55d0439c9da448d61222042636421fb3ad977b4475"
     },
     {
       "path": ".agents/skills/code-reviewer/SKILL.md",
@@ -160,7 +176,7 @@
     },
     {
       "path": ".agents/skills/mnc-guardrail/SKILL.md",
-      "sha256": "4b6ac3ecd601c057aa084473184521cef335255f1abcfbd92ff1cca1c38fdd34"
+      "sha256": "3b3bb0df493878e007e3682fa1c16c1c743aae0d98587711d640474582411fc4"
     },
     {
       "path": ".agents/skills/performance-profiler/SKILL.md",
@@ -172,7 +188,7 @@
     },
     {
       "path": ".agents/skills/prompt-builder/SKILL.md",
-      "sha256": "be2774bb04912cba4e20d986dee35534c706b2ff52c7213a9249dcb402904761"
+      "sha256": "d0055ed64931dc29715a26a11fa01f53318b53f66f091d90da88d605367a6f60"
     },
     {
       "path": ".agents/skills/readme-architect/SKILL.md",
@@ -192,7 +208,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "e4b00f37c5580015af68d9b197c8a3d0fa2466e6381aa4bc94e00c76bd253f7d"
+      "sha256": "738bb82fc935467b0ae2335109baa3824ac64f1a7b4f4a6d6cc5aeec250a1e88"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -264,7 +280,7 @@
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
-      "sha256": "291a5422d5351f466fcc830c3a5b868239e7580f34aa55eb42c319452e8c2543"
+      "sha256": "029d46852daf0056484ea25d0f6b641efebd28577706cdbbdc6d85d8a9abf7cc"
     },
     {
       "path": ".agents/templates/SYSTEM-DESIGN-BLUEPRINT.md",
@@ -340,7 +356,7 @@
     },
     {
       "path": ".agents/workflows/frontend-design-ca-agent.md",
-      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
+      "sha256": "b37c11a3b287b778e43ca8352d53b83dede7bac8d3a8fcfbf7205e2ecf3457de"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -361,6 +377,10 @@
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
       "sha256": "744eecb218a0efc52d949ad68a9b643ac52ebd8e8009e5083c8cd517b2f41fc5"
+    },
+    {
+      "path": ".agents/workflows/reverse-engineering-ca-agent.md",
+      "sha256": "13f21dd08e4f95ef5f67912948c71958a3f9e761c735a4336f62df9e3d4e5ac4"
     },
     {
       "path": ".agents/workflows/review-ca-agent.md",
@@ -452,11 +472,11 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "63b311cc769628ad233dc19169e140bc1e6f3817c681076e457387e06565abe6"
+      "sha256": "27219129ab95aa21af7fe3ebad94de7f18677c9264db96128d607ab1f5be14d8"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "0c4eeea113c7839e598706e3e880da627edc37231340900e1d989ec9ac5dc2c6"
+      "sha256": "15539875fba74b18c77f2f22115f1c92d5a5cfcd30840029411e2d6d47a228e3"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -464,7 +484,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "367900ef2000cf18fc40206f51c01e47cfb21b90bc72c43680610f008be9f6c2"
+      "sha256": "db45fc9571e617daa68dd4c19b2a73238ad53ebe266909b255c1c1305c5c43cf"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -484,7 +504,11 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "9a925fc4227a437a3e4435ec2b091a6b39cc65c4396d1efea078cded48fab735"
+      "sha256": "be8f63bdc681e37a942486375c94725abe1e82b768e4f515ccf8416ea0bc4d2a"
+    },
+    {
+      "path": "docs/PROVENANCE-TEMPLATE.md",
+      "sha256": "01bde1d03b623f5dbd4d6538db8e35dc90eba01187e486fa98a488031d7ef542"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -928,7 +952,7 @@
     },
     {
       "path": "docs/minimum-necessary-complexity.md",
-      "sha256": "93a977ee002d978307643d3d1ac2ca973faa93469adca9301c3e8de8b633a5e7"
+      "sha256": "4d1a5facf8f05aed97f9d749eac146ef538be87b79004b8f231243709bd41171"
     },
     {
       "path": "docs/observability.md",
@@ -960,7 +984,7 @@
     },
     {
       "path": "docs/prompts.md",
-      "sha256": "7abffd0f3806f08a2c9739e41bacdf3e1f641ecdbf6275dd9af3d689215a2ae6"
+      "sha256": "837c9eddca6989c672ae4d6d46dd3da7209ca6654a000d50d775614ad8b1e92d"
     },
     {
       "path": "docs/readme-guide.md",
@@ -980,7 +1004,7 @@
     },
     {
       "path": "docs/rules.md",
-      "sha256": "3e5500940aa15594085b1ed0997421ff54b212b3dfece0810855f96ff593b9ff"
+      "sha256": "fbeea2c408611755afd81ce92a8de4c5283aff15bed272655bd9c83004892176"
     },
     {
       "path": "docs/runbook.md",
@@ -1056,7 +1080,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "21cbc8cf7db7ea5ce5f82e413765597ed02bb92b1e48f76008b96eca09d69cf8"
+      "sha256": "f6bc809e35280ba5503be37259d23f0e0c9e637ff61062a9ff2a68ce6d4043be"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -1132,7 +1156,7 @@
     },
     {
       "path": "project-dashboard/backend/package.json",
-      "sha256": "5785660bb0607cb55473b040cddd89911d5a86e2ff5f0822afd5b69fcd3d06f0"
+      "sha256": "dc1ce3711f7467625e232f5ebacb51edb4af6a1cd1e5c1f4f3d1590d652e1796"
     },
     {
       "path": "project-dashboard/backend/src/db/adapter.ts",
@@ -1200,7 +1224,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/chatOrchestrator.ts",
-      "sha256": "910009d2df287b4586bd161d9563ebf4916fa817f68d19af06d5cabff5a7e26d"
+      "sha256": "2dd7f203dfd4a679345b1361a4bf49acc712ba21edd2ace6e455ddfcbfa22e46"
     },
     {
       "path": "project-dashboard/backend/src/services/citationGuard.ts",
@@ -1208,7 +1232,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/contextGraph.ts",
-      "sha256": "7238f37cb48e1ca6b78b71e1f24b46f17b989c09ddccfe43e79c8f3e26c9f534"
+      "sha256": "dc61ba986b08fb63162c528fc2b112fe30f9531ff32c6ea335a08c8eb4dcd84d"
     },
     {
       "path": "project-dashboard/backend/src/services/logger.ts",
@@ -1221,6 +1245,10 @@
     {
       "path": "project-dashboard/backend/src/services/projectHistory.ts",
       "sha256": "baa172c4c450ea8ebe449b6fbfbf36b762b63ec56950e491904b4e38a7cd580b"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/promptOptimizer.ts",
+      "sha256": "348ff5085e5094abbeb9452a4114415a21eaebf9a74f32965c2fb991fab1f90c"
     },
     {
       "path": "project-dashboard/backend/src/services/telemetryService.ts",
@@ -1236,11 +1264,15 @@
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "6838dd2911204f1f24ebe5ee4f9ce1aa81c6f7eb7d1919e0c5aa627bf56c0c7a"
+      "sha256": "16091646211537005de5800c636dc840e03ac305fb33bef0c73e7cd678db4c35"
     },
     {
       "path": "project-dashboard/backend/tests/chat.test.ts",
       "sha256": "839bfacb719185e6c5ee631c7183014c3c496d3156b294a5dc7ca9a39ea73d7f"
+    },
+    {
+      "path": "project-dashboard/backend/tests/promptOptimizer.test.ts",
+      "sha256": "01c94055abcc8820febb5a2de954668d1422c9116e8b261b5f3101510bfa4b45"
     },
     {
       "path": "project-dashboard/backend/tests/telemetry.test.ts",
@@ -1428,7 +1460,7 @@
     },
     {
       "path": "scripts/check_bla.py",
-      "sha256": "cb502d819d327e297eb5ced638890d8ddb5ca8e72ed61bba22c6954ed8f91e1f"
+      "sha256": "8ed39de4d7ebe4028e4599108bd4aa3594845c3878031851ec5a2f7603e37ce7"
     },
     {
       "path": "scripts/check_docs.py",
@@ -1524,7 +1556,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "b2fa59280be0a2d7eab0ad9391a9b0a0ace9528f6ff4d8e6bf95d42653a7a4fc"
+      "sha256": "16efa24946cefc47f9f749c05b8b387e35ea4082728ea75e871eb16c3f5e46d1"
     }
   ]
 }

@@ -9,7 +9,7 @@
 [![Vibe](https://img.shields.io/badge/Vibe-vibe--code--framework-9333ea?style=for-the-badge)](vibe-code-framework/README.md)
 [![SDLC](https://img.shields.io/badge/SDLC-sdlc--framework-0284c7?style=for-the-badge)](sdlc-framework/README.md)
 [![ADLC](https://img.shields.io/badge/ADLC-adlc--framework-7c3aed?style=for-the-badge)](adlc-framework/README.md)
-[![Release](https://img.shields.io/badge/Version-3.2.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-3.3.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
@@ -36,9 +36,9 @@
 
 | Framework | Target Developer Profile | Workflow Mode | Custom Commands (`*-ca-agent`) | Production Readiness | Dashboard Ports |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | **Non-Coder / Basic Coding Knowledge** | **Vibe-Coding Only** *(Stage A: Frontend-First Sensory Demo `:3000`, `PROTOTYPE` → `DRAFT`)* | **Optional** *(`12` default Vibe commands — may or may not be used)* | ⚠️ **Not good for production** *(prototypes, demos & learning only)* | **`:4400`** / **`:4002`** |
-| **[`sdlc-framework/`](sdlc-framework/README.md)** | **Junior, Intermediate, Senior & Advanced Developer** | **Full SDLC** *(Plan → System Design → Frontend Design & Prototype → Backend Design → TDD → SAST & Release)* | **Mandatory** *(`20` canonical `*-ca-agent` commands)* | ✅ **Great approach for production** *(web apps, SaaS, APIs, DBs & auth)* | **`:4200`** / **`:4000`** |
-| **[`adlc-framework/`](adlc-framework/README.md)** | **Senior & Advanced Developer** | **Full Orchestration** *(4-Phase ADLC + 14-Team Ecosystem + Golden/Trajectory/Red-Team Evals + FDE + AI Security)* | **Mandatory** *(`35` `*-ca-agent` commands: `20` canonical + `15` team)* | 🏆 **Best approach for production** *(AI-native, multi-team & enterprise systems)* | **`:4300`** / **`:4100`** |
+| **[`vibe-code-framework/`](vibe-code-framework/README.md)** | **Non-Coder / Basic Coding Knowledge** | **Vibe-Coding Only** *(Stage A: Frontend-First Sensory Demo `:3000`, `PROTOTYPE` → `DRAFT`)* | **Optional** *(`13` default Vibe commands — may or may not be used)* | ⚠️ **Not good for production** *(prototypes, demos & learning only)* | **`:4400`** / **`:4002`** |
+| **[`sdlc-framework/`](sdlc-framework/README.md)** | **Junior, Intermediate, Senior & Advanced Developer** | **Full SDLC** *(Plan → System Design → Frontend Design & Prototype → Backend Design → TDD → SAST & Release)* | **Mandatory** *(`21` canonical `*-ca-agent` commands)* | ✅ **Great approach for production** *(web apps, SaaS, APIs, DBs & auth)* | **`:4200`** / **`:4000`** |
+| **[`adlc-framework/`](adlc-framework/README.md)** | **Senior & Advanced Developer** | **Full Orchestration** *(4-Phase ADLC + 14-Team Ecosystem + Golden/Trajectory/Red-Team Evals + FDE + AI Security)* | **Mandatory** *(`36` `*-ca-agent` commands: `21` canonical + `15` team)* | 🏆 **Best approach for production** *(AI-native, multi-team & enterprise systems)* | **`:4300`** / **`:4100`** |
 
 ![SDD-Vibe 1-in-2 Executive Overview](docs/diagrams/workflow-executive-overview.svg)
 
@@ -71,7 +71,7 @@ One unified starter blueprint (`sdlc-framework/`) that scales smoothly from rapi
 
 ## 🤖 Agentic Team Ecosystem Skill Workflow (First Choice)
 
-> **First-Choice Development Model (ADLC / Multi-Team):** Whole features in `adlc-framework/` are developed through the bundled [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **The 35 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
+> **First-Choice Development Model (ADLC / Multi-Team):** Whole features in `adlc-framework/` are developed through the bundled [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **The 36 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
 
 ![14-Team Agentic Ecosystem Topology](docs/diagrams/3d-agentic-ecosystem.svg)
 
@@ -283,7 +283,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 - **[sdlc-Production-Guide-Universal.md](sdlc-framework/guides/sdlc-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
 - **[adlc-ADLC-vs-SDLC-and-FDE-Guide.md](adlc-framework/guides/adlc-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
 - **[sdlc-Suggestion-Agent-and-Deployment-Guide.md](sdlc-framework/guides/sdlc-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing, and Live Deployment.
-- **[sdlc-Custom-Slash-Command-Universal.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 20 canonical SDLC commands (see [adlc-Custom-Slash-Command-Universal.md](adlc-framework/guides/adlc-Custom-Slash-Command-Universal.md) for all 35 ADLC + 14-team commands).
+- **[sdlc-Custom-Slash-Command-Universal.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 21 canonical SDLC commands (see [adlc-Custom-Slash-Command-Universal.md](adlc-framework/guides/adlc-Custom-Slash-Command-Universal.md) for all 36 ADLC + 14-team commands).
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
 - **[sdlc-Custom-Slash-Command-SMS.md](sdlc-framework/guides/sdlc-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
@@ -297,10 +297,10 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `12` optional commands, `23` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `20` commands, `27` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `35` commands (`14`-Team Ecosystem), `31` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **20+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (35 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
+| **Core Vibe-Code Blueprint** | [`vibe-code-framework/`](vibe-code-framework/) | Stage A frontend-first sensory prototyping, strictly Flat Mode `docs/features/`, `13` optional commands, `23` Vibe skills, `:4400/:4002` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core 1-in-2 SDLC Blueprint** | [`sdlc-framework/`](sdlc-framework/) | Deterministic SDLC governance docs, `docs/features/` (Flat/Modular), `21` commands, `27` skills, TDD + SAST, `:4200/:4000` dashboard | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`adlc-framework/`](adlc-framework/) | Agent contracts (`docs/agents/`), `36` commands (`14`-Team Ecosystem), `31` skills, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, `:4300/:4100` | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **21+ Collision-Free Slash Commands** | [`sdlc-framework/.agents/commands/`](sdlc-framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (36 commands in `adlc-framework/`) | Markdown + YAML frontmatter |
 | **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](adlc-framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, SEO/AEO/GEO/AIO/SXO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`sdlc-framework/project-dashboard/`](sdlc-framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
 | **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 69 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
@@ -315,9 +315,9 @@ Every module in **Agentic-SDD-Vibe** is packaged as a self-contained, zero-lock-
 <summary><strong>What is Agentic-SDD-Vibe and how do its three frameworks work?</strong></summary>
 
 **Agentic-SDD-Vibe** is a tri-framework suite organized by workflow rigor and production scope:
-- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `12` optional `*-ca-agent` commands, `23` Vibe skills, and `:4400/:4002` dashboard.
-- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `20` canonical commands, `27` skills, and `:4200/:4000` dashboard.
-- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `35` commands (`20` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `31` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
+- **`vibe-code-framework/`**: Stage A frontend-first sensory prototyping (`:3000`), strictly **Flat Mode** `docs/features/NNN-kebab-name.md`, `13` optional `*-ca-agent` commands, `23` Vibe skills, and `:4400/:4002` dashboard.
+- **`sdlc-framework/`**: Full **1-in-2 SDLC** combining Stage A sensory demos with locked `APPROVED` specs (`docs/features/`), Red-Green-Refactor TDD, SAST, `21` canonical commands, `27` skills, and `:4200/:4000` dashboard.
+- **`adlc-framework/`**: Full **ADLC Orchestration** with `docs/agents/` (`AGENT-###`), `36` commands (`21` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1..14-ca-agent`), `31` skills, Golden/Trajectory/Red-Team evals, FDE, OWASP LLM/Agentic Top-10 security, and `:4300/:4100` dashboard.
 </details>
 
 <details>
@@ -366,5 +366,5 @@ node scripts/run-tests.js
 
 - **Security Policy:** See [`.github/SECURITY.md`](.github/SECURITY.md) for vulnerability reporting and secret-redaction rules. Never commit API keys, credentials, or unsanitized logs.
 - **Contributing:** Keep shared scripts and dashboard files in sync across all three frameworks (`check_framework_parity.py`), update `MANIFEST.json` (`manifest.py`) and `ca-skills-guide/bundles/` (`build_bundle.py`) when modifying `.agents/` assets, and verify all CI checks pass before opening a PR.
-- **Current Release:** **`v3.2.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
+- **Current Release:** **`v3.3.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
 - **License:** This repository and all three frameworks are distributed under the [MIT License](LICENSE.md). All projects instantiated from `vibe-code-framework/`, `sdlc-framework/`, or `adlc-framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.

@@ -93,6 +93,7 @@
       ],
       "commands": [
         "/plan-ca-agent",
+        "/reverse-engineering-ca-agent",
         "/implement-ca-agent"
       ],
       "tracks": [

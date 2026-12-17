@@ -44,6 +44,7 @@
 - [`phases.md`](phases.md) — Prototype milestones.
 - [`granular-feature-workflow.md`](granular-feature-workflow.md) — Feature iteration loop (`PROTOTYPE` → `DRAFT`).
 - [`readme-guide.md`](readme-guide.md) — Universal production-grade `README.md` authoring and audit standard.
+- [`PROVENANCE-TEMPLATE.md`](PROVENANCE-TEMPLATE.md) — Clean-room reverse-engineering provenance & evidence register template (`docs/provenance.md`).
 - [`CHANGELOG.md`](CHANGELOG.md) — Prototype changelog.
 - [`guideline-CHANGELOG.md`](guideline-CHANGELOG.md) — Guideline revisions.
 

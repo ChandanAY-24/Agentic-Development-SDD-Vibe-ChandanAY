@@ -85,6 +85,7 @@ Enforceable engineering and AI-agent process baseline.
 ### 16. Minimum Necessary Complexity (Prevent overengineering)
 
 - **MUST** — Follow `docs/minimum-necessary-complexity.md`: prioritize `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`, apply the 3-Question Rule before introducing new agents, components, abstractions, or dependencies, and pass the 8-Point Overengineering Audit (`8/8`) at review/verification gates without compromising security, correctness, or eval/TDD coverage.
+- **FRONTEND DESIGN EXCEPTION (Developer Choice)** — In the **Frontend Design phase** (`/frontend-design-ca-agent` / UI/UX design), MNC is **not mandatory**. Before applying MNC in Frontend Design, ask the developer—briefly informing them (strictly according to design scope, nothing else) how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design—or apply only when the developer explicitly instructs.
 
 ### 17. Anti-AI-Slop, Evidence-Based Reasoning & Engineering Quality
 

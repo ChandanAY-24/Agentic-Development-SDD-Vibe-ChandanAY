@@ -51,3 +51,32 @@ Output Format: Return files changed, commands run with actual results, and the r
 
 If you have a long, messy brain-dump, paste it and add:
 > *"Distill this into the Claude XML / ChatGPT pattern matched to `docs/product.md` and `docs/spec.md`. Flag any Non-Goal conflicts, split multi-feature requests into 1 spec at a time, and let me choose Option A, Option B, or my own prompt."*
+
+---
+
+## 5. Mixed-Pattern Runtime Composer (Zero-Shot · Few-Shot · CoT · Role / ROSE)
+
+Combine these 4 layers at runtime depending on task complexity and format strictness:
+
+```markdown
+Role (ROSE): [Senior Engineer / TDD / Security Auditor — authority & boundaries]
+Objective (ROSE): [Single bounded goal for FEAT-### / TASK-###]
+Key Terms: [Preserved IDs, file paths, code symbols, and <=2 domain aliases/term]
+
+Steps (ROSE + Chain-of-Thought when debugging/designing):
+1. Inspect verified evidence in [allowed file paths].
+2. Identify root cause / constraints and evaluate trade-offs.
+3. Implement minimal change within scope.
+4. Verify against [AC-FEAT###-01..NN].
+
+Examples (Few-Shot when pattern/format-strict):
+<examples>
+  [2-3 canonical repo examples from tests/ or docs/features/]
+</examples>
+
+Expected Output (ROSE): Files changed, exact test/command output, and next step.
+```
+
+- **Fast Path (`Zero-Shot + Role`):** Omit `Steps` and `Examples` for simple, unambiguous single-file tasks.
+- **Pattern-Locked (`ROSE + Few-Shot`):** Keep `Examples` + `Role/Objective/Expected Output` when matching existing test or spec schemas.
+- **Deep Reasoning (`ROSE + CoT`):** Keep `Steps` for root-cause debugging, architecture, or security audits.

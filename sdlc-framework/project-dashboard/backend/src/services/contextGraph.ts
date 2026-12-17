@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { optimizePromptKeywords } from './promptOptimizer.js';
 import { scanWorkspace, WorkspaceScanResult } from './workspaceScanner.js';
 
 export interface CodeSearchMatch {
@@ -149,17 +150,7 @@ export function searchWorkspaceCode(
 }
 
 export function extractQueryKeywords(query: string): string[] {
-  const stopWords = new Set([
-    'what', 'when', 'where', 'which', 'who', 'why', 'how', 'the', 'and', 'for',
-    'with', 'that', 'this', 'from', 'about', 'have', 'has', 'are', 'was', 'were',
-    'can', 'you', 'show', 'tell', 'list', 'find', 'project', 'history', 'last',
-  ]);
-  return query
-    .replace(/[`'"?!.,()[\]{}]/g, ' ')
-    .split(/\s+/)
-    .map((w) => w.trim())
-    .filter((w) => w.length >= 3 && !stopWords.has(w.toLowerCase()))
-    .slice(0, 6);
+  return optimizePromptKeywords(query).searchTerms;
 }
 
 export function buildProjectContextBundle(

@@ -18,17 +18,17 @@ This repository provides **3 standalone engineering frameworks** tailored by dev
 ---------------------------------------------------------------------------------------------
 1. vibe-code-framework/             Vibe-Coding Only (Frontend-First Sensory Demo :3000)
    * Audience: Non-Coder / Basic Coding Knowledge
-   * Commands: Optional (12 default *-ca-agent commands)
+   * Commands: Optional (13 default *-ca-agent commands)
    * Status:   WARNING - Not good for production (prototypes, demos & learning only)
 
 2. sdlc-framework/                  Full SDLC (Vibe UI + Formal Spec Lock + TDD + SAST)
    * Audience: Junior, Intermediate, Senior & Advanced Developers
-   * Commands: Mandatory (20 canonical *-ca-agent commands)
+   * Commands: Mandatory (21 canonical *-ca-agent commands)
    * Status:   Great approach for production (web apps, SaaS, APIs, DBs & auth)
 
 3. adlc-framework/                  Full Orchestration (ADLC + 14-Team Ecosystem + Evals + FDE)
    * Audience: Senior & Advanced Developers
-   * Commands: Mandatory (35 *-ca-agent commands: 20 canonical + 15 team commands)
+   * Commands: Mandatory (36 *-ca-agent commands: 21 canonical + 15 team commands)
    * Status:   Best approach for production (AI agents, RAG, MCP, ML/CV & enterprise)
 =============================================================================================
 ```
@@ -54,7 +54,7 @@ When an agent session begins, defer to the canonical framework instructions:
 
 ### Directive 2: Mandatory Step 0 Slash Command Activation
 Before creating any application code or directories:
-- **Chat Dropdown:** Verify that all `12` optional Vibe commands (`vibe-code-framework/`), `20` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `35` ADLC+Team commands (`adlc-framework/`: `20` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
+- **Chat Dropdown:** Verify that all `13` optional Vibe commands (`vibe-code-framework/`), `21` canonical SDLC `*-ca-agent` commands (`sdlc-framework/`), or `36` ADLC+Team commands (`adlc-framework/`: `21` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent`) appear in the autocomplete palette when typing `/`.
 - **Terminal CLI:** Verify command contracts exist via `ls sdlc-framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
 
 ### Directive 3: Canonical Agent Authority & JIT External Resource Gate
@@ -101,6 +101,7 @@ Before creating any application code or directories:
 - **MNC Philosophy & Decision Hierarchy:** Follow `YAGNI`, `KISS`, pragmatic `DRY`, and pragmatic `SOLID` (`docs/minimum-necessary-complexity.md`). Prioritize strictly: `Correctness > Simplicity > Maintainability > Performance > Scalability > Extensibility`.
 - **Mandatory 3-Question Rule:** Before proposing any new component, library, agent, abstraction layer, or service, verify: *(1) Necessity* (which requirement demands it?), *(2) Justification* (what measurable problem does it solve?), and *(3) Complexity* (is there a simpler alternative?). Reject unjustified complexity.
 - **8-Point Overengineering Audit:** Before completing `/review-ca-agent` or `/verify-ca-agent`, pass the `0/8` -> `8/8` Overengineering Audit without compromising correctness, security, or required tests.
+- **Frontend Design Exception (Developer Choice):** In the **Frontend Design phase** (`/frontend-design-ca-agent` / UI/UX design—where visual richness, 3D spatial depth, interaction, motion, and atmosphere naturally introduce complexity), MNC is **not mandatory**. Before applying MNC in Frontend Design, ask the developer—briefly informing them (strictly according to design scope, nothing else) **how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design**—or apply only when the developer explicitly instructs.
 
 ### Directive 12: Anti-AI-Slop & Engineering Quality
 - **Substance Over Presentation (`docs/rules.md` §17, `andrej-karpathy-skill`):** Never produce generic AI intros/conclusions, filler, buzzwords, or fabricated benchmarks/APIs/references. Challenge weak requirements and questionable assumptions directly.
@@ -109,14 +110,15 @@ Before creating any application code or directories:
 
 ---
 
-## 3. Collision-Free Slash Commands (12 Vibe · 20 SDLC · 35 ADLC+Team)
+## 3. Collision-Free Slash Commands (13 Vibe · 21 SDLC · 36 ADLC+Team)
 
 All custom slash commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens:
 
 | Slash Command | File Location | Operational Scope |
 |---|---|---|
-| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `12` Vibe, `20` SDLC, or `35` ADLC+Team commands, skills, runtime configs, and JIT hooks for the current IDE. |
+| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all `13` Vibe, `21` SDLC, or `36` ADLC+Team commands, skills, runtime configs, and JIT hooks for the current IDE. |
 | `/plan-ca-agent` | `.agents/commands/plan-ca-agent.md` | Deep web research, domain-scope pruning, feature selection, and Task-Tracker Gate #1. |
+| `/reverse-engineering-ca-agent` | `.agents/commands/reverse-engineering-ca-agent.md` | Clean-room Reverse Engineering Architect (REA) workflow (`Observe → Analyze → Deconstruct → Reconstruct → Validate`) with `clean-room-bla` gates, adversarial BLA analysis, and `docs/provenance.md`. |
 | `/system-design-ca-agent` | `.agents/commands/system-design-ca-agent.md` | Dedicated System Design & Architecture (DDD, 17-Pillar, editorial 2D SVG via `diagram-design`) → Gate #2. |
 | `/frontend-design-ca-agent` | `.agents/commands/frontend-design-ca-agent.md` | Dedicated Frontend Research Team (Golden Rules, 2–3 concepts, Landing/Home/Login/Dashboard, seed prototype) → Gates #3/#4. |
 | `/backend-design-ca-agent` | `.agents/commands/backend-design-ca-agent.md` | Dedicated Backend / BaaS Design (API contracts, DB schema, AuthN/AuthZ, RLS) → Gate #5. |

@@ -82,11 +82,11 @@ const PYTHON = resolvePython();
   assert.deepEqual(parsed.missing, []);
 }
 
-// 6. All 35 collision-free *-ca-agent.md commands exist (21 workflow + 14 direct team commands)
+// 6. All 36 collision-free *-ca-agent.md commands exist (22 workflow + 14 direct team commands)
 {
   const cmdsDir = path.join(ROOT, '.agents', 'commands');
   const cmds = fs.readdirSync(cmdsDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmds.length, 35, `Expected 35 *-ca-agent.md commands, found ${cmds.length}`);
+  assert.equal(cmds.length, 36, `Expected 36 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
 // 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
@@ -195,15 +195,15 @@ const PYTHON = resolvePython();
   assert.match(res.stderr, /\[skill-trigger\] Advisory.*api-contract-review/);
 }
 
-// 11. .agents/commands maintains 21 canonical + 14 team commands (35 total)
+// 11. .agents/commands maintains 22 canonical + 14 team commands (36 total)
 {
   const cmdDir = path.join(ROOT, '.agents', 'commands');
   const cmdFiles = fs.readdirSync(cmdDir).filter((f) => f.endsWith('-ca-agent.md'));
   const teamCmds = cmdFiles.filter((f) => /^team-\d+-ca-agent\.md$/.test(f));
   const canonicalCmds = cmdFiles.filter((f) => !/^team-\d+-ca-agent\.md$/.test(f));
-  assert.equal(canonicalCmds.length, 21, `Expected 21 canonical commands, got ${canonicalCmds.length}`);
+  assert.equal(canonicalCmds.length, 22, `Expected 22 canonical commands, got ${canonicalCmds.length}`);
   assert.equal(teamCmds.length, 14, `Expected 14 team commands, got ${teamCmds.length}`);
-  assert.equal(cmdFiles.length, 35, `Expected 35 total *-ca-agent.md commands, got ${cmdFiles.length}`);
+  assert.equal(cmdFiles.length, 36, `Expected 36 total *-ca-agent.md commands, got ${cmdFiles.length}`);
 }
 
 // 12. resolve_skills.py auto-detects AI/LLM/Agent/GenAI/Automation domain tracks & dedicated docs
@@ -473,6 +473,37 @@ const PYTHON = resolvePython();
     '  assert ".prettierrc" in created and ".eslintrc.json" in created and ".pre-commit-config.yaml" in created',
   ].join('\n');
   execFileSync(PYTHON, ['-c', rtCheck], { cwd: ROOT, encoding: 'utf8' });
+}
+
+// REA / BLA references, provenance template & BLA-004 check
+{
+  for (const rel of [
+    path.join('.agents', 'commands', 'reverse-engineering-ca-agent.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'rea-pipeline.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'adversarial-bla-analysis.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'rea-prompt-template.md'),
+    path.join('docs', 'PROVENANCE-TEMPLATE.md'),
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing ${rel}`);
+  }
+  const os = require('node:os');
+  const tmpFile = path.join(os.tmpdir(), `sdd_vibe_bla004_${Date.now()}.js`);
+  fs.writeFileSync(tmpFile, 'process.env.' + 'NODE_TLS_REJECT_UNAUTHORIZED' + ' = "0";\n', 'utf8');
+  let blaStatus = 0;
+  let blaOut = '';
+  try {
+    execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'check_bla.py'), '--path', tmpFile, '--json'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+  } catch (err) {
+    blaStatus = err.status;
+    blaOut = err.stdout || '';
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+  assert.equal(blaStatus, 1, 'check_bla.py should exit 1 on BLA-004 TLS bypass');
+  assert.ok(JSON.parse(blaOut).findings.some((f) => f.rule === 'BLA-004'), 'Expected BLA-004 finding');
 }
 
 console.log('test_framework_scripts: all assertions passed');

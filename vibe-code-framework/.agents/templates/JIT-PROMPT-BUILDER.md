@@ -53,3 +53,32 @@ Output Format: Return files changed, live demo status, Best Next Move, and Devel
 
 If you have a long, messy brain-dump, paste it and add:
 > *"Distill this into the Claude XML / ChatGPT pattern matched to `docs/product.md` and `docs/design.md`. Flag any Non-Goal conflicts, split flat-mode requests into 1 prototype at a time, and let me choose Option A, Option B, or my own prompt."*
+
+---
+
+## 5. Mixed-Pattern Runtime Composer (Zero-Shot · Few-Shot · CoT · Role / ROSE)
+
+Combine these 4 layers at runtime depending on UI/prototype complexity:
+
+```markdown
+Role (ROSE): [UI/UX Designer / Frontend Prototyper — Stage A boundaries]
+Objective (ROSE): [Single bounded UI goal for FEAT-### / TASK-###]
+Key Terms: [Preserved IDs, file paths, component names, and <=2 domain aliases/term]
+
+Steps (ROSE + Chain-of-Thought when debugging/designing multi-screen flows):
+1. Inspect verified UI/design cues in [docs/design.md / allowed files].
+2. Identify layout/state constraints and minimal prototype path.
+3. Implement Stage A mock/client-side change.
+4. Verify live on :3000 against [AC-FEAT###-01..NN].
+
+Examples (Few-Shot when matching existing component/layout patterns):
+<examples>
+  [2-3 canonical repo examples from src/components/ or docs/features/]
+</examples>
+
+Expected Output (ROSE): Files changed, live demo status, and next step.
+```
+
+- **Fast Path (`Zero-Shot + Role`):** Omit `Steps` and `Examples` for simple, unambiguous UI tweaks.
+- **Pattern-Locked (`ROSE + Few-Shot`):** Keep `Examples` when matching existing design tokens or component structure.
+- **Deep Reasoning (`ROSE + CoT`):** Keep `Steps` for multi-screen flows or debugging UI state.

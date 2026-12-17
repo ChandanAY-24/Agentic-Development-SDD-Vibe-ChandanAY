@@ -10,6 +10,7 @@
         "frontend-design-ca-agent",
         "implement-ca-agent",
         "plan-ca-agent",
+        "reverse-engineering-ca-agent",
         "review-ca-agent",
         "run-ca-agent",
         "security-audit-ca-agent",
@@ -55,6 +56,7 @@
         "implement-ca-agent",
         "plan-ca-agent",
         "release-check-ca-agent",
+        "reverse-engineering-ca-agent",
         "review-ca-agent",
         "run-ca-agent",
         "security-audit-ca-agent",
@@ -108,6 +110,7 @@
         "implement-ca-agent",
         "plan-ca-agent",
         "release-check-ca-agent",
+        "reverse-engineering-ca-agent",
         "review-ca-agent",
         "run-ca-agent",
         "security-audit-ca-agent",
@@ -170,17 +173,17 @@
   },
   "counts": {
     "vibe": {
-      "commands": 12,
+      "commands": 13,
       "skills": 23
     },
     "sdlc": {
-      "commands": 20,
+      "commands": 21,
       "skills": 27
     },
     "adlc": {
-      "commands": 35,
+      "commands": 36,
       "skills": 31
     }
   },
-  "total_unique_files": 116
+  "total_unique_files": 120
 }

@@ -79,3 +79,4 @@ If any answer is weak, reject the added complexity.
 ## Vibe-Code enforcement
 
 - **SHOULD** apply the 3-Question Rule before adding new dependencies or abstractions, and run the 8-Point Overengineering Audit before finishing a prototype milestone.
+- **Frontend Design Exception (Developer Choice):** In the **Frontend Design phase** (`/frontend-design-ca-agent` / UI/UX design—where visual richness, 3D spatial depth, interaction, motion, and atmosphere naturally introduce complexity), MNC is **not mandatory**. Before applying MNC in Frontend Design, ask the developer—briefly informing them (strictly according to design scope, nothing else) how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design—or apply only when the developer explicitly instructs.

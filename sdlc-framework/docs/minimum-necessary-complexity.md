@@ -125,3 +125,4 @@ Before completing any feature, module, or `/review-ca-agent` / `/verify-ca-agent
 
 - **MUST** apply the 3-Question Rule during `/plan-ca-agent` before adding new architectural layers or dependencies.
 - **MUST** pass the 8-Point Overengineering Audit (`8/8`) during `/review-ca-agent` and `/verify-ca-agent` without compromising correctness, security, or TDD coverage.
+- **Frontend Design Exception (Developer Choice):** In the **Frontend Design phase** (`/frontend-design-ca-agent` / UI/UX design—where visual richness, 3D spatial depth, interaction, motion, and atmosphere naturally introduce complexity), MNC is **not mandatory**. Before applying MNC in Frontend Design, ask the developer—briefly informing them (strictly according to design scope, nothing else) how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design—or apply only when the developer explicitly instructs.

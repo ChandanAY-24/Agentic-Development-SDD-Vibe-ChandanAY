@@ -22,9 +22,9 @@ When this skill is triggered (via bare **`activate`** in chat, `activate ca agen
    - Read `.adlc-sdlc-vibe.json` (or legacy `.sdd-vibe.json`) in the repo root if present (`mode`: `"vibe" | "sdlc" | "adlc"`).
    - If `.adlc-sdlc-vibe.json` is absent, inspect `AGENTS.md` and `docs/spec.md`, or consult [references/tri-framework-matrix.md](references/tri-framework-matrix.md) to recommend the best mode and run `scripts/activate.py`.
 2. **Load Only the Active Scope Reference (Context-Lean):**
-   - **Vibe (`vibe`):** Read [references/vibe-scope.md](references/vibe-scope.md) — Stage A Frontend-First Sensory Demo (`:3000`), `PROTOTYPE` → `DRAFT`, `12` optional `*-ca-agent` commands. *(Not for production.)*
-   - **SDLC (`sdlc`):** Read [references/sdlc-scope.md](references/sdlc-scope.md) — 1-in-2 Single Workflow, `APPROVED` spec lock, `AC-*` → `TEST-*` Red-Green-Refactor TDD, SAST & release gate, `20` mandatory `*-ca-agent` commands.
-   - **ADLC (`adlc`):** Read [references/adlc-scope.md](references/adlc-scope.md) — 4-Phase ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE overlay, AI Security, `35` mandatory `*-ca-agent` commands.
+   - **Vibe (`vibe`):** Read [references/vibe-scope.md](references/vibe-scope.md) — Stage A Frontend-First Sensory Demo (`:3000`), `PROTOTYPE` → `DRAFT`, `13` optional `*-ca-agent` commands. *(Not for production.)*
+   - **SDLC (`sdlc`):** Read [references/sdlc-scope.md](references/sdlc-scope.md) — 1-in-2 Single Workflow, `APPROVED` spec lock, `AC-*` → `TEST-*` Red-Green-Refactor TDD, SAST & release gate, `21` mandatory `*-ca-agent` commands.
+   - **ADLC (`adlc`):** Read [references/adlc-scope.md](references/adlc-scope.md) — 4-Phase ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE overlay, AI Security, `36` mandatory `*-ca-agent` commands.
 3. **Cross-Reference as Needed:**
    - Commands & Skills: [references/commands-and-skills-catalog.md](references/commands-and-skills-catalog.md)
    - Stack-Specific Setup (Web, API, CLI, Mobile, ML/AI, Monorepo): [references/universal-project-setup.md](references/universal-project-setup.md)
@@ -48,7 +48,7 @@ When this skill is triggered (via bare **`activate`** in chat, `activate ca agen
 
 Run from the host repository root (adjust `<skill-dir>` if placed at `.agents/skills/ca-skills-guide` or `./ca-skills-guide`):
 
-- **Activate / Upgrade Mode (deploys full `12`/`20`/`35` commands, `22`/`26`/`30` skills, templates, runtime configs & `hooks.json`):**
+- **Activate / Upgrade Mode (deploys full `13`/`21`/`36` commands, `22`/`26`/`30` skills, templates, runtime configs & `hooks.json`):**
   `python <skill-dir>/scripts/activate.py --mode auto` (or `vibe` / `sdlc` / `adlc`)
 - **Permission-Gated External Skill Check:** `python <skill-dir>/scripts/external_skills.py check --surface landing,home,login,architecture`
 - **Domain-Scope Auto-Pruning:** `python <skill-dir>/scripts/prune_domain_scope.py --domain <scope> --apply`

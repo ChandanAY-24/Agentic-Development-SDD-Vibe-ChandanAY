@@ -43,7 +43,7 @@ class TestCaSkillsGuide(unittest.TestCase):
         self.assertEqual(rc, 0)
 
     def test_activate_greenfield_vibe_sdlc_adlc(self) -> None:
-        expected = {"vibe": (12, 23), "sdlc": (20, 27), "adlc": (35, 31)}
+        expected = {"vibe": (13, 23), "sdlc": (21, 27), "adlc": (36, 31)}
         for mode, (cmd_count, skill_count) in expected.items():
             with self.subTest(mode=mode):
                 with tempfile.TemporaryDirectory() as tmp:
@@ -105,14 +105,14 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             activate.activate(root, mode="vibe", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 12)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 13)
 
             activate.activate(root, mode="sdlc", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 20)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 21)
             self.assertTrue((root / "docs" / "spec.md").is_file())
 
             activate.activate(root, mode="adlc", ides="antigravity")
-            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 35)
+            self.assertEqual(len(list((root / ".agents" / "workflows").glob("*-ca-agent.md"))), 36)
             self.assertEqual(doctor.run_doctor(target=str(root), strict=True), 0)
 
     def test_dry_run_writes_nothing(self) -> None:
@@ -125,12 +125,12 @@ class TestCaSkillsGuide(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             counts = sync_ide.sync(root, mode="sdlc", ides_arg="all")
-            self.assertEqual(counts["antigravity"], {"commands": 20, "skills": 28})
-            self.assertEqual(counts["claude"], {"commands": 20, "skills": 28})
-            self.assertEqual(counts["cursor"], {"commands": 20, "skills": 0})
-            self.assertEqual(counts["windsurf"], {"commands": 20, "skills": 0})
+            self.assertEqual(counts["antigravity"], {"commands": 21, "skills": 28})
+            self.assertEqual(counts["claude"], {"commands": 21, "skills": 28})
+            self.assertEqual(counts["cursor"], {"commands": 21, "skills": 0})
+            self.assertEqual(counts["windsurf"], {"commands": 21, "skills": 0})
             self.assertEqual(counts["codex"], {"commands": 0, "skills": 28})
-            self.assertEqual(counts["copilot"], {"commands": 20, "skills": 0})
+            self.assertEqual(counts["copilot"], {"commands": 21, "skills": 0})
             self.assertTrue((root / ".claude" / "skills" / "ca-skills-guide" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "tdd-enforcer" / "SKILL.md").is_file())
             self.assertTrue((root / ".claude" / "skills" / "domain-driven-design" / "SKILL.md").is_file())

@@ -35,6 +35,7 @@
 - [`database.md`](database.md) — Persistence architecture, schema, migration and retention contract.
 - [`apis.md`](apis.md) — Machine-checkable API and integration behavior contract.
 - [`security.md`](security.md) — Security, privacy and legal applicability controls.
+- [`PROVENANCE-TEMPLATE.md`](PROVENANCE-TEMPLATE.md) — Clean-room reverse-engineering provenance & evidence register template (`docs/provenance.md`).
 - [`ai-security.md`](ai-security.md) — Universal AI Security & OWASP LLM/Agentic threat-defense standard across all domain tracks.
 - [`code-testing.md`](code-testing.md) — Project test pyramid and TDD release gate.
 - [`code-review.md`](code-review.md) — PR and design review acceptance standard.

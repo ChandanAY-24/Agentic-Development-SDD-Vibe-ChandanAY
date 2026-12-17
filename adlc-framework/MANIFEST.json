@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 434,
+  "file_count_excluding_manifest": 442,
   "files": [
     {
       "path": ".agents/README.md",
@@ -36,7 +36,7 @@
     },
     {
       "path": ".agents/commands/frontend-design-ca-agent.md",
-      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
+      "sha256": "b37c11a3b287b778e43ca8352d53b83dede7bac8d3a8fcfbf7205e2ecf3457de"
     },
     {
       "path": ".agents/commands/gitlogs-ca-agent.md",
@@ -57,6 +57,10 @@
     {
       "path": ".agents/commands/release-check-ca-agent.md",
       "sha256": "83fff70c0c0a0f0d0d392312dfb13c6e7e62439465b11a08b2ada7c78de0af9b"
+    },
+    {
+      "path": ".agents/commands/reverse-engineering-ca-agent.md",
+      "sha256": "80a04080f5d540f307a2dc3ab10b4b75dbc2c64626aeb42076903909852d51d3"
     },
     {
       "path": ".agents/commands/review-ca-agent.md",
@@ -112,7 +116,7 @@
     },
     {
       "path": ".agents/commands/team-2-ca-agent.md",
-      "sha256": "f97b33295bff70fe20353579814e65bb5a19de2a9e070825129e3ea9fd5c2bf6"
+      "sha256": "9f5a2a6d058db00a572424d39656ee620ff539967c53bfac7f9ddca5b4ca9e83"
     },
     {
       "path": ".agents/commands/team-3-ca-agent.md",
@@ -184,7 +188,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
-      "sha256": "4183aeb43e12895c7460a09cf17bd417828d7acaf4d8c28da7efb30d841cd40b"
+      "sha256": "045fc51abe1fe31fe5f8228af3cb7ab6a5db9d64b7df7c59425dbf23c984dd1e"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
@@ -224,7 +228,19 @@
     },
     {
       "path": ".agents/skills/clean-room-bla/SKILL.md",
-      "sha256": "e8d1cbec7357755b461304f57e1e824272ac8898e3a57336c27509d541e8b32d"
+      "sha256": "810882dd0e78a0991724a27c668f3020b632b8c9a1a45efa2aca5181fd3378f4"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/adversarial-bla-analysis.md",
+      "sha256": "3d57c23fab88a766636ca6b1ce3f47c79ae421acb8e7d7b6890a199ec723fd99"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/rea-pipeline.md",
+      "sha256": "fe3a29666ce70810f79076a14b9557bf14ded1bb8a057a19f020f35f3c678eeb"
+    },
+    {
+      "path": ".agents/skills/clean-room-bla/references/rea-prompt-template.md",
+      "sha256": "c24e6dbfff6b68a860e37a55d0439c9da448d61222042636421fb3ad977b4475"
     },
     {
       "path": ".agents/skills/code-reviewer/SKILL.md",
@@ -268,7 +284,7 @@
     },
     {
       "path": ".agents/skills/mnc-guardrail/SKILL.md",
-      "sha256": "a551f271cab458ec6ef98b6f87d50685f6c6637025003f0c96bbaa08e9427bcc"
+      "sha256": "7998afa43f6e078265f05b8a8fb600485a7c6301275a568829f6105b5fed7365"
     },
     {
       "path": ".agents/skills/performance-profiler/SKILL.md",
@@ -280,7 +296,7 @@
     },
     {
       "path": ".agents/skills/prompt-builder/SKILL.md",
-      "sha256": "fcbf72df5406d1b9a433715b9a1083f2b415a11f630ecee370a89eb23bb6399b"
+      "sha256": "1f646096d040fc82250fad2b377d019972ecdde89b078731928c8c63607180fd"
     },
     {
       "path": ".agents/skills/readme-architect/SKILL.md",
@@ -300,7 +316,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "5b99cc6fe87dd27423baedd133eaeeb6948bbfd7584aa57da3d2ace60cb71581"
+      "sha256": "9c0883f5bf48ddb7abecfd9f833e97626644d63051af3086ae2d7ba099087ec3"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -388,7 +404,7 @@
     },
     {
       "path": ".agents/templates/JIT-PROMPT-BUILDER.md",
-      "sha256": "061e8f8ba734a554e53027f9648d5fdd3e15371d3f76959bd067e0231bfb3b02"
+      "sha256": "5a362ca826a6f5c1445b0a0b29e620833b616f6f8ac9b83e3336a0b1fac5abbc"
     },
     {
       "path": ".agents/templates/SYSTEM-DESIGN-BLUEPRINT.md",
@@ -452,7 +468,7 @@
     },
     {
       "path": ".agents/workflows/frontend-design-ca-agent.md",
-      "sha256": "0fc61d7723e643de7146606f8f4e91aa40ba388f44fc1183352daa4af24b105b"
+      "sha256": "b37c11a3b287b778e43ca8352d53b83dede7bac8d3a8fcfbf7205e2ecf3457de"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -473,6 +489,10 @@
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
       "sha256": "83fff70c0c0a0f0d0d392312dfb13c6e7e62439465b11a08b2ada7c78de0af9b"
+    },
+    {
+      "path": ".agents/workflows/reverse-engineering-ca-agent.md",
+      "sha256": "80a04080f5d540f307a2dc3ab10b4b75dbc2c64626aeb42076903909852d51d3"
     },
     {
       "path": ".agents/workflows/review-ca-agent.md",
@@ -528,7 +548,7 @@
     },
     {
       "path": ".agents/workflows/team-2-ca-agent.md",
-      "sha256": "f97b33295bff70fe20353579814e65bb5a19de2a9e070825129e3ea9fd5c2bf6"
+      "sha256": "9f5a2a6d058db00a572424d39656ee620ff539967c53bfac7f9ddca5b4ca9e83"
     },
     {
       "path": ".agents/workflows/team-3-ca-agent.md",
@@ -624,11 +644,11 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "5b97882430fa0b0ae71bdc22806ceb78703c4c7a1e2e996c19c821e8a53a55b0"
+      "sha256": "d7b3efe0eedd172240e17ef69af510abe54aee92b825546b5bf86db02ef12897"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "782aa269ca1fb1a1fd33537efdd6ff08af0e2f54dd662aee2ea946da15d1b3fa"
+      "sha256": "01db157d0bd4f9cc04aa39356a1ee4e65b47fc6d21803b41ca103f0f6c43dc28"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -636,7 +656,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "b547947cdcf3ea5a524aad2efdad117308a5b1b53bab69d598d283f6409ba325"
+      "sha256": "30a6e291a54bd6774771494a66eef626be8cb251f82f0669a4b7f7d8b775bafa"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -656,7 +676,11 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "01141b03c309af57d871eb9a7ecb0c9771e0708d607a3cda8fe06127c34af35f"
+      "sha256": "365e10075d4f6ae217864eb7511a0d8879c1bb9ada3b97b1fa0d10114e14ad4f"
+    },
+    {
+      "path": "docs/PROVENANCE-TEMPLATE.md",
+      "sha256": "1c1dd74af77716b582fa5af32fce9b675c268081d94cba1efd43f7788e500a6c"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -1112,7 +1136,7 @@
     },
     {
       "path": "docs/minimum-necessary-complexity.md",
-      "sha256": "31767f4b505f3f2b4daed00387f951b8a9993be8833021b027c46bdee020f230"
+      "sha256": "9ba0a249eeb2f6641e86a2e1d28f99be26dc65005117ef9c348868dde9219183"
     },
     {
       "path": "docs/model-compatibility.md",
@@ -1148,7 +1172,7 @@
     },
     {
       "path": "docs/prompts.md",
-      "sha256": "924a138eadd93b12ac346cd2901f2b1ccad2bbc7d8572b13514688955fbd1b62"
+      "sha256": "f27df5f7896625976b5b4a0e41c30e4280befdf37d174047e94d752d041782c1"
     },
     {
       "path": "docs/readme-guide.md",
@@ -1168,7 +1192,7 @@
     },
     {
       "path": "docs/rules.md",
-      "sha256": "3867031b916c47e01ebd6ed708344d80b61a12e5c36fe43a3c03ff58edff3f24"
+      "sha256": "edfb0a4f2f15e0113e539d380f2590ea5407d2cbff22098a3ea58d7627e29e31"
     },
     {
       "path": "docs/runbook.md",
@@ -1264,7 +1288,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "69891cc47aa1b241763569140dd3737ebc5f9927be71e386ee5be51a24e7786a"
+      "sha256": "37a5027f2aa25364eedd409b3d2ab3b966fdb12dd237082621ce2b5406e1dbb2"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -1340,7 +1364,7 @@
     },
     {
       "path": "project-dashboard/backend/package.json",
-      "sha256": "5785660bb0607cb55473b040cddd89911d5a86e2ff5f0822afd5b69fcd3d06f0"
+      "sha256": "dc1ce3711f7467625e232f5ebacb51edb4af6a1cd1e5c1f4f3d1590d652e1796"
     },
     {
       "path": "project-dashboard/backend/src/db/adapter.ts",
@@ -1408,7 +1432,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/chatOrchestrator.ts",
-      "sha256": "b33be57bcc8b8ab328ba478d859f52ab6d14cdeccdb662bcc3f2f16af7f60270"
+      "sha256": "f06fea720ea671fff35bce1dd2a9e52afa13328623304585c93d01bf3539dfb8"
     },
     {
       "path": "project-dashboard/backend/src/services/citationGuard.ts",
@@ -1416,7 +1440,7 @@
     },
     {
       "path": "project-dashboard/backend/src/services/contextGraph.ts",
-      "sha256": "7238f37cb48e1ca6b78b71e1f24b46f17b989c09ddccfe43e79c8f3e26c9f534"
+      "sha256": "dc61ba986b08fb63162c528fc2b112fe30f9531ff32c6ea335a08c8eb4dcd84d"
     },
     {
       "path": "project-dashboard/backend/src/services/logger.ts",
@@ -1429,6 +1453,10 @@
     {
       "path": "project-dashboard/backend/src/services/projectHistory.ts",
       "sha256": "baa172c4c450ea8ebe449b6fbfbf36b762b63ec56950e491904b4e38a7cd580b"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/promptOptimizer.ts",
+      "sha256": "348ff5085e5094abbeb9452a4114415a21eaebf9a74f32965c2fb991fab1f90c"
     },
     {
       "path": "project-dashboard/backend/src/services/telemetryService.ts",
@@ -1444,11 +1472,15 @@
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "72d85615ecd75937ef22198eb3890d5e009d110285fbe82fbef7e4115fafddd0"
+      "sha256": "27e3ec98ab8d80c0ce14d5c1d07156ade41646eaa943666a6af0ad9cc8889de3"
     },
     {
       "path": "project-dashboard/backend/tests/chat.test.ts",
       "sha256": "839bfacb719185e6c5ee631c7183014c3c496d3156b294a5dc7ca9a39ea73d7f"
+    },
+    {
+      "path": "project-dashboard/backend/tests/promptOptimizer.test.ts",
+      "sha256": "01c94055abcc8820febb5a2de954668d1422c9116e8b261b5f3101510bfa4b45"
     },
     {
       "path": "project-dashboard/backend/tests/telemetry.test.ts",
@@ -1640,7 +1672,7 @@
     },
     {
       "path": "scripts/check_bla.py",
-      "sha256": "cb502d819d327e297eb5ced638890d8ddb5ca8e72ed61bba22c6954ed8f91e1f"
+      "sha256": "8ed39de4d7ebe4028e4599108bd4aa3594845c3878031851ec5a2f7603e37ce7"
     },
     {
       "path": "scripts/check_docs.py",
@@ -1740,7 +1772,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "0f40e34cba53bc74681faec1964405e7fd0d8f944bbbf45b36b80d8bc47b49e6"
+      "sha256": "930110148ba5ba5f4a3bfe88c624d3e895c968d9362f99c06f0b0e65bf16c6cc"
     }
   ]
 }

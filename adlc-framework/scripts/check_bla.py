@@ -46,6 +46,12 @@ BYPASS_RULES: list[tuple[str, str, re.Pattern[str], str]] = [
         re.compile(r"""(?:Cookie|Authorization)\s*:\s*(?:Bearer\s+)?[A-Za-z0-9._-]{24,}"""),
         "Possible unredacted session cookie or Bearer token literal detected.",
     ),
+    (
+        "BLA-004",
+        "CRITICAL",
+        re.compile(r"""NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['"]?0\b"""),
+        "TLS certificate verification bypass (NODE_TLS_REJECT_UNAUTHORIZED=0) is prohibited.",
+    ),
 ]
 
 

@@ -10,6 +10,7 @@ description: "Dedicated Minimum Necessary Complexity (MNC) & Anti-Overengineerin
 ## Trigger
 
 - **Developer Choice (Mode 2 — Suggest / Explicit Invoke):** Available on `/plan-ca-agent`, `/implement-ca-agent`, `/tdd-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, and `/team-ecosystem-ca-agent` alongside Mode-1 skills (`andrej-karpathy-skill`, `architecture-review`, `code-reviewer`).
+- **Frontend Design Exception (Developer Choice — Informed Ask-First):** In `/frontend-design-ca-agent` (UI/UX design), MNC is **not mandatory**. Only invoke in Frontend Design when the developer explicitly instructs, or after asking the developer—first briefly informing them (strictly according to design scope, nothing else) **how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design**.
 
 ## Workflow
 

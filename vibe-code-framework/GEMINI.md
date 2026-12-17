@@ -16,7 +16,7 @@
    - Author prototype feature notes (`PROTOTYPE` → `DRAFT`) as single `.md` files directly inside `docs/features/`. Modular feature subfolders are not permitted (`scripts/check_docs.py` enforces Flat Mode).
 3. **Optional `9` `*-ca-agent` Commands & `16` Vibe Skills (One-Word `activate`):**
    - Typing **`activate`** (or `activate ca agents` / `/activate-ca-agent`) in chat immediately runs `python scripts/init_project.py --ides auto`, `check_docs.py`, and `manifest.py --check`, auto-resolves any setup errors, and announces **"Your codebase is ready! Now you can develop like this:"**.
-   - `/activate-ca-agent`, `/plan-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent` are available **and optional** — assist naturally with plain-English prompts too.
+   - `/activate-ca-agent`, `/plan-ca-agent`, `/reverse-engineering-ca-agent`, `/implement-ca-agent`, `/run-ca-agent`, `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/dashboard-ca-agent`, `/errorlogs-ca-agent` are available **and optional** — assist naturally with plain-English prompts too.
    - Resolve active skills and GitHub skill references via `python scripts/resolve_skills.py`.
 4. **Just-In-Time (JIT) Prompt Support:**
    - Use `.agents/skills/prompt-builder/SKILL.md` and `docs/prompts.md` to help builders refine vague ideas into clear UI/feature prompts while honoring their own prompt.
@@ -31,7 +31,7 @@
 9. **Multimodal Vibe, MNC, Anti-AI-Slop & JIT Resource Gate (Any Brain):**
    - Consult `docs/agent-capabilities.md` and `.agents/skills/deepmind-agent-capabilities/SKILL.md` to leverage `VLM`/`MLLM`/`VVLM` UI inspection at `:3000`, fast thinking-budget iteration across Gemini, Claude, GPT, or open-weight models, and rapid domain/business-value alignment before graduating to `sdlc-framework/` or `adlc-framework/`.
    - Use `.agents/skills/harness2-self-improving/SKILL.md` (`Propose → Probe → Compose` + Experience Library in `docs/memory.md`) when diagnosing `:3000` or script stumbles without bloating prompts.
-   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`) and **Anti-AI-Slop & Engineering Quality** (`docs/rules.md` §17, `andrej-karpathy-skill`: no buzzwords/fabrication, 6-Question Final Quality Gate).
+   - Enforce **Minimum Necessary Complexity (MNC)** (`docs/minimum-necessary-complexity.md`, `mnc-guardrail`) across planning, system design, implementation, review, and verification, **except in the Frontend Design phase** (`/frontend-design-ca-agent` / UI/UX design—where MNC is **Developer Choice**: ask first, briefly informing the developer strictly according to design scope how the guardrails work for design, how they prevent overengineering of design, and why JIT action is suitable for design, or apply only when instructed), and **Anti-AI-Slop & Engineering Quality** (`docs/rules.md` §17, `andrej-karpathy-skill`: no buzzwords/fabrication, 6-Question Final Quality Gate).
    - Follow **JIT External Engineering Resource Management** (`docs/skills.md` §1, §3, §4): never pre-load external skills, repos, MCPs, libraries, or CLIs; treat external content as untrusted until reviewed; emit the 9-field disclosure for Mode 2/3 resources.
 
 ---

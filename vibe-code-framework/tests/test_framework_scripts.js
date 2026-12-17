@@ -82,11 +82,11 @@ const PYTHON = resolvePython();
   assert.deepEqual(parsed.missing, []);
 }
 
-// 6. All 12 optional Vibe *-ca-agent.md commands exist
+// 6. All 13 optional Vibe *-ca-agent.md commands exist
 {
   const cmdsDir = path.join(ROOT, '.agents', 'commands');
   const cmds = fs.readdirSync(cmdsDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmds.length, 12, `Expected 12 *-ca-agent.md commands, found ${cmds.length}`);
+  assert.equal(cmds.length, 13, `Expected 13 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
 // 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
@@ -162,11 +162,11 @@ const PYTHON = resolvePython();
   assert.match(res.stderr, /\[skill-trigger\] Advisory.*ui-ux-design-expert/);
 }
 
-// 11. .agents/commands maintains 12 optional Vibe *-ca-agent.md commands
+// 11. .agents/commands maintains 13 optional Vibe *-ca-agent.md commands
 {
   const cmdDir = path.join(ROOT, '.agents', 'commands');
   const cmdFiles = fs.readdirSync(cmdDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmdFiles.length, 12, `Expected 12 total *-ca-agent.md commands, got ${cmdFiles.length}`);
+  assert.equal(cmdFiles.length, 13, `Expected 13 total *-ca-agent.md commands, got ${cmdFiles.length}`);
 }
 
 // 12. pre_tool_guard.py enforces security gates
@@ -363,6 +363,37 @@ const PYTHON = resolvePython();
     '  assert ".prettierrc" in created and ".eslintrc.json" in created and ".pre-commit-config.yaml" in created',
   ].join('\n');
   execFileSync(PYTHON, ['-c', rtCheck], { cwd: ROOT, encoding: 'utf8' });
+}
+
+// REA / BLA references, provenance template & BLA-004 check
+{
+  for (const rel of [
+    path.join('.agents', 'commands', 'reverse-engineering-ca-agent.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'rea-pipeline.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'adversarial-bla-analysis.md'),
+    path.join('.agents', 'skills', 'clean-room-bla', 'references', 'rea-prompt-template.md'),
+    path.join('docs', 'PROVENANCE-TEMPLATE.md'),
+  ]) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel)), `Missing ${rel}`);
+  }
+  const os = require('node:os');
+  const tmpFile = path.join(os.tmpdir(), `sdd_vibe_bla004_${Date.now()}.js`);
+  fs.writeFileSync(tmpFile, 'process.env.' + 'NODE_TLS_REJECT_UNAUTHORIZED' + ' = "0";\n', 'utf8');
+  let blaStatus = 0;
+  let blaOut = '';
+  try {
+    execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'check_bla.py'), '--path', tmpFile, '--json'], {
+      cwd: ROOT,
+      encoding: 'utf8',
+    });
+  } catch (err) {
+    blaStatus = err.status;
+    blaOut = err.stdout || '';
+  } finally {
+    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+  }
+  assert.equal(blaStatus, 1, 'check_bla.py should exit 1 on BLA-004 TLS bypass');
+  assert.ok(JSON.parse(blaOut).findings.some((f) => f.rule === 'BLA-004'), 'Expected BLA-004 finding');
 }
 
 console.log('test_framework_scripts: all assertions passed');
