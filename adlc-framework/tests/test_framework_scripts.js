@@ -503,7 +503,10 @@ const PYTHON = resolvePython();
     if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
   }
   assert.equal(blaStatus, 1, 'check_bla.py should exit 1 on BLA-004 TLS bypass');
-  assert.ok(JSON.parse(blaOut).findings.some((f) => f.rule === 'BLA-004'), 'Expected BLA-004 finding');
+  assert.ok(
+    JSON.parse(blaOut).findings.some((f) => f.rule === 'BLA-004'),
+    'Expected BLA-004 finding'
+  );
 }
 
 console.log('test_framework_scripts: all assertions passed');
